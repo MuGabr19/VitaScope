@@ -1,0 +1,186 @@
+{
+  "id": "osteoporosis",
+  "system": "musculoskeletal",
+  "name": { "en": "Osteoporosis (Vertebral Fracture)", "ar": "هشاشة العظام (كسر انضغاطي بالفقرات)" },
+  "synonyms": [
+    "osteoporosis", "osteopenia", "brittle bones", "thin bones", "vertebral compression fracture", "osteoporotic fracture", "fragility fracture",
+    "low bone density", "هشاشة العظام", "هشاشة عظام", "ترقق العظام", "لين العظام", "كسر انضغاطي", "كسر بالفقرات", "نقص كثافة العظام"
+  ],
+  "complaints": [
+    "back pain", "loss of height", "stooped posture", "hunched back", "fracture after minor fall", "ألم في الظهر", "نقص الطول", "انحناء الظهر",
+    "تقوس الظهر", "كسر من وقعة بسيطة"
+  ],
+  "focus": "abdomen",
+  "sex": null,
+  "involves": "^Vertebra (T11|T12|L1|L2)$",
+  "reveal": ["skeleton"],
+  "scale": {
+    "kind": "severity",
+    "levels": [
+      { "at": 0.0, "en": "Osteopenia", "ar": "نقص كثافة العظام" },
+      { "at": 0.35, "en": "Osteoporosis", "ar": "هشاشة العظام" },
+      { "at": 0.6, "en": "One vertebral fracture", "ar": "كسر بفقرة واحدة" },
+      { "at": 0.85, "en": "Multiple fractures", "ar": "كسور متعددة" }
+    ]
+  },
+  "default": 0.65,
+  "effects": [
+    { "type": "highlight", "structures": "^Vertebra (T1[0-2]|L[1-5])$", "from": 0.35 },
+    { "type": "shrink", "structures": "^Vertebra T12$", "factor": 0.7, "toward": [0.5, 0.5, 0.85], "from": 0.55 },
+    {
+      "type": "lesion",
+      "targets": "^Vertebra T12$",
+      "at": { "structure": "^Vertebra T12$", "rel": [0.5, 0.5, 0.8] },
+      "kind": "inflammation",
+      "radius": 0.025,
+      "from": 0.55
+    },
+    { "type": "shrink", "structures": "^Vertebra L1$", "factor": 0.78, "toward": [0.5, 0.5, 0.85], "from": 0.8 },
+    { "type": "highlight", "structures": "^Femur \\((left|right)\\)$|^Radius \\((left|right)\\)$", "from": 0.8 }
+  ],
+  "story": [
+    {
+      "title": { "en": "Living bone", "ar": "العظم نسيج حي" },
+      "text": {
+        "en": "Bone is living tissue that is constantly broken down and rebuilt. The vertebrae of the spine are blocks of spongy bone that carry your body weight.",
+        "ar": "العظم نسيج حي يُهدم ويُبنى باستمرار، وفقرات العمود الفقري كتل من العظم الإسفنجي تحمل وزن الجسم."
+      },
+      "stage": 0,
+      "camera": { "structure": "^Vertebra T12$", "angle": "left", "zoom": 1.1 },
+      "labels": [
+        { "structure": "^Vertebra T12$", "text": {"en": "T12 vertebra", "ar": "الفقرة الصدرية ١٢"} },
+        { "structure": "^Vertebra L1$", "text": {"en": "L1 vertebra", "ar": "الفقرة القطنية الأولى"} }
+      ],
+      "motions": [{"type": "pulse", "at": {"structure": "^Vertebra T12$"}, "kind": "immune", "radius": 0.03, "period": 2.2}]
+    },
+    {
+      "title": { "en": "Bone becomes thin", "ar": "العظم يصبح رقيقًا" },
+      "text": {
+        "en": "After menopause and with age, bone is removed faster than it is rebuilt. The inner mesh thins and holes enlarge, so bones become fragile. There are no symptoms at this stage.",
+        "ar": "بعد انقطاع الطمث ومع التقدم في السن يُهدم العظم أسرع من بنائه، فترق الشبكة الداخلية وتتسع فراغاتها ويصبح العظم هشًا، ولا توجد أعراض في هذه المرحلة."
+      },
+      "stage": 0.4,
+      "camera": { "structure": "^Vertebra L1$", "angle": "left", "zoom": 1.1 },
+      "highlight": "^Vertebra (T12|L1|L2)$",
+      "motions": [{"type": "grow", "from": 0.1, "to": 0.55, "duration": 5}]
+    },
+    {
+      "title": { "en": "A vertebra collapses", "ar": "انهيار فقرة" },
+      "text": {
+        "en": "A fragile vertebra can be crushed by a small strain such as lifting, coughing or a minor fall. Its front part collapses into a wedge shape.",
+        "ar": "قد تنهار الفقرة الهشة من مجهود بسيط مثل حمل شيء أو الكحة أو وقعة خفيفة، فينضغط جزؤها الأمامي ويأخذ شكل الإسفين."
+      },
+      "stage": 0.7,
+      "camera": { "structure": "^Vertebra T12$", "angle": "left", "zoom": 1.4 },
+      "labels": [{"structure": "^Vertebra T12$", "text": {"en": "Compressed vertebra", "ar": "الفقرة المنضغطة"}}],
+      "motions": [
+        { "type": "pulse", "at": {"structure": "^Vertebra T12$"}, "kind": "impulse", "radius": 0.04, "period": 0.9 },
+        { "type": "grow", "from": 0.55, "to": 0.85, "duration": 4 }
+      ]
+    },
+    {
+      "title": { "en": "More fractures", "ar": "كسور أخرى" },
+      "text": {
+        "en": "One fracture raises the chance of the next. Several collapsed vertebrae cause height loss and a stooped back. The hip and wrist are also common fracture sites.",
+        "ar": "كسر واحد يزيد احتمال الكسر التالي، وانهيار عدة فقرات يسبب نقص الطول وانحناء الظهر. والحوض والرسغ أيضًا من الأماكن الشائعة للكسور."
+      },
+      "stage": 1,
+      "camera": { "focus": "body" },
+      "labels": [
+        { "structure": "^Femur \\(right\\)$", "text": {"en": "Hip at risk", "ar": "مفصل الفخذ معرض للكسر"} },
+        { "structure": "^Radius \\(right\\)$", "text": {"en": "Wrist at risk", "ar": "الرسغ معرض للكسر"} }
+      ],
+      "motions": [
+        {
+          "type": "wave",
+          "sequence": ["^Vertebra T12$", "^Vertebra L1$", "^Vertebra T(10|11)$", "^Femur \\((left|right)\\)$"],
+          "period": 0.8,
+          "cumulative": true
+        }
+      ]
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "Medicines such as alendronate, zoledronic acid or denosumab strengthen bone and cut fracture risk. Calcium, vitamin D, weight-bearing exercise and preventing falls all help.",
+        "ar": "تقوّي أدوية مثل الأليندرونات أو حمض الزوليدرونيك أو الدينوسوماب العظام وتقلل خطر الكسور، ويساعد أيضًا الكالسيوم وفيتامين د والرياضة التي تحمل وزن الجسم والوقاية من السقوط."
+      },
+      "stage": 0.4,
+      "camera": { "structure": "^Vertebra T12$", "angle": "left" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "medicine",
+          "count": 8,
+          "duration": 3,
+          "path": [{"along": "^Abdominal aorta$"}, {"structure": "^Vertebra L1$"}],
+          "size": 0.002
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "No symptoms until a fracture happens", "Sudden back pain after a minor strain", "Loss of height", "Stooped (hunched) back",
+        "Fractures of hip or wrist after a simple fall"
+      ],
+      "ar": ["لا توجد أعراض حتى يحدث كسر", "ألم مفاجئ في الظهر بعد مجهود بسيط", "نقص الطول", "انحناء الظهر", "كسر في الحوض أو الرسغ بعد وقعة بسيطة"]
+    },
+    "causes": {
+      "en": [
+        "Menopause (oestrogen loss) and older age", "Long-term steroid tablets", "Low calcium and vitamin D", "Smoking and heavy alcohol",
+        "Low body weight and inactivity", "Family history of hip fracture; some diseases (e.g. overactive thyroid, rheumatoid arthritis)"
+      ],
+      "ar": [
+        "انقطاع الطمث (نقص الإستروجين) والتقدم في السن", "تناول الكورتيزون لفترات طويلة", "نقص الكالسيوم وفيتامين د", "التدخين والإفراط في الكحول",
+        "النحافة وقلة الحركة", "تاريخ عائلي لكسر الحوض وبعض الأمراض (مثل زيادة نشاط الغدة الدرقية والروماتويد)"
+      ]
+    },
+    "tests": {
+      "en": [
+        "DEXA bone density scan (T-score -2.5 or lower)", "Spine X-ray for silent fractures", "FRAX fracture-risk score",
+        "Calcium, vitamin D and kidney function"
+      ],
+      "ar": [
+        "قياس كثافة العظام DEXA (درجة T أقل من أو تساوي -٢٫٥)", "أشعة على الفقرات للكشف عن الكسور الصامتة", "حساب خطر الكسر FRAX",
+        "تحليل الكالسيوم وفيتامين د ووظائف الكلى"
+      ]
+    },
+    "treatment": {
+      "en": [
+        "Bisphosphonates (alendronate, zoledronic acid)", "Denosumab injections",
+        "Bone-building drugs (teriparatide, romosozumab) for very high risk", "Calcium and vitamin D",
+        "Pain control and physiotherapy after a fracture"
+      ],
+      "ar": [
+        "البايفوسفونيت (أليندرونات، حمض الزوليدرونيك)", "حقن الدينوسوماب", "أدوية بناء العظام (تيريباراتايد، روموسوزوماب) للحالات عالية الخطورة",
+        "الكالسيوم وفيتامين د", "تسكين الألم والعلاج الطبيعي بعد الكسر"
+      ]
+    },
+    "prevention": {
+      "en": [
+        "Weight-bearing and muscle-strengthening exercise", "Enough calcium and vitamin D (sunlight, dairy)", "Stop smoking, limit alcohol",
+        "Make the home safe to prevent falls"
+      ],
+      "ar": [
+        "رياضة تحمل الوزن وتقوية العضلات", "كمية كافية من الكالسيوم وفيتامين د (الشمس ومنتجات الألبان)", "الإقلاع عن التدخين وتجنب الكحول",
+        "تأمين المنزل لمنع السقوط"
+      ]
+    },
+    "redFlags": {
+      "en": ["Sudden severe back pain", "Back pain with leg weakness or numbness", "A fall with hip pain or inability to walk"],
+      "ar": ["ألم شديد مفاجئ في الظهر", "ألم الظهر مع ضعف أو تنميل في الساقين", "وقعة مع ألم في الفخذ أو عدم القدرة على المشي"]
+    }
+  },
+  "clinical": {
+    "summary": "Osteoporosis: reduced bone mass and microarchitectural deterioration (WHO: DXA T-score ≤ −2.5, or any fragility fracture of hip/spine). Shown as an anterior wedge compression fracture of T12, then L1, at the thoracolumbar junction, the commonest site. Fracture risk is estimated with FRAX; first-line therapy is an oral or IV bisphosphonate, with denosumab or anabolic agents (teriparatide, romosozumab) for very high risk.",
+    "mechanism": [
+      "Oestrogen deficiency and ageing increase RANKL-driven osteoclast activity relative to osteoblast bone formation.",
+      "Trabecular bone, abundant in vertebral bodies, loses connectivity first.",
+      "Cortical thinning and porosity reduce bone strength at the hip and wrist.",
+      "Axial load exceeds vertebral strength, causing anterior wedge or biconcave compression fractures.",
+      "Each fracture increases the risk of further fractures (fracture cascade), causing kyphosis and height loss."
+    ]
+  }
+}

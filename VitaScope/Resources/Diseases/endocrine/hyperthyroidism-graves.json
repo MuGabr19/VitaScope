@@ -1,0 +1,218 @@
+{
+  "id": "hyperthyroidism-graves",
+  "system": "endocrine",
+  "name": { "en": "Hyperthyroidism (Graves' Disease)", "ar": "فرط نشاط الغدة الدرقية (مرض جريفز)" },
+  "synonyms": [
+    "hyperthyroidism", "graves disease", "graves' disease", "overactive thyroid", "thyrotoxicosis", "toxic goitre", "toxic goiter",
+    "graves ophthalmopathy", "thyroid eye disease", "فرط نشاط الغدة الدرقية", "زيادة نشاط الغدة الدرقية", "نشاط زائد في الغدة", "مرض جريفز",
+    "تضخم الغدة الدرقية السام", "جحوظ العين"
+  ],
+  "complaints": [
+    "palpitations", "weight loss", "heat intolerance", "sweating", "tremor", "anxiety", "bulging eyes", "neck swelling", "خفقان", "نقص الوزن",
+    "عدم تحمل الحر", "عرق كتير", "رعشة", "توتر", "جحوظ العين", "تورم في الرقبة"
+  ],
+  "focus": "head",
+  "sex": null,
+  "involves": "^Thyroid gland$|^Extra-ocular muscles$|^Eyeball$",
+  "reveal": ["organs"],
+  "scale": {
+    "kind": "severity",
+    "levels": [{"at": 0.0, "en": "Mild", "ar": "بسيط"}, {"at": 0.4, "en": "Moderate", "ar": "متوسط"}, {"at": 0.75, "en": "Severe", "ar": "شديد"}]
+  },
+  "default": 0.5,
+  "effects": [
+    { "type": "enlarge", "structures": "^Thyroid gland$", "factor": 1.7 },
+    { "type": "highlight", "structures": "^Thyroid gland$" },
+    { "type": "enlarge", "structures": "^Extra-ocular muscles$", "factor": 1.35, "from": 0.4 },
+    { "type": "heartRate", "value": 1.45 },
+    { "type": "irregularRhythm", "from": 0.8 },
+    { "type": "respRate", "value": 1.15 }
+  ],
+  "story": [
+    {
+      "title": { "en": "Your thyroid gland", "ar": "الغدة الدرقية" },
+      "text": {
+        "en": "The thyroid is a butterfly-shaped gland at the front of the neck. Its hormones set the body's speed: heart rate, energy use, temperature and weight.",
+        "ar": "الغدة الدرقية غدة على شكل فراشة في مقدمة الرقبة، وهرموناتها تضبط سرعة الجسم: ضربات القلب واستهلاك الطاقة والحرارة والوزن."
+      },
+      "stage": 0,
+      "camera": { "structure": "^Thyroid gland$", "angle": "front", "zoom": 1.3 },
+      "labels": [
+        { "structure": "^Thyroid gland$", "text": {"en": "Thyroid gland", "ar": "الغدة الدرقية"} },
+        { "structure": "^Thyroid cartilage$", "text": {"en": "Adam's apple", "ar": "تفاحة آدم"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "hormone",
+          "count": 8,
+          "duration": 3,
+          "path": [{"structure": "^Thyroid gland$"}, {"structure": "^Superior vena cava$"}, {"structure": "^Right atrium$"}],
+          "size": 0.0018
+        }
+      ]
+    },
+    {
+      "title": { "en": "An antibody switches it on", "ar": "جسم مضاد يشغّل الغدة" },
+      "text": {
+        "en": "In Graves' disease, the immune system makes an antibody that acts like the brain's thyroid-stimulating signal. The gland is switched on all the time.",
+        "ar": "في مرض جريفز يصنع جهاز المناعة جسمًا مضادًا يعمل مثل الإشارة المنشطة للغدة القادمة من المخ، فتظل الغدة في حالة تشغيل دائم."
+      },
+      "stage": 0.2,
+      "camera": { "structure": "^Thyroid gland$", "angle": "front", "zoom": 1.3 },
+      "highlight": "^Thyroid gland$",
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "immune",
+          "count": 10,
+          "duration": 3,
+          "path": [{"structure": "^Aortic arch$"}, {"along": "^Right common carotid artery$"}, {"structure": "^Thyroid gland$"}],
+          "size": 0.002
+        },
+        { "type": "pulse", "at": {"structure": "^Thyroid gland$"}, "kind": "immune", "radius": 0.03, "period": 1.5 }
+      ]
+    },
+    {
+      "title": { "en": "The gland enlarges", "ar": "الغدة تتضخم" },
+      "text": {
+        "en": "The whole gland grows evenly into a smooth swelling in the neck (goitre) and pours out too much hormone.",
+        "ar": "تكبر الغدة كلها بشكل متساوٍ مكوّنة تورمًا أملس في الرقبة (جويتر) وتفرز كمية زائدة من الهرمون."
+      },
+      "stage": 0.6,
+      "camera": { "structure": "^Thyroid gland$", "angle": "left", "zoom": 1.2 },
+      "labels": [{"structure": "^Thyroid gland$", "text": {"en": "Goitre", "ar": "تضخم الغدة"}}],
+      "motions": [
+        { "type": "grow", "from": 0.2, "to": 0.7, "duration": 5 },
+        {
+          "type": "flow",
+          "kind": "hormone",
+          "count": 20,
+          "duration": 2,
+          "path": [{"structure": "^Thyroid gland$"}, {"structure": "^Superior vena cava$"}, {"structure": "^Right atrium$"}],
+          "size": 0.0018
+        }
+      ]
+    },
+    {
+      "title": { "en": "The body speeds up", "ar": "الجسم يعمل بسرعة زائدة" },
+      "text": {
+        "en": "The heart races and may beat irregularly, you lose weight despite eating well, feel hot, sweaty, shaky and anxious. In some people the muscles behind the eyes swell and the eyes bulge.",
+        "ar": "يسرع القلب وقد يضطرب، وينقص الوزن رغم الأكل الجيد، مع إحساس بالحر والعرق والرعشة والتوتر. وعند بعض المرضى تتورم العضلات خلف العين فتجحظ العينان."
+      },
+      "stage": 0.9,
+      "camera": { "focus": "chest" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "deoxygenated",
+          "count": 12,
+          "duration": 1.6,
+          "path": [
+            { "along": "^Superior vena cava$" },
+            { "structure": "^Right atrium$" },
+            { "structure": "^Right ventricle$" },
+            { "along": "^Pulmonary trunk$" },
+            { "along": "^Right pulmonary artery$" }
+          ],
+          "size": 0.0028
+        },
+        {
+          "type": "flow",
+          "kind": "oxygen",
+          "count": 12,
+          "duration": 1.6,
+          "path": [
+            { "structure": "^Left superior pulmonary vein$" },
+            { "structure": "^Left atrium$" },
+            { "structure": "^Left ventricle$", "rel": [0.4, 0.55, 0.5] },
+            { "along": "^Ascending aorta$" },
+            { "along": "^Aortic arch$" },
+            { "along": "^Thoracic aorta$", "end": 0.4 }
+          ],
+          "size": 0.0028
+        }
+      ]
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "Beta-blockers calm the heart quickly. Antithyroid tablets (carbimazole or methimazole) reduce hormone production. Some people need radioactive iodine or surgery. Stopping smoking protects the eyes.",
+        "ar": "تهدئ حاصرات بيتا القلب بسرعة، وتقلل أقراص مضادات الغدة (كاربيمازول أو ميثيمازول) إفراز الهرمون. وقد يحتاج البعض اليود المشع أو الجراحة. والإقلاع عن التدخين يحمي العينين."
+      },
+      "stage": 0.3,
+      "camera": { "structure": "^Thyroid gland$", "angle": "front" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "medicine",
+          "count": 10,
+          "duration": 2.6,
+          "path": [{"structure": "^Aortic arch$"}, {"along": "^Right common carotid artery$"}, {"structure": "^Thyroid gland$"}],
+          "size": 0.002
+        },
+        { "type": "grow", "from": 0.7, "to": 0.2, "duration": 5 }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Fast or irregular heartbeat", "Weight loss with good appetite", "Feeling hot and sweating", "Shaky hands, anxiety, poor sleep",
+        "Swelling at the front of the neck", "Gritty, red or bulging eyes"
+      ],
+      "ar": [
+        "ضربات قلب سريعة أو غير منتظمة", "نقص الوزن مع شهية جيدة", "الإحساس بالحر والعرق", "رعشة في اليدين وتوتر وقلة النوم", "تورم في مقدمة الرقبة",
+        "عيون حمراء أو بها إحساس برمل أو جاحظة"
+      ]
+    },
+    "causes": {
+      "en": [
+        "Autoimmune antibodies (TSH-receptor antibodies)", "More common in women aged 20–50", "Family history of thyroid disease",
+        "Smoking (also worsens eye disease)", "Stress and the period after pregnancy"
+      ],
+      "ar": [
+        "أجسام مضادة مناعية (أجسام مستقبلات TSH)", "أكثر شيوعًا في النساء من ٢٠ إلى ٥٠ سنة", "تاريخ عائلي لأمراض الغدة الدرقية",
+        "التدخين (ويزيد أيضًا مشاكل العين)", "الضغوط وفترة ما بعد الولادة"
+      ]
+    },
+    "tests": {
+      "en": ["TSH (low) and free T4/T3 (high)", "TSH-receptor antibodies (TRAb)", "Thyroid ultrasound", "Thyroid uptake scan in unclear cases", "ECG"],
+      "ar": [
+        "تحليل TSH (منخفض) وT4 وT3 الحر (مرتفع)", "الأجسام المضادة لمستقبلات TSH", "موجات صوتية على الغدة", "مسح ذري للغدة في الحالات غير الواضحة",
+        "رسم قلب"
+      ]
+    },
+    "treatment": {
+      "en": [
+        "Beta-blockers for symptoms", "Antithyroid drugs (carbimazole/methimazole; propylthiouracil in early pregnancy)", "Radioactive iodine",
+        "Thyroidectomy (surgery)", "Eye care, selenium or specialist treatment for thyroid eye disease"
+      ],
+      "ar": [
+        "حاصرات بيتا لتخفيف الأعراض", "مضادات الغدة الدرقية (كاربيمازول/ميثيمازول؛ وبروبيل ثيويوراسيل في بداية الحمل)", "اليود المشع",
+        "استئصال الغدة جراحيًا", "رعاية العين أو السيلينيوم أو علاج متخصص لمرض العين الدرقي"
+      ]
+    },
+    "prevention": { "en": ["Do not smoke", "Regular follow-up blood tests during treatment"], "ar": ["عدم التدخين", "متابعة التحاليل بانتظام أثناء العلاج"] },
+    "redFlags": {
+      "en": [
+        "Fever, sore throat or mouth ulcers on antithyroid tablets (check blood count urgently)",
+        "Very fast heartbeat, high fever, confusion (thyroid storm)", "Reduced vision or double vision"
+      ],
+      "ar": [
+        "حرارة أو التهاب حلق أو قرح بالفم أثناء أقراص مضادات الغدة (تحليل صورة دم عاجل)", "ضربات قلب سريعة جدًا وحرارة عالية وتشوش (عاصفة درقية)",
+        "ضعف الرؤية أو ازدواجها"
+      ]
+    }
+  },
+  "clinical": {
+    "summary": "Graves' disease: autoimmune hyperthyroidism caused by stimulating TSH-receptor antibodies, producing a diffuse vascular goitre, suppressed TSH with raised free T4/T3, and in ~25–50% thyroid eye disease (orbitopathy) from orbital fibroblast activation and extra-ocular muscle swelling. Complications include atrial fibrillation, osteoporosis and thyroid storm. Treatment: beta-blockade plus thionamides (12–18 months), radioactive iodine or total thyroidectomy.",
+    "mechanism": [
+      "TSH-receptor stimulating antibodies (TRAb) bind follicular cells and mimic TSH.",
+      "Follicular hyperplasia and hypertrophy cause diffuse goitre with increased vascularity.",
+      "Excess T4/T3 increases basal metabolic rate and beta-adrenergic sensitivity, causing tachycardia and AF.",
+      "Negative feedback suppresses pituitary TSH.",
+      "Cross-reactive autoimmunity against orbital fibroblasts expands extra-ocular muscles and fat, causing proptosis."
+    ]
+  }
+}

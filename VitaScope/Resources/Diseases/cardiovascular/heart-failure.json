@@ -1,0 +1,322 @@
+{
+  "id": "heart-failure",
+  "system": "cardiovascular",
+  "name": { "en": "Heart Failure (Reduced Ejection Fraction)", "ar": "هبوط القلب (ضعف عضلة القلب)" },
+  "synonyms": [
+    "heart failure", "hf", "hfref", "heart failure with reduced ejection fraction", "congestive heart failure", "chf", "dilated cardiomyopathy",
+    "dcm", "low ejection fraction", "weak heart", "فشل القلب", "هبوط القلب", "هبوط في القلب", "ضعف عضلة القلب", "ضعف القلب", "تضخم القلب",
+    "توسع القلب"
+  ],
+  "complaints": [
+    "shortness of breath", "breathlessness", "orthopnoea", "orthopnea", "breathless lying flat", "swollen ankles", "leg swelling", "fatigue",
+    "night cough", "ضيق تنفس", "نهجان", "تورم الرجلين", "ورم في القدمين", "مش قادر أنام على ضهري", "تعب وإرهاق"
+  ],
+  "focus": "chest",
+  "sex": null,
+  "involves": "ventricle$|atrium$|leaflet|papillary muscle",
+  "reveal": ["organs"],
+  "scale": {
+    "kind": "grade",
+    "levels": [
+      { "at": 0.0, "en": "NYHA I", "ar": "الدرجة الأولى" },
+      { "at": 0.3, "en": "NYHA II", "ar": "الدرجة الثانية" },
+      { "at": 0.6, "en": "NYHA III", "ar": "الدرجة الثالثة" },
+      { "at": 0.85, "en": "NYHA IV", "ar": "الدرجة الرابعة" }
+    ]
+  },
+  "default": 0.55,
+  "effects": [
+    { "type": "cardiomegaly", "value": 1.3 },
+    { "type": "contractility", "value": 0.35 },
+    { "type": "heartRate", "value": 1.3 },
+    { "type": "circulation", "value": 0.7 },
+    { "type": "respRate", "value": 1.45, "from": 0.3 },
+    { "type": "legEdema", "left": 0.9, "right": 0.9, "from": 0.35 },
+    {
+      "type": "lesion",
+      "targets": "^Inferior lobe of right lung$",
+      "at": { "structure": "^Inferior lobe of right lung$", "rel": [0.5, 0.0, 0.4] },
+      "kind": "effusion",
+      "radius": 0.07,
+      "from": 0.5
+    },
+    {
+      "type": "lesion",
+      "targets": "^Inferior lobe of left lung$",
+      "at": { "structure": "^Inferior lobe of left lung$", "rel": [0.5, 0.0, 0.4] },
+      "kind": "effusion",
+      "radius": 0.07,
+      "from": 0.5
+    },
+    { "type": "enlarge", "structures": "^Internal jugular vein \\((left|right)\\)$", "factor": 1.5, "from": 0.6 },
+    { "type": "enlarge", "structures": "segment of liver", "factor": 1.12, "from": 0.75 },
+    { "type": "ascites", "value": 0.4, "from": 0.85 }
+  ],
+  "story": [
+    {
+      "title": { "en": "A healthy pump", "ar": "مضخة سليمة" },
+      "text": {
+        "en": "With every beat the left ventricle squeezes out more than half of the blood inside it and sends it to the whole body.",
+        "ar": "مع كل نبضة يعصر البطين الأيسر أكثر من نصف الدم الموجود بداخله ويدفعه إلى الجسم كله."
+      },
+      "stage": 0,
+      "camera": { "focus": "heart" },
+      "labels": [
+        { "structure": "^Left ventricle$", "text": {"en": "Left ventricle", "ar": "البطين الأيسر"} },
+        { "structure": "^Right ventricle$", "text": {"en": "Right ventricle", "ar": "البطين الأيمن"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "deoxygenated",
+          "count": 10,
+          "duration": 3.2,
+          "path": [
+            { "along": "^Superior vena cava$" },
+            { "structure": "^Right atrium$" },
+            { "structure": "^Right ventricle$" },
+            { "along": "^Pulmonary trunk$" },
+            { "along": "^Right pulmonary artery$" }
+          ],
+          "size": 0.0028
+        },
+        {
+          "type": "flow",
+          "kind": "oxygen",
+          "count": 10,
+          "duration": 3.2,
+          "path": [
+            { "structure": "^Left superior pulmonary vein$" },
+            { "structure": "^Left atrium$" },
+            { "structure": "^Left ventricle$", "rel": [0.4, 0.55, 0.5] },
+            { "along": "^Ascending aorta$" },
+            { "along": "^Aortic arch$" },
+            { "along": "^Thoracic aorta$", "end": 0.4 }
+          ],
+          "size": 0.0028
+        }
+      ]
+    },
+    {
+      "title": { "en": "The muscle weakens", "ar": "ضعف العضلة" },
+      "text": {
+        "en": "After a heart attack, long-standing high blood pressure, a virus or other causes, the muscle weakens and the chambers stretch and enlarge.",
+        "ar": "بعد جلطة قلبية أو ارتفاع ضغط مزمن أو عدوى فيروسية أو أسباب أخرى تضعف العضلة وتتمدد غرف القلب وتكبر."
+      },
+      "stage": 0.35,
+      "camera": { "structure": "^Left ventricle$", "angle": "front" },
+      "highlight": "^Left ventricle$",
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "deoxygenated",
+          "count": 6,
+          "duration": 4.2,
+          "path": [
+            { "along": "^Superior vena cava$" },
+            { "structure": "^Right atrium$" },
+            { "structure": "^Right ventricle$" },
+            { "along": "^Pulmonary trunk$" },
+            { "along": "^Right pulmonary artery$" }
+          ],
+          "size": 0.0028
+        },
+        {
+          "type": "flow",
+          "kind": "oxygen",
+          "count": 6,
+          "duration": 4.2,
+          "path": [
+            { "structure": "^Left superior pulmonary vein$" },
+            { "structure": "^Left atrium$" },
+            { "structure": "^Left ventricle$", "rel": [0.4, 0.55, 0.5] },
+            { "along": "^Ascending aorta$" },
+            { "along": "^Aortic arch$" },
+            { "along": "^Thoracic aorta$", "end": 0.4 }
+          ],
+          "size": 0.0028
+        },
+        { "type": "grow", "from": 0.1, "to": 0.5, "duration": 5 }
+      ]
+    },
+    {
+      "title": { "en": "Less blood per beat", "ar": "دم أقل مع كل نبضة" },
+      "text": {
+        "en": "The enlarged heart pumps out only a small share of its blood (ejection fraction below 40%). It beats faster to make up for it.",
+        "ar": "القلب المتضخم يضخ جزءًا صغيرًا فقط من الدم (الكفاءة أقل من ٤٠٪)، فيسرع في النبض ليعوّض ذلك."
+      },
+      "stage": 0.55,
+      "camera": { "focus": "heart" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "oxygen",
+          "count": 4,
+          "duration": 4.5,
+          "path": [
+            { "structure": "^Left superior pulmonary vein$" },
+            { "structure": "^Left atrium$" },
+            { "structure": "^Left ventricle$", "rel": [0.4, 0.55, 0.5] },
+            { "along": "^Ascending aorta$" },
+            { "along": "^Aortic arch$" },
+            { "along": "^Thoracic aorta$", "end": 0.4 }
+          ],
+          "size": 0.0028
+        }
+      ]
+    },
+    {
+      "title": { "en": "Fluid backs up", "ar": "تجمع السوائل" },
+      "text": {
+        "en": "Blood backs up into the lungs and the body. Fluid collects at the lung bases, in the ankles and later in the belly, causing breathlessness and swelling.",
+        "ar": "يرتد الدم إلى الرئتين والجسم، فتتجمع السوائل في قاع الرئتين وفي الكاحلين ثم في البطن، مما يسبب النهجان والتورم."
+      },
+      "stage": 1,
+      "camera": { "focus": "body" },
+      "labels": [
+        { "structure": "^Inferior lobe of right lung$", "text": {"en": "Fluid at lung base", "ar": "سوائل في قاع الرئة"} },
+        { "structure": "^Internal jugular vein \\(right\\)$", "text": {"en": "Swollen neck vein", "ar": "انتفاخ وريد الرقبة"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "fluid",
+          "count": 10,
+          "duration": 3,
+          "path": [
+            { "structure": "^Left atrium$" },
+            { "structure": "^Left superior pulmonary vein$" },
+            { "structure": "^Inferior lobe of left lung$", "rel": [0.5, 0.1, 0.5] }
+          ],
+          "size": 0.002
+        },
+        {
+          "type": "flow",
+          "kind": "fluid",
+          "count": 10,
+          "duration": 4,
+          "path": [
+            { "along": "^Inferior vena cava-th$" },
+            { "along": "^Inferior vena cava-ab$" },
+            { "along": "^Common iliac vein \\(left\\)$" },
+            { "along": "^External iliac vein \\(left\\)$" },
+            { "along": "^Femoral vein \\(left\\)$" },
+            { "along": "^Popliteal vein \\(left\\)$" }
+          ],
+          "size": 0.0022
+        }
+      ]
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "Four medicine groups help the heart and prolong life: ARNI or ACE inhibitor, beta-blocker, MRA and SGLT2 inhibitor. Water pills remove fluid; some patients need a device.",
+        "ar": "أربع مجموعات من الأدوية تقوّي القلب وتطيل العمر: ARNI أو مثبط الإنزيم، وحاصر بيتا، ومضاد الألدوستيرون، ومثبط SGLT2. ومدرات البول تزيل السوائل، وبعض المرضى يحتاجون جهازًا."
+      },
+      "stage": 0.5,
+      "camera": { "focus": "chest" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "deoxygenated",
+          "count": 8,
+          "duration": 3.5,
+          "path": [
+            { "along": "^Superior vena cava$" },
+            { "structure": "^Right atrium$" },
+            { "structure": "^Right ventricle$" },
+            { "along": "^Pulmonary trunk$" },
+            { "along": "^Right pulmonary artery$" }
+          ],
+          "size": 0.0028
+        },
+        {
+          "type": "flow",
+          "kind": "oxygen",
+          "count": 8,
+          "duration": 3.5,
+          "path": [
+            { "structure": "^Left superior pulmonary vein$" },
+            { "structure": "^Left atrium$" },
+            { "structure": "^Left ventricle$", "rel": [0.4, 0.55, 0.5] },
+            { "along": "^Ascending aorta$" },
+            { "along": "^Aortic arch$" },
+            { "along": "^Thoracic aorta$", "end": 0.4 }
+          ],
+          "size": 0.0028
+        },
+        {
+          "type": "flow",
+          "kind": "medicine",
+          "count": 6,
+          "duration": 3,
+          "path": [{"along": "^Superior vena cava$"}, {"structure": "^Right atrium$"}, {"structure": "^Right ventricle$"}],
+          "size": 0.002
+        }
+      ]
+    },
+    {
+      "title": { "en": "What you can do", "ar": "ما يمكنك فعله" },
+      "text": {
+        "en": "Weigh yourself every morning, limit salt, take your medicines daily and report a gain of 2 kg in 3 days or more breathlessness.",
+        "ar": "قِس وزنك كل صباح، وقلل الملح، وخذ أدويتك يوميًا، وأبلغ طبيبك إذا زاد وزنك ٢ كجم في ٣ أيام أو زاد النهجان."
+      },
+      "stage": 0.3,
+      "camera": { "focus": "body" }
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Breathlessness on effort or lying flat", "Waking at night short of breath", "Swollen ankles and legs", "Tiredness",
+        "Rapid weight gain from fluid"
+      ],
+      "ar": [
+        "نهجان مع المجهود أو عند النوم على الظهر", "الاستيقاظ ليلًا بضيق في التنفس", "تورم الكاحلين والساقين", "إرهاق",
+        "زيادة سريعة في الوزن بسبب السوائل"
+      ]
+    },
+    "causes": {
+      "en": [
+        "Previous heart attack / coronary disease", "Long-standing high blood pressure",
+        "Dilated cardiomyopathy (genetic, viral, alcohol, pregnancy)", "Valve disease", "Diabetes"
+      ],
+      "ar": [
+        "جلطة قلبية سابقة أو ضيق الشرايين التاجية", "ارتفاع ضغط الدم المزمن", "اعتلال عضلة القلب التوسعي (وراثي أو فيروسي أو بسبب الكحول أو الحمل)",
+        "أمراض الصمامات", "مرض السكر"
+      ]
+    },
+    "tests": {
+      "en": ["Echocardiogram (ejection fraction)", "NT-proBNP blood test", "ECG", "Chest X-ray", "Kidney function and electrolytes"],
+      "ar": ["إيكو على القلب (قياس الكفاءة)", "تحليل NT-proBNP", "رسم قلب", "أشعة على الصدر", "وظائف الكلى والأملاح"]
+    },
+    "treatment": {
+      "en": [
+        "Sacubitril/valsartan (ARNI) or ACE inhibitor", "Beta-blocker (bisoprolol, carvedilol)", "Mineralocorticoid antagonist (spironolactone)",
+        "SGLT2 inhibitor (dapagliflozin, empagliflozin)", "Diuretics for fluid", "ICD or CRT device in selected patients"
+      ],
+      "ar": [
+        "ساكوبيتريل/فالسارتان أو مثبط الإنزيم المحول", "حاصر بيتا (بيسوبرولول أو كارفيديلول)", "سبيرونولاكتون",
+        "مثبط SGLT2 (داباجليفلوزين أو إمباجليفلوزين)", "مدرات البول للسوائل", "جهاز صادم أو منظم ثلاثي لبعض المرضى"
+      ]
+    },
+    "prevention": {
+      "en": ["Treat high blood pressure and coronary disease early", "Avoid alcohol and smoking", "Limit salt", "Vaccinate against flu and pneumonia"],
+      "ar": ["علاج الضغط وأمراض الشرايين مبكرًا", "تجنب الكحول والتدخين", "تقليل الملح", "التطعيم ضد الإنفلونزا والالتهاب الرئوي"]
+    },
+    "redFlags": {
+      "en": ["Breathlessness at rest or pink frothy sputum", "Chest pain or fainting", "Weight gain over 2 kg in 3 days"],
+      "ar": ["نهجان أثناء الراحة أو بلغم وردي رغوي", "ألم في الصدر أو إغماء", "زيادة الوزن أكثر من ٢ كجم في ٣ أيام"]
+    }
+  },
+  "clinical": {
+    "summary": "Heart failure with reduced ejection fraction (LVEF ≤40%) with a dilated left ventricle. Guideline-directed therapy (ESC 2021/2023, AHA 2022) rests on four pillars — ARNI/ACEi/ARB, evidence-based beta-blocker, MRA and SGLT2 inhibitor — plus loop diuretics for congestion and ICD/CRT where indicated.",
+    "mechanism": [
+      "Myocyte loss or dysfunction lowers stroke volume and ejection fraction.",
+      "Neurohormonal activation (sympathetic system, RAAS) causes tachycardia, vasoconstriction and salt/water retention.",
+      "Eccentric remodelling dilates the ventricles and worsens wall stress and functional mitral regurgitation.",
+      "Raised left-sided filling pressures cause pulmonary congestion and pleural effusions.",
+      "Right-sided congestion raises jugular venous pressure and causes hepatomegaly, peripheral oedema and ascites."
+    ]
+  }
+}

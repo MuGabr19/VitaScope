@@ -1,0 +1,226 @@
+{
+  "id": "benign-prostatic-hyperplasia",
+  "system": "urinary",
+  "name": { "en": "Benign Prostatic Hyperplasia (Enlarged Prostate)", "ar": "تضخم البروستاتا الحميد" },
+  "synonyms": [
+    "benign prostatic hyperplasia", "bph", "enlarged prostate", "prostate enlargement", "benign prostatic enlargement", "bpe",
+    "lower urinary tract symptoms", "luts", "تضخم البروستاتا", "تضخم البروستاتا الحميد", "البروستاتا", "تضخم غدة البروستاتا", "بروستاتا متضخمة"
+  ],
+  "complaints": [
+    "weak urine stream", "difficulty starting urination", "frequent urination at night", "nocturia", "dribbling", "incomplete emptying",
+    "urinary retention", "ضعف اندفاع البول", "صعوبة بداية التبول", "التبول بالليل", "تقطير البول", "احتباس البول"
+  ],
+  "focus": "pelvis",
+  "sex": "male",
+  "involves": "^Male internal genitalia$|^Urinary bladder$",
+  "reveal": ["organs"],
+  "scale": {
+    "kind": "severity",
+    "levels": [
+      { "at": 0.0, "en": "Mild symptoms", "ar": "أعراض بسيطة" },
+      { "at": 0.4, "en": "Moderate", "ar": "متوسطة" },
+      { "at": 0.7, "en": "Severe / retention", "ar": "شديدة / احتباس" }
+    ]
+  },
+  "default": 0.45,
+  "effects": [
+    { "type": "mass", "in": "^Male internal genitalia$", "rel": [0.5, 0.6, 0.26], "radius": 0.008, "kind": "nodule", "count": 7, "spread": 0.05 },
+    { "type": "highlight", "structures": "^Urinary bladder$", "from": 0.4 },
+    { "type": "enlarge", "structures": "^Urinary bladder$", "factor": 1.35, "from": 0.6 },
+    { "type": "enlarge", "structures": "^Renal pelvis \\((left|right)\\)$", "factor": 1.35, "from": 0.85 },
+    {
+      "type": "lesion",
+      "targets": "^Urinary bladder$",
+      "at": { "structure": "^Urinary bladder$", "rel": [0.5, 0.3, 0.5] },
+      "kind": "inflammation",
+      "radius": 0.03,
+      "from": 0.75
+    }
+  ],
+  "story": [
+    {
+      "title": { "en": "The prostate", "ar": "البروستاتا" },
+      "text": {
+        "en": "The prostate is a walnut-sized gland just below the bladder. The tube that carries urine out (urethra) passes straight through its middle.",
+        "ar": "البروستاتا غدة في حجم ثمرة عين الجمل تقع أسفل المثانة مباشرة، ويمر مجرى البول من منتصفها."
+      },
+      "stage": 0,
+      "camera": { "structure": "^Urinary bladder$", "angle": "right", "zoom": 1.1 },
+      "labels": [
+        { "structure": "^Urinary bladder$", "text": {"en": "Bladder", "ar": "المثانة"} },
+        { "structure": "^Male internal genitalia$", "text": {"en": "Prostate (below bladder)", "ar": "البروستاتا (أسفل المثانة)"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "urine",
+          "count": 10,
+          "duration": 2.5,
+          "path": [
+            { "structure": "^Urinary bladder$" },
+            { "structure": "^Male internal genitalia$", "rel": [0.5, 0.6, 0.26] },
+            { "structure": "^Male internal genitalia$", "rel": [0.5, 0.3, 0.45] }
+          ],
+          "size": 0.0018
+        }
+      ]
+    },
+    {
+      "title": { "en": "Growing with age", "ar": "تكبر مع العمر" },
+      "text": {
+        "en": "Under the influence of male hormones, the inner part of the prostate slowly grows in most men after 50. This is not cancer and does not turn into cancer.",
+        "ar": "تحت تأثير الهرمونات الذكرية يكبر الجزء الداخلي من البروستاتا ببطء عند معظم الرجال بعد سن الخمسين، وهذا ليس سرطانًا ولا يتحول إلى سرطان."
+      },
+      "stage": 0.2,
+      "camera": { "structure": "^Urinary bladder$", "angle": "right", "zoom": 1.2 },
+      "motions": [{"type": "grow", "from": 0.05, "to": 0.45, "duration": 5}]
+    },
+    {
+      "title": { "en": "Squeezing the urethra", "ar": "الضغط على مجرى البول" },
+      "text": {
+        "en": "Nodules of extra tissue narrow the urethra. The stream becomes weak, it is hard to start, and the bladder does not empty fully.",
+        "ar": "تضيق عقيدات النسيج الزائد مجرى البول، فيضعف اندفاع البول ويصعب بدؤه ولا تفرغ المثانة تمامًا."
+      },
+      "stage": 0.5,
+      "camera": { "structure": "^Urinary bladder$", "angle": "right", "zoom": 1.3 },
+      "labels": [{"structure": "^Male internal genitalia$", "text": {"en": "Enlarged prostate", "ar": "بروستاتا متضخمة"}}],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "urine",
+          "count": 3,
+          "duration": 4.5,
+          "path": [
+            { "structure": "^Urinary bladder$" },
+            { "structure": "^Male internal genitalia$", "rel": [0.5, 0.6, 0.26] },
+            { "structure": "^Male internal genitalia$", "rel": [0.5, 0.3, 0.45] }
+          ],
+          "size": 0.0016
+        }
+      ]
+    },
+    {
+      "title": { "en": "When it gets worse", "ar": "عندما تسوء الحالة" },
+      "text": {
+        "en": "The bladder stretches and its muscle thickens. Urine may suddenly be completely blocked (retention), and back-pressure can swell the kidneys.",
+        "ar": "تتمدد المثانة وتزداد عضلتها سمكًا، وقد ينحبس البول تمامًا فجأة (احتباس)، وقد يرتد الضغط فتتضخم الكليتان."
+      },
+      "stage": 1,
+      "camera": { "focus": "abdomen" },
+      "labels": [{"structure": "^Urinary bladder$", "text": {"en": "Stretched bladder", "ar": "مثانة متمددة"}}],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "urine",
+          "count": 8,
+          "duration": 4,
+          "path": [{"structure": "^Urinary bladder$"}, {"along": "^Ureter \\(left\\)$"}, {"structure": "^Renal pelvis \\(left\\)$"}],
+          "size": 0.0018
+        },
+        {
+          "type": "flow",
+          "kind": "urine",
+          "count": 8,
+          "duration": 4,
+          "path": [{"structure": "^Urinary bladder$"}, {"along": "^Ureter \\(right\\)$"}, {"structure": "^Renal pelvis \\(right\\)$"}],
+          "size": 0.0018
+        }
+      ]
+    },
+    {
+      "title": { "en": "What you feel", "ar": "ما تشعر به" },
+      "text": {
+        "en": "Getting up at night to pass urine, a weak or stop-start stream, dribbling at the end and needing to rush to the toilet.",
+        "ar": "الاستيقاظ ليلًا للتبول، وضعف أو تقطع اندفاع البول، وتنقيط في النهاية، والحاجة للإسراع إلى الحمام."
+      },
+      "stage": 0.45,
+      "camera": { "focus": "pelvis" }
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "Lifestyle changes and tablets that relax (tamsulosin) or shrink (finasteride) the prostate help most men. If not enough, a scope operation (TURP) or laser removes the blockage.",
+        "ar": "تساعد معظم الرجال تغييرات نمط الحياة وأقراص ترخي البروستاتا (تامسولوسين) أو تصغرها (فيناسترايد)، وإذا لم تكفِ تُزال الأنسجة المسببة للانسداد بالمنظار أو الليزر."
+      },
+      "stage": 0.3,
+      "camera": { "structure": "^Urinary bladder$", "angle": "right", "zoom": 1.1 },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "medicine",
+          "count": 8,
+          "duration": 3,
+          "path": [{"along": "^Abdominal aorta$"}, {"structure": "^Male internal genitalia$", "rel": [0.5, 0.6, 0.26]}],
+          "size": 0.002
+        },
+        {
+          "type": "flow",
+          "kind": "urine",
+          "count": 8,
+          "duration": 2.8,
+          "path": [
+            { "structure": "^Urinary bladder$" },
+            { "structure": "^Male internal genitalia$", "rel": [0.5, 0.6, 0.26] },
+            { "structure": "^Male internal genitalia$", "rel": [0.5, 0.3, 0.45] }
+          ],
+          "size": 0.0018
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Waking at night to pass urine", "Weak or interrupted stream", "Difficulty starting", "Dribbling after finishing",
+        "Feeling the bladder is not empty", "Urgency and frequency"
+      ],
+      "ar": [
+        "الاستيقاظ ليلًا للتبول", "ضعف أو تقطع اندفاع البول", "صعوبة بدء التبول", "تنقيط بعد الانتهاء", "الإحساس بعدم تفريغ المثانة",
+        "إلحاح وكثرة التبول"
+      ]
+    },
+    "causes": {
+      "en": ["Ageing (very common after 50)", "Male hormones (dihydrotestosterone)", "Family history", "Obesity, diabetes and lack of exercise"],
+      "ar": ["التقدم في العمر (شائع جدًا بعد ٥٠)", "الهرمونات الذكرية (ثنائي هيدروتستوستيرون)", "التاريخ العائلي", "السمنة والسكر وقلة الحركة"]
+    },
+    "tests": {
+      "en": [
+        "Symptom score (IPSS)", "Digital rectal examination", "Urine test", "PSA blood test after discussion",
+        "Ultrasound for prostate size and leftover urine", "Urine flow test"
+      ],
+      "ar": [
+        "استبيان شدة الأعراض", "فحص البروستاتا بالإصبع عن طريق الشرج", "تحليل بول", "تحليل PSA بعد المناقشة مع الطبيب",
+        "سونار لحجم البروستاتا والبول المتبقي", "اختبار قياس تدفق البول"
+      ]
+    },
+    "treatment": {
+      "en": [
+        "Reduce evening fluids, caffeine and alcohol", "Alpha-blockers (tamsulosin)",
+        "5-alpha-reductase inhibitors (finasteride, dutasteride) for large prostates", "Surgery: TURP, laser or other minimally invasive procedures",
+        "Catheter for acute retention"
+      ],
+      "ar": [
+        "تقليل السوائل مساءً والكافيين والكحول", "حاصرات ألفا (تامسولوسين)", "مثبطات ٥-ألفا ريدكتيز (فيناسترايد، دوتاسترايد) للبروستاتا الكبيرة",
+        "جراحة: استئصال بالمنظار أو بالليزر أو إجراءات أخرى محدودة التدخل", "قسطرة بولية في الاحتباس الحاد"
+      ]
+    },
+    "prevention": {
+      "en": ["Stay active and keep a healthy weight", "Avoid decongestant cold medicines that can trigger retention"],
+      "ar": ["الحركة المنتظمة والحفاظ على وزن صحي", "تجنب أدوية البرد المضادة للاحتقان لأنها قد تسبب احتباس البول"]
+    },
+    "redFlags": {
+      "en": ["Unable to pass urine with a painful, swollen lower abdomen", "Blood in the urine", "Fever with urinary symptoms", "Bone pain or weight loss"],
+      "ar": ["عدم القدرة على التبول مع ألم وانتفاخ أسفل البطن", "دم في البول", "حرارة مع أعراض بولية", "ألم بالعظام أو نقص الوزن"]
+    }
+  },
+  "clinical": {
+    "summary": "Benign nodular hyperplasia of the prostatic transition zone causing bladder outlet obstruction and lower urinary tract symptoms (storage and voiding). Assessed with IPSS, DRE, urinalysis, PSA where appropriate, flow rate and post-void residual; complications include acute retention, bladder stones, recurrent UTI and obstructive uropathy.",
+    "mechanism": [
+      "Dihydrotestosterone (via 5-α-reductase) drives stromal and glandular proliferation in the periurethral transition zone.",
+      "Hyperplastic nodules compress the prostatic urethra (static obstruction).",
+      "Increased α1-adrenergic smooth-muscle tone adds dynamic obstruction.",
+      "The detrusor hypertrophies, causing trabeculation, overactivity and incomplete emptying.",
+      "Chronic high-pressure retention can cause bilateral hydronephrosis and renal impairment."
+    ]
+  }
+}

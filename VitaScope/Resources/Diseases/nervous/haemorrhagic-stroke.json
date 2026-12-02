@@ -1,0 +1,191 @@
+{
+  "id": "haemorrhagic-stroke",
+  "system": "nervous",
+  "name": { "en": "Haemorrhagic Stroke (Left Basal Ganglia)", "ar": "نزيف بالمخ (العقد القاعدية اليسرى)" },
+  "synonyms": [
+    "hemorrhagic stroke", "haemorrhagic stroke", "intracerebral hemorrhage", "intracerebral haemorrhage", "ich", "brain bleed", "brain hemorrhage",
+    "brain haemorrhage", "hypertensive hemorrhage", "basal ganglia hemorrhage", "نزيف في المخ", "نزيف بالمخ", "نزيف دماغي", "نزيف المخ",
+    "سكتة نزفية", "نزيف مخي"
+  ],
+  "complaints": [
+    "sudden headache", "severe headache", "vomiting", "one-sided weakness", "drowsiness", "loss of consciousness", "صداع شديد مفاجئ", "ترجيع", "قيء",
+    "ضعف في نص الجسم", "نعاس", "فقدان الوعي"
+  ],
+  "focus": "head",
+  "sex": null,
+  "involves": "^Globus pallidus \\(left\\)$|^Corpus striatum$|^Dorsal striatum$|^White matter of telencephalon \\(left\\)$",
+  "reveal": ["nerves"],
+  "scale": {
+    "kind": "severity",
+    "levels": [
+      { "at": 0.0, "en": "Small bleed", "ar": "نزيف صغير" },
+      { "at": 0.4, "en": "Medium bleed", "ar": "نزيف متوسط" },
+      { "at": 0.7, "en": "Large bleed", "ar": "نزيف كبير" },
+      { "at": 0.9, "en": "Raised brain pressure", "ar": "ارتفاع ضغط المخ" }
+    ]
+  },
+  "default": 0.45,
+  "effects": [
+    { "type": "mass", "in": "^Globus pallidus \\(left\\)$", "rel": [0.75, 0.5, 0.5], "radius": 0.017, "kind": "hematoma" },
+    {
+      "type": "lesion",
+      "targets": "^Globus pallidus \\(left\\)$|^Corpus striatum$|^Dorsal striatum$|^Insula$|^White matter of telencephalon \\(left\\)$|^Projections fibres of telencephalon$",
+      "at": { "structure": "^Globus pallidus \\(left\\)$", "rel": [0.75, 0.5, 0.5] },
+      "kind": "hemorrhage",
+      "radius": 0.03
+    },
+    {
+      "type": "lesion",
+      "targets": "^Frontal lobe$|^Temporal lobe$|^Parietal lobe$",
+      "at": { "structure": "^Globus pallidus \\(left\\)$", "rel": [0.75, 0.5, 0.5] },
+      "kind": "fluid",
+      "radius": 0.045,
+      "from": 0.5
+    },
+    { "type": "shrink", "structures": "^Walls of lateral ventricle$", "factor": 0.85, "toward": [0.3, 0.5, 0.5], "from": 0.6 },
+    { "type": "heartRate", "value": 0.85, "from": 0.8 },
+    { "type": "breathingDepth", "value": 0.85, "from": 0.85 }
+  ],
+  "story": [
+    {
+      "title": { "en": "Deep inside the brain", "ar": "في عمق المخ" },
+      "text": {
+        "en": "Deep in each half of the brain lie the basal ganglia, clusters of nerve cells next to the main motor pathway. Tiny arteries branch straight off larger ones to feed them.",
+        "ar": "في عمق كل نصف من المخ توجد العقد القاعدية، وهي تجمعات من الخلايا العصبية بجوار مسار الحركة الرئيسي، وتغذيها شرايين صغيرة جدًا تتفرع مباشرة من شرايين كبيرة."
+      },
+      "stage": 0,
+      "camera": { "structure": "^Globus pallidus \\(left\\)$", "angle": "front", "zoom": 1.2 },
+      "highlight": "^Globus pallidus \\(left\\)$|^Corpus striatum$",
+      "labels": [{"structure": "^Globus pallidus \\(left\\)$", "text": {"en": "Basal ganglia", "ar": "العقد القاعدية"}}],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "blood",
+          "count": 10,
+          "duration": 2.2,
+          "path": [
+            { "along": "^Internal carotid artery \\(left\\)$" },
+            { "along": "^Middle cerebral artery \\(M1-segment\\) \\(left\\)$" },
+            { "structure": "^Globus pallidus \\(left\\)$", "rel": [0.75, 0.5, 0.5] }
+          ],
+          "size": 0.002
+        }
+      ]
+    },
+    {
+      "title": { "en": "A weak artery bursts", "ar": "شريان ضعيف ينفجر" },
+      "text": {
+        "en": "Years of high blood pressure damage the walls of these tiny arteries. One day one of them bursts and blood pours into the brain tissue.",
+        "ar": "يؤدي ارتفاع ضغط الدم لسنوات إلى إضعاف جدران هذه الشرايين الدقيقة، وفي يوم ما ينفجر أحدها فيتدفق الدم داخل نسيج المخ."
+      },
+      "stage": 0.15,
+      "camera": { "structure": "^Globus pallidus \\(left\\)$", "angle": "front", "zoom": 1.2 },
+      "motions": [
+        {
+          "type": "pulse",
+          "at": { "structure": "^Globus pallidus \\(left\\)$", "rel": [0.75, 0.5, 0.5] },
+          "kind": "blood",
+          "radius": 0.022,
+          "period": 0.9
+        },
+        { "type": "grow", "from": 0.05, "to": 0.45, "duration": 4 }
+      ]
+    },
+    {
+      "title": { "en": "The blood clot", "ar": "تجمع الدم" },
+      "text": {
+        "en": "The blood collects into a clot (haematoma) that presses on and damages the brain around it, including the pathway that moves the right side of the body.",
+        "ar": "يتجمع الدم في كتلة (ورم دموي) تضغط على المخ حولها وتتلفه، ومنها المسار المسؤول عن حركة الجانب الأيمن من الجسم."
+      },
+      "stage": 0.5,
+      "camera": { "structure": "^White matter of telencephalon \\(left\\)$", "angle": "front" },
+      "labels": [{"structure": "^Globus pallidus \\(left\\)$", "text": {"en": "Bleed", "ar": "مكان النزيف"}}],
+      "motions": [{"type": "grow", "from": 0.35, "to": 0.8, "duration": 5}]
+    },
+    {
+      "title": { "en": "Swelling and pressure", "ar": "التورم والضغط" },
+      "text": {
+        "en": "Swelling builds around the clot. Because the skull cannot expand, pressure inside the head rises, which can cause drowsiness, vomiting and slow breathing.",
+        "ar": "يتكوّن تورم حول النزيف، ولأن الجمجمة لا تتمدد يرتفع الضغط داخل الرأس، مما قد يسبب النعاس والقيء وبطء التنفس."
+      },
+      "stage": 1,
+      "camera": { "focus": "head" },
+      "motions": [
+        {
+          "type": "pulse",
+          "at": { "structure": "^Globus pallidus \\(left\\)$", "rel": [0.75, 0.5, 0.5] },
+          "kind": "fluid",
+          "radius": 0.07,
+          "period": 2.2
+        },
+        { "type": "grow", "from": 0.7, "to": 1.0, "duration": 4 }
+      ]
+    },
+    {
+      "title": { "en": "What you feel", "ar": "ماذا تشعر" },
+      "text": {
+        "en": "Symptoms start suddenly: severe headache, vomiting, weakness or numbness of the right side, and sometimes trouble speaking or confusion.",
+        "ar": "تبدأ الأعراض فجأة: صداع شديد وقيء وضعف أو تنميل في الجانب الأيمن، وأحيانًا صعوبة في الكلام أو تشوش."
+      },
+      "stage": 0.6,
+      "camera": { "focus": "head" }
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "Care focuses on rapidly lowering blood pressure, reversing blood thinners and watching brain pressure, usually in a stroke unit. Some large bleeds need surgery. Rehabilitation follows.",
+        "ar": "يركز العلاج على خفض ضغط الدم بسرعة وإيقاف أثر مسيّلات الدم ومراقبة ضغط المخ، عادة في وحدة السكتة الدماغية. بعض النزيف الكبير يحتاج جراحة، ثم يأتي التأهيل."
+      },
+      "stage": 0.4,
+      "camera": { "structure": "^Globus pallidus \\(left\\)$", "angle": "front" }
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": ["Sudden severe headache", "Weakness or numbness of one side", "Vomiting", "Trouble speaking", "Drowsiness or loss of consciousness", "Seizure"],
+      "ar": ["صداع شديد مفاجئ", "ضعف أو تنميل في جانب واحد", "قيء", "صعوبة في الكلام", "نعاس أو فقدان الوعي", "تشنجات"]
+    },
+    "causes": {
+      "en": [
+        "Long-standing high blood pressure (most common)", "Blood-thinning medicines", "Amyloid angiopathy in older people", "Heavy alcohol use",
+        "Vascular malformations", "Cocaine or amphetamine use"
+      ],
+      "ar": [
+        "ارتفاع ضغط الدم لفترة طويلة (الأكثر شيوعًا)", "أدوية سيولة الدم", "ترسب الأميلويد في شرايين المخ عند كبار السن", "الإفراط في الكحول",
+        "تشوهات الأوعية الدموية", "تعاطي الكوكايين أو المنشطات"
+      ]
+    },
+    "tests": {
+      "en": ["Urgent CT scan of the brain", "CT angiography to look for a bleeding vessel", "Brain MRI", "Clotting tests"],
+      "ar": ["أشعة مقطعية عاجلة على المخ", "أشعة مقطعية بالصبغة للبحث عن وعاء نازف", "رنين مغناطيسي على المخ", "تحاليل سيولة الدم"]
+    },
+    "treatment": {
+      "en": [
+        "Careful, rapid blood-pressure lowering", "Reversal of anticoagulants", "Stroke-unit or intensive care",
+        "Surgery or drainage for selected bleeds", "Rehabilitation"
+      ],
+      "ar": [
+        "خفض ضغط الدم بسرعة وبحذر", "إيقاف مفعول مضادات التجلط", "رعاية في وحدة السكتة أو العناية المركزة", "جراحة أو تصريف لبعض الحالات",
+        "التأهيل والعلاج الطبيعي"
+      ]
+    },
+    "prevention": {
+      "en": ["Keep blood pressure controlled every day", "Limit alcohol", "Take blood thinners exactly as prescribed"],
+      "ar": ["ضبط ضغط الدم يوميًا", "تجنب الكحول", "تناول مسيّلات الدم بالجرعة الموصوفة بالضبط"]
+    },
+    "redFlags": {
+      "en": ["Sudden worst headache or one-sided weakness: call an ambulance", "Increasing drowsiness", "Repeated vomiting or a seizure"],
+      "ar": ["صداع مفاجئ شديد جدًا أو ضعف في جانب واحد: اطلب الإسعاف", "زيادة النعاس", "قيء متكرر أو تشنجات"]
+    }
+  },
+  "clinical": {
+    "summary": "Spontaneous hypertensive intracerebral haemorrhage in the left putamen/basal ganglia. Haematoma volume (ABC/2), GCS, intraventricular extension, infratentorial location and age determine prognosis (ICH score). Management: early intensive BP lowering (target SBP ~140 mmHg), anticoagulant reversal, ICP management and selective surgical evacuation or minimally invasive drainage.",
+    "mechanism": [
+      "Chronic hypertension causes lipohyalinosis and Charcot–Bouchard microaneurysms of lenticulostriate arteries.",
+      "Vessel rupture produces a haematoma in the putamen that may expand in the first hours.",
+      "Mass effect and tissue destruction involve the internal capsule, causing contralateral hemiparesis.",
+      "Perihaematomal vasogenic oedema peaks over days; intracranial pressure rises.",
+      "Large haematomas cause midline shift, ventricular compression or rupture into the ventricles and herniation (Cushing response)."
+    ]
+  }
+}

@@ -1,0 +1,264 @@
+{
+  "id": "pulmonary-embolism",
+  "system": "respiratory",
+  "name": { "en": "Pulmonary Embolism", "ar": "الجلطة الرئوية" },
+  "synonyms": [
+    "pulmonary embolism", "pulmonary embolus", "pe", "lung clot", "blood clot in the lung", "pulmonary thromboembolism", "saddle embolus",
+    "جلطة رئوية", "جلطة في الرئة", "جلطة بالرئة", "انسداد رئوي", "انصمام رئوي"
+  ],
+  "complaints": [
+    "sudden breathlessness", "sudden shortness of breath", "pleuritic chest pain", "hemoptysis", "haemoptysis", "calf swelling", "fainting",
+    "palpitations", "نهجان مفاجئ", "ألم في الصدر مع النفس", "تورم في السمانة", "إغماء"
+  ],
+  "focus": "lungs",
+  "sex": null,
+  "involves": "^Inferior lobar artery of (right|left) lung$|^Right pulmonary artery$|^Inferior lobe of right lung$|^Right ventricle$",
+  "reveal": ["organs", "arteries"],
+  "scale": {
+    "kind": "severity",
+    "levels": [
+      { "at": 0.0, "en": "Low risk", "ar": "خطورة منخفضة" },
+      { "at": 0.45, "en": "Intermediate risk", "ar": "خطورة متوسطة" },
+      { "at": 0.8, "en": "High risk (massive)", "ar": "خطورة عالية (جلطة كبيرة)" }
+    ]
+  },
+  "default": 0.4,
+  "effects": [
+    {
+      "type": "occlusion",
+      "vessels": "^Inferior lobar artery of right lung$",
+      "clotIn": "^Inferior lobar artery of right lung$",
+      "at": [0.7, 0.75, 0.5]
+    },
+    {
+      "type": "lesion",
+      "targets": "^Inferior lobe of right lung$",
+      "at": { "structure": "^Inferior lobe of right lung$", "rel": [0.2, 0.15, 0.45] },
+      "kind": "infarct",
+      "radius": 0.05,
+      "from": 0.2
+    },
+    {
+      "type": "occlusion",
+      "vessels": "^Inferior lobar artery of left lung$",
+      "clotIn": "^Inferior lobar artery of left lung$",
+      "at": [0.3, 0.75, 0.5],
+      "from": 0.5
+    },
+    { "type": "enlarge", "structures": "^Right ventricle$", "factor": 1.25, "from": 0.45 },
+    { "type": "enlarge", "structures": "^Right atrium$", "factor": 1.15, "from": 0.6 },
+    { "type": "legEdema", "left": 0.5, "right": 0.0 },
+    { "type": "heartRate", "value": 1.55 },
+    { "type": "respRate", "value": 1.7 },
+    { "type": "breathingDepth", "value": 0.8 },
+    { "type": "circulation", "value": 0.7, "from": 0.8 },
+    { "type": "cyanosis", "value": 0.5, "from": 0.6 }
+  ],
+  "story": [
+    {
+      "title": { "en": "Blood flow to the lungs", "ar": "الدورة الدموية للرئتين" },
+      "text": {
+        "en": "The right side of the heart pumps blood through the pulmonary arteries into the lungs, where it picks up oxygen.",
+        "ar": "يضخ الجانب الأيمن من القلب الدم عبر الشرايين الرئوية إلى الرئتين ليحمل الأكسجين."
+      },
+      "stage": 0,
+      "camera": { "focus": "lungs" },
+      "labels": [
+        { "structure": "^Pulmonary trunk$", "text": {"en": "Pulmonary artery", "ar": "الشريان الرئوي"} },
+        { "structure": "^Right ventricle$", "text": {"en": "Right ventricle", "ar": "البطين الأيمن"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "deoxygenated",
+          "count": 12,
+          "duration": 3,
+          "path": [
+            { "along": "^Superior vena cava$" },
+            { "structure": "^Right atrium$" },
+            { "structure": "^Right ventricle$" },
+            { "along": "^Pulmonary trunk$" },
+            { "along": "^Right pulmonary artery$" },
+            { "along": "^Inferior lobar artery of right lung$" }
+          ],
+          "size": 0.0026
+        }
+      ]
+    },
+    {
+      "title": { "en": "Where the clot comes from", "ar": "من أين تأتي الجلطة" },
+      "text": {
+        "en": "Most clots start in a deep vein of the leg (DVT), often after surgery, a long trip or bed rest. A piece breaks off and travels through the heart to the lungs.",
+        "ar": "تبدأ معظم الجلطات في وريد عميق بالساق، غالبًا بعد جراحة أو سفر طويل أو رقاد بالسرير، ثم ينفصل جزء منها ويمر عبر القلب إلى الرئتين."
+      },
+      "stage": 0.15,
+      "camera": { "focus": "body" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "clot",
+          "count": 1,
+          "duration": 6,
+          "path": [
+            { "structure": "^Popliteal vein \\(left\\)$" },
+            { "along": "^Femoral vein \\(left\\)$" },
+            { "along": "^External iliac vein \\(left\\)$" },
+            { "along": "^Common iliac vein \\(left\\)$" },
+            { "along": "^Inferior vena cava-ab$" },
+            { "along": "^Inferior vena cava-th$" },
+            { "structure": "^Right atrium$" },
+            { "structure": "^Right ventricle$" },
+            { "along": "^Pulmonary trunk$" },
+            { "along": "^Right pulmonary artery$" },
+            { "along": "^Inferior lobar artery of right lung$" }
+          ],
+          "size": 0.005,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "title": { "en": "The blocked artery", "ar": "الشريان المسدود" },
+      "text": {
+        "en": "The clot gets stuck in a lung artery. The lung beyond it still gets air but no blood, so less oxygen reaches the body. A small area of lung may be damaged.",
+        "ar": "تنحشر الجلطة في أحد شرايين الرئة، فيصل الهواء إلى الجزء الذي بعدها ولا يصله الدم، فيقل الأكسجين في الجسم، وقد يتضرر جزء صغير من الرئة."
+      },
+      "stage": 0.4,
+      "camera": { "structure": "^Inferior lobar artery of right lung$", "angle": "front", "zoom": 1.2 },
+      "highlight": "^Inferior lobar artery of right lung$",
+      "labels": [{"structure": "^Inferior lobar artery of right lung$", "text": {"en": "Clot here", "ar": "مكان الجلطة"}}],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "deoxygenated",
+          "count": 8,
+          "duration": 2.5,
+          "path": [
+            { "structure": "^Right atrium$" },
+            { "structure": "^Right ventricle$" },
+            { "along": "^Pulmonary trunk$" },
+            { "along": "^Right pulmonary artery$" },
+            { "along": "^Inferior lobar artery of right lung$" }
+          ],
+          "size": 0.0024,
+          "loop": false
+        },
+        { "type": "grow", "from": 0.3, "to": 0.6, "duration": 4 }
+      ]
+    },
+    {
+      "title": { "en": "A large embolism", "ar": "الجلطة الكبيرة" },
+      "text": {
+        "en": "Large or many clots block both lungs. The right ventricle strains and swells, blood pressure can fall, and this is an emergency.",
+        "ar": "الجلطات الكبيرة أو المتعددة تسد شرايين الرئتين، فيُجهد البطين الأيمن ويتضخم، وقد ينخفض ضغط الدم، وهذه حالة طوارئ."
+      },
+      "stage": 1,
+      "camera": { "structure": "^Right ventricle$", "angle": "front" },
+      "labels": [{"structure": "^Right ventricle$", "text": {"en": "Strained right ventricle", "ar": "بطين أيمن مُجهد"}}],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "deoxygenated",
+          "count": 10,
+          "duration": 3.5,
+          "path": [{"along": "^Superior vena cava$"}, {"structure": "^Right atrium$"}, {"structure": "^Right ventricle$"}],
+          "size": 0.0026
+        },
+        { "type": "pulse", "at": {"structure": "^Right ventricle$"}, "kind": "blood", "radius": 0.03, "period": 0.7 }
+      ]
+    },
+    {
+      "title": { "en": "What you feel", "ar": "ما تشعر به" },
+      "text": {
+        "en": "Sudden shortness of breath, sharp chest pain when breathing in, a fast heartbeat, sometimes coughing blood or fainting, and often a swollen, painful calf.",
+        "ar": "ضيق تنفس مفاجئ، وألم حاد في الصدر مع الشهيق، وسرعة ضربات القلب، وأحيانًا كحة بدم أو إغماء، وغالبًا تورم وألم في سمانة الرجل."
+      },
+      "stage": 0.4,
+      "camera": { "focus": "chest" }
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "Blood thinners (anticoagulants) stop the clot growing while the body dissolves it. In a massive embolism, clot-busting drugs or a catheter procedure may be used.",
+        "ar": "تمنع مسيلات الدم نمو الجلطة بينما يذيبها الجسم تدريجيًا. وفي الجلطة الكبيرة قد تُستخدم أدوية مذيبة للجلطات أو قسطرة لإزالتها."
+      },
+      "stage": 0.2,
+      "camera": { "focus": "lungs" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "medicine",
+          "count": 10,
+          "duration": 3,
+          "path": [
+            { "along": "^Superior vena cava$" },
+            { "structure": "^Right atrium$" },
+            { "structure": "^Right ventricle$" },
+            { "along": "^Pulmonary trunk$" },
+            { "along": "^Right pulmonary artery$" },
+            { "along": "^Inferior lobar artery of right lung$" }
+          ],
+          "size": 0.002
+        },
+        { "type": "grow", "from": 0.6, "to": 0.1, "duration": 5 }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Sudden shortness of breath", "Sharp chest pain on breathing", "Fast heartbeat", "Coughing up blood", "Fainting or dizziness",
+        "Swollen painful leg"
+      ],
+      "ar": ["ضيق تنفس مفاجئ", "ألم حاد في الصدر مع التنفس", "سرعة ضربات القلب", "كحة بدم", "إغماء أو دوخة", "تورم وألم في الرجل"]
+    },
+    "causes": {
+      "en": [
+        "Deep vein thrombosis in the leg", "Recent surgery or long bed rest", "Long flights or car journeys", "Cancer",
+        "Pregnancy, birth-control pills or hormone therapy", "Previous clots or inherited clotting disorders"
+      ],
+      "ar": [
+        "جلطة في الأوردة العميقة بالساق", "جراحة حديثة أو رقاد طويل بالسرير", "السفر الطويل بالطائرة أو السيارة", "السرطان",
+        "الحمل أو حبوب منع الحمل أو العلاج الهرموني", "جلطات سابقة أو اضطرابات وراثية في التجلط"
+      ]
+    },
+    "tests": {
+      "en": ["CT pulmonary angiography (CTPA)", "D-dimer blood test", "ECG and heart echo", "Leg vein ultrasound", "Oxygen level"],
+      "ar": ["أشعة مقطعية بالصبغة على شرايين الرئة", "تحليل دي-دايمر", "رسم قلب وإيكو", "دوبلر على أوردة الرجل", "قياس نسبة الأكسجين"]
+    },
+    "treatment": {
+      "en": [
+        "Anticoagulant tablets or injections for at least 3 months", "Oxygen", "Clot-dissolving drugs (thrombolysis) if massive",
+        "Catheter or surgical clot removal in selected cases"
+      ],
+      "ar": [
+        "مسيلات دم بالأقراص أو الحقن لمدة ٣ أشهر على الأقل", "أكسجين", "أدوية مذيبة للجلطات في الحالات الكبيرة",
+        "إزالة الجلطة بالقسطرة أو الجراحة في حالات مختارة"
+      ]
+    },
+    "prevention": {
+      "en": [
+        "Move and walk early after surgery", "Preventive blood thinners in hospital when advised", "Stretch legs and drink water on long trips",
+        "Compression stockings if recommended"
+      ],
+      "ar": [
+        "الحركة والمشي مبكرًا بعد الجراحة", "مسيلات دم وقائية بالمستشفى حسب رأي الطبيب", "تحريك الرجلين وشرب الماء في السفر الطويل",
+        "الشراب الضاغط إذا نصح الطبيب"
+      ]
+    },
+    "redFlags": {
+      "en": ["Sudden severe breathlessness", "Chest pain with fainting", "Coughing up blood", "Blue lips or very fast heartbeat"],
+      "ar": ["ضيق تنفس شديد ومفاجئ", "ألم بالصدر مع إغماء", "كحة بدم", "ازرقاق الشفاه أو ضربات قلب سريعة جدًا"]
+    }
+  },
+  "clinical": {
+    "summary": "Acute pulmonary embolism, usually from lower-limb DVT, lodging here in the right inferior lobar artery with possible pulmonary infarction. ESC risk stratification: high risk (haemodynamic instability), intermediate (RV dysfunction on echo/CT and/or raised troponin) and low risk.",
+    "mechanism": [
+      "Virchow's triad (stasis, endothelial injury, hypercoagulability) produces a deep venous thrombus.",
+      "A fragment embolises through the right heart into the pulmonary arterial tree.",
+      "Obstructed perfusion creates dead space and V/Q mismatch, causing hypoxaemia and tachypnoea.",
+      "Distal parenchyma may infarct (wedge-shaped, pleural-based), causing pleuritic pain and haemoptysis.",
+      "Extensive obstruction raises pulmonary vascular resistance, dilating the RV and leading to obstructive shock."
+    ]
+  }
+}

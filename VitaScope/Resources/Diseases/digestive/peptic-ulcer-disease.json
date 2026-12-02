@@ -1,0 +1,239 @@
+{
+  "id": "peptic-ulcer-disease",
+  "system": "digestive",
+  "name": { "en": "Peptic Ulcer Disease", "ar": "قرحة المعدة والاثنى عشر" },
+  "synonyms": [
+    "peptic ulcer", "peptic ulcer disease", "pud", "duodenal ulcer", "gastric ulcer", "stomach ulcer", "bleeding ulcer", "perforated ulcer",
+    "h pylori", "helicobacter pylori", "gastritis", "قرحة المعدة", "قرحة الاثنى عشر", "قرحة", "قرحة معدية", "جرثومة المعدة", "ميكروب المعدة",
+    "التهاب المعدة", "قرحة نازفة"
+  ],
+  "complaints": [
+    "epigastric pain", "burning stomach pain", "pain relieved by food", "night pain", "vomiting blood", "black stool", "indigestion", "bloating",
+    "ألم في فم المعدة", "حرقان في المعدة", "ألم بالليل", "ترجيع دم", "براز أسود", "عسر هضم", "انتفاخ"
+  ],
+  "focus": "upperAbdomen",
+  "sex": null,
+  "involves": "^Stomach$|^Duodenum$|^Pancreas$",
+  "reveal": ["organs"],
+  "scale": {
+    "kind": "severity",
+    "levels": [
+      { "at": 0.0, "en": "Gastritis", "ar": "التهاب المعدة" },
+      { "at": 0.35, "en": "Ulcer", "ar": "قرحة" },
+      { "at": 0.7, "en": "Bleeding ulcer", "ar": "قرحة نازفة" },
+      { "at": 0.9, "en": "Perforation", "ar": "انثقاب" }
+    ]
+  },
+  "default": 0.45,
+  "effects": [
+    { "type": "lesion", "targets": "^Stomach$", "at": {"structure": "^Stomach$", "rel": [0.25, 0.25, 0.6]}, "kind": "inflammation", "radius": 0.05 },
+    {
+      "type": "lesion",
+      "targets": "^Duodenum$",
+      "at": { "structure": "^Duodenum$", "rel": [0.4, 0.88, 0.7] },
+      "kind": "inflammation",
+      "radius": 0.012,
+      "from": 0.2
+    },
+    {
+      "type": "lesion",
+      "targets": "^Duodenum$",
+      "at": { "structure": "^Duodenum$", "rel": [0.4, 0.88, 0.7] },
+      "kind": "hemorrhage",
+      "radius": 0.015,
+      "from": 0.7
+    },
+    { "type": "highlight", "structures": "^Duodenum$", "from": 0.35 },
+    { "type": "pallor", "value": 0.55, "from": 0.7 },
+    { "type": "heartRate", "value": 1.3, "from": 0.7 },
+    {
+      "type": "lesion",
+      "targets": "^Duodenum$|^Stomach$|^Transverse colon$|segment of liver",
+      "at": { "structure": "^Duodenum$", "rel": [0.4, 0.88, 0.8] },
+      "kind": "infection",
+      "radius": 0.06,
+      "from": 0.9
+    }
+  ],
+  "story": [
+    {
+      "title": { "en": "Stomach and duodenum", "ar": "المعدة والاثنى عشر" },
+      "text": {
+        "en": "The stomach makes strong acid to digest food. A protective mucus layer shields its lining and the first part of the small bowel, the duodenum.",
+        "ar": "تفرز المعدة حمضًا قويًا لهضم الطعام، وتحمي طبقة من المخاط بطانتها وبطانة أول جزء من الأمعاء الدقيقة، وهو الاثنى عشر."
+      },
+      "stage": 0,
+      "camera": { "structure": "^Stomach$", "angle": "front", "zoom": 0.9 },
+      "labels": [
+        { "structure": "^Stomach$", "text": {"en": "Stomach", "ar": "المعدة"} },
+        { "structure": "^Duodenum$", "text": {"en": "Duodenum", "ar": "الاثنى عشر"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "food",
+          "count": 6,
+          "duration": 5,
+          "path": [
+            { "along": "^Oesophagus$" },
+            { "structure": "^Stomach$", "rel": [0.6, 0.75, 0.5] },
+            { "structure": "^Stomach$", "rel": [0.4, 0.35, 0.6] },
+            { "structure": "^Stomach$", "rel": [0.15, 0.3, 0.5] },
+            { "along": "^Duodenum$" }
+          ],
+          "size": 0.0045
+        }
+      ]
+    },
+    {
+      "title": { "en": "The protection fails", "ar": "ضعف الحماية" },
+      "text": {
+        "en": "A germ called H. pylori, very common in Egypt, or painkillers such as ibuprofen, diclofenac or aspirin weaken the protective layer, and the lining becomes inflamed.",
+        "ar": "جرثومة تسمى الملوية البوابية (جرثومة المعدة)، وهي شائعة جدًا في مصر، أو المسكنات مثل الإيبوبروفين والديكلوفيناك والأسبرين، تُضعف طبقة الحماية فتلتهب البطانة."
+      },
+      "stage": 0.15,
+      "camera": { "structure": "^Stomach$", "angle": "front", "zoom": 0.8 },
+      "highlight": "^Stomach$",
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "bacteria",
+          "count": 14,
+          "duration": 3.5,
+          "path": [
+            { "structure": "^Stomach$", "rel": [0.6, 0.6, 0.6] },
+            { "structure": "^Stomach$", "rel": [0.3, 0.3, 0.6] },
+            { "structure": "^Duodenum$", "rel": [0.4, 0.88, 0.7] }
+          ],
+          "size": 0.0016
+        },
+        {
+          "type": "flow",
+          "kind": "acid",
+          "count": 10,
+          "duration": 2.5,
+          "path": [{"structure": "^Stomach$", "rel": [0.6, 0.7, 0.5]}, {"structure": "^Stomach$", "rel": [0.25, 0.25, 0.6]}],
+          "size": 0.002
+        }
+      ]
+    },
+    {
+      "title": { "en": "An ulcer forms", "ar": "تكوّن القرحة" },
+      "text": {
+        "en": "Acid eats a small open sore into the lining, most often in the duodenum. It causes a burning or gnawing pain in the upper belly, often at night or when hungry.",
+        "ar": "يحفر الحمض جرحًا صغيرًا مفتوحًا في البطانة، غالبًا في الاثنى عشر، فيسبب ألمًا حارقًا أو قارضًا أعلى البطن، كثيرًا ما يكون ليلًا أو عند الجوع."
+      },
+      "stage": 0.45,
+      "camera": { "structure": "^Duodenum$", "angle": "front", "zoom": 0.7 },
+      "labels": [{"structure": "^Duodenum$", "text": {"en": "Ulcer", "ar": "القرحة"}}],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "acid",
+          "count": 10,
+          "duration": 2.2,
+          "path": [
+            { "structure": "^Stomach$", "rel": [0.4, 0.4, 0.6] },
+            { "structure": "^Stomach$", "rel": [0.1, 0.3, 0.5] },
+            { "structure": "^Duodenum$", "rel": [0.4, 0.88, 0.7] }
+          ],
+          "size": 0.002
+        },
+        { "type": "grow", "from": 0.2, "to": 0.55, "duration": 5 }
+      ]
+    },
+    {
+      "title": { "en": "Complications", "ar": "المضاعفات" },
+      "text": {
+        "en": "An ulcer can bleed, causing black stools, vomiting blood and weakness. Rarely it burns right through the wall (perforation) and causes sudden severe pain. Both need urgent care.",
+        "ar": "قد تنزف القرحة فتسبب برازًا أسود وترجيع دم وضعفًا، ونادرًا ما تخترق الجدار (انثقاب) فتسبب ألمًا مفاجئًا شديدًا، وكلاهما يحتاج رعاية عاجلة."
+      },
+      "stage": 1,
+      "camera": { "structure": "^Duodenum$", "angle": "front", "zoom": 0.8 },
+      "motions": [
+        { "type": "pulse", "at": {"structure": "^Duodenum$", "rel": [0.4, 0.88, 0.7]}, "kind": "blood", "radius": 0.025, "period": 1.0 },
+        {
+          "type": "flow",
+          "kind": "blood",
+          "count": 10,
+          "duration": 3,
+          "path": [{"structure": "^Duodenum$", "rel": [0.4, 0.88, 0.7]}, {"along": "^Duodenum$"}],
+          "size": 0.002
+        }
+      ]
+    },
+    {
+      "title": { "en": "Healing", "ar": "الشفاء" },
+      "text": {
+        "en": "Acid-reducing medicines (PPIs) heal most ulcers in 4–8 weeks. If H. pylori is present, a course of antibiotics clears it and stops ulcers coming back.",
+        "ar": "أدوية تقليل الحموضة (مثبطات مضخة البروتون) تعالج معظم القرح خلال ٤–٨ أسابيع، وإذا وُجدت جرثومة المعدة فإن كورس المضادات الحيوية يقضي عليها ويمنع عودة القرحة."
+      },
+      "stage": 0.1,
+      "camera": { "structure": "^Stomach$", "angle": "front" },
+      "motions": [
+        { "type": "pulse", "at": {"structure": "^Stomach$", "rel": [0.4, 0.4, 0.6]}, "kind": "medicine", "radius": 0.04, "period": 1.6 },
+        { "type": "grow", "from": 0.5, "to": 0.0, "duration": 5 }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Burning or gnawing pain in the upper belly", "Pain when hungry or at night", "Bloating, nausea, early fullness", "Black, tarry stools",
+        "Vomiting blood or 'coffee grounds'"
+      ],
+      "ar": ["ألم حارق أو قارض في أعلى البطن", "ألم عند الجوع أو بالليل", "انتفاخ وغثيان وشبع سريع", "براز أسود كالقطران", "ترجيع دم أو مادة تشبه البن"]
+    },
+    "causes": {
+      "en": [
+        "Helicobacter pylori infection", "Painkillers (NSAIDs) and aspirin", "Smoking", "Severe physical stress (ICU, burns)",
+        "Rarely, acid-producing tumours"
+      ],
+      "ar": [
+        "عدوى جرثومة المعدة", "المسكنات (مضادات الالتهاب) والأسبرين", "التدخين", "الإجهاد الجسدي الشديد (العناية المركزة، الحروق)",
+        "نادرًا أورام تفرز الحمض"
+      ]
+    },
+    "tests": {
+      "en": ["H. pylori stool antigen or urea breath test", "Upper endoscopy", "Biopsy of stomach ulcers to exclude cancer", "Blood count for anaemia"],
+      "ar": ["تحليل جرثومة المعدة في البراز أو اختبار التنفس", "منظار علوي", "عينة من قرح المعدة لاستبعاد الأورام", "صورة دم لاكتشاف الأنيميا"]
+    },
+    "treatment": {
+      "en": [
+        "Proton pump inhibitors (e.g. omeprazole, esomeprazole)", "H. pylori eradication: 14 days of antibiotics with a PPI",
+        "Stop NSAIDs if possible", "Endoscopic treatment for bleeding", "Surgery for perforation"
+      ],
+      "ar": [
+        "مثبطات مضخة البروتون (مثل أوميبرازول وإيزوميبرازول)", "علاج جرثومة المعدة: مضادات حيوية مع مثبط الحموضة لمدة ١٤ يومًا",
+        "إيقاف المسكنات إن أمكن", "علاج النزيف بالمنظار", "جراحة في حالة الانثقاب"
+      ]
+    },
+    "prevention": {
+      "en": [
+        "Avoid unnecessary painkillers; use stomach protection when needed", "Treat H. pylori and confirm it is gone", "Stop smoking",
+        "Safe drinking water and hand hygiene"
+      ],
+      "ar": [
+        "تجنب المسكنات غير الضرورية واستخدام حماية المعدة عند الحاجة", "علاج جرثومة المعدة والتأكد من القضاء عليها", "الإقلاع عن التدخين",
+        "مياه شرب آمنة ونظافة اليدين"
+      ]
+    },
+    "redFlags": {
+      "en": [
+        "Vomiting blood or black stools", "Sudden severe belly pain with a hard belly", "Fainting or dizziness",
+        "Weight loss or difficulty swallowing (needs endoscopy)"
+      ],
+      "ar": ["ترجيع دم أو براز أسود", "ألم مفاجئ شديد مع تصلب البطن", "إغماء أو دوخة", "نقص وزن أو صعوبة بلع (يحتاج منظار)"]
+    }
+  },
+  "clinical": {
+    "summary": "Mucosal break ≥ 5 mm extending through the muscularis mucosae in the stomach or duodenum (duodenal bulb most common). H. pylori (prevalence > 60% in Egyptian adults) and NSAIDs/aspirin are the dominant causes. Complications are bleeding (Glasgow-Blatchford, Forrest classification; endoscopy within 24 h), perforation and gastric outlet obstruction. Treat with PPI and H. pylori eradication (bismuth quadruple or per local resistance), confirming eradication; biopsy gastric ulcers to exclude malignancy.",
+    "mechanism": [
+      "H. pylori colonises the antrum, causing chronic gastritis and increased gastrin-driven acid secretion.",
+      "NSAIDs inhibit COX-1, reducing protective prostaglandins, mucus and bicarbonate.",
+      "Acid-pepsin overwhelms mucosal defence and erodes through the muscularis mucosae.",
+      "Erosion into a submucosal artery (e.g. gastroduodenal artery in a posterior duodenal ulcer) causes haemorrhage.",
+      "Full-thickness erosion of an anterior ulcer causes perforation and chemical then bacterial peritonitis."
+    ]
+  }
+}

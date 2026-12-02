@@ -1,0 +1,271 @@
+{
+  "id": "copd",
+  "system": "respiratory",
+  "name": { "en": "COPD / Emphysema", "ar": "السدة الرئوية المزمنة / انتفاخ الرئة" },
+  "synonyms": [
+    "copd", "emphysema", "chronic bronchitis", "chronic obstructive pulmonary disease", "chronic obstructive lung disease", "coad", "smoker's lung",
+    "السدة الرئوية", "انتفاخ الرئة", "الانسداد الرئوي", "مرض الانسداد الرئوي المزمن", "السده الرئويه", "التهاب شعبي مزمن"
+  ],
+  "complaints": [
+    "chronic cough", "progressive breathlessness", "progressive dyspnea", "wheeze", "smoker", "sputum every morning", "كحة مزمنة",
+    "نهجان مع المجهود", "مدخن", "بلغم الصبح"
+  ],
+  "focus": "lungs",
+  "sex": null,
+  "involves": "lobe of (right|left) lung$|bronch",
+  "reveal": ["organs"],
+  "scale": {
+    "kind": "grade",
+    "levels": [
+      { "at": 0.0, "en": "GOLD 1 – mild", "ar": "الدرجة ١ – بسيطة" },
+      { "at": 0.3, "en": "GOLD 2 – moderate", "ar": "الدرجة ٢ – متوسطة" },
+      { "at": 0.6, "en": "GOLD 3 – severe", "ar": "الدرجة ٣ – شديدة" },
+      { "at": 0.85, "en": "GOLD 4 – very severe", "ar": "الدرجة ٤ – شديدة جدًا" }
+    ]
+  },
+  "default": 0.5,
+  "effects": [
+    {
+      "type": "lesion",
+      "targets": "^Superior lobe of right lung$",
+      "at": { "structure": "^Superior lobe of right lung$", "rel": [0.5, 0.85, 0.5] },
+      "kind": "emphysema",
+      "radius": 0.1
+    },
+    {
+      "type": "lesion",
+      "targets": "^Superior lobe of left lung$",
+      "at": { "structure": "^Superior lobe of left lung$", "rel": [0.5, 0.85, 0.5] },
+      "kind": "emphysema",
+      "radius": 0.1
+    },
+    { "type": "bullae", "count": 12, "from": 0.3 },
+    { "type": "hyperinflation", "value": 1.12 },
+    { "type": "breathingDepth", "value": 0.4 },
+    { "type": "respRate", "value": 1.6 },
+    { "type": "heartRate", "value": 1.15 },
+    { "type": "cyanosis", "value": 0.45, "from": 0.75 },
+    { "type": "enlarge", "structures": "^Right ventricle$", "factor": 1.2, "from": 0.85 },
+    { "type": "legEdema", "left": 0.5, "right": 0.5, "from": 0.85 }
+  ],
+  "story": [
+    {
+      "title": { "en": "Healthy lungs", "ar": "الرئة السليمة" },
+      "text": {
+        "en": "Healthy air sacs are elastic like tiny balloons. They stretch when you breathe in and spring back to push air out.",
+        "ar": "الحويصلات الهوائية السليمة مرنة مثل بالونات صغيرة، تتمدد مع الشهيق وترتد لتدفع الهواء للخارج مع الزفير."
+      },
+      "stage": 0,
+      "camera": { "focus": "lungs" },
+      "labels": [
+        { "structure": "^Superior lobe of right lung$", "text": {"en": "Upper lobe", "ar": "الفص العلوي"} },
+        { "structure": "^Right main bronchus$", "text": {"en": "Airways", "ar": "الشعب الهوائية"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "air",
+          "count": 10,
+          "duration": 2.2,
+          "path": [
+            { "along": "^Trachea$" },
+            { "along": "^Right main bronchus$" },
+            { "along": "^Right inferior lobar bronchus$" },
+            { "structure": "^Inferior lobe of right lung$", "rel": [0.4, 0.3, 0.5] }
+          ],
+          "size": 0.0025
+        },
+        {
+          "type": "flow",
+          "kind": "air",
+          "count": 10,
+          "duration": 2.2,
+          "path": [
+            { "along": "^Trachea$" },
+            { "along": "^Left main bronchus$" },
+            { "along": "^Left inferior lobar bronchus$" },
+            { "structure": "^Inferior lobe of left lung$", "rel": [0.6, 0.3, 0.5] }
+          ],
+          "size": 0.0025
+        }
+      ]
+    },
+    {
+      "title": { "en": "Smoke damage", "ar": "ضرر الدخان" },
+      "text": {
+        "en": "Years of cigarette, shisha or fire smoke cause constant inflammation. The airways thicken and make mucus, and the walls of the air sacs break down.",
+        "ar": "يسبب دخان السجائر أو الشيشة أو الحطب على مدى سنوات التهابًا مستمرًا، فتتضخم جدران الشعب وتفرز مخاطًا، وتتهتك جدران الحويصلات."
+      },
+      "stage": 0.2,
+      "camera": { "structure": "^Superior lobe of right lung$", "angle": "front" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "smoke",
+          "count": 12,
+          "duration": 2.6,
+          "path": [
+            { "along": "^Trachea$" },
+            { "along": "^Right main bronchus$" },
+            { "along": "^Right inferior lobar bronchus$" },
+            { "structure": "^Inferior lobe of right lung$", "rel": [0.4, 0.3, 0.5] }
+          ],
+          "size": 0.0025
+        },
+        {
+          "type": "flow",
+          "kind": "smoke",
+          "count": 12,
+          "duration": 2.6,
+          "path": [
+            { "along": "^Trachea$" },
+            { "along": "^Left main bronchus$" },
+            { "along": "^Left inferior lobar bronchus$" },
+            { "structure": "^Inferior lobe of left lung$", "rel": [0.6, 0.3, 0.5] }
+          ],
+          "size": 0.0025
+        },
+        { "type": "grow", "from": 0.05, "to": 0.3, "duration": 5 }
+      ]
+    },
+    {
+      "title": { "en": "Emphysema", "ar": "انتفاخ الرئة" },
+      "text": {
+        "en": "Small air sacs merge into large, floppy spaces (bullae), mostly in the upper lobes. They trap stale air and give little oxygen.",
+        "ar": "تندمج الحويصلات الصغيرة في فراغات كبيرة مترهلة (فقاعات)، معظمها في الفصوص العلوية، فتحبس هواءً قديمًا وتعطي أكسجينًا قليلًا."
+      },
+      "stage": 0.55,
+      "camera": { "structure": "^Superior lobe of left lung$", "angle": "front", "zoom": 1.1 },
+      "highlight": "^Superior lobe of (right|left) lung$",
+      "labels": [{"structure": "^Superior lobe of left lung$", "text": {"en": "Damaged upper lobe", "ar": "فص علوي متضرر"}}],
+      "motions": [{"type": "grow", "from": 0.3, "to": 0.7, "duration": 5}]
+    },
+    {
+      "title": { "en": "Trapped air", "ar": "الهواء المحبوس" },
+      "text": {
+        "en": "The lungs over-inflate and the chest becomes barrel-shaped. Breaths become short and fast; in late stages the right side of the heart is strained.",
+        "ar": "تنتفخ الرئتان ويصبح الصدر برميلي الشكل، ويصير التنفس قصيرًا وسريعًا، وفي المراحل المتأخرة يُجهد الجانب الأيمن من القلب."
+      },
+      "stage": 1,
+      "camera": { "focus": "chest" },
+      "labels": [{"structure": "^Right ventricle$", "text": {"en": "Right heart strain", "ar": "إجهاد القلب الأيمن"}}],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "air",
+          "count": 10,
+          "duration": 2.2,
+          "path": [
+            { "along": "^Trachea$" },
+            { "along": "^Right main bronchus$" },
+            { "along": "^Right superior lobar bronchus$" },
+            { "structure": "^Superior lobe of right lung$", "rel": [0.45, 0.7, 0.45] }
+          ],
+          "size": 0.0025
+        },
+        {
+          "type": "pulse",
+          "at": { "structure": "^Superior lobe of right lung$", "rel": [0.5, 0.8, 0.5] },
+          "kind": "air",
+          "radius": 0.04,
+          "period": 2.2
+        }
+      ]
+    },
+    {
+      "title": { "en": "What you feel", "ar": "ما تشعر به" },
+      "text": {
+        "en": "Breathlessness that slowly worsens with effort, a daily cough with phlegm and wheezing. Chest infections can cause sudden flare-ups.",
+        "ar": "ضيق تنفس يزداد تدريجيًا مع المجهود، وكحة يومية ببلغم وصفير بالصدر، وقد تسبب نزلات البرد نوبات تدهور مفاجئة."
+      },
+      "stage": 0.5,
+      "camera": { "focus": "lungs" }
+    },
+    {
+      "title": { "en": "What helps", "ar": "ما يساعد" },
+      "text": {
+        "en": "Stopping smoking is the most important step. Inhalers open the airways, and exercise training, vaccines and oxygen when needed help you live better.",
+        "ar": "الإقلاع عن التدخين هو أهم خطوة. البخاخات توسع الشعب، والتمارين التأهيلية والتطعيمات والأكسجين عند الحاجة تحسن حياتك."
+      },
+      "stage": 0.3,
+      "camera": { "focus": "lungs" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "medicine",
+          "count": 12,
+          "duration": 2.2,
+          "path": [
+            { "along": "^Trachea$" },
+            { "along": "^Right main bronchus$" },
+            { "along": "^Right superior lobar bronchus$" },
+            { "structure": "^Superior lobe of right lung$", "rel": [0.45, 0.7, 0.45] }
+          ],
+          "size": 0.0022
+        },
+        {
+          "type": "flow",
+          "kind": "oxygen",
+          "count": 8,
+          "duration": 2,
+          "path": [{"along": "^Trachea$"}, {"along": "^Left main bronchus$"}],
+          "size": 0.0024
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Breathlessness on effort that slowly worsens", "Daily cough with phlegm", "Wheezing", "Frequent chest infections",
+        "Tiredness and weight loss in late stages"
+      ],
+      "ar": ["ضيق تنفس مع المجهود يزداد تدريجيًا", "كحة يومية ببلغم", "صفير في الصدر", "نزلات صدرية متكررة", "إرهاق ونقص وزن في المراحل المتأخرة"]
+    },
+    "causes": {
+      "en": [
+        "Cigarette smoking (main cause)", "Shisha (water-pipe) smoking", "Indoor smoke from cooking or heating fuels",
+        "Dust and chemical fumes at work", "Alpha-1 antitrypsin deficiency (rare, inherited)"
+      ],
+      "ar": [
+        "تدخين السجائر (السبب الرئيسي)", "تدخين الشيشة", "دخان الطهي أو التدفئة داخل المنزل", "الأتربة والأبخرة الكيميائية في العمل",
+        "نقص إنزيم ألفا-١ أنتي تريبسين (نادر ووراثي)"
+      ]
+    },
+    "tests": {
+      "en": ["Spirometry (breathing test) – confirms the diagnosis", "Chest X-ray or CT", "Oxygen level", "Blood gases in severe disease"],
+      "ar": ["اختبار وظائف التنفس – يؤكد التشخيص", "أشعة عادية أو مقطعية على الصدر", "قياس نسبة الأكسجين", "غازات الدم في الحالات الشديدة"]
+    },
+    "treatment": {
+      "en": [
+        "Stop smoking", "Long-acting bronchodilator inhalers (LAMA/LABA)", "Inhaled steroids for frequent flare-ups",
+        "Pulmonary rehabilitation (exercise programme)", "Long-term oxygen if levels are low"
+      ],
+      "ar": [
+        "الإقلاع عن التدخين", "بخاخات موسعة للشعب طويلة المفعول", "بخاخات كورتيزون لمن تتكرر لديهم النوبات", "برنامج تأهيل تنفسي بالتمارين",
+        "أكسجين منزلي طويل المدى إذا كان منخفضًا"
+      ]
+    },
+    "prevention": {
+      "en": ["Never smoke, or quit", "Avoid shisha and indoor smoke", "Flu and pneumococcal vaccines", "Protective masks at dusty workplaces"],
+      "ar": [
+        "عدم التدخين أو الإقلاع عنه", "تجنب الشيشة والدخان داخل المنزل", "تطعيم الإنفلونزا والمكورات الرئوية",
+        "ارتداء كمامة واقية في أماكن العمل المتربة"
+      ]
+    },
+    "redFlags": {
+      "en": ["Breathlessness much worse than usual", "Blue lips or confusion", "Drowsiness (CO2 retention)", "Chest pain or coughing blood"],
+      "ar": ["ضيق تنفس أشد كثيرًا من المعتاد", "ازرقاق الشفاه أو تشوش", "نعاس شديد (احتباس ثاني أكسيد الكربون)", "ألم بالصدر أو كحة بدم"]
+    }
+  },
+  "clinical": {
+    "summary": "Chronic obstructive pulmonary disease with centrilobular emphysema predominating in the upper lobes. Diagnosis requires post-bronchodilator FEV1/FVC < 0.7; GOLD grades 1–4 reflect FEV1 (≥ 80, 50–79, 30–49, < 30 % predicted), and treatment follows the GOLD ABE symptom/exacerbation groups.",
+    "mechanism": [
+      "Inhaled smoke drives chronic neutrophilic and macrophage inflammation with protease–antiprotease imbalance.",
+      "Destruction of alveolar walls reduces elastic recoil and gas-exchange surface; bullae form, mostly apically.",
+      "Small-airway inflammation, fibrosis and mucus hypersecretion narrow the airways.",
+      "Dynamic airway collapse on expiration causes air trapping and hyperinflation.",
+      "Chronic hypoxia causes pulmonary vasoconstriction, pulmonary hypertension and cor pulmonale."
+    ]
+  }
+}

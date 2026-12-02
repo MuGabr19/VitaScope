@@ -1,0 +1,193 @@
+{
+  "id": "cystitis",
+  "system": "urinary",
+  "name": { "en": "Cystitis (Bladder Infection)", "ar": "التهاب المثانة (عدوى بولية)" },
+  "synonyms": [
+    "cystitis", "urinary tract infection", "uti", "bladder infection", "lower urinary tract infection", "acute cystitis", "urine infection",
+    "التهاب المثانة", "التهاب بولي", "عدوى بولية", "التهاب في البول", "التهاب مجرى البول", "عدوى المسالك البولية"
+  ],
+  "complaints": [
+    "burning urine", "dysuria", "frequent urination", "urgency", "suprapubic pain", "cloudy urine", "smelly urine", "حرقان في البول", "كثرة التبول",
+    "زنقة بول", "ألم أسفل البطن", "بول عكر"
+  ],
+  "focus": "pelvis",
+  "sex": null,
+  "involves": "^Urinary bladder$",
+  "reveal": ["organs"],
+  "scale": {
+    "kind": "severity",
+    "levels": [{"at": 0.0, "en": "Mild", "ar": "بسيط"}, {"at": 0.45, "en": "Moderate", "ar": "متوسط"}, {"at": 0.8, "en": "Severe", "ar": "شديد"}]
+  },
+  "default": 0.45,
+  "effects": [
+    {
+      "type": "lesion",
+      "targets": "^Urinary bladder$",
+      "at": { "structure": "^Urinary bladder$", "rel": [0.5, 0.3, 0.5] },
+      "kind": "inflammation",
+      "radius": 0.05
+    },
+    { "type": "highlight", "structures": "^Urinary bladder$" },
+    { "type": "heartRate", "value": 1.1, "from": 0.6 }
+  ],
+  "story": [
+    {
+      "title": { "en": "Your bladder", "ar": "المثانة" },
+      "text": {
+        "en": "Urine made by the kidneys is stored in the bladder and leaves the body through a short tube, the urethra. Normally urine is free of germs.",
+        "ar": "يُخزن البول الذي تكوّنه الكليتان في المثانة ويخرج من الجسم عبر أنبوب قصير هو مجرى البول، والبول في الطبيعي خالٍ من الميكروبات."
+      },
+      "stage": 0,
+      "camera": { "structure": "^Urinary bladder$", "angle": "front", "zoom": 1.2 },
+      "labels": [
+        { "structure": "^Urinary bladder$", "text": {"en": "Bladder", "ar": "المثانة"} },
+        { "structure": "^Ureter \\(left\\)$", "text": {"en": "Ureter", "ar": "الحالب"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "urine",
+          "count": 8,
+          "duration": 3.5,
+          "path": [{"structure": "^Renal pelvis \\(left\\)$"}, {"along": "^Ureter \\(left\\)$"}, {"structure": "^Urinary bladder$"}],
+          "size": 0.0018
+        },
+        {
+          "type": "flow",
+          "kind": "urine",
+          "count": 8,
+          "duration": 3.5,
+          "path": [{"structure": "^Renal pelvis \\(right\\)$"}, {"along": "^Ureter \\(right\\)$"}, {"structure": "^Urinary bladder$"}],
+          "size": 0.0018
+        }
+      ]
+    },
+    {
+      "title": { "en": "How it happens", "ar": "كيف تحدث" },
+      "text": {
+        "en": "Bacteria from the bowel, usually E. coli, enter through the urethra. Women get it more often because their urethra is short.",
+        "ar": "تدخل بكتيريا من الأمعاء، غالبًا إي كولاي، عبر مجرى البول، وتصاب النساء أكثر لأن مجرى البول عندهن قصير."
+      },
+      "stage": 0.15,
+      "camera": { "structure": "^Urinary bladder$", "angle": "front", "zoom": 1.2 },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "bacteria",
+          "count": 14,
+          "duration": 3,
+          "path": [
+            { "structure": "^Urinary bladder$", "rel": [0.5, 0.0, 0.6] },
+            { "structure": "^Urinary bladder$" },
+            { "structure": "^Urinary bladder$", "rel": [0.4, 0.6, 0.5] }
+          ],
+          "size": 0.0016
+        }
+      ]
+    },
+    {
+      "title": { "en": "The inflamed bladder", "ar": "المثانة الملتهبة" },
+      "text": {
+        "en": "The bladder lining becomes red and irritated. Even a little urine makes you feel you must go, and passing it burns.",
+        "ar": "تحمر بطانة المثانة وتتهيج، فتشعر بالحاجة للتبول حتى مع كمية قليلة من البول، ويكون التبول مصحوبًا بحرقان."
+      },
+      "stage": 0.55,
+      "camera": { "structure": "^Urinary bladder$", "angle": "right", "zoom": 1.3 },
+      "highlight": "^Urinary bladder$",
+      "labels": [{"structure": "^Urinary bladder$", "text": {"en": "Inflamed lining", "ar": "بطانة ملتهبة"}}],
+      "motions": [
+        { "type": "pulse", "at": {"structure": "^Urinary bladder$"}, "kind": "immune", "radius": 0.035, "period": 1.5 },
+        { "type": "pulse", "at": {"structure": "^Urinary bladder$", "rel": [0.5, 0.3, 0.5]}, "kind": "bacteria", "radius": 0.02, "period": 1.1 }
+      ]
+    },
+    {
+      "title": { "en": "If it spreads", "ar": "إذا امتدت العدوى" },
+      "text": {
+        "en": "Untreated, germs can climb up the ureters to the kidneys. Fever, shivering and back pain mean a kidney infection that needs prompt care.",
+        "ar": "إذا لم تُعالج قد تصعد الميكروبات عبر الحالبين إلى الكلى، والحرارة والرعشة وألم الظهر تعني عدوى بالكلى تحتاج علاجًا سريعًا."
+      },
+      "stage": 1,
+      "camera": { "focus": "abdomen" },
+      "labels": [{"structure": "^Kidney \\(right\\)$", "text": {"en": "Kidney", "ar": "الكلية"}}],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "bacteria",
+          "count": 10,
+          "duration": 4,
+          "path": [
+            { "structure": "^Urinary bladder$" },
+            { "along": "^Ureter \\(right\\)$" },
+            { "structure": "^Renal pelvis \\(right\\)$" },
+            { "structure": "^Kidney \\(right\\)$" }
+          ],
+          "size": 0.0016
+        }
+      ]
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "A short course of antibiotics (3–5 days for women) usually clears it within days. Drinking water and not holding urine help prevent repeat infections.",
+        "ar": "كورس قصير من المضادات الحيوية (٣–٥ أيام للسيدات) يشفيها عادةً خلال أيام، ويساعد شرب الماء وعدم حبس البول على منع تكرارها."
+      },
+      "stage": 0.15,
+      "camera": { "structure": "^Urinary bladder$", "angle": "front", "zoom": 1.2 },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "medicine",
+          "count": 10,
+          "duration": 2.8,
+          "path": [{"along": "^Abdominal aorta$", "end": 0.3}, {"structure": "^Urinary bladder$"}],
+          "size": 0.0022
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": ["Burning or pain when passing urine", "Needing to go often and urgently", "Pain low in the abdomen", "Cloudy, smelly or bloody urine"],
+      "ar": ["حرقان أو ألم أثناء التبول", "كثرة التبول والإلحاح", "ألم أسفل البطن", "بول عكر أو كريه الرائحة أو به دم"]
+    },
+    "causes": {
+      "en": [
+        "Bowel bacteria (E. coli) entering the urethra", "Female sex, sexual activity", "Pregnancy and menopause", "Diabetes",
+        "Urinary catheter, stones or incomplete emptying (e.g. enlarged prostate)"
+      ],
+      "ar": [
+        "بكتيريا الأمعاء (إي كولاي) تدخل مجرى البول", "الإناث والعلاقة الزوجية", "الحمل وانقطاع الطمث", "مرض السكر",
+        "القسطرة البولية أو الحصوات أو عدم تفريغ المثانة (مثل تضخم البروستاتا)"
+      ]
+    },
+    "tests": {
+      "en": ["Urine dipstick", "Urine culture (men, pregnancy, recurrent or complicated cases)", "Ultrasound if infections keep coming back"],
+      "ar": ["تحليل بول سريع بالشريط", "مزرعة بول (للرجال والحوامل والحالات المتكررة أو المعقدة)", "سونار عند تكرار العدوى"]
+    },
+    "treatment": {
+      "en": [
+        "Nitrofurantoin or fosfomycin (common first choices)", "Longer course for men or complicated cases", "Paracetamol or ibuprofen for pain",
+        "Plenty of fluids"
+      ],
+      "ar": ["نيتروفورانتوين أو فوسفوميسين (اختيارات أولى شائعة)", "كورس أطول للرجال أو الحالات المعقدة", "باراسيتامول أو إيبوبروفين للألم", "سوائل كثيرة"]
+    },
+    "prevention": {
+      "en": ["Drink enough water", "Do not hold urine for long", "Wipe front to back", "Pass urine after intercourse"],
+      "ar": ["شرب كمية كافية من الماء", "عدم حبس البول لفترات طويلة", "النظافة من الأمام للخلف", "التبول بعد الجماع"]
+    },
+    "redFlags": {
+      "en": ["Fever, shivering or back pain", "Vomiting", "Symptoms in pregnancy, in men or in children", "Blood in urine that persists after treatment"],
+      "ar": ["حرارة أو رعشة أو ألم بالظهر", "قيء", "الأعراض أثناء الحمل أو عند الرجال أو الأطفال", "دم في البول يستمر بعد العلاج"]
+    }
+  },
+  "clinical": {
+    "summary": "Acute bacterial cystitis (lower UTI), most often E. coli, presenting with dysuria, frequency, urgency and suprapubic pain without systemic features. Uncomplicated cystitis in non-pregnant women is treated empirically with nitrofurantoin, fosfomycin or pivmecillinam; men, pregnancy and recurrence warrant urine culture.",
+    "mechanism": [
+      "Faecal uropathogens colonise the periurethral area and ascend the urethra.",
+      "Type 1 fimbriae allow adhesion to and invasion of bladder urothelial cells.",
+      "Neutrophil influx and cytokine release inflame the bladder mucosa (pyuria).",
+      "Mucosal irritation stimulates detrusor afferents, causing urgency, frequency and dysuria.",
+      "Ascent via the ureters can cause pyelonephritis."
+    ]
+  }
+}

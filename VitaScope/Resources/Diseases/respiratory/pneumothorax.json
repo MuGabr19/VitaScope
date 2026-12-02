@@ -1,0 +1,221 @@
+{
+  "id": "pneumothorax",
+  "system": "respiratory",
+  "name": { "en": "Pneumothorax (Collapsed Right Lung)", "ar": "الاسترواح الصدري (انكماش الرئة اليمنى)" },
+  "synonyms": [
+    "pneumothorax", "collapsed lung", "ptx", "spontaneous pneumothorax", "tension pneumothorax", "air in the chest", "استرواح صدري", "انهيار الرئة",
+    "هواء في الصدر", "انكماش الرئة", "هوا على الرئة"
+  ],
+  "complaints": [
+    "sudden chest pain", "sudden breathlessness", "one-sided chest pain", "chest injury", "ألم مفاجئ في الصدر", "ضيق تنفس مفاجئ", "ألم في جنب واحد",
+    "خبطة في الصدر"
+  ],
+  "focus": "lungs",
+  "sex": null,
+  "involves": "lobe of right lung$|^Right main bronchus$|^Intermediate bronchus|^Middle lobar bronchus",
+  "reveal": ["organs"],
+  "scale": {
+    "kind": "severity",
+    "levels": [{"at": 0.0, "en": "Small", "ar": "صغير"}, {"at": 0.45, "en": "Large", "ar": "كبير"}, {"at": 0.85, "en": "Tension", "ar": "استرواح ضاغط"}]
+  },
+  "default": 0.45,
+  "effects": [
+    {
+      "type": "shrink",
+      "structures": "lobe of right lung$|right lung|Right main bronchus|Intermediate bronchus|Middle lobar bronchus",
+      "factor": 0.5,
+      "toward": [1.0, 0.65, 0.45]
+    },
+    { "type": "respRate", "value": 1.6 },
+    { "type": "heartRate", "value": 1.5 },
+    { "type": "breathingDepth", "value": 0.6 },
+    { "type": "circulation", "value": 0.7, "from": 0.85 },
+    { "type": "cyanosis", "value": 0.6, "from": 0.85 }
+  ],
+  "story": [
+    {
+      "title": { "en": "Lungs and pleura", "ar": "الرئة والغشاء البلوري" },
+      "text": {
+        "en": "Each lung is wrapped in two thin layers (the pleura) with a sealed space between them. Gentle suction in this space keeps the lung stretched open against the chest wall.",
+        "ar": "تحيط بكل رئة طبقتان رقيقتان (الغشاء البلوري) بينهما مسافة مغلقة، وفيها ضغط سالب بسيط يبقي الرئة ممدودة ملاصقة لجدار الصدر."
+      },
+      "stage": 0,
+      "camera": { "focus": "lungs" },
+      "labels": [{"structure": "^Superior lobe of right lung$", "text": {"en": "Right lung", "ar": "الرئة اليمنى"}}],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "air",
+          "count": 10,
+          "duration": 2.2,
+          "path": [
+            { "along": "^Trachea$" },
+            { "along": "^Right main bronchus$" },
+            { "along": "^Right inferior lobar bronchus$" },
+            { "structure": "^Inferior lobe of right lung$", "rel": [0.4, 0.3, 0.5] }
+          ],
+          "size": 0.0025
+        },
+        {
+          "type": "flow",
+          "kind": "air",
+          "count": 10,
+          "duration": 2.2,
+          "path": [
+            { "along": "^Trachea$" },
+            { "along": "^Left main bronchus$" },
+            { "along": "^Left inferior lobar bronchus$" },
+            { "structure": "^Inferior lobe of left lung$", "rel": [0.6, 0.3, 0.5] }
+          ],
+          "size": 0.0025
+        }
+      ]
+    },
+    {
+      "title": { "en": "Air leaks in", "ar": "تسرب الهواء" },
+      "text": {
+        "en": "A small blister on the lung surface bursts, often in tall, thin young men or smokers, or the chest is injured. Air enters the space around the lung.",
+        "ar": "تنفجر فقاعة صغيرة على سطح الرئة، غالبًا عند الشباب الطوال النحفاء أو المدخنين، أو يحدث جرح بالصدر، فيدخل الهواء إلى المسافة حول الرئة."
+      },
+      "stage": 0.15,
+      "camera": { "structure": "^Superior lobe of right lung$", "angle": "right" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "air",
+          "count": 10,
+          "duration": 2.5,
+          "path": [
+            { "along": "^Trachea$" },
+            { "along": "^Right main bronchus$" },
+            { "along": "^Right superior lobar bronchus$" },
+            { "structure": "^Superior lobe of right lung$", "rel": [0.45, 0.7, 0.45] },
+            { "structure": "^Superior lobe of right lung$", "rel": [0.3, 0.95, 0.5] }
+          ],
+          "size": 0.0025
+        },
+        {
+          "type": "pulse",
+          "at": { "structure": "^Superior lobe of right lung$", "rel": [0.35, 0.95, 0.5] },
+          "kind": "air",
+          "radius": 0.03,
+          "period": 1.4
+        }
+      ]
+    },
+    {
+      "title": { "en": "The lung collapses", "ar": "انكماش الرئة" },
+      "text": {
+        "en": "Without the suction, the elastic lung shrinks back toward its root. The collapsed part cannot fill with air.",
+        "ar": "بدون الضغط السالب تنكمش الرئة المرنة نحو جذرها، ولا يستطيع الجزء المنكمش أن يمتلئ بالهواء."
+      },
+      "stage": 0.55,
+      "camera": { "focus": "lungs", "angle": "front" },
+      "highlight": "lobe of right lung$",
+      "labels": [
+        { "structure": "^Middle lobe of right lung$", "text": {"en": "Collapsed lung", "ar": "الرئة المنكمشة"} },
+        { "structure": "^Superior lobe of left lung$", "text": {"en": "Healthy lung", "ar": "الرئة السليمة"} }
+      ],
+      "motions": [{"type": "grow", "from": 0.25, "to": 0.75, "duration": 5}]
+    },
+    {
+      "title": { "en": "Tension pneumothorax", "ar": "الاسترواح الضاغط" },
+      "text": {
+        "en": "Rarely, air keeps entering but cannot escape. Pressure builds, squeezes the heart and blood pressure falls. This is a life-threatening emergency.",
+        "ar": "نادرًا ما يستمر دخول الهواء دون أن يخرج، فيرتفع الضغط ويضغط على القلب وينخفض ضغط الدم، وهذه حالة طارئة تهدد الحياة."
+      },
+      "stage": 1,
+      "camera": { "focus": "chest" },
+      "motions": [
+        {
+          "type": "pulse",
+          "at": { "structure": "^Superior lobe of right lung$", "rel": [0.2, 0.6, 0.5] },
+          "kind": "air",
+          "radius": 0.07,
+          "period": 1.2
+        },
+        { "type": "grow", "from": 0.75, "to": 1.0, "duration": 4 }
+      ]
+    },
+    {
+      "title": { "en": "What you feel", "ar": "ما تشعر به" },
+      "text": {
+        "en": "Sudden sharp pain on one side of the chest and shortness of breath. A small pneumothorax may cause only mild symptoms.",
+        "ar": "ألم حاد ومفاجئ في جانب واحد من الصدر وضيق في التنفس، وقد لا يسبب الاسترواح الصغير إلا أعراضًا بسيطة."
+      },
+      "stage": 0.45,
+      "camera": { "focus": "chest" }
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "A small one may heal alone with observation. A larger one is drained with a needle or a chest tube so the lung re-expands. Repeated cases may need surgery.",
+        "ar": "قد يلتئم الاسترواح الصغير وحده مع المتابعة، أما الكبير فيُسحب الهواء بإبرة أو أنبوب صدري لتتمدد الرئة، وقد تحتاج الحالات المتكررة إلى جراحة."
+      },
+      "stage": 0.1,
+      "camera": { "focus": "lungs" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "air",
+          "count": 10,
+          "duration": 1.6,
+          "path": [
+            { "structure": "^Superior lobe of right lung$", "rel": [0.15, 0.7, 0.8] },
+            { "structure": "^Superior lobe of right lung$", "rel": [0.0, 0.75, 1.0] }
+          ],
+          "size": 0.0025
+        },
+        { "type": "grow", "from": 0.8, "to": 0.1, "duration": 5 }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": ["Sudden sharp one-sided chest pain", "Shortness of breath", "Fast heartbeat", "Dry cough"],
+      "ar": ["ألم حاد ومفاجئ في جانب واحد من الصدر", "ضيق في التنفس", "سرعة ضربات القلب", "كحة جافة"]
+    },
+    "causes": {
+      "en": [
+        "Burst lung blister (tall, thin young men)", "Smoking, including cannabis", "Lung disease such as COPD or TB",
+        "Chest injury or rib fracture", "Medical procedures on the chest"
+      ],
+      "ar": [
+        "انفجار فقاعة بالرئة (عند الشباب الطوال النحفاء)", "التدخين بما فيه الحشيش", "أمراض الرئة مثل السدة الرئوية أو الدرن",
+        "إصابة بالصدر أو كسر بالضلوع", "إجراءات طبية على الصدر"
+      ]
+    },
+    "tests": {
+      "en": ["Chest X-ray", "Bedside ultrasound", "CT scan in unclear or repeated cases"],
+      "ar": ["أشعة عادية على الصدر", "سونار سريع بجانب السرير", "أشعة مقطعية في الحالات غير الواضحة أو المتكررة"]
+    },
+    "treatment": {
+      "en": [
+        "Observation and oxygen for a small pneumothorax", "Needle aspiration", "Chest drain (tube)", "Emergency needle decompression for tension",
+        "Surgery (VATS) for repeated episodes"
+      ],
+      "ar": [
+        "متابعة وأكسجين للاسترواح الصغير", "سحب الهواء بالإبرة", "أنبوب صدري", "تفريغ طارئ بالإبرة في الاسترواح الضاغط",
+        "جراحة بالمنظار للحالات المتكررة"
+      ]
+    },
+    "prevention": {
+      "en": ["Stop smoking", "Avoid flying or diving until cleared by your doctor"],
+      "ar": ["الإقلاع عن التدخين", "تجنب الطيران أو الغوص حتى يسمح الطبيب"]
+    },
+    "redFlags": {
+      "en": ["Rapidly worsening breathlessness", "Blue lips, fainting or low blood pressure", "Chest pain after an injury"],
+      "ar": ["ضيق تنفس يزداد بسرعة", "ازرقاق الشفاه أو إغماء أو هبوط في الضغط", "ألم بالصدر بعد إصابة"]
+    }
+  },
+  "clinical": {
+    "summary": "Right-sided pneumothorax: primary spontaneous (apical bleb rupture in young, tall, often smoking men), secondary (underlying lung disease) or traumatic. Management per BTS 2023 depends on symptoms and size; tension pneumothorax is a clinical diagnosis requiring immediate decompression.",
+    "mechanism": [
+      "Rupture of a subpleural bleb or penetrating injury lets air into the pleural space.",
+      "Loss of negative intrapleural pressure allows the lung's elastic recoil to collapse it toward the hilum.",
+      "Collapsed, perfused lung causes shunt and hypoxaemia; pain and hypoxia drive tachypnoea and tachycardia.",
+      "A one-way valve mechanism progressively raises intrapleural pressure (tension).",
+      "Mediastinal shift and impaired venous return cause obstructive shock."
+    ]
+  }
+}

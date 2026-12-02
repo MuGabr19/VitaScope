@@ -1,0 +1,204 @@
+{
+  "id": "alzheimers-disease",
+  "system": "nervous",
+  "name": { "en": "Alzheimer's Disease", "ar": "مرض ألزهايمر" },
+  "synonyms": [
+    "alzheimer's disease", "alzheimers disease", "alzheimer disease", "alzheimer", "alzheimers", "dementia", "alzheimer dementia",
+    "memory loss disease", "ألزهايمر", "الزهايمر", "مرض الزهايمر", "خرف", "الخرف", "خرف الشيخوخة"
+  ],
+  "complaints": [
+    "memory loss", "forgetfulness", "confusion", "getting lost", "repeating questions", "difficulty finding words", "نسيان", "ضعف الذاكرة", "تشوش",
+    "التوهان", "تكرار الأسئلة"
+  ],
+  "focus": "head",
+  "sex": null,
+  "involves": "^Limbic lobe$|^Temporal lobe$|^Hippocampal commissure$|^Walls of lateral ventricle$",
+  "reveal": ["nerves"],
+  "scale": {
+    "kind": "stage",
+    "levels": [
+      { "at": 0.0, "en": "Mild cognitive impairment", "ar": "ضعف إدراكي بسيط" },
+      { "at": 0.35, "en": "Mild dementia", "ar": "خرف بسيط" },
+      { "at": 0.65, "en": "Moderate dementia", "ar": "خرف متوسط" },
+      { "at": 0.9, "en": "Severe dementia", "ar": "خرف شديد" }
+    ]
+  },
+  "default": 0.45,
+  "effects": [
+    { "type": "shrink", "structures": "^Limbic lobe$|^Hippocampal commissure$", "factor": 0.78, "toward": [0.5, 0.4, 0.5] },
+    { "type": "shrink", "structures": "^Temporal lobe$", "factor": 0.88, "toward": [0.5, 0.5, 0.5], "from": 0.25 },
+    { "type": "shrink", "structures": "^Parietal lobe$", "factor": 0.9, "toward": [0.5, 0.3, 0.5], "from": 0.45 },
+    { "type": "shrink", "structures": "^Frontal lobe$", "factor": 0.92, "toward": [0.5, 0.3, 0.5], "from": 0.7 },
+    { "type": "enlarge", "structures": "^Walls of lateral ventricle$|^Third ventricle$", "factor": 1.35, "from": 0.3 },
+    { "type": "highlight", "structures": "^Limbic lobe$" }
+  ],
+  "story": [
+    {
+      "title": { "en": "Where memories are made", "ar": "أين تتكون الذكريات" },
+      "text": {
+        "en": "Deep in each temporal lobe, the hippocampus (part of the limbic lobe) turns new experiences into lasting memories. The outer cortex stores knowledge, language and planning.",
+        "ar": "في عمق كل فص صدغي يحوّل الحُصين (جزء من الفص الحوفي) التجارب الجديدة إلى ذكريات دائمة، بينما تخزن القشرة الخارجية المعرفة واللغة والتخطيط."
+      },
+      "stage": 0,
+      "camera": { "structure": "^Limbic lobe$", "angle": "left", "zoom": 1.1 },
+      "labels": [
+        { "structure": "^Limbic lobe$", "text": {"en": "Memory centre", "ar": "مركز الذاكرة"} },
+        { "structure": "^Temporal lobe$", "text": {"en": "Temporal lobe", "ar": "الفص الصدغي"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "impulse",
+          "count": 6,
+          "duration": 1.6,
+          "path": [
+            { "structure": "^Limbic lobe$", "rel": [0.75, 0.35, 0.35] },
+            { "structure": "^Hippocampal commissure$" },
+            { "structure": "^Frontal lobe$", "rel": [0.6, 0.55, 0.85] }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "Abnormal proteins build up", "ar": "تراكم بروتينات غير طبيعية" },
+      "text": {
+        "en": "Years before symptoms, sticky proteins (amyloid plaques and tau tangles) build up between and inside nerve cells, disturbing how they communicate. They are too small to see on a normal scan.",
+        "ar": "قبل ظهور الأعراض بسنوات تتراكم بروتينات لزجة (لويحات الأميلويد وتشابكات تاو) بين الخلايا العصبية وداخلها فتعطل تواصلها، وهي أصغر من أن تُرى في الأشعة العادية."
+      },
+      "stage": 0.1,
+      "camera": { "structure": "^Limbic lobe$", "angle": "left", "zoom": 1.2 },
+      "motions": [
+        { "type": "pulse", "at": {"structure": "^Limbic lobe$", "rel": [0.7, 0.3, 0.4]}, "kind": "protein", "radius": 0.035, "period": 2.4 },
+        {
+          "type": "flow",
+          "kind": "protein",
+          "count": 10,
+          "duration": 5,
+          "path": [
+            { "structure": "^Limbic lobe$", "rel": [0.8, 0.2, 0.3] },
+            { "structure": "^Limbic lobe$", "rel": [0.7, 0.35, 0.5] },
+            { "structure": "^Limbic lobe$", "rel": [0.75, 0.25, 0.65] }
+          ],
+          "size": 0.0025
+        }
+      ]
+    },
+    {
+      "title": { "en": "The memory centre shrinks", "ar": "مركز الذاكرة يضمر" },
+      "text": {
+        "en": "Nerve cells in the hippocampus are lost first, so it shrinks. That is why recent memories fade while old ones are kept for longer.",
+        "ar": "تُفقد الخلايا العصبية في الحُصين أولًا فيضمر، ولهذا تضعف الذكريات الحديثة بينما تبقى القديمة لفترة أطول."
+      },
+      "stage": 0.4,
+      "camera": { "structure": "^Limbic lobe$", "angle": "left", "zoom": 1.1 },
+      "highlight": "^Limbic lobe$",
+      "motions": [{"type": "grow", "from": 0.1, "to": 0.5, "duration": 5}]
+    },
+    {
+      "title": { "en": "Spreading through the brain", "ar": "الانتشار في المخ" },
+      "text": {
+        "en": "Later the damage spreads to the temporal, parietal and frontal lobes. The brain shrinks and its fluid spaces get bigger. Language, orientation and daily tasks become harder.",
+        "ar": "لاحقًا ينتشر التلف إلى الفصوص الصدغية والجدارية والجبهية، فيصغر المخ وتتسع تجاويفه، ويصعب الكلام ومعرفة المكان والزمان والمهام اليومية."
+      },
+      "stage": 1,
+      "camera": { "focus": "head" },
+      "labels": [{"structure": "^Walls of lateral ventricle$", "text": {"en": "Enlarged fluid spaces", "ar": "تجاويف متسعة"}}],
+      "motions": [
+        { "type": "wave", "sequence": ["^Limbic lobe$", "^Temporal lobe$", "^Parietal lobe$", "^Frontal lobe$"], "period": 0.9, "cumulative": true },
+        { "type": "grow", "from": 0.4, "to": 1.0, "duration": 5 }
+      ]
+    },
+    {
+      "title": { "en": "What you notice", "ar": "ماذا تلاحظ" },
+      "text": {
+        "en": "Forgetting recent events, repeating questions, misplacing things, getting lost in familiar places, and later changes in mood and behaviour.",
+        "ar": "نسيان الأحداث القريبة وتكرار الأسئلة وفقدان الأشياء والتوهان في أماكن مألوفة، ولاحقًا تغيرات في المزاج والسلوك."
+      },
+      "stage": 0.5,
+      "camera": { "focus": "head" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "impulse",
+          "count": 2,
+          "duration": 3.2,
+          "path": [
+            { "structure": "^Limbic lobe$", "rel": [0.75, 0.35, 0.35] },
+            { "structure": "^Hippocampal commissure$" },
+            { "structure": "^Frontal lobe$", "rel": [0.6, 0.55, 0.85] }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "Treatment and support", "ar": "العلاج والدعم" },
+      "text": {
+        "en": "Medicines such as donepezil or memantine can help symptoms for a time; newer antibody drugs may slow early disease in selected people. Routine, activity, hearing and blood-pressure care, and family support matter a lot.",
+        "ar": "أدوية مثل دونيبيزيل أو ميمانتين قد تحسن الأعراض لفترة، وأدوية الأجسام المضادة الحديثة قد تبطئ المرض المبكر لدى حالات مختارة. والروتين اليومي والنشاط وعلاج السمع والضغط ودعم الأسرة مهم جدًا."
+      },
+      "stage": 0.35,
+      "camera": { "structure": "^Limbic lobe$", "angle": "left" }
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Forgetting recent conversations or events", "Repeating questions", "Getting lost in familiar places", "Difficulty finding words",
+        "Trouble with planning, money or daily tasks", "Mood or personality changes"
+      ],
+      "ar": [
+        "نسيان المحادثات أو الأحداث القريبة", "تكرار نفس الأسئلة", "التوهان في أماكن مألوفة", "صعوبة في إيجاد الكلمات",
+        "صعوبة في التخطيط أو التعامل مع النقود أو المهام اليومية", "تغيرات في المزاج أو الشخصية"
+      ]
+    },
+    "causes": {
+      "en": [
+        "Older age (main risk)", "Family history and APOE e4 gene", "High blood pressure, diabetes and high cholesterol in mid-life",
+        "Hearing loss and social isolation", "Physical inactivity and smoking", "Down syndrome"
+      ],
+      "ar": [
+        "التقدم في السن (العامل الأهم)", "التاريخ العائلي وجين APOE e4", "ارتفاع الضغط والسكري والكوليسترول في منتصف العمر",
+        "ضعف السمع والعزلة الاجتماعية", "قلة الحركة والتدخين", "متلازمة داون"
+      ]
+    },
+    "tests": {
+      "en": [
+        "Memory and thinking tests", "Blood tests to exclude other causes (thyroid, B12)", "MRI or CT of the brain",
+        "Amyloid PET, spinal-fluid or blood biomarkers in selected cases"
+      ],
+      "ar": [
+        "اختبارات الذاكرة والتفكير", "تحاليل دم لاستبعاد أسباب أخرى (الغدة الدرقية وفيتامين ب١٢)", "رنين مغناطيسي أو أشعة مقطعية على المخ",
+        "أشعة PET للأميلويد أو تحليل السائل الشوكي أو مؤشرات بالدم لحالات مختارة"
+      ]
+    },
+    "treatment": {
+      "en": [
+        "Cholinesterase inhibitors (donepezil, rivastigmine, galantamine)", "Memantine for moderate to severe disease",
+        "Anti-amyloid antibodies for selected early cases", "Treating hearing, mood and sleep problems",
+        "Support and safety planning for the family"
+      ],
+      "ar": [
+        "مثبطات الكولينستريز (دونيبيزيل، ريفاستيجمين، جالانتامين)", "ميمانتين للحالات المتوسطة والشديدة",
+        "الأجسام المضادة للأميلويد لحالات مبكرة مختارة", "علاج مشاكل السمع والمزاج والنوم", "دعم الأسرة والتخطيط للسلامة"
+      ]
+    },
+    "prevention": {
+      "en": ["Control blood pressure, sugar and cholesterol", "Stay physically, mentally and socially active", "Treat hearing loss", "Do not smoke"],
+      "ar": ["ضبط الضغط والسكر والكوليسترول", "النشاط البدني والذهني والاجتماعي", "علاج ضعف السمع", "عدم التدخين"]
+    },
+    "redFlags": {
+      "en": ["Sudden confusion over hours or days (may be infection or another illness)", "Wandering or getting lost", "Falls, not eating or drinking"],
+      "ar": ["تشوش مفاجئ خلال ساعات أو أيام (قد يكون عدوى أو مرضًا آخر)", "الخروج والتوهان", "السقوط المتكرر أو الامتناع عن الأكل والشرب"]
+    }
+  },
+  "clinical": {
+    "summary": "Alzheimer's disease is a neurodegenerative disorder defined biologically by amyloid-β plaques and tau neurofibrillary tangles, clinically presenting as progressive amnestic cognitive decline (MCI to dementia). Atrophy begins in the entorhinal cortex and hippocampus (medial temporal lobe) and extends to temporoparietal and later frontal neocortex, with ex-vacuo ventricular enlargement. Treatment includes cholinesterase inhibitors, memantine and, for early amyloid-positive disease, anti-amyloid monoclonal antibodies (lecanemab, donanemab) with ARIA monitoring.",
+    "mechanism": [
+      "Abnormal APP processing leads to extracellular aggregation of amyloid-β into plaques.",
+      "Hyperphosphorylated tau forms intraneuronal neurofibrillary tangles, spreading in a Braak pattern from the entorhinal cortex.",
+      "Synaptic loss and neuronal death cause hippocampal and medial temporal atrophy.",
+      "Cholinergic neurons of the basal forebrain degenerate, reducing acetylcholine.",
+      "Neocortical spread causes language, visuospatial and executive deficits and global atrophy."
+    ]
+  }
+}

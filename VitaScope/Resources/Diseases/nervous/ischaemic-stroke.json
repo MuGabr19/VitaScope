@@ -1,0 +1,261 @@
+{
+  "id": "ischaemic-stroke",
+  "system": "nervous",
+  "name": { "en": "Ischaemic Stroke (Left MCA)", "ar": "جلطة دماغية (الشريان المخي الأوسط الأيسر)" },
+  "synonyms": [
+    "stroke", "ischemic stroke", "ischaemic stroke", "cva", "cerebrovascular accident", "cerebral infarction", "brain infarct", "mca stroke",
+    "mca occlusion", "middle cerebral artery occlusion", "large vessel occlusion", "جلطة دماغية", "جلطة في المخ", "جلطة بالمخ", "جلطه في المخ",
+    "سكتة دماغية", "جلطة مخية", "احتشاء دماغي"
+  ],
+  "complaints": [
+    "sudden weakness", "one-sided weakness", "facial droop", "slurred speech", "aphasia", "numbness", "hemiplegia", "difficulty speaking",
+    "ضعف مفاجئ", "شلل نصفي", "ميل في الوش", "ثقل في الكلام", "تنميل في نص الجسم", "صعوبة في الكلام"
+  ],
+  "focus": "head",
+  "sex": null,
+  "involves": "^Middle cerebral artery.*\\(left\\)$|^Insular branches of middle cerebral artery.*\\(left\\)$|^Internal carotid artery \\(left\\)$",
+  "reveal": ["nerves", "arteries"],
+  "scale": {
+    "kind": "severity",
+    "levels": [
+      { "at": 0.0, "en": "Minor", "ar": "بسيطة" },
+      { "at": 0.35, "en": "Moderate", "ar": "متوسطة" },
+      { "at": 0.65, "en": "Severe", "ar": "شديدة" },
+      { "at": 0.9, "en": "Very severe", "ar": "شديدة جدًا" }
+    ]
+  },
+  "default": 0.5,
+  "effects": [
+    {
+      "type": "occlusion",
+      "vessels": "^Middle cerebral artery.*\\(left\\)$|^Insular branches of middle cerebral artery.*\\(left\\)$",
+      "clotIn": "^Middle cerebral artery \\(M1-segment\\) \\(left\\)$",
+      "at": [0.3, 0.5, 0.5]
+    },
+    {
+      "type": "lesion",
+      "targets": "lobe$|^White matter of telencephalon \\(left\\)$",
+      "at": { "structure": "^Middle cerebral artery \\(M3 segment\\) \\(left\\)$", "rel": [0.8, 0.55, 0.6] },
+      "kind": "ischemia",
+      "radius": 0.05
+    },
+    {
+      "type": "lesion",
+      "targets": "^Insula$|^Globus pallidus \\(left\\)$|^Corpus striatum$",
+      "at": { "structure": "^Insula$", "rel": [0.78, 0.5, 0.5] },
+      "kind": "infarct",
+      "radius": 0.025,
+      "from": 0.35
+    },
+    { "type": "highlight", "structures": "^Internal carotid artery \\(left\\)$", "from": 0.6 }
+  ],
+  "story": [
+    {
+      "title": { "en": "Your brain's blood supply", "ar": "تغذية المخ بالدم" },
+      "text": {
+        "en": "Your brain uses a fifth of the body's oxygen. Two carotid arteries in the neck feed the middle cerebral arteries, which supply the outer side of each half of the brain.",
+        "ar": "يستهلك المخ خُمس أكسجين الجسم. يصعد الشريانان السباتيان في الرقبة ليغذيا الشريانين المخيين الأوسطين، وكل منهما يغذي الجانب الخارجي من نصف المخ."
+      },
+      "stage": 0,
+      "camera": { "structure": "^Middle cerebral artery \\(M3 segment\\) \\(left\\)$", "angle": "left", "zoom": 0.9 },
+      "labels": [
+        { "structure": "^Internal carotid artery \\(left\\)$", "text": {"en": "Carotid artery", "ar": "الشريان السباتي"} },
+        {
+          "structure": "^Middle cerebral artery \\(M3 segment\\) \\(left\\)$",
+          "text": { "en": "Middle cerebral artery", "ar": "الشريان المخي الأوسط" }
+        }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "blood",
+          "count": 16,
+          "duration": 2.6,
+          "path": [
+            { "along": "^Left common carotid artery$" },
+            { "along": "^Internal carotid artery \\(left\\)$" },
+            { "along": "^Middle cerebral artery \\(M1-segment\\) \\(left\\)$" },
+            { "along": "^Middle cerebral artery \\(M3 segment\\) \\(left\\)$" }
+          ],
+          "size": 0.0022
+        }
+      ]
+    },
+    {
+      "title": { "en": "A clot blocks the artery", "ar": "جلطة تسد الشريان" },
+      "text": {
+        "en": "A clot, often from the heart (as in atrial fibrillation) or from a narrowed carotid artery, travels up and gets stuck in the left middle cerebral artery. Blood stops flowing beyond it.",
+        "ar": "تنتقل جلطة، غالبًا من القلب (كما في الرجفان الأذيني) أو من شريان سباتي ضيق، وتنحشر في الشريان المخي الأوسط الأيسر، فيتوقف سريان الدم بعدها."
+      },
+      "stage": 0.2,
+      "camera": {
+        "structure": "^Left common carotid artery$|^Internal carotid artery \\(left\\)$|^Middle cerebral artery \\(M1-segment\\) \\(left\\)$|^Aortic arch$",
+        "angle": "front",
+        "zoom": 1.0
+      },
+      "highlight": "^Middle cerebral artery \\(M1-segment\\) \\(left\\)$",
+      "labels": [{"structure": "^Middle cerebral artery \\(M1-segment\\) \\(left\\)$", "text": {"en": "Blocked here", "ar": "مكان الانسداد"}}],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "clot",
+          "count": 1,
+          "size": 0.0045,
+          "duration": 5,
+          "loop": false,
+          "path": [
+            { "structure": "^Left atrium$" },
+            { "structure": "^Left ventricle$", "rel": [0.4, 0.6, 0.5] },
+            { "along": "^Ascending aorta$" },
+            { "along": "^Aortic arch$", "end": 0.5 },
+            { "along": "^Left common carotid artery$" },
+            { "along": "^Internal carotid artery \\(left\\)$" },
+            { "along": "^Middle cerebral artery \\(M1-segment\\) \\(left\\)$", "end": 0.35 }
+          ]
+        },
+        {
+          "type": "flow",
+          "kind": "blood",
+          "count": 14,
+          "size": 0.0022,
+          "duration": 2.2,
+          "path": [
+            { "along": "^Left common carotid artery$" },
+            { "along": "^Internal carotid artery \\(left\\)$" },
+            { "along": "^Middle cerebral artery \\(M1-segment\\) \\(left\\)$", "end": 0.3 }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "Brain tissue at risk", "ar": "نسيج مخ في خطر" },
+      "text": {
+        "en": "Without blood, a core of brain cells dies within minutes. Around it is a larger zone that is starved but can still be saved if blood flow returns quickly. Time is brain.",
+        "ar": "بدون دم يموت قلب المنطقة خلال دقائق، وحوله منطقة أكبر تعاني من نقص الدم لكن يمكن إنقاذها إذا عاد الدم بسرعة. كل دقيقة تفرق."
+      },
+      "stage": 0.55,
+      "camera": { "structure": "^White matter of telencephalon \\(left\\)$", "angle": "left" },
+      "highlight": "^Frontal lobe$|^Parietal lobe$|^Temporal lobe$",
+      "motions": [{"type": "grow", "from": 0.25, "to": 0.8, "duration": 5}]
+    },
+    {
+      "title": { "en": "What you notice", "ar": "ماذا تلاحظ" },
+      "text": {
+        "en": "The left brain controls the right side of the body and, in most people, language. So the right face, arm and leg become weak or numb, and speaking or understanding may be hard.",
+        "ar": "النصف الأيسر من المخ يتحكم في الجانب الأيمن من الجسم وفي الكلام عند معظم الناس، لذلك يضعف أو يتنمل الوجه والذراع والساق اليمنى، وقد يصعب الكلام أو الفهم."
+      },
+      "stage": 0.7,
+      "camera": { "focus": "head" },
+      "labels": [
+        { "structure": "^Frontal lobe$", "text": {"en": "Movement & speech", "ar": "الحركة والكلام"} },
+        { "structure": "^Temporal lobe$", "text": {"en": "Understanding words", "ar": "فهم الكلام"} }
+      ]
+    },
+    {
+      "title": { "en": "Act FAST", "ar": "تصرّف بسرعة" },
+      "text": {
+        "en": "Face drooping, Arm weakness, Speech difficulty: Time to call an ambulance. Within hours, clot-dissolving medicine or removing the clot with a catheter can restore flow.",
+        "ar": "ميل الوجه، ضعف الذراع، صعوبة الكلام: اطلب الإسعاف فورًا. خلال ساعات قليلة يمكن لدواء مذيب للجلطة أو سحب الجلطة بقسطرة أن يعيد سريان الدم."
+      },
+      "stage": 0.3,
+      "camera": { "structure": "^Middle cerebral artery \\(M1-segment\\) \\(left\\)$", "angle": "front" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "medicine",
+          "count": 10,
+          "duration": 2.4,
+          "path": [
+            { "along": "^Left common carotid artery$" },
+            { "along": "^Internal carotid artery \\(left\\)$" },
+            { "along": "^Middle cerebral artery \\(M1-segment\\) \\(left\\)$", "end": 0.35 }
+          ],
+          "size": 0.0025
+        },
+        {
+          "type": "pulse",
+          "at": { "structure": "^Middle cerebral artery \\(M1-segment\\) \\(left\\)$", "rel": [0.35, 0.5, 0.5] },
+          "kind": "medicine",
+          "radius": 0.02,
+          "period": 1.2
+        }
+      ]
+    },
+    {
+      "title": { "en": "Recovery and prevention", "ar": "التعافي والوقاية" },
+      "text": {
+        "en": "Rehabilitation helps the brain rewire. Blood thinners, blood-pressure and cholesterol control, and treating atrial fibrillation lower the chance of another stroke.",
+        "ar": "يساعد العلاج الطبيعي والتأهيل المخ على إعادة تنظيم نفسه. ومسيّلات الدم وضبط الضغط والكوليسترول وعلاج الرجفان الأذيني تقلل فرصة تكرار الجلطة."
+      },
+      "stage": 0.4,
+      "camera": { "focus": "head" }
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Sudden weakness or numbness of the face, arm or leg on one side", "Drooping of one side of the face", "Trouble speaking or understanding",
+        "Loss of vision on one side", "Loss of balance or coordination"
+      ],
+      "ar": [
+        "ضعف أو تنميل مفاجئ في الوجه أو الذراع أو الساق في جانب واحد", "ميل جانب من الوجه", "صعوبة في الكلام أو الفهم", "فقدان الرؤية في جانب واحد",
+        "فقدان التوازن أو عدم التناسق في الحركة"
+      ]
+    },
+    "causes": {
+      "en": [
+        "High blood pressure", "Atrial fibrillation (irregular heartbeat)", "Narrowed carotid arteries", "Diabetes and high cholesterol", "Smoking",
+        "Older age"
+      ],
+      "ar": [
+        "ارتفاع ضغط الدم", "الرجفان الأذيني (عدم انتظام ضربات القلب)", "ضيق الشرايين السباتية", "السكري وارتفاع الكوليسترول", "التدخين",
+        "التقدم في السن"
+      ]
+    },
+    "tests": {
+      "en": [
+        "Urgent CT scan of the brain", "CT or MR angiography of brain vessels", "Brain MRI", "ECG and heart monitoring", "Carotid ultrasound",
+        "Blood sugar and blood tests"
+      ],
+      "ar": [
+        "أشعة مقطعية عاجلة على المخ", "أشعة بالصبغة على شرايين المخ (مقطعية أو رنين)", "رنين مغناطيسي على المخ", "رسم قلب ومتابعة النبض",
+        "دوبلر على الشرايين السباتية", "قياس السكر وتحاليل الدم"
+      ]
+    },
+    "treatment": {
+      "en": [
+        "Clot-dissolving medicine (thrombolysis) within 4.5 hours",
+        "Mechanical thrombectomy for large-artery blockage (up to 24 h in selected patients)", "Aspirin or other antiplatelets",
+        "Anticoagulants if atrial fibrillation", "Physio, speech and occupational therapy"
+      ],
+      "ar": [
+        "دواء مذيب للجلطة خلال ٤٫٥ ساعة", "سحب الجلطة بالقسطرة لانسداد الشرايين الكبيرة (حتى ٢٤ ساعة لحالات مختارة)",
+        "الأسبرين أو مضادات الصفائح الأخرى", "مضادات التجلط عند وجود رجفان أذيني", "علاج طبيعي وتخاطب وعلاج وظيفي"
+      ]
+    },
+    "prevention": {
+      "en": ["Control blood pressure, sugar and cholesterol", "Stop smoking", "Treat atrial fibrillation", "Stay active and eat a healthy diet"],
+      "ar": ["ضبط الضغط والسكر والكوليسترول", "الإقلاع عن التدخين", "علاج الرجفان الأذيني", "النشاط البدني والأكل الصحي"]
+    },
+    "redFlags": {
+      "en": [
+        "Any sudden face, arm or speech problem: call an ambulance immediately", "Symptoms that come and go (mini-stroke) still need urgent care",
+        "Drowsiness or worsening after a stroke"
+      ],
+      "ar": [
+        "أي مشكلة مفاجئة في الوجه أو الذراع أو الكلام: اطلب الإسعاف فورًا", "الأعراض التي تأتي وتختفي (جلطة عابرة) تحتاج أيضًا رعاية عاجلة",
+        "نعاس أو تدهور بعد الجلطة"
+      ]
+    }
+  },
+  "clinical": {
+    "summary": "Acute ischaemic stroke from embolic or thrombotic occlusion of the left middle cerebral artery (M1). The MCA territory (lateral frontal, parietal and temporal cortex, insula and, via lenticulostriate branches, the basal ganglia and internal capsule) becomes ischaemic, producing right hemiparesis (face/arm > leg), right hemisensory loss, aphasia and right homonymous hemianopia. Management: IV thrombolysis (alteplase/tenecteplase) within 4.5 h and endovascular thrombectomy for LVO up to 24 h in selected patients.",
+    "mechanism": [
+      "An embolus (cardiac, e.g. AF, or artery-to-artery from carotid plaque) or in-situ thrombosis occludes the left M1 segment.",
+      "Perfusion falls below the threshold for neuronal function; ion pumps fail and cytotoxic oedema develops.",
+      "A core of irreversible infarction forms, surrounded by a salvageable ischaemic penumbra.",
+      "Without reperfusion, the infarct core expands into the penumbra over hours.",
+      "Lenticulostriate involvement infarcts the basal ganglia/internal capsule; large infarcts may cause malignant oedema."
+    ]
+  }
+}

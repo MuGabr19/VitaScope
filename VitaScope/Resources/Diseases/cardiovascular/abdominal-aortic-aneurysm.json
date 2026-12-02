@@ -1,0 +1,171 @@
+{
+  "id": "abdominal-aortic-aneurysm",
+  "system": "cardiovascular",
+  "name": { "en": "Abdominal Aortic Aneurysm", "ar": "تمدد الشريان الأورطي البطني" },
+  "synonyms": [
+    "abdominal aortic aneurysm", "aaa", "aortic aneurysm", "infrarenal aortic aneurysm", "ruptured aaa", "ruptured aortic aneurysm",
+    "تمدد الأورطي البطني", "تمدد الشريان الأورطي", "أم الدم الأبهرية", "تمدد الأبهر البطني", "انتفاخ الشريان الأورطي"
+  ],
+  "complaints": [
+    "pulsating abdomen", "pulsatile abdominal mass", "back pain", "sudden abdominal pain", "نبض في البطن", "كتلة نابضة في البطن", "ألم في الظهر",
+    "ألم مفاجئ في البطن"
+  ],
+  "focus": "abdomen",
+  "sex": null,
+  "involves": "^Abdominal aorta$|^Common iliac artery|^Aortic bifurcation$",
+  "reveal": ["arteries", "organs"],
+  "scale": {
+    "kind": "stage",
+    "levels": [
+      { "at": 0.0, "en": "Small (3–4.4 cm)", "ar": "صغير (٣-٤٫٤ سم)" },
+      { "at": 0.4, "en": "Medium (4.5–5.4 cm)", "ar": "متوسط (٤٫٥-٥٫٤ سم)" },
+      { "at": 0.7, "en": "Large (≥5.5 cm)", "ar": "كبير (٥٫٥ سم أو أكثر)" },
+      { "at": 0.92, "en": "Rupture", "ar": "انفجار" }
+    ]
+  },
+  "default": 0.45,
+  "effects": [
+    { "type": "aneurysm", "vessel": "^Abdominal aorta$", "factor": 2.6 },
+    { "type": "mass", "in": "^Vertebra L3$", "rel": [0.8, 0.5, 0.95], "radius": 0.045, "kind": "hematoma", "onSurface": true, "from": 0.92 },
+    { "type": "pallor", "value": 0.7, "from": 0.92 },
+    { "type": "heartRate", "value": 1.6, "from": 0.92 },
+    { "type": "circulation", "value": 0.6, "from": 0.92 }
+  ],
+  "story": [
+    {
+      "title": { "en": "The aorta in your belly", "ar": "الأورطي في البطن" },
+      "text": {
+        "en": "The aorta is the body's main artery. In the belly it runs in front of the spine and is about 2 cm wide before it splits into the two leg arteries.",
+        "ar": "الأورطي هو الشريان الرئيسي في الجسم، ويمر في البطن أمام العمود الفقري بعرض حوالي ٢ سم قبل أن ينقسم إلى شرياني الساقين."
+      },
+      "stage": 0,
+      "camera": { "structure": "^Abdominal aorta$", "angle": "front" },
+      "labels": [
+        { "structure": "^Abdominal aorta$", "text": {"en": "Abdominal aorta", "ar": "الأورطي البطني"} },
+        { "structure": "^Common iliac artery \\(left\\)$", "text": {"en": "Leg artery (iliac)", "ar": "الشريان الحرقفي"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "oxygen",
+          "count": 12,
+          "duration": 2.5,
+          "path": [{"along": "^Thoracic aorta$", "start": 0.6}, {"along": "^Abdominal aorta$"}, {"along": "^Common iliac artery \\(left\\)$"}],
+          "size": 0.003
+        }
+      ]
+    },
+    {
+      "title": { "en": "The wall weakens", "ar": "ضعف الجدار" },
+      "text": {
+        "en": "Smoking, age and high blood pressure weaken the wall below the kidney arteries. It balloons out to 3 cm or more: an aneurysm.",
+        "ar": "التدخين والسن وارتفاع الضغط تُضعف الجدار أسفل شرايين الكلى، فينتفخ إلى ٣ سم أو أكثر، وهذا هو التمدد."
+      },
+      "stage": 0.2,
+      "camera": { "structure": "^Abdominal aorta$", "angle": "front", "zoom": 1.2 },
+      "highlight": "^Abdominal aorta$",
+      "motions": [{"type": "grow", "from": 0.05, "to": 0.35, "duration": 5}]
+    },
+    {
+      "title": { "en": "Slow, silent growth", "ar": "نمو بطيء وصامت" },
+      "text": {
+        "en": "Most aneurysms grow a few millimetres a year without symptoms. They are usually found by chance on ultrasound or CT.",
+        "ar": "معظم التمددات تكبر بضعة ملليمترات سنويًا دون أعراض، وغالبًا تُكتشف صدفة بالسونار أو الأشعة المقطعية."
+      },
+      "stage": 0.55,
+      "camera": { "structure": "^Abdominal aorta$", "angle": "left" },
+      "motions": [
+        { "type": "grow", "from": 0.3, "to": 0.75, "duration": 6 },
+        {
+          "type": "flow",
+          "kind": "oxygen",
+          "count": 8,
+          "duration": 3.5,
+          "path": [{"along": "^Abdominal aorta$"}, {"along": "^Common iliac artery \\(left\\)$"}],
+          "size": 0.003
+        }
+      ]
+    },
+    {
+      "title": { "en": "When it is large", "ar": "عندما يكبر" },
+      "text": {
+        "en": "At 5.5 cm or more (5.0 cm in women), or if it grows fast, the risk of bursting becomes higher than the risk of repair, so treatment is offered.",
+        "ar": "عند ٥٫٥ سم أو أكثر (٥ سم للسيدات) أو إذا كبر بسرعة، يصبح خطر الانفجار أعلى من خطر الإصلاح، فيُعرض العلاج."
+      },
+      "stage": 0.8,
+      "camera": { "structure": "^Abdominal aorta$", "angle": "front" },
+      "motions": [{"type": "pulse", "at": {"structure": "^Abdominal aorta$", "rel": [0.5, 0.35, 0.6]}, "kind": "blood", "radius": 0.05, "period": 0.85}]
+    },
+    {
+      "title": { "en": "Rupture is an emergency", "ar": "الانفجار حالة طارئة" },
+      "text": {
+        "en": "If it bursts, blood leaks behind the abdomen. Sudden severe belly or back pain with fainting needs an ambulance immediately.",
+        "ar": "إذا انفجر يتسرب الدم خلف البطن. الألم الشديد المفاجئ في البطن أو الظهر مع الإغماء يحتاج الإسعاف فورًا."
+      },
+      "stage": 1,
+      "camera": { "focus": "abdomen" },
+      "labels": [{"structure": "^Vertebra L3$", "text": {"en": "Bleeding", "ar": "نزيف"}}],
+      "motions": [
+        { "type": "pulse", "at": {"structure": "^Abdominal aorta$", "rel": [0.6, 0.35, 0.4]}, "kind": "blood", "radius": 0.09, "period": 1.3 },
+        {
+          "type": "flow",
+          "kind": "blood",
+          "count": 12,
+          "duration": 1.6,
+          "path": [{"structure": "^Abdominal aorta$", "rel": [0.6, 0.35, 0.4]}, {"structure": "^Vertebra L3$", "rel": [0.8, 0.5, 0.95]}],
+          "size": 0.003
+        }
+      ]
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "Small aneurysms are watched with regular scans while you stop smoking and control blood pressure. Large ones are repaired with a stent-graft (EVAR) or open surgery.",
+        "ar": "التمددات الصغيرة تُتابع بأشعة دورية مع الإقلاع عن التدخين وضبط الضغط، والكبيرة تُصلح بدعامة مغطاة بالقسطرة (EVAR) أو بالجراحة المفتوحة."
+      },
+      "stage": 0.7,
+      "camera": { "structure": "^Abdominal aorta$", "angle": "front" }
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": ["Usually none", "A pulsing feeling in the belly", "Dull back or belly pain", "Rupture: sudden severe pain, fainting, shock"],
+      "ar": ["غالبًا بدون أعراض", "إحساس بنبض في البطن", "ألم خفيف في الظهر أو البطن", "عند الانفجار: ألم شديد مفاجئ وإغماء وصدمة"]
+    },
+    "causes": {
+      "en": ["Smoking (strongest risk factor)", "Men over 65", "High blood pressure", "Atherosclerosis", "Family history"],
+      "ar": ["التدخين (أقوى عامل خطورة)", "الرجال فوق ٦٥ سنة", "ارتفاع ضغط الدم", "تصلب الشرايين", "التاريخ العائلي"]
+    },
+    "tests": {
+      "en": ["Abdominal ultrasound (screening and follow-up)", "CT angiography to plan repair"],
+      "ar": ["سونار على البطن (للكشف والمتابعة)", "أشعة مقطعية بالصبغة للتخطيط للإصلاح"]
+    },
+    "treatment": {
+      "en": [
+        "Ultrasound surveillance for small aneurysms", "Stop smoking, statin and blood pressure control", "Endovascular stent-graft repair (EVAR)",
+        "Open surgical repair"
+      ],
+      "ar": [
+        "متابعة بالسونار للتمددات الصغيرة", "الإقلاع عن التدخين والستاتين وضبط الضغط", "إصلاح بالدعامة المغطاة عبر القسطرة (EVAR)",
+        "إصلاح جراحي مفتوح"
+      ]
+    },
+    "prevention": {
+      "en": ["Never smoke", "One-time ultrasound screening for men aged 65 (especially smokers)", "Control blood pressure and cholesterol"],
+      "ar": ["عدم التدخين", "فحص بالسونار مرة واحدة للرجال في سن ٦٥ (خاصة المدخنين)", "ضبط الضغط والكوليسترول"]
+    },
+    "redFlags": {
+      "en": ["Sudden severe belly, back or flank pain", "Fainting or feeling very weak", "Pale, cold, sweaty skin"],
+      "ar": ["ألم شديد مفاجئ في البطن أو الظهر أو الجنب", "إغماء أو ضعف شديد", "جلد شاحب بارد ومتعرق"]
+    }
+  },
+  "clinical": {
+    "summary": "Infrarenal abdominal aortic aneurysm (diameter ≥3.0 cm). Rupture risk rises steeply with diameter; elective repair (EVAR or open) is recommended at ≥5.5 cm in men, ≥5.0 cm in women, or growth >1 cm/year (ESVS 2024). Rupture causes retroperitoneal haemorrhage and haemorrhagic shock; the haematoma is drawn beside the lumbar spine.",
+    "mechanism": [
+      "Chronic inflammation and matrix metalloproteinases degrade elastin and collagen in the media.",
+      "Loss of smooth muscle cells weakens the wall, which dilates under arterial pressure.",
+      "Wall stress rises with diameter (Laplace's law), accelerating growth.", "Laminated mural thrombus lines the sac.",
+      "Rupture into the retroperitoneum causes haemorrhagic shock."
+    ]
+  }
+}

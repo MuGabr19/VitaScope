@@ -1,0 +1,167 @@
+{
+  "id": "varicose-veins",
+  "system": "cardiovascular",
+  "name": { "en": "Varicose Veins", "ar": "دوالي الساقين" },
+  "synonyms": [
+    "varicose veins", "varicosities", "chronic venous insufficiency", "venous insufficiency", "saphenous reflux", "spider veins", "venous ulcer",
+    "دوالي", "دوالي الساقين", "دوالي الرجلين", "الدوالي", "قصور الأوردة", "قصور وريدي مزمن"
+  ],
+  "complaints": [
+    "bulging leg veins", "heavy legs", "aching legs", "ankle swelling", "itchy legs", "leg ulcer", "عروق بارزة في الرجل", "ثقل في الرجلين",
+    "ألم في الساقين", "تورم الكاحل", "حكة في الساق", "قرحة في الساق"
+  ],
+  "focus": "legs",
+  "sex": null,
+  "involves": "^Great saphenous vein \\(left\\)$|^Small saphenous vein \\(left\\)$|^Femoral vein \\(left\\)$|gastrocnemius \\(left\\)$",
+  "reveal": ["veins", "muscles"],
+  "scale": {
+    "kind": "stage",
+    "levels": [
+      { "at": 0.0, "en": "Spider veins (C1)", "ar": "شعيرات وريدية (C1)" },
+      { "at": 0.3, "en": "Varicose veins (C2)", "ar": "دوالي (C2)" },
+      { "at": 0.55, "en": "Swelling (C3)", "ar": "تورم (C3)" },
+      { "at": 0.8, "en": "Skin changes / ulcer (C4–C6)", "ar": "تغيرات الجلد أو قرحة (C4–C6)" }
+    ]
+  },
+  "default": 0.45,
+  "effects": [
+    { "type": "enlarge", "structures": "^Great saphenous vein \\(left\\)$|^Small saphenous vein \\(left\\)$", "factor": 2.2 },
+    { "type": "highlight", "structures": "^Great saphenous vein \\(left\\)$", "from": 0.2 },
+    { "type": "legEdema", "left": 0.6, "right": 0, "from": 0.55 },
+    {
+      "type": "lesion",
+      "targets": "^Medial head of gastrocnemius \\(left\\)$|^Soleus muscle \\(left\\)$",
+      "at": { "structure": "^Soleus muscle \\(left\\)$", "rel": [0.2, 0.15, 0.6] },
+      "kind": "inflammation",
+      "radius": 0.035,
+      "from": 0.8
+    }
+  ],
+  "story": [
+    {
+      "title": { "en": "Surface leg veins", "ar": "أوردة الساق السطحية" },
+      "text": {
+        "en": "Veins just under the skin, like the great saphenous vein, carry blood up the leg. Small one-way valves stop it from falling back down.",
+        "ar": "الأوردة تحت الجلد مباشرة، مثل الوريد الصافن الكبير، تنقل الدم لأعلى الساق، وبها صمامات صغيرة تسمح بمرور الدم في اتجاه واحد فقط."
+      },
+      "stage": 0,
+      "camera": { "focus": "legs" },
+      "labels": [
+        { "structure": "^Great saphenous vein \\(left\\)$", "text": {"en": "Great saphenous vein", "ar": "الوريد الصافن الكبير"} },
+        { "structure": "^Femoral vein \\(left\\)$", "text": {"en": "Deep vein", "ar": "الوريد العميق"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "deoxygenated",
+          "count": 12,
+          "duration": 4,
+          "path": [{"along": "^Great saphenous vein \\(left\\)$", "reverse": true}, {"along": "^Femoral vein \\(left\\)$"}],
+          "size": 0.0024
+        }
+      ]
+    },
+    {
+      "title": { "en": "Leaky valves", "ar": "صمامات ضعيفة" },
+      "text": {
+        "en": "When the valves weaken (inherited, pregnancy, long standing), blood flows backwards and pools in the surface veins.",
+        "ar": "عندما تضعف الصمامات (وراثيًا أو مع الحمل أو الوقوف الطويل) يرتد الدم لأسفل ويتجمع في الأوردة السطحية."
+      },
+      "stage": 0.2,
+      "camera": { "structure": "^Great saphenous vein \\(left\\)$", "angle": "front" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "deoxygenated",
+          "count": 10,
+          "duration": 2.5,
+          "path": [{"along": "^Great saphenous vein \\(left\\)$", "start": 0.0, "end": 0.6}],
+          "size": 0.0024
+        }
+      ]
+    },
+    {
+      "title": { "en": "Bulging veins", "ar": "أوردة بارزة" },
+      "text": {
+        "en": "The veins stretch, twist and bulge, mostly on the inner thigh and back of the calf. Legs feel heavy and achy, worse at the end of the day.",
+        "ar": "تتمدد الأوردة وتلتوي وتبرز، غالبًا في الفخذ من الداخل وخلف السمانة، وتشعر بثقل وألم في الساقين يزيد آخر اليوم."
+      },
+      "stage": 0.5,
+      "camera": { "structure": "^Medial head of gastrocnemius \\(left\\)$", "angle": "back" },
+      "labels": [{"structure": "^Medial head of gastrocnemius \\(left\\)$", "text": {"en": "Varicose veins", "ar": "دوالي"}}],
+      "motions": [{"type": "grow", "from": 0.3, "to": 0.7, "duration": 5}]
+    },
+    {
+      "title": { "en": "Swelling and skin changes", "ar": "التورم وتغيرات الجلد" },
+      "text": {
+        "en": "Over years, high pressure causes ankle swelling, brown itchy skin and, in some people, an ulcer above the inner ankle.",
+        "ar": "مع السنين يسبب الضغط العالي تورم الكاحل وجلدًا بنيًا يسبب حكة، وعند بعض الناس قرحة فوق الكاحل من الداخل."
+      },
+      "stage": 1,
+      "camera": { "structure": "^Soleus muscle \\(left\\)$", "angle": "front" }
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "Walking, raising your legs and compression stockings ease symptoms. Troublesome veins can be closed by laser or radiofrequency, foam injection or surgery.",
+        "ar": "المشي ورفع الساقين والجوارب الضاغطة تخفف الأعراض، ويمكن غلق الأوردة المزعجة بالليزر أو الترددات الحرارية أو حقن الفوم أو الجراحة."
+      },
+      "stage": 0.45,
+      "camera": { "focus": "legs" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "deoxygenated",
+          "count": 12,
+          "duration": 4,
+          "path": [{"along": "^Great saphenous vein \\(left\\)$", "reverse": true}, {"along": "^Femoral vein \\(left\\)$"}],
+          "size": 0.0024
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Bulging, twisted blue veins", "Heavy, aching or tired legs", "Night cramps", "Ankle swelling", "Itchy, darker skin near the ankle",
+        "Ulcer above the ankle in advanced cases"
+      ],
+      "ar": [
+        "أوردة زرقاء بارزة ملتوية", "ثقل أو ألم أو تعب في الساقين", "تقلصات ليلية", "تورم الكاحل", "حكة وتغير لون الجلد قرب الكاحل",
+        "قرحة فوق الكاحل في الحالات المتقدمة"
+      ]
+    },
+    "causes": {
+      "en": ["Family history", "Female sex and pregnancy", "Jobs with long standing", "Obesity", "Older age", "Previous deep vein thrombosis"],
+      "ar": ["التاريخ العائلي", "السيدات والحمل", "الأعمال التي تتطلب الوقوف الطويل", "السمنة", "التقدم في السن", "جلطة سابقة في الأوردة العميقة"]
+    },
+    "tests": { "en": ["Clinical examination", "Duplex ultrasound to map reflux"], "ar": ["الفحص الإكلينيكي", "دوبلر على الأوردة لتحديد الارتجاع"] },
+    "treatment": {
+      "en": [
+        "Compression stockings", "Leg elevation and regular walking", "Endovenous laser or radiofrequency ablation", "Foam sclerotherapy",
+        "Surgical stripping or phlebectomy"
+      ],
+      "ar": ["جوارب ضاغطة", "رفع الساقين والمشي بانتظام", "الكي بالليزر أو الترددات الحرارية من داخل الوريد", "الحقن بالفوم", "الاستئصال الجراحي للوريد"]
+    },
+    "prevention": {
+      "en": ["Avoid standing or sitting still for long; move your calves", "Keep a healthy weight", "Regular walking"],
+      "ar": ["تجنب الوقوف أو الجلوس فترات طويلة دون حركة وحرّك السمانة", "الحفاظ على وزن صحي", "المشي بانتظام"]
+    },
+    "redFlags": {
+      "en": [
+        "Bleeding from a varicose vein: lie down, raise the leg and press firmly", "Painful, hot, hard vein (phlebitis)",
+        "Sudden swelling of the whole leg (possible DVT)"
+      ],
+      "ar": ["نزيف من الدوالي: استلقِ وارفع الساق واضغط بقوة", "وريد مؤلم وساخن وصلب (التهاب وريدي)", "تورم مفاجئ للساق كلها (احتمال جلطة)"]
+    }
+  },
+  "clinical": {
+    "summary": "Primary chronic venous disease with great and small saphenous reflux causing varicose tributaries, classified by CEAP (C1 telangiectasia → C6 active ulcer). Endovenous thermal ablation is first-line for symptomatic truncal reflux (ESVS 2022). The model's saphenous veins cover only the thigh and ankle, so calf varicosities are drawn on the surface of the medial gastrocnemius.",
+    "mechanism": [
+      "Valve incompetence at the saphenofemoral junction and along the trunk permits reflux.",
+      "Ambulatory venous hypertension develops in the superficial system.", "Vein walls dilate and become tortuous (varicosities).",
+      "Capillary leak causes oedema; haemosiderin deposition darkens the skin.",
+      "Chronic inflammation leads to lipodermatosclerosis and venous ulceration."
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+*.xcodeproj/
+*.xcworkspace/
+xcuserdata/
+DerivedData/
+build/
+.DS_Store
+build-sim/
+.venv/
+*.xcuserstate

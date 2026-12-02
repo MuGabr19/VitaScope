@@ -1,0 +1,212 @@
+{
+  "id": "carotid-artery-stenosis",
+  "system": "cardiovascular",
+  "name": { "en": "Carotid Artery Stenosis", "ar": "ضيق الشريان السباتي" },
+  "synonyms": [
+    "carotid artery stenosis", "carotid stenosis", "carotid artery disease", "internal carotid stenosis", "carotid plaque",
+    "carotid atherosclerosis", "ضيق الشريان السباتي", "ضيق شريان الرقبة", "ضيق الشريان الكاروتيدي", "انسداد شريان الرقبة", "تصلب شريان الرقبة"
+  ],
+  "complaints": [
+    "transient weakness", "tia", "mini stroke", "temporary vision loss", "amaurosis fugax", "speech difficulty", "ضعف مؤقت", "جلطة مؤقتة",
+    "فقدان مؤقت للنظر", "صعوبة في الكلام", "تنميل في نص الجسم"
+  ],
+  "focus": "head",
+  "sex": null,
+  "involves": "^Left common carotid artery$|^Internal carotid artery \\(left\\)$|^External carotid artery \\(left\\)$",
+  "reveal": ["arteries"],
+  "scale": {
+    "kind": "severity",
+    "levels": [
+      { "at": 0.0, "en": "Under 50%", "ar": "أقل من ٥٠٪" },
+      { "at": 0.4, "en": "50–69%", "ar": "٥٠-٦٩٪" },
+      { "at": 0.7, "en": "70–99%", "ar": "٧٠-٩٩٪" },
+      { "at": 0.9, "en": "TIA / stroke", "ar": "نوبة إقفارية أو سكتة" }
+    ]
+  },
+  "default": 0.55,
+  "effects": [
+    { "type": "stenosis", "vessels": "^Internal carotid artery \\(left\\)$|^Left common carotid artery$", "plaques": 8 },
+    { "type": "highlight", "structures": "^Internal carotid artery \\(left\\)$", "from": 0.7 },
+    {
+      "type": "lesion",
+      "targets": "lobe$|^Telencephalon|White matter of telencephalon|^Insula|^Limbic",
+      "at": { "structure": "^Middle cerebral artery \\(M3 segment\\) \\(left\\)$", "rel": [0.8, 0.55, 0.6] },
+      "kind": "ischemia",
+      "radius": 0.03,
+      "from": 0.9
+    }
+  ],
+  "story": [
+    {
+      "title": { "en": "Arteries to the brain", "ar": "شرايين المخ" },
+      "text": {
+        "en": "Two carotid arteries run up the sides of your neck. Each splits into an outer branch for the face and an inner branch that feeds the brain and eye.",
+        "ar": "يصعد شريانان سباتيان على جانبي الرقبة، وينقسم كل منهما إلى فرع خارجي للوجه وفرع داخلي يغذي المخ والعين."
+      },
+      "stage": 0,
+      "camera": { "structure": "^Left common carotid artery$", "angle": "left" },
+      "labels": [
+        { "structure": "^Left common carotid artery$", "text": {"en": "Common carotid", "ar": "الشريان السباتي"} },
+        { "structure": "^Internal carotid artery \\(left\\)$", "text": {"en": "Branch to the brain", "ar": "فرع المخ"} },
+        { "structure": "^External carotid artery \\(left\\)$", "text": {"en": "Branch to the face", "ar": "فرع الوجه"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "blood",
+          "count": 16,
+          "duration": 2.6,
+          "path": [
+            { "along": "^Left common carotid artery$" },
+            { "along": "^Internal carotid artery \\(left\\)$" },
+            { "along": "^Middle cerebral artery \\(M1-segment\\) \\(left\\)$" },
+            { "along": "^Middle cerebral artery \\(M3 segment\\) \\(left\\)$" }
+          ],
+          "size": 0.0022
+        }
+      ]
+    },
+    {
+      "title": { "en": "Plaque at the fork", "ar": "لويحة عند التفرع" },
+      "text": {
+        "en": "Plaque tends to build up exactly where the artery forks, at the start of the inner branch, slowly narrowing it.",
+        "ar": "تتراكم اللويحات غالبًا عند نقطة التفرع تمامًا، في بداية الفرع الداخلي، فتضيّقه تدريجيًا."
+      },
+      "stage": 0.4,
+      "camera": { "structure": "^Internal carotid artery \\(left\\)$", "angle": "left", "zoom": 1.3 },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "plaque",
+          "count": 10,
+          "duration": 3,
+          "path": [{"along": "^Left common carotid artery$"}, {"along": "^Internal carotid artery \\(left\\)$", "end": 0.2}],
+          "size": 0.0016
+        },
+        { "type": "grow", "from": 0.2, "to": 0.6, "duration": 5 }
+      ]
+    },
+    {
+      "title": { "en": "A warning attack", "ar": "نوبة تحذيرية" },
+      "text": {
+        "en": "Small pieces of plaque or clot can break off and briefly block a brain or eye artery: sudden weakness, speech trouble or loss of vision that recovers within minutes (TIA).",
+        "ar": "قد تنفصل أجزاء صغيرة من اللويحة أو الجلطة وتسد شريانًا بالمخ أو العين لفترة قصيرة: ضعف أو صعوبة كلام أو فقدان نظر مفاجئ يتحسن خلال دقائق."
+      },
+      "stage": 0.75,
+      "camera": { "structure": "^Internal carotid artery \\(left\\)$", "angle": "left" },
+      "highlight": "^Internal carotid artery \\(left\\)$",
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "clot",
+          "count": 1,
+          "duration": 3.5,
+          "path": [
+            { "along": "^Left common carotid artery$", "start": 0.6 },
+            { "along": "^Internal carotid artery \\(left\\)$" },
+            { "along": "^Middle cerebral artery \\(M1-segment\\) \\(left\\)$" },
+            { "along": "^Middle cerebral artery \\(M3 segment\\) \\(left\\)$", "end": 0.5 }
+          ],
+          "size": 0.0035
+        }
+      ]
+    },
+    {
+      "title": { "en": "Stroke", "ar": "السكتة الدماغية" },
+      "text": {
+        "en": "If the blockage lasts, part of the brain is damaged. A TIA is a warning: urgent treatment greatly lowers the chance of a stroke.",
+        "ar": "إذا استمر الانسداد يتضرر جزء من المخ. والنوبة المؤقتة إنذار، فالعلاج العاجل يقلل كثيرًا من فرصة حدوث السكتة."
+      },
+      "stage": 1,
+      "camera": { "focus": "head", "angle": "left" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "clot",
+          "count": 1,
+          "duration": 3.5,
+          "path": [
+            { "along": "^Left common carotid artery$", "start": 0.6 },
+            { "along": "^Internal carotid artery \\(left\\)$" },
+            { "along": "^Middle cerebral artery \\(M1-segment\\) \\(left\\)$" },
+            { "along": "^Middle cerebral artery \\(M3 segment\\) \\(left\\)$", "end": 0.4 }
+          ],
+          "size": 0.0035,
+          "loop": false
+        },
+        { "type": "grow", "from": 0.8, "to": 1.0, "duration": 3 }
+      ]
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "Everyone needs aspirin or clopidogrel, a statin, blood pressure control and no smoking. After symptoms, a 50–99% narrowing is usually cleaned out surgically (endarterectomy) or stented.",
+        "ar": "الجميع يحتاج الأسبرين أو كلوبيدوجريل والستاتين وضبط الضغط والإقلاع عن التدخين. وبعد الأعراض يُزال الضيق من ٥٠ إلى ٩٩٪ غالبًا جراحيًا أو بدعامة."
+      },
+      "stage": 0.6,
+      "camera": { "structure": "^Left common carotid artery$", "angle": "left" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "blood",
+          "count": 14,
+          "duration": 2.6,
+          "path": [
+            { "along": "^Left common carotid artery$" },
+            { "along": "^Internal carotid artery \\(left\\)$" },
+            { "along": "^Middle cerebral artery \\(M1-segment\\) \\(left\\)$" },
+            { "along": "^Middle cerebral artery \\(M3 segment\\) \\(left\\)$" }
+          ],
+          "size": 0.0022
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Usually none until a TIA or stroke", "Sudden weakness or numbness of the face, arm or leg on one side", "Sudden speech difficulty",
+        "Brief loss of vision in one eye, like a curtain"
+      ],
+      "ar": [
+        "غالبًا بدون أعراض حتى حدوث نوبة مؤقتة أو سكتة", "ضعف أو تنميل مفاجئ في الوجه أو الذراع أو الساق في جانب واحد", "صعوبة مفاجئة في الكلام",
+        "فقدان مؤقت للنظر في عين واحدة كأنه ستارة"
+      ]
+    },
+    "causes": {
+      "en": ["Atherosclerosis", "Smoking", "High blood pressure", "Diabetes and high cholesterol", "Older age"],
+      "ar": ["تصلب الشرايين", "التدخين", "ارتفاع ضغط الدم", "السكر وارتفاع الكوليسترول", "التقدم في السن"]
+    },
+    "tests": {
+      "en": ["Carotid Doppler ultrasound", "CT or MR angiography", "Brain CT/MRI after symptoms"],
+      "ar": ["دوبلر على شرايين الرقبة", "أشعة مقطعية أو رنين بالصبغة", "أشعة مقطعية أو رنين على المخ بعد الأعراض"]
+    },
+    "treatment": {
+      "en": [
+        "Antiplatelet therapy", "High-intensity statin", "Blood pressure and diabetes control",
+        "Carotid endarterectomy, ideally within 2 weeks of symptoms", "Carotid stenting in selected patients"
+      ],
+      "ar": ["مضاد للصفائح", "ستاتين بجرعة عالية", "ضبط الضغط والسكر", "إزالة اللويحة جراحيًا ويُفضل خلال أسبوعين من الأعراض", "دعامة للشريان لبعض المرضى"]
+    },
+    "prevention": {
+      "en": ["Stop smoking", "Healthy diet and exercise", "Control blood pressure, sugar and cholesterol"],
+      "ar": ["الإقلاع عن التدخين", "غذاء صحي ورياضة", "ضبط الضغط والسكر والكوليسترول"]
+    },
+    "redFlags": {
+      "en": [
+        "Face drooping, Arm weakness, Speech difficulty: Time to call an ambulance (FAST)", "Sudden loss of vision",
+        "Symptoms that went away still need same-day assessment"
+      ],
+      "ar": ["ميل الوجه أو ضعف الذراع أو صعوبة الكلام: اطلب الإسعاف فورًا", "فقدان مفاجئ للنظر", "الأعراض التي اختفت تحتاج تقييمًا في نفس اليوم"]
+    }
+  },
+  "clinical": {
+    "summary": "Atherosclerotic stenosis of the left internal carotid artery origin. Symptomatic 50–99% stenosis (NASCET) benefits from carotid endarterectomy, ideally within 14 days of the index event; asymptomatic stenosis is managed primarily with best medical therapy, with revascularisation in selected high-risk patients (ESVS 2023).",
+    "mechanism": [
+      "Turbulent flow at the carotid bifurcation promotes plaque formation.", "The plaque progressively narrows the internal carotid origin.",
+      "Plaque ulceration exposes thrombogenic material; platelet-fibrin emboli form.",
+      "Emboli lodge in the ophthalmic artery (amaurosis fugax) or MCA branches (TIA, stroke).",
+      "Less commonly, critical stenosis with poor collaterals causes haemodynamic ischaemia."
+    ]
+  }
+}

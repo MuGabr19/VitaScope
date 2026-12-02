@@ -1,0 +1,293 @@
+{
+  "id": "infective-endocarditis",
+  "system": "cardiovascular",
+  "name": { "en": "Infective Endocarditis", "ar": "التهاب بطانة القلب الميكروبي" },
+  "synonyms": [
+    "infective endocarditis", "bacterial endocarditis", "endocarditis", "valve infection", "valve vegetation", "subacute bacterial endocarditis",
+    "التهاب بطانة القلب", "التهاب بطانة القلب الميكروبي", "التهاب الشغاف", "عدوى صمامات القلب", "عدوى الصمام"
+  ],
+  "complaints": [
+    "fever", "prolonged fever", "night sweats", "fatigue", "weight loss", "new heart murmur", "سخونية", "حرارة مستمرة", "عرق بالليل", "إرهاق",
+    "نقص الوزن"
+  ],
+  "focus": "heart",
+  "sex": null,
+  "involves": "^Posterior leaflet of left atrioventricular valve$|^(Left coronary|Right coronary|Non-coronary) leaflet$|^Left atrium$|^Left ventricle$",
+  "reveal": ["organs"],
+  "scale": {
+    "kind": "severity",
+    "levels": [
+      { "at": 0.0, "en": "Early infection", "ar": "عدوى مبكرة" },
+      { "at": 0.4, "en": "Vegetations", "ar": "تزنّدات على الصمام" },
+      { "at": 0.7, "en": "Emboli and valve damage", "ar": "انصمام وتلف الصمام" }
+    ]
+  },
+  "default": 0.5,
+  "effects": [
+    {
+      "type": "mass",
+      "in": "^Posterior leaflet of left atrioventricular valve$",
+      "rel": [0.5, 0.6, 0.5],
+      "radius": 0.005,
+      "kind": "nodule",
+      "count": 2,
+      "onSurface": true,
+      "spread": 0.3
+    },
+    { "type": "highlight", "structures": "^Posterior leaflet of left atrioventricular valve$" },
+    { "type": "heartRate", "value": 1.3 },
+    {
+      "type": "mass",
+      "in": "^(Left coronary|Right coronary|Non-coronary) leaflet$",
+      "rel": [0.5, 0.5, 0.5],
+      "radius": 0.003,
+      "kind": "nodule",
+      "count": 2,
+      "onSurface": true,
+      "from": 0.5
+    },
+    { "type": "enlarge", "structures": "^Spleen$", "factor": 1.25, "from": 0.4 },
+    {
+      "type": "lesion",
+      "targets": "^Spleen$",
+      "at": { "structure": "^Spleen$", "rel": [0.6, 0.6, 0.4] },
+      "kind": "infarct",
+      "radius": 0.015,
+      "from": 0.7
+    },
+    {
+      "type": "lesion",
+      "targets": "^Kidney \\(left\\)$",
+      "at": { "structure": "^Kidney \\(left\\)$", "rel": [0.5, 0.8, 0.5] },
+      "kind": "infarct",
+      "radius": 0.012,
+      "from": 0.78
+    },
+    {
+      "type": "lesion",
+      "targets": "lobe$|^Telencephalon|White matter of telencephalon|^Insula|^Limbic",
+      "at": { "structure": "^Middle cerebral artery \\(M3 segment\\) \\(left\\)$", "rel": [0.8, 0.55, 0.6] },
+      "kind": "ischemia",
+      "radius": 0.02,
+      "from": 0.85
+    },
+    {
+      "type": "lesion",
+      "targets": "^Inferior lobe of right lung$",
+      "at": { "structure": "^Inferior lobe of right lung$", "rel": [0.5, 0.25, 0.45] },
+      "kind": "fluid",
+      "radius": 0.05,
+      "from": 0.9
+    },
+    {
+      "type": "lesion",
+      "targets": "^Inferior lobe of left lung$",
+      "at": { "structure": "^Inferior lobe of left lung$", "rel": [0.5, 0.25, 0.45] },
+      "kind": "fluid",
+      "radius": 0.05,
+      "from": 0.9
+    }
+  ],
+  "story": [
+    {
+      "title": { "en": "Smooth heart valves", "ar": "صمامات القلب الملساء" },
+      "text": {
+        "en": "The inside of the heart and its valves is lined by a smooth layer (the endocardium). Blood flows over it without sticking.",
+        "ar": "يُبطَّن القلب من الداخل وصماماته بطبقة ملساء (بطانة القلب)، ويمر الدم عليها دون أن يلتصق."
+      },
+      "stage": 0,
+      "camera": { "focus": "heart", "angle": "left" },
+      "labels": [
+        { "structure": "^Posterior leaflet of left atrioventricular valve$", "text": {"en": "Mitral valve", "ar": "الصمام الميترالي"} },
+        { "structure": "^Non-coronary leaflet$", "text": {"en": "Aortic valve", "ar": "الصمام الأورطي"} }
+      ]
+    },
+    {
+      "title": { "en": "Germs reach the blood", "ar": "وصول الميكروب للدم" },
+      "text": {
+        "en": "Bacteria enter the blood from the teeth, skin, a drip line or injected drugs. They stick to a valve, especially one already damaged or artificial.",
+        "ar": "تدخل البكتيريا الدم من الأسنان أو الجلد أو الكانيولا أو الحقن بالمخدرات، وتلتصق بأحد الصمامات، خاصة إذا كان متضررًا أو صناعيًا."
+      },
+      "stage": 0.15,
+      "camera": { "focus": "heart", "angle": "left" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "bacteria",
+          "count": 10,
+          "duration": 4,
+          "path": [
+            { "along": "^Superior vena cava$" },
+            { "structure": "^Right atrium$" },
+            { "structure": "^Right ventricle$" },
+            { "along": "^Pulmonary trunk$" },
+            { "structure": "^Left superior pulmonary vein$" },
+            { "structure": "^Left atrium$" },
+            { "structure": "^Posterior leaflet of left atrioventricular valve$" }
+          ],
+          "size": 0.0018
+        }
+      ]
+    },
+    {
+      "title": { "en": "Vegetations grow", "ar": "نمو التزنّدات" },
+      "text": {
+        "en": "Germs, platelets and fibrin build soft clumps called vegetations on the valve. They can eat holes in it so it starts to leak.",
+        "ar": "تكوّن الميكروبات والصفائح والفيبرين كتلًا لينة تسمى التزنّدات على الصمام، وقد تتآكل الصمام فيبدأ في التسريب."
+      },
+      "stage": 0.5,
+      "camera": { "focus": "heart", "angle": "left" },
+      "labels": [{"structure": "^Posterior leaflet of left atrioventricular valve$", "text": {"en": "Vegetation", "ar": "تزنّد"}}],
+      "motions": [
+        {
+          "type": "pulse",
+          "at": { "structure": "^Posterior leaflet of left atrioventricular valve$" },
+          "kind": "bacteria",
+          "radius": 0.02,
+          "period": 1.4
+        },
+        { "type": "grow", "from": 0.2, "to": 0.6, "duration": 5 }
+      ]
+    },
+    {
+      "title": { "en": "Pieces can break off", "ar": "انفصال أجزاء" },
+      "text": {
+        "en": "Fragments may travel in the blood and block small arteries in the brain, spleen or kidneys. A badly damaged valve can cause heart failure.",
+        "ar": "قد تنفصل أجزاء وتسير في الدم فتسد شرايين صغيرة في المخ أو الطحال أو الكلى، والصمام التالف بشدة قد يسبب هبوط القلب."
+      },
+      "stage": 1,
+      "camera": { "focus": "body" },
+      "labels": [
+        { "structure": "^Spleen$", "text": {"en": "Spleen infarct", "ar": "احتشاء الطحال"} },
+        { "structure": "^Kidney \\(left\\)$", "text": {"en": "Kidney infarct", "ar": "احتشاء الكلى"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "clot",
+          "count": 2,
+          "duration": 5,
+          "path": [
+            { "structure": "^Posterior leaflet of left atrioventricular valve$" },
+            { "structure": "^Left ventricle$", "rel": [0.4, 0.55, 0.5] },
+            { "along": "^Ascending aorta$" },
+            { "along": "^Aortic arch$", "end": 0.5 },
+            { "along": "^Left common carotid artery$" },
+            { "along": "^Internal carotid artery \\(left\\)$" },
+            { "along": "^Middle cerebral artery \\(M1-segment\\) \\(left\\)$" }
+          ],
+          "size": 0.003
+        },
+        {
+          "type": "flow",
+          "kind": "clot",
+          "count": 2,
+          "duration": 5,
+          "path": [
+            { "structure": "^Posterior leaflet of left atrioventricular valve$" },
+            { "structure": "^Left ventricle$", "rel": [0.4, 0.55, 0.5] },
+            { "along": "^Ascending aorta$" },
+            { "along": "^Aortic arch$" },
+            { "along": "^Thoracic aorta$" },
+            { "along": "^Abdominal aorta$", "end": 0.3 },
+            { "structure": "^Spleen$" }
+          ],
+          "size": 0.003
+        }
+      ]
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "Several blood cultures find the germ. High-dose antibiotics through a vein are given for 4–6 weeks; some patients need surgery to repair or replace the valve.",
+        "ar": "تُعمل عدة مزارع دم لتحديد الميكروب، ثم مضادات حيوية بجرعات عالية في الوريد لمدة ٤ إلى ٦ أسابيع، وبعض المرضى يحتاجون جراحة لإصلاح الصمام أو تغييره."
+      },
+      "stage": 0.5,
+      "camera": { "focus": "heart" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "medicine",
+          "count": 10,
+          "duration": 4,
+          "path": [
+            { "along": "^Superior vena cava$" },
+            { "structure": "^Right atrium$" },
+            { "structure": "^Right ventricle$" },
+            { "along": "^Pulmonary trunk$" },
+            { "structure": "^Left superior pulmonary vein$" },
+            { "structure": "^Left atrium$" },
+            { "structure": "^Posterior leaflet of left atrioventricular valve$" }
+          ],
+          "size": 0.002
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Fever lasting days or weeks", "Night sweats and tiredness", "Weight loss and joint aches", "A new heart murmur",
+        "Small spots under the nails or on the palms", "Breathlessness if the valve leaks badly"
+      ],
+      "ar": [
+        "سخونية تستمر أيامًا أو أسابيع", "عرق ليلي وإرهاق", "نقص الوزن وآلام المفاصل", "لغط جديد في القلب", "بقع صغيرة تحت الأظافر أو في الكفين",
+        "نهجان إذا كان التسريب شديدًا"
+      ]
+    },
+    "causes": {
+      "en": [
+        "Damaged valves (rheumatic heart disease, prolapse)", "Artificial heart valve or pacemaker", "Injecting drug use", "Poor dental health",
+        "Haemodialysis or long-term IV lines", "Previous endocarditis"
+      ],
+      "ar": [
+        "صمامات متضررة (حمى روماتيزمية أو ارتخاء)", "صمام صناعي أو منظم ضربات", "الحقن بالمخدرات", "سوء صحة الأسنان",
+        "الغسيل الكلوي أو الكانيولا لفترات طويلة", "إصابة سابقة بالتهاب بطانة القلب"
+      ]
+    },
+    "tests": {
+      "en": [
+        "Three sets of blood cultures before antibiotics", "Transthoracic and transoesophageal echo", "CRP, blood count, kidney function",
+        "PET-CT or brain imaging in selected cases"
+      ],
+      "ar": [
+        "ثلاث مزارع دم قبل المضاد الحيوي", "إيكو عادي وإيكو عن طريق المريء", "تحليل CRP وصورة دم ووظائف كلى",
+        "أشعة PET-CT أو أشعة على المخ لبعض الحالات"
+      ]
+    },
+    "treatment": {
+      "en": [
+        "IV antibiotics chosen by culture for 4–6 weeks", "Surgery for heart failure, uncontrolled infection or large vegetations with emboli",
+        "Remove infected devices", "Treat the source (e.g. dental)"
+      ],
+      "ar": [
+        "مضادات حيوية في الوريد حسب المزرعة لمدة ٤ إلى ٦ أسابيع", "جراحة عند هبوط القلب أو عدم السيطرة على العدوى أو التزنّدات الكبيرة مع انصمام",
+        "إزالة الأجهزة الملوثة", "علاج مصدر العدوى (مثل الأسنان)"
+      ]
+    },
+    "prevention": {
+      "en": [
+        "Brush teeth twice daily and see a dentist regularly",
+        "Antibiotic before dental procedures if you have an artificial valve or previous endocarditis",
+        "Avoid injecting drugs, tattoos or piercing with unclean tools"
+      ],
+      "ar": [
+        "غسل الأسنان مرتين يوميًا وزيارة طبيب الأسنان بانتظام", "مضاد حيوي قبل علاج الأسنان لمن لديه صمام صناعي أو إصابة سابقة",
+        "تجنب الحقن بالمخدرات أو الوشم بأدوات غير معقمة"
+      ]
+    },
+    "redFlags": {
+      "en": ["Fever with a heart valve problem: see a doctor promptly", "Sudden weakness, speech or vision trouble", "Severe breathlessness"],
+      "ar": ["سخونية مع وجود مشكلة بالصمام: راجع الطبيب سريعًا", "ضعف مفاجئ أو صعوبة في الكلام أو الرؤية", "نهجان شديد"]
+    }
+  },
+  "clinical": {
+    "summary": "Left-sided native-valve infective endocarditis with vegetations on the mitral (and later aortic) leaflets, most often due to Staphylococcus aureus, viridans streptococci or enterococci. Diagnosis uses the 2023 Duke-ISCVID criteria (blood cultures + imaging). Treatment is prolonged bactericidal IV therapy; early surgery is indicated for heart failure, uncontrolled infection or high embolic risk (ESC 2023).",
+    "mechanism": [
+      "Endothelial damage exposes matrix; a sterile platelet–fibrin thrombus forms.", "Transient bacteraemia seeds the thrombus via adhesins.",
+      "Bacteria proliferate within the vegetation, shielded from host defences.",
+      "Valve destruction (perforation, chordal rupture) causes acute regurgitation and heart failure.",
+      "Embolisation causes infarcts or abscesses in brain, spleen and kidneys; immune complexes cause glomerulonephritis and vasculitic signs."
+    ]
+  }
+}

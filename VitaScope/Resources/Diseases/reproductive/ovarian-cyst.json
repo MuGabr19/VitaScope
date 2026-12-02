@@ -1,0 +1,162 @@
+{
+  "id": "ovarian-cyst",
+  "system": "reproductive",
+  "name": { "en": "Ovarian Cyst", "ar": "كيس على المبيض" },
+  "synonyms": [
+    "ovarian cyst", "functional ovarian cyst", "follicular cyst", "corpus luteum cyst", "dermoid cyst", "ovarian torsion", "ruptured ovarian cyst",
+    "adnexal cyst", "كيس على المبيض", "كيس المبيض", "كيس بالمبيض", "حويصلة على المبيض", "التواء المبيض", "انفجار كيس المبيض"
+  ],
+  "complaints": [
+    "pelvic pain", "lower abdominal pain", "one-sided pelvic pain", "bloating", "pain during sex", "irregular periods",
+    "sudden pelvic pain with vomiting", "ألم في الحوض", "ألم أسفل البطن", "ألم في جنب واحد", "انتفاخ", "ألم مع العلاقة", "عدم انتظام الدورة"
+  ],
+  "focus": "pelvis",
+  "sex": "female",
+  "involves": "^Ovary \\(right\\)$|^Uterine tube \\(right\\)$|^Uterus$|^Ligaments of uterus and ovaries$",
+  "reveal": ["organs"],
+  "scale": {
+    "kind": "severity",
+    "levels": [
+      { "at": 0.0, "en": "Small simple cyst", "ar": "كيس بسيط صغير" },
+      { "at": 0.5, "en": "Large cyst", "ar": "كيس كبير" },
+      { "at": 0.85, "en": "Torsion", "ar": "التواء المبيض" }
+    ]
+  },
+  "default": 0.45,
+  "effects": [
+    {
+      "type": "mass",
+      "in": "^Ovary \\(right\\)$",
+      "rel": [0.5, 0.5, 0.6],
+      "radius": 0.025,
+      "kind": "cyst",
+      "count": 1,
+      "spread": 0,
+      "onSurface": true
+    },
+    { "type": "highlight", "structures": "^Ovary \\(right\\)$", "from": 0.3 },
+    { "type": "enlarge", "structures": "^Ovary \\(right\\)$", "factor": 1.3, "from": 0.5 },
+    {
+      "type": "lesion",
+      "targets": "^Ovary \\(right\\)$|^Uterine tube \\(right\\)$",
+      "at": { "structure": "^Ovary \\(right\\)$", "rel": [0.5, 0.5, 0.5] },
+      "kind": "ischemia",
+      "radius": 0.03,
+      "from": 0.85
+    },
+    { "type": "heartRate", "value": 1.2, "from": 0.85 }
+  ],
+  "story": [
+    {
+      "title": { "en": "Your ovaries", "ar": "المبيضان" },
+      "text": {
+        "en": "The two ovaries sit on each side of the womb. Each month an egg grows inside a small fluid sac (follicle) that bursts to release it.",
+        "ar": "يقع المبيضان على جانبي الرحم، وكل شهر تنمو بويضة داخل كيس صغير مملوء بالسائل (حويصلة) ينفجر ليطلقها."
+      },
+      "stage": 0,
+      "camera": { "structure": "^Uterus$", "angle": "front", "zoom": 0.6 },
+      "labels": [
+        { "structure": "^Ovary \\(right\\)$", "text": {"en": "Right ovary", "ar": "المبيض الأيمن"} },
+        { "structure": "^Ovary \\(left\\)$", "text": {"en": "Left ovary", "ar": "المبيض الأيسر"} },
+        { "structure": "^Uterus$", "text": {"en": "Uterus", "ar": "الرحم"} }
+      ]
+    },
+    {
+      "title": { "en": "A cyst forms", "ar": "تكوّن الكيس" },
+      "text": {
+        "en": "Sometimes the follicle does not burst, or refills after releasing the egg, and becomes a cyst. Most of these 'functional' cysts are harmless and disappear within 2–3 cycles.",
+        "ar": "أحيانًا لا تنفجر الحويصلة أو تمتلئ مرة أخرى بعد خروج البويضة فتصبح كيسًا. ومعظم هذه الأكياس الوظيفية غير ضارة وتختفي خلال دورتين أو ثلاث."
+      },
+      "stage": 0.3,
+      "camera": { "structure": "^Ovary \\(right\\)$", "angle": "front", "zoom": 0.5 },
+      "motions": [{"type": "grow", "from": 0.1, "to": 0.45, "duration": 5}]
+    },
+    {
+      "title": { "en": "Larger cysts", "ar": "الأكياس الأكبر" },
+      "text": {
+        "en": "A bigger cyst can cause a dull ache on one side, bloating or pain during sex. Other types, such as dermoid cysts or endometriomas, do not go away on their own.",
+        "ar": "قد يسبب الكيس الأكبر ألمًا خفيفًا في جانب واحد أو انتفاخًا أو ألمًا أثناء العلاقة، وبعض الأنواع مثل الكيس الجلداني أو الكيس الشيكولاتي لا تختفي وحدها."
+      },
+      "stage": 0.6,
+      "camera": { "structure": "^Ovary \\(right\\)$", "angle": "front", "zoom": 0.5 },
+      "highlight": "^Ovary \\(right\\)$",
+      "motions": [{"type": "grow", "from": 0.45, "to": 0.8, "duration": 5}]
+    },
+    {
+      "title": { "en": "Twisting or bursting", "ar": "الالتواء أو الانفجار" },
+      "text": {
+        "en": "A heavy cyst can twist the ovary on its stalk and cut off its blood supply (torsion), or burst and bleed. Both cause sudden severe pain and need urgent care.",
+        "ar": "قد يتسبب الكيس الثقيل في التواء المبيض حول ساقه وانقطاع الدم عنه، أو قد ينفجر وينزف، وكلاهما يسبب ألمًا مفاجئًا شديدًا ويحتاج رعاية عاجلة."
+      },
+      "stage": 1,
+      "camera": { "structure": "^Ovary \\(right\\)$", "angle": "front", "zoom": 0.6 },
+      "motions": [{"type": "pulse", "at": {"structure": "^Ovary \\(right\\)$"}, "kind": "fluid", "radius": 0.05, "period": 1.4}]
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "Most simple cysts are watched with a repeat ultrasound. Persistent, large or unusual cysts are removed by keyhole surgery, keeping the ovary when possible. Torsion needs surgery the same day.",
+        "ar": "معظم الأكياس البسيطة تُتابع بسونار متكرر، والأكياس المستمرة أو الكبيرة أو غير المعتادة تُستأصل بالمنظار مع الحفاظ على المبيض قدر الإمكان، أما الالتواء فيحتاج جراحة في نفس اليوم."
+      },
+      "stage": 0.3,
+      "camera": { "focus": "pelvis" }
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Often none", "Dull ache on one side of the pelvis", "Bloating or fullness", "Pain during sex",
+        "Sudden severe pain with vomiting (torsion or rupture)"
+      ],
+      "ar": [
+        "غالبًا بدون أعراض", "ألم خفيف في جانب واحد من الحوض", "انتفاخ أو امتلاء", "ألم أثناء العلاقة الزوجية",
+        "ألم مفاجئ شديد مع ترجيع (التواء أو انفجار)"
+      ]
+    },
+    "causes": {
+      "en": [
+        "Normal ovulation cycle (functional cysts)", "Endometriosis (endometrioma)", "Dermoid cysts from germ cells", "Fertility medicines",
+        "Pregnancy (corpus luteum cyst)"
+      ],
+      "ar": [
+        "دورة التبويض الطبيعية (أكياس وظيفية)", "بطانة الرحم المهاجرة (الكيس الشيكولاتي)", "الكيس الجلداني", "أدوية الخصوبة",
+        "الحمل (كيس الجسم الأصفر)"
+      ]
+    },
+    "tests": {
+      "en": [
+        "Pelvic ultrasound (transvaginal)", "Pregnancy test", "CA-125 in some cases, especially after menopause",
+        "Repeat ultrasound after 6–12 weeks", "Doppler ultrasound if torsion is suspected"
+      ],
+      "ar": [
+        "سونار مهبلي على الحوض", "اختبار حمل", "تحليل CA-125 في بعض الحالات خاصة بعد انقطاع الدورة", "إعادة السونار بعد ٦–١٢ أسبوعًا",
+        "سونار دوبلر عند الاشتباه في الالتواء"
+      ]
+    },
+    "treatment": {
+      "en": [
+        "Watchful waiting with repeat ultrasound", "Pain relief", "Laparoscopic cystectomy keeping the ovary",
+        "Emergency surgery to untwist the ovary in torsion"
+      ],
+      "ar": ["المتابعة بسونار متكرر", "مسكنات للألم", "استئصال الكيس بالمنظار مع الحفاظ على المبيض", "جراحة عاجلة لفك التواء المبيض"]
+    },
+    "prevention": {
+      "en": ["Combined pills can reduce new functional cysts in women who get them often"],
+      "ar": ["حبوب منع الحمل المركبة قد تقلل الأكياس الوظيفية المتكررة"]
+    },
+    "redFlags": {
+      "en": ["Sudden severe pelvic pain", "Pain with vomiting or fever", "Dizziness or fainting", "Pain with a positive pregnancy test"],
+      "ar": ["ألم مفاجئ شديد في الحوض", "ألم مع ترجيع أو حرارة", "دوخة أو إغماء", "ألم مع اختبار حمل إيجابي"]
+    }
+  },
+  "clinical": {
+    "summary": "Adnexal cyst of the right ovary, most commonly functional (follicular or corpus luteum) in premenopausal women; other benign types include dermoid (mature cystic teratoma), endometrioma and serous/mucinous cystadenoma. Ultrasound characterisation by IOTA simple rules or O-RADS guides management. Simple cysts < 5 cm need no follow-up in premenopausal women. Ovarian torsion (often with cysts > 5 cm) is a surgical emergency for detorsion and ovarian conservation.",
+    "mechanism": [
+      "A dominant follicle fails to rupture or the corpus luteum fills with fluid or blood.",
+      "The cyst enlarges the ovary, stretching its capsule and causing ache or pressure.",
+      "Most functional cysts regress as hormone levels change over subsequent cycles.",
+      "A heavy adnexa can rotate on its pedicle, first obstructing venous then arterial flow, leading to ischaemia (torsion).",
+      "Rupture releases fluid or blood into the pelvis, causing peritoneal irritation."
+    ]
+  }
+}

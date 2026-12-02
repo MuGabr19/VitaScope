@@ -1,0 +1,227 @@
+{
+  "id": "rheumatoid-arthritis",
+  "system": "musculoskeletal",
+  "name": { "en": "Rheumatoid Arthritis", "ar": "التهاب المفاصل الروماتويدي" },
+  "synonyms": [
+    "rheumatoid arthritis", "ra", "rheumatoid", "inflammatory arthritis", "autoimmune arthritis", "rheumatoid disease", "الروماتويد", "روماتويد",
+    "التهاب المفاصل الروماتويدي", "روماتيزم المفاصل", "التهاب المفاصل المناعي", "الروماتيزم"
+  ],
+  "complaints": [
+    "joint pain", "swollen fingers", "hand pain", "morning stiffness", "swollen wrists", "fatigue", "painful joints both hands", "ألم في المفاصل",
+    "تورم الصوابع", "ألم في اليدين", "تيبس صباحي", "تورم الرسغ", "إرهاق"
+  ],
+  "focus": "body",
+  "sex": null,
+  "involves": "^Metacarpal bones$|^Phalanges of hand$|^Carpal bones$|^Skeleton of free upper limb$",
+  "reveal": ["skeleton"],
+  "scale": {
+    "kind": "severity",
+    "levels": [
+      { "at": 0.0, "en": "Early", "ar": "مبكر" },
+      { "at": 0.4, "en": "Active disease", "ar": "نشاط المرض" },
+      { "at": 0.7, "en": "Joint damage", "ar": "تلف المفاصل" },
+      { "at": 0.9, "en": "Deformity", "ar": "تشوه المفاصل" }
+    ]
+  },
+  "default": 0.45,
+  "effects": [
+    {
+      "type": "lesion",
+      "targets": "^Metacarpal bones$|^Phalanges of hand$",
+      "at": { "structure": "^Metacarpal bones$", "rel": [0.5, 0.1, 0.55] },
+      "kind": "inflammation",
+      "radius": 0.035
+    },
+    {
+      "type": "lesion",
+      "targets": "^Skeleton of free upper limb$",
+      "at": { "structure": "^Skeleton of free upper limb$", "rel": [0.5, 0.45, 0.5] },
+      "kind": "inflammation",
+      "radius": 0.035
+    },
+    {
+      "type": "lesion",
+      "targets": "^Carpal bones$|^Radius \\(right\\)$|^Ulna \\(right\\)$",
+      "at": { "structure": "^Carpal bones$", "rel": [0.5, 0.5, 0.5] },
+      "kind": "inflammation",
+      "radius": 0.025,
+      "from": 0.25
+    },
+    { "type": "highlight", "structures": "^Metacarpal bones$|^Phalanges of hand$|^Skeleton of free upper limb$", "from": 0.6 },
+    { "type": "mass", "in": "^Ulna \\(right\\)$", "rel": [0.5, 0.88, 0.1], "radius": 0.005, "kind": "nodule", "onSurface": true, "from": 0.75 },
+    {
+      "type": "lesion",
+      "targets": "^Inferior lobe of (right|left) lung$",
+      "at": { "structure": "^Inferior lobe of right lung$", "rel": [0.5, 0.1, 0.3] },
+      "kind": "fibrosis",
+      "radius": 0.05,
+      "from": 0.9
+    }
+  ],
+  "story": [
+    {
+      "title": { "en": "Your hand joints", "ar": "مفاصل اليد" },
+      "text": {
+        "en": "Each finger joint is lined by a thin membrane (synovium) that makes fluid to keep the joint moving smoothly.",
+        "ar": "كل مفصل في الأصابع مبطن بغشاء رقيق (الغشاء الزلالي) يفرز سائلًا يحافظ على سلاسة حركة المفصل."
+      },
+      "stage": 0,
+      "camera": { "structure": "^Metacarpal bones$", "angle": "front", "zoom": 1.3 },
+      "labels": [
+        { "structure": "^Metacarpal bones$", "text": {"en": "Knuckle joints", "ar": "مفاصل السُلاميات"} },
+        { "structure": "^Carpal bones$", "text": {"en": "Wrist", "ar": "الرسغ"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "oxygen",
+          "count": 8,
+          "duration": 2.5,
+          "path": [{"along": "^Radial artery \\(right\\)$"}, {"structure": "^Metacarpal bones$"}],
+          "size": 0.002
+        }
+      ]
+    },
+    {
+      "title": { "en": "The immune system attacks", "ar": "المناعة تهاجم" },
+      "text": {
+        "en": "In rheumatoid arthritis the immune system attacks the joint lining. It becomes inflamed and thick, so the joints swell, feel warm and hurt, usually in both hands at once.",
+        "ar": "في الروماتويد يهاجم جهاز المناعة الغشاء المبطن للمفصل فيلتهب ويتضخم، فتتورم المفاصل وتسخن وتؤلم، وغالبًا في اليدين معًا."
+      },
+      "stage": 0.35,
+      "camera": { "focus": "body" },
+      "labels": [
+        { "structure": "^Metacarpal bones$", "text": {"en": "Right hand", "ar": "اليد اليمنى"} },
+        { "structure": "^Skeleton of free upper limb$", "text": {"en": "Left hand", "ar": "اليد اليسرى"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "immune",
+          "count": 12,
+          "duration": 2.5,
+          "path": [{"along": "^Radial artery \\(right\\)$"}, {"structure": "^Metacarpal bones$"}],
+          "size": 0.002
+        },
+        { "type": "pulse", "at": {"structure": "^Metacarpal bones$", "rel": [0.5, 0.9, 0.5]}, "kind": "immune", "radius": 0.03, "period": 1.4 }
+      ]
+    },
+    {
+      "title": { "en": "Damage to bone", "ar": "تلف العظم" },
+      "text": {
+        "en": "If not controlled, the inflamed lining eats into cartilage and bone (erosions). Within the first two years damage can become permanent, which is why early treatment matters.",
+        "ar": "إذا لم يُسيطر عليه يأكل الغشاء الملتهب الغضروف والعظم (تآكلات)، وقد يصبح التلف دائمًا خلال أول سنتين، ولهذا يهم العلاج المبكر."
+      },
+      "stage": 0.7,
+      "camera": { "structure": "^Metacarpal bones$", "angle": "front", "zoom": 1.5 },
+      "highlight": "^Metacarpal bones$|^Phalanges of hand$",
+      "motions": [{"type": "grow", "from": 0.4, "to": 0.85, "duration": 5}]
+    },
+    {
+      "title": { "en": "Beyond the joints", "ar": "أبعد من المفاصل" },
+      "text": {
+        "en": "RA can affect the whole body: tiredness, firm lumps near the elbow (rheumatoid nodules), dry eyes, lung scarring and a higher risk of heart disease.",
+        "ar": "قد يؤثر الروماتويد على الجسم كله: إرهاق، وعقيدات صلبة قرب الكوع، وجفاف العين، وتليف الرئة، وزيادة خطر أمراض القلب."
+      },
+      "stage": 1,
+      "camera": { "focus": "body" },
+      "labels": [{"structure": "^Ulna \\(right\\)$", "text": {"en": "Rheumatoid nodule", "ar": "عقيدة روماتويدية"}}],
+      "motions": [
+        {
+          "type": "wave",
+          "sequence": ["^Metacarpal bones$|^Phalanges of hand$", "^Carpal bones$", "^Tibia \\((left|right)\\)$", "lobe of (right|left) lung$"],
+          "period": 0.9,
+          "cumulative": true
+        }
+      ]
+    },
+    {
+      "title": { "en": "What you feel", "ar": "ماذا تشعر" },
+      "text": {
+        "en": "Painful, swollen knuckles and wrists on both sides, stiffness in the morning lasting more than an hour, tiredness and sometimes low fever.",
+        "ar": "ألم وتورم في مفاصل الأصابع والرسغين في الجانبين، وتيبس صباحي يستمر أكثر من ساعة، وإرهاق، وأحيانًا حرارة خفيفة."
+      },
+      "stage": 0.45,
+      "camera": { "structure": "^Carpal bones$", "angle": "front", "zoom": 1.2 }
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "Starting methotrexate or similar disease-modifying drugs early can stop joint damage. Biologic medicines are added if needed. Short steroid courses calm flares. Many people reach remission.",
+        "ar": "بدء الميثوتريكسات أو أدوية مشابهة معدِّلة للمرض مبكرًا يمكن أن يوقف تلف المفاصل، وتُضاف الأدوية البيولوجية عند الحاجة، ويهدئ الكورتيزون لفترة قصيرة النوبات. ويصل كثير من المرضى إلى السكون التام للمرض."
+      },
+      "stage": 0.3,
+      "camera": { "structure": "^Metacarpal bones$", "angle": "front", "zoom": 1.2 },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "medicine",
+          "count": 10,
+          "duration": 2.5,
+          "path": [{"along": "^Radial artery \\(right\\)$"}, {"structure": "^Metacarpal bones$"}],
+          "size": 0.002
+        },
+        { "type": "grow", "from": 0.6, "to": 0.2, "duration": 5 }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Pain and swelling of small joints of hands and feet, both sides", "Morning stiffness over 1 hour", "Tiredness, low fever, weight loss",
+        "Lumps under the skin near elbows", "Joint deformity in long-standing disease"
+      ],
+      "ar": [
+        "ألم وتورم في المفاصل الصغيرة لليدين والقدمين في الجانبين", "تيبس صباحي أكثر من ساعة", "إرهاق وحرارة خفيفة ونقص وزن",
+        "عقيدات تحت الجلد قرب الكوعين", "تشوه المفاصل في المرض طويل الأمد"
+      ]
+    },
+    "causes": {
+      "en": ["Autoimmune disease", "Genetic tendency (HLA-DR4)", "Smoking", "More common in women aged 30–60", "Gum disease may play a role"],
+      "ar": ["مرض مناعي ذاتي", "استعداد وراثي (HLA-DR4)", "التدخين", "أكثر شيوعًا في النساء من ٣٠ إلى ٦٠ سنة", "قد تلعب أمراض اللثة دورًا"]
+    },
+    "tests": {
+      "en": [
+        "Rheumatoid factor and anti-CCP antibodies", "ESR and CRP (inflammation)", "X-rays of hands and feet", "Joint ultrasound or MRI",
+        "Blood count, liver and kidney tests before treatment"
+      ],
+      "ar": [
+        "معامل الروماتويد والأجسام المضادة Anti-CCP", "سرعة الترسيب وCRP (الالتهاب)", "أشعة على اليدين والقدمين", "موجات صوتية أو رنين على المفاصل",
+        "صورة دم ووظائف كبد وكلى قبل العلاج"
+      ]
+    },
+    "treatment": {
+      "en": [
+        "Methotrexate (first choice)", "Other DMARDs: sulfasalazine, hydroxychloroquine, leflunomide",
+        "Biologics (anti-TNF and others) or JAK inhibitors", "Short-term steroids for flares", "Physiotherapy and occupational therapy"
+      ],
+      "ar": [
+        "ميثوتريكسات (الاختيار الأول)", "أدوية أخرى معدِّلة للمرض: سلفاسالازين، هيدروكسي كلوروكين، ليفلونومايد",
+        "الأدوية البيولوجية (مضادات TNF وغيرها) أو مثبطات JAK", "كورتيزون لفترة قصيرة في النوبات", "العلاج الطبيعي والوظيفي"
+      ]
+    },
+    "prevention": {
+      "en": ["Do not smoke", "See a rheumatologist early if joints stay swollen for weeks", "Keep vaccinations up to date on treatment"],
+      "ar": ["عدم التدخين", "زيارة طبيب الروماتيزم مبكرًا إذا استمر تورم المفاصل لأسابيع", "الالتزام بالتطعيمات أثناء العلاج"]
+    },
+    "redFlags": {
+      "en": [
+        "Fever, sore throat or mouth ulcers on methotrexate or biologics", "A single hot, very swollen joint (possible infection)",
+        "New breathlessness or dry cough", "Neck pain with tingling in arms"
+      ],
+      "ar": [
+        "حرارة أو التهاب حلق أو قرح بالفم أثناء الميثوتريكسات أو الأدوية البيولوجية", "مفصل واحد ساخن ومتورم جدًا (احتمال عدوى)",
+        "ضيق تنفس أو كحة جافة جديدة", "ألم بالرقبة مع تنميل في الذراعين"
+      ]
+    }
+  },
+  "clinical": {
+    "summary": "Rheumatoid arthritis: chronic symmetrical inflammatory polyarthritis of small joints (MCP, PIP, wrists, MTPs), classified by ACR/EULAR 2010 criteria (joint count, RF/anti-CCP, ESR/CRP, duration ≥6 weeks). Uncontrolled synovitis forms pannus with marginal erosions and deformity (ulnar deviation, swan-neck, boutonnière); extra-articular features include nodules and interstitial lung disease. Treat-to-target with early methotrexate, escalating to biologic or targeted synthetic DMARDs.",
+    "mechanism": [
+      "Genetic risk (shared epitope HLA-DRB1) plus smoking-induced citrullination break tolerance, generating anti-CCP antibodies.",
+      "T cells, B cells and macrophages infiltrate the synovium, releasing TNF-α, IL-6 and IL-1.", "Synovial hyperplasia forms an invasive pannus.",
+      "RANKL-activated osteoclasts and proteases cause marginal bone erosions and cartilage loss.",
+      "Systemic inflammation drives fatigue, anaemia, nodules, ILD and accelerated atherosclerosis."
+    ]
+  }
+}

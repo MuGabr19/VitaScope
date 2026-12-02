@@ -1,0 +1,175 @@
+{
+  "id": "fatty-liver-disease",
+  "system": "hepatobiliary",
+  "name": { "en": "Fatty Liver Disease (MASLD)", "ar": "الكبد الدهني" },
+  "synonyms": [
+    "fatty liver", "fatty liver disease", "masld", "mash", "nafld", "nash", "hepatic steatosis", "steatohepatitis",
+    "metabolic dysfunction-associated steatotic liver disease", "الكبد الدهني", "دهون على الكبد", "كبد دهني", "تدهن الكبد", "دهون الكبد"
+  ],
+  "complaints": [
+    "fatigue", "right upper abdominal discomfort", "raised liver enzymes", "obesity", "bright liver on ultrasound", "إرهاق", "ثقل في الجنب الأيمن",
+    "ارتفاع إنزيمات الكبد", "سمنة"
+  ],
+  "focus": "upperAbdomen",
+  "sex": null,
+  "involves": "segment of liver|^Spleen$|^Pancreas$",
+  "reveal": ["organs"],
+  "scale": {
+    "kind": "stage",
+    "levels": [
+      { "at": 0.0, "en": "Simple fatty liver", "ar": "دهون بسيطة" },
+      { "at": 0.35, "en": "Steatohepatitis (MASH)", "ar": "التهاب الكبد الدهني" },
+      { "at": 0.6, "en": "Fibrosis", "ar": "تليف جزئي" },
+      { "at": 0.85, "en": "Cirrhosis", "ar": "تليف كامل" }
+    ]
+  },
+  "default": 0.3,
+  "effects": [
+    { "type": "enlarge", "structures": "segment of liver", "factor": 1.15 },
+    {
+      "type": "lesion",
+      "targets": "segment of liver",
+      "at": { "structure": "^Posterior segment of liver \\(I\\)$", "rel": [0.5, 0.5, 0.5] },
+      "kind": "inflammation",
+      "radius": 0.25,
+      "from": 0.35
+    },
+    {
+      "type": "lesion",
+      "targets": "segment of liver",
+      "at": { "structure": "^Posterior medial segment of liver \\(VIII\\)$", "rel": [0.5, 0.5, 0.5] },
+      "kind": "fibrosis",
+      "radius": 0.3,
+      "from": 0.6
+    },
+    { "type": "enlarge", "structures": "^Spleen$", "factor": 1.3, "from": 0.85 }
+  ],
+  "story": [
+    {
+      "title": { "en": "Your liver", "ar": "الكبد" },
+      "text": {
+        "en": "The liver handles the sugar and fat you eat. A healthy liver holds only a little fat.",
+        "ar": "يتعامل الكبد مع السكريات والدهون التي نأكلها، والكبد السليم لا يحتوي إلا على كمية قليلة من الدهون."
+      },
+      "stage": 0,
+      "camera": { "focus": "upperAbdomen" },
+      "labels": [{"structure": "^Posterior medial segment of liver \\(VIII\\)$", "text": {"en": "Liver", "ar": "الكبد"}}],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "deoxygenated",
+          "count": 12,
+          "duration": 3,
+          "path": [{"along": "^Superior mesenteric vein$"}, {"along": "^Tributaries of hepatic portal vein$"}, {"structure": "segment of liver"}],
+          "size": 0.0022
+        }
+      ]
+    },
+    {
+      "title": { "en": "Fat builds up", "ar": "تراكم الدهون" },
+      "text": {
+        "en": "Extra weight, especially around the waist, diabetes and high blood fats make the liver store fat in its cells. The liver grows larger but usually causes no pain.",
+        "ar": "الوزن الزائد خاصة حول البطن، والسكري، وارتفاع دهون الدم تجعل الكبد يخزن الدهون داخل خلاياه، فيكبر حجمه دون ألم غالبًا."
+      },
+      "stage": 0.2,
+      "camera": { "structure": "^Posterior medial segment of liver \\(VIII\\)$", "angle": "front", "zoom": 0.85 },
+      "highlight": "segment of liver",
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "plaque",
+          "count": 16,
+          "duration": 3,
+          "path": [{"along": "^Superior mesenteric vein$"}, {"along": "^Tributaries of hepatic portal vein$"}, {"structure": "segment of liver"}],
+          "size": 0.002
+        },
+        { "type": "grow", "from": 0.05, "to": 0.35, "duration": 5 }
+      ]
+    },
+    {
+      "title": { "en": "Inflammation", "ar": "الالتهاب" },
+      "text": {
+        "en": "In some people the fat-filled cells become inflamed and injured. This is called steatohepatitis (MASH), and it can slowly lead to scarring.",
+        "ar": "عند بعض الناس تلتهب الخلايا الممتلئة بالدهون وتتأذى، ويسمى ذلك التهاب الكبد الدهني (MASH)، وقد يؤدي ببطء إلى التليف."
+      },
+      "stage": 0.45,
+      "camera": { "structure": "^Anterior medial segment of liver \\(V\\)$", "angle": "front" },
+      "motions": [
+        { "type": "pulse", "at": {"structure": "^Anterior medial segment of liver \\(V\\)$"}, "kind": "immune", "radius": 0.04, "period": 1.5 },
+        { "type": "grow", "from": 0.35, "to": 0.6, "duration": 5 }
+      ]
+    },
+    {
+      "title": { "en": "Scarring", "ar": "التليف" },
+      "text": {
+        "en": "Over years, scarring can progress to cirrhosis and raise the risk of liver cancer. Fatty liver also goes hand in hand with heart disease.",
+        "ar": "مع السنين قد يتقدم التليف إلى تليف كامل ويزيد خطر سرطان الكبد، كما يرتبط الكبد الدهني بأمراض القلب."
+      },
+      "stage": 0.9,
+      "camera": { "focus": "upperAbdomen" },
+      "labels": [{"structure": "^Spleen$", "text": {"en": "Spleen", "ar": "الطحال"}}],
+      "motions": [{"type": "grow", "from": 0.6, "to": 0.95, "duration": 5}]
+    },
+    {
+      "title": { "en": "It can reverse", "ar": "يمكن أن يتحسن" },
+      "text": {
+        "en": "Losing 7–10% of body weight, being active and controlling diabetes can clear the fat and even reduce scarring. Your doctor may add medicines in some cases.",
+        "ar": "إنقاص ٧–١٠٪ من وزن الجسم، والنشاط البدني، وضبط السكر يمكن أن يزيل الدهون بل ويقلل التليف، وقد يضيف الطبيب أدوية في بعض الحالات."
+      },
+      "stage": 0.1,
+      "camera": { "structure": "^Posterior medial segment of liver \\(VIII\\)$", "angle": "right" },
+      "motions": [{"type": "grow", "from": 0.6, "to": 0.05, "duration": 6}]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": ["Usually no symptoms", "Tiredness", "Heaviness under the right ribs", "Found by chance on ultrasound or blood tests"],
+      "ar": ["غالبًا بدون أعراض", "إرهاق", "ثقل تحت الضلوع اليمنى", "يُكتشف صدفة بالسونار أو التحاليل"]
+    },
+    "causes": {
+      "en": [
+        "Overweight, especially belly fat", "Type 2 diabetes or insulin resistance", "High triglycerides or cholesterol", "High blood pressure",
+        "Lack of exercise and sugary drinks"
+      ],
+      "ar": [
+        "الوزن الزائد خاصة دهون البطن", "السكري من النوع الثاني أو مقاومة الإنسولين", "ارتفاع الدهون الثلاثية أو الكوليسترول", "ارتفاع ضغط الدم",
+        "قلة الحركة والمشروبات السكرية"
+      ]
+    },
+    "tests": {
+      "en": [
+        "Liver enzymes (ALT, AST)", "Abdominal ultrasound", "FIB-4 score from routine blood tests", "FibroScan to measure fat and stiffness",
+        "Tests to exclude hepatitis B/C"
+      ],
+      "ar": ["إنزيمات الكبد", "سونار على البطن", "مؤشر FIB-4 من تحاليل عادية", "فايبروسكان لقياس الدهون والتليف", "تحاليل لاستبعاد فيروس بي وسي"]
+    },
+    "treatment": {
+      "en": [
+        "Gradual weight loss of 7–10%", "Mediterranean-style diet, less sugar and refined carbs", "At least 150 minutes of exercise a week",
+        "Control diabetes, cholesterol and blood pressure", "Specific medicines (e.g. resmetirom, GLP-1 drugs) for MASH with fibrosis when advised"
+      ],
+      "ar": [
+        "إنقاص الوزن تدريجيًا بنسبة ٧–١٠٪", "نظام غذائي متوسطي مع تقليل السكريات والنشويات المكررة", "رياضة ١٥٠ دقيقة على الأقل أسبوعيًا",
+        "ضبط السكر والكوليسترول وضغط الدم", "أدوية خاصة (مثل ريسميتيروم أو أدوية GLP-1) لالتهاب الكبد الدهني مع التليف حسب رأي الطبيب"
+      ]
+    },
+    "prevention": {
+      "en": ["Keep a healthy waist and weight", "Avoid sugary drinks", "Stay active", "Limit or avoid alcohol"],
+      "ar": ["الحفاظ على وزن ومحيط خصر صحي", "تجنب المشروبات السكرية", "الحركة والنشاط", "تقليل الكحول أو تجنبه"]
+    },
+    "redFlags": {
+      "en": ["Yellow eyes or skin", "Swollen belly or legs", "Vomiting blood or black stools", "Confusion"],
+      "ar": ["اصفرار العين أو الجلد", "انتفاخ البطن أو الساقين", "ترجيع دم أو براز أسود", "تشوش"]
+    }
+  },
+  "clinical": {
+    "summary": "Metabolic dysfunction-associated steatotic liver disease (MASLD, formerly NAFLD): hepatic steatosis > 5% with at least one cardiometabolic risk factor and no other cause. A subset develops steatohepatitis (MASH) with progressive fibrosis; fibrosis stage is the main predictor of liver and overall outcome. Risk-stratify with FIB-4 then elastography. Highly prevalent in Egypt given high obesity and diabetes rates.",
+    "mechanism": [
+      "Insulin resistance increases lipolysis and free fatty acid flux to the liver, plus de novo lipogenesis.",
+      "Triglyceride accumulates in hepatocytes (macrovesicular steatosis) and the liver enlarges.",
+      "Lipotoxicity, oxidative stress and gut-derived signals cause hepatocyte ballooning and lobular inflammation (MASH).",
+      "Stellate cell activation lays down pericellular fibrosis that may bridge to cirrhosis.",
+      "Cirrhosis brings portal hypertension and hepatocellular carcinoma risk; cardiovascular disease remains the leading cause of death."
+    ]
+  }
+}

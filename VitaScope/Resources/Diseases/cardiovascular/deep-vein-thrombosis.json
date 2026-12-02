@@ -1,0 +1,263 @@
+{
+  "id": "deep-vein-thrombosis",
+  "system": "cardiovascular",
+  "name": { "en": "Deep Vein Thrombosis", "ar": "جلطة الأوردة العميقة" },
+  "synonyms": [
+    "deep vein thrombosis", "dvt", "deep venous thrombosis", "leg clot", "venous thromboembolism", "vte", "calf dvt", "proximal dvt", "جلطة الساق",
+    "جلطة في الرجل", "جلطة الأوردة العميقة", "تجلط الأوردة العميقة", "جلطة وريدية"
+  ],
+  "complaints": [
+    "calf pain", "calf swelling", "one leg swollen", "swollen leg", "leg pain", "red warm leg", "ألم في السمانة", "تورم في رجل واحدة", "تورم الساق",
+    "ألم في الرجل", "سخونة واحمرار في الرجل"
+  ],
+  "focus": "legs",
+  "sex": null,
+  "involves": "^(Femoral|Popliteal) vein \\(left\\)$|^Posterior tibial veins \\(left\\)$|^Fibular veins \\(left\\)$|gastrocnemius \\(left\\)$|^Soleus muscle \\(left\\)$",
+  "reveal": ["muscles", "veins"],
+  "scale": {
+    "kind": "stage",
+    "levels": [
+      { "at": 0.0, "en": "Calf veins", "ar": "أوردة السمانة" },
+      { "at": 0.4, "en": "Knee and thigh", "ar": "الركبة والفخذ" },
+      { "at": 0.7, "en": "Extensive", "ar": "ممتدة" },
+      { "at": 0.9, "en": "Pulmonary embolism", "ar": "جلطة بالرئة" }
+    ]
+  },
+  "default": 0.5,
+  "effects": [
+    {
+      "type": "occlusion",
+      "vessels": "^Posterior tibial veins \\(left\\)$|^Fibular veins \\(left\\)$",
+      "clotIn": "^Fibular veins \\(left\\)$",
+      "at": [0.5, 0.7, 0.5]
+    },
+    {
+      "type": "occlusion",
+      "vessels": "^(Femoral|Popliteal) vein \\(left\\)$",
+      "clotIn": "^Popliteal vein \\(left\\)$",
+      "at": [0.5, 0.85, 0.5],
+      "from": 0.4
+    },
+    {
+      "type": "lesion",
+      "targets": "gastrocnemius \\(left\\)$|^Soleus muscle \\(left\\)$",
+      "at": { "structure": "^Soleus muscle \\(left\\)$", "rel": [0.5, 0.6, 0.5] },
+      "kind": "fluid",
+      "radius": 0.09
+    },
+    { "type": "enlarge", "structures": "gastrocnemius \\(left\\)$|^Soleus muscle \\(left\\)$", "factor": 1.15 },
+    { "type": "legEdema", "left": 1, "right": 0 },
+    {
+      "type": "occlusion",
+      "vessels": "^Inferior lobar artery of right lung$",
+      "clotIn": "^Inferior lobar artery of right lung$",
+      "at": [0.7, 0.75, 0.5],
+      "from": 0.9
+    },
+    { "type": "respRate", "value": 1.5, "from": 0.9 },
+    { "type": "heartRate", "value": 1.4, "from": 0.9 }
+  ],
+  "story": [
+    {
+      "title": { "en": "Veins of the leg", "ar": "أوردة الساق" },
+      "text": {
+        "en": "Deep veins inside the leg muscles carry blood back to the heart. Each time your calf muscle squeezes, it pumps the blood upward.",
+        "ar": "الأوردة العميقة داخل عضلات الساق تعيد الدم إلى القلب، وكلما انقبضت عضلة السمانة فإنها تضخ الدم لأعلى."
+      },
+      "stage": 0,
+      "camera": { "structure": "^Popliteal vein \\(left\\)$", "angle": "back" },
+      "labels": [
+        { "structure": "^Popliteal vein \\(left\\)$", "text": {"en": "Knee vein", "ar": "وريد الركبة"} },
+        { "structure": "^Femoral vein \\(left\\)$", "text": {"en": "Thigh vein", "ar": "وريد الفخذ"} },
+        { "structure": "^Soleus muscle \\(left\\)$", "text": {"en": "Calf muscle", "ar": "عضلة السمانة"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "deoxygenated",
+          "count": 14,
+          "duration": 4,
+          "path": [
+            { "along": "^Posterior tibial veins \\(left\\)$" },
+            { "along": "^Popliteal vein \\(left\\)$" },
+            { "along": "^Femoral vein \\(left\\)$" },
+            { "along": "^External iliac vein \\(left\\)$" },
+            { "along": "^Common iliac vein \\(left\\)$" },
+            { "along": "^Inferior vena cava-ab$" }
+          ],
+          "size": 0.0026
+        }
+      ]
+    },
+    {
+      "title": { "en": "A clot forms", "ar": "تكوّن الجلطة" },
+      "text": {
+        "en": "When blood moves slowly (long bed rest, a long flight, after surgery) or clots too easily, a clot forms, usually in the calf veins.",
+        "ar": "عندما يتحرك الدم ببطء (الرقاد الطويل، السفر الطويل، بعد العمليات) أو يتجلط بسهولة، تتكون جلطة غالبًا في أوردة السمانة."
+      },
+      "stage": 0.15,
+      "camera": { "structure": "^Soleus muscle \\(left\\)$", "angle": "back", "zoom": 1.2 },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "deoxygenated",
+          "count": 6,
+          "duration": 5,
+          "path": [{"along": "^Posterior tibial veins \\(left\\)$"}, {"along": "^Popliteal vein \\(left\\)$"}],
+          "size": 0.0024
+        },
+        { "type": "pulse", "at": {"structure": "^Fibular veins \\(left\\)$", "rel": [0.5, 0.6, 0.5]}, "kind": "clot", "radius": 0.015, "period": 1.8 },
+        { "type": "grow", "from": 0.05, "to": 0.3, "duration": 5 }
+      ]
+    },
+    {
+      "title": { "en": "The leg swells", "ar": "تورم الساق" },
+      "text": {
+        "en": "The clot can grow up into the knee and thigh veins. Blood cannot drain, so the leg becomes swollen, painful, warm and red.",
+        "ar": "قد تمتد الجلطة لأعلى إلى أوردة الركبة والفخذ، فلا يستطيع الدم التصريف وتصبح الساق متورمة ومؤلمة ودافئة وحمراء."
+      },
+      "stage": 0.6,
+      "camera": { "focus": "legs", "angle": "back" },
+      "highlight": "^(Femoral|Popliteal) vein \\(left\\)$",
+      "motions": [{"type": "grow", "from": 0.3, "to": 0.75, "duration": 5}]
+    },
+    {
+      "title": { "en": "Clot to the lung", "ar": "انتقال الجلطة للرئة" },
+      "text": {
+        "en": "A piece can break off and travel through the heart to the lungs (pulmonary embolism), causing sudden breathlessness and chest pain.",
+        "ar": "قد ينفصل جزء من الجلطة ويمر عبر القلب إلى الرئة (جلطة رئوية) فيسبب ضيقًا مفاجئًا في التنفس وألمًا في الصدر."
+      },
+      "stage": 1,
+      "camera": { "focus": "chest" },
+      "labels": [{"structure": "^Inferior lobar artery of right lung$", "text": {"en": "Blocked lung artery", "ar": "شريان رئوي مسدود"}}],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "clot",
+          "count": 1,
+          "duration": 6,
+          "path": [
+            { "structure": "^Popliteal vein \\(left\\)$" },
+            { "along": "^Femoral vein \\(left\\)$" },
+            { "along": "^External iliac vein \\(left\\)$" },
+            { "along": "^Common iliac vein \\(left\\)$" },
+            { "along": "^Inferior vena cava-ab$" },
+            { "along": "^Inferior vena cava-th$" },
+            { "structure": "^Right atrium$" },
+            { "structure": "^Right ventricle$" },
+            { "along": "^Pulmonary trunk$" },
+            { "along": "^Right pulmonary artery$" },
+            { "along": "^Inferior lobar artery of right lung$" }
+          ],
+          "size": 0.005,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "Blood thinners (usually tablets such as apixaban or rivaroxaban) for at least 3 months stop the clot growing while the body slowly dissolves it.",
+        "ar": "مسيّلات الدم (غالبًا أقراص مثل أبيكسابان أو ريفاروكسابان) لمدة ٣ أشهر على الأقل تمنع الجلطة من الكبر بينما يذيبها الجسم ببطء."
+      },
+      "stage": 0.4,
+      "camera": { "focus": "legs" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "medicine",
+          "count": 8,
+          "duration": 4,
+          "path": [
+            { "along": "^Posterior tibial veins \\(left\\)$" },
+            { "along": "^Popliteal vein \\(left\\)$" },
+            { "along": "^Femoral vein \\(left\\)$" },
+            { "along": "^External iliac vein \\(left\\)$" },
+            { "along": "^Common iliac vein \\(left\\)$" },
+            { "along": "^Inferior vena cava-ab$" }
+          ],
+          "size": 0.0022
+        },
+        { "type": "grow", "from": 0.6, "to": 0.2, "duration": 5 }
+      ]
+    },
+    {
+      "title": { "en": "Staying safe", "ar": "الوقاية" },
+      "text": {
+        "en": "Walk as soon as you can after surgery or illness, move your ankles on long trips, drink water and follow the preventive injections your doctor prescribes.",
+        "ar": "تحرك في أسرع وقت بعد العمليات أو المرض، وحرّك كاحليك في السفر الطويل، واشرب الماء، والتزم بحقن السيولة الوقائية التي يصفها الطبيب."
+      },
+      "stage": 0,
+      "camera": { "focus": "legs" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "deoxygenated",
+          "count": 14,
+          "duration": 3,
+          "path": [
+            { "along": "^Posterior tibial veins \\(left\\)$" },
+            { "along": "^Popliteal vein \\(left\\)$" },
+            { "along": "^Femoral vein \\(left\\)$" },
+            { "along": "^External iliac vein \\(left\\)$" },
+            { "along": "^Common iliac vein \\(left\\)$" },
+            { "along": "^Inferior vena cava-ab$" }
+          ],
+          "size": 0.0026
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": ["Swelling of one leg", "Calf pain or tenderness", "Warm, red or darker skin", "Visible surface veins", "Sometimes no symptoms"],
+      "ar": ["تورم في ساق واحدة", "ألم أو إيلام في السمانة", "جلد دافئ أو أحمر أو داكن", "ظهور الأوردة السطحية", "أحيانًا بدون أعراض"]
+    },
+    "causes": {
+      "en": [
+        "Immobility: bed rest, long travel, plaster cast", "Recent surgery or injury", "Cancer", "Pregnancy, birth-control pills or hormone therapy",
+        "Inherited clotting disorders", "Previous clot, obesity, older age"
+      ],
+      "ar": [
+        "قلة الحركة: الرقاد أو السفر الطويل أو الجبس", "عملية جراحية أو إصابة حديثة", "الأورام", "الحمل أو حبوب منع الحمل أو العلاج الهرموني",
+        "أمراض تجلط وراثية", "جلطة سابقة أو سمنة أو تقدم في السن"
+      ]
+    },
+    "tests": {
+      "en": ["Wells score and D-dimer blood test", "Compression Doppler ultrasound of the leg", "CT pulmonary angiography if breathless"],
+      "ar": ["مقياس ويلز وتحليل دي-دايمر", "دوبلر على أوردة الساق", "أشعة مقطعية بالصبغة على الرئة عند ضيق التنفس"]
+    },
+    "treatment": {
+      "en": [
+        "Anticoagulant (apixaban, rivaroxaban, or heparin then warfarin) for ≥3 months", "Longer treatment if no clear cause or cancer",
+        "Walk normally; compression stockings for symptoms", "Clot-dissolving or catheter treatment in selected severe cases"
+      ],
+      "ar": [
+        "مسيّل للدم (أبيكسابان أو ريفاروكسابان، أو هيبارين ثم وارفارين) لمدة ٣ أشهر على الأقل", "مدة أطول إذا لم يوجد سبب واضح أو مع الأورام",
+        "المشي بشكل طبيعي وجوارب ضاغطة للأعراض", "إذابة الجلطة أو القسطرة لبعض الحالات الشديدة"
+      ]
+    },
+    "prevention": {
+      "en": [
+        "Early walking after surgery", "Preventive heparin injections in hospital when prescribed", "Calf exercises and fluids on long journeys",
+        "Compression stockings for high-risk travellers"
+      ],
+      "ar": [
+        "المشي المبكر بعد العمليات", "حقن الهيبارين الوقائية في المستشفى حسب الوصف", "تمارين السمانة وشرب السوائل في السفر الطويل",
+        "جوارب ضاغطة لمن لديهم خطورة عالية"
+      ]
+    },
+    "redFlags": {
+      "en": ["Sudden breathlessness or chest pain", "Coughing blood", "Fainting or racing heart"],
+      "ar": ["ضيق تنفس أو ألم مفاجئ في الصدر", "كحة بدم", "إغماء أو تسارع شديد في النبض"]
+    }
+  },
+  "clinical": {
+    "summary": "Deep vein thrombosis of the left leg starting in the calf (fibular/posterior tibial) veins and propagating to the popliteal and femoral veins. Diagnosis uses Wells score, D-dimer and compression ultrasound; treatment is a DOAC for at least 3 months (extended if unprovoked or cancer-associated). Embolisation causes pulmonary embolism.",
+    "mechanism": [
+      "Virchow's triad: venous stasis, endothelial injury and hypercoagulability.", "Thrombus starts in valve pockets of the calf veins.",
+      "Propagation obstructs venous outflow: oedema, pain, warmth.", "Proximal thrombus may detach and embolise to the pulmonary arteries.",
+      "Long-term valve damage can cause post-thrombotic syndrome."
+    ]
+  }
+}

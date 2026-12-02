@@ -1,0 +1,208 @@
+{
+  "id": "prostate-cancer",
+  "system": "urinary",
+  "name": { "en": "Prostate Cancer", "ar": "سرطان البروستاتا" },
+  "synonyms": [
+    "prostate cancer", "prostatic adenocarcinoma", "prostate carcinoma", "carcinoma of the prostate", "prostatic carcinoma",
+    "metastatic prostate cancer", "raised psa", "سرطان البروستاتا", "ورم البروستاتا", "ورم خبيث بالبروستاتا", "كانسر البروستاتا",
+    "ارتفاع تحليل البروستاتا"
+  ],
+  "complaints": [
+    "raised psa", "high psa", "urinary symptoms", "bone pain", "back pain", "blood in semen", "weight loss", "ارتفاع PSA", "ألم في العظام",
+    "ألم في الظهر", "صعوبة في التبول"
+  ],
+  "focus": "pelvis",
+  "sex": "male",
+  "involves": "^Male internal genitalia$|^Urinary bladder$",
+  "reveal": ["organs"],
+  "scale": {
+    "kind": "stage",
+    "levels": [
+      { "at": 0.0, "en": "Localised", "ar": "موضعي" },
+      { "at": 0.35, "en": "Locally advanced", "ar": "متقدم موضعيًا" },
+      { "at": 0.6, "en": "Lymph nodes", "ar": "وصل للغدد الليمفاوية" },
+      { "at": 0.85, "en": "Metastatic", "ar": "منتشر" }
+    ]
+  },
+  "default": 0.25,
+  "effects": [
+    { "type": "tumor", "in": "^Male internal genitalia$", "rel": [0.58, 0.6, 0.15], "radius": 0.01, "style": "infiltrative" },
+    { "type": "lymphNodes", "stations": ["iliac-right", "iliac-left"], "size": 0.009, "from": 0.6 },
+    { "type": "lymphNodes", "stations": ["para-aortic"], "size": 0.008, "from": 0.8 },
+    { "type": "metastases", "to": ["bone"], "count": 5, "size": 0.01, "from": 0.85 },
+    { "type": "metastases", "to": ["liver", "lung"], "count": 1, "from": 0.95 },
+    { "type": "pallor", "value": 0.4, "from": 0.85 }
+  ],
+  "story": [
+    {
+      "title": { "en": "The prostate", "ar": "البروستاتا" },
+      "text": {
+        "en": "The prostate is a walnut-sized gland below the bladder that makes part of the fluid in semen. Its back part lies against the rectum.",
+        "ar": "البروستاتا غدة في حجم ثمرة عين الجمل أسفل المثانة، تفرز جزءًا من السائل المنوي، ويلامس جزؤها الخلفي المستقيم."
+      },
+      "stage": 0,
+      "camera": { "structure": "^Urinary bladder$", "angle": "right", "zoom": 1.1 },
+      "labels": [
+        { "structure": "^Urinary bladder$", "text": {"en": "Bladder", "ar": "المثانة"} },
+        { "structure": "^Male internal genitalia$", "text": {"en": "Prostate (below bladder)", "ar": "البروستاتا (أسفل المثانة)"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "urine",
+          "count": 8,
+          "duration": 3,
+          "path": [
+            { "structure": "^Urinary bladder$" },
+            { "structure": "^Male internal genitalia$", "rel": [0.5, 0.62, 0.15] },
+            { "structure": "^Male internal genitalia$", "rel": [0.5, 0.35, 0.3] }
+          ],
+          "size": 0.0018
+        }
+      ]
+    },
+    {
+      "title": { "en": "How it starts", "ar": "كيف يبدأ" },
+      "text": {
+        "en": "Gland cells, usually in the outer back part, change and grow out of control. Most prostate cancers grow very slowly.",
+        "ar": "تتغير خلايا الغدة، غالبًا في الجزء الخارجي الخلفي، وتنمو دون سيطرة، ومعظم أورام البروستاتا تنمو ببطء شديد."
+      },
+      "stage": 0.05,
+      "camera": { "structure": "^Urinary bladder$", "angle": "right", "zoom": 1.3 }
+    },
+    {
+      "title": { "en": "Early cancer", "ar": "السرطان المبكر" },
+      "text": {
+        "en": "Early cancer stays inside the prostate and usually causes no symptoms. It is often found by a PSA blood test, an examination and an MRI.",
+        "ar": "يبقى السرطان المبكر داخل البروستاتا ولا يسبب أعراضًا غالبًا، وكثيرًا ما يُكتشف بتحليل PSA والفحص والرنين المغناطيسي."
+      },
+      "stage": 0.25,
+      "camera": { "structure": "^Urinary bladder$", "angle": "back", "zoom": 1.3 },
+      "labels": [{"structure": "^Male internal genitalia$", "text": {"en": "Tumour", "ar": "الورم"}}],
+      "motions": [{"type": "grow", "from": 0.02, "to": 0.3, "duration": 5}]
+    },
+    {
+      "title": { "en": "Spread", "ar": "الانتشار" },
+      "text": {
+        "en": "Some cancers grow through the capsule, reach lymph nodes in the pelvis and then the bones, especially the spine and pelvis.",
+        "ar": "تخترق بعض الأورام غلاف البروستاتا وتصل إلى الغدد الليمفاوية بالحوض ثم إلى العظام، خاصة العمود الفقري والحوض."
+      },
+      "stage": 1,
+      "camera": { "focus": "body" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "cells",
+          "count": 6,
+          "duration": 4,
+          "path": [{"structure": "^Male internal genitalia$", "rel": [0.58, 0.6, 0.15]}, {"station": "iliac-left"}, {"station": "para-aortic"}],
+          "size": 0.0026
+        },
+        {
+          "type": "flow",
+          "kind": "cells",
+          "count": 6,
+          "duration": 6,
+          "path": [
+            { "structure": "^Male internal genitalia$", "rel": [0.58, 0.6, 0.15] },
+            { "structure": "^Sacrum$" },
+            { "structure": "^Vertebra L5$" },
+            { "structure": "^Vertebra L3$" },
+            { "structure": "^Vertebra L1$" },
+            { "structure": "^Vertebra T12$" }
+          ],
+          "size": 0.0028
+        }
+      ]
+    },
+    {
+      "title": { "en": "What you may feel", "ar": "ما قد تشعر به" },
+      "text": {
+        "en": "Often nothing early. Later: urinary problems, blood in urine or semen, and in spread disease bone or back pain, tiredness and weight loss.",
+        "ar": "غالبًا لا شيء في البداية، ثم مشاكل في التبول أو دم في البول أو السائل المنوي، وفي حالة الانتشار ألم بالعظام أو الظهر وإرهاق ونقص في الوزن."
+      },
+      "stage": 0.6,
+      "camera": { "focus": "pelvis" }
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "Low-risk cancer can be safely watched (active surveillance). Others are treated with surgery or radiotherapy; spread disease with hormone therapy and newer drugs.",
+        "ar": "يمكن متابعة السرطان منخفض الخطورة بأمان (مراقبة نشطة)، وتُعالج الحالات الأخرى بالجراحة أو الإشعاع، والحالات المنتشرة بالعلاج الهرموني والأدوية الحديثة."
+      },
+      "stage": 0.25,
+      "camera": { "structure": "^Urinary bladder$", "angle": "right", "zoom": 1.1 },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "medicine",
+          "count": 8,
+          "duration": 3,
+          "path": [{"along": "^Abdominal aorta$"}, {"structure": "^Male internal genitalia$", "rel": [0.58, 0.6, 0.15]}],
+          "size": 0.0022
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Usually none in early stages", "Weak stream or frequent urination", "Blood in urine or semen", "Erection problems",
+        "Bone or back pain in advanced disease"
+      ],
+      "ar": [
+        "غالبًا لا أعراض في المراحل المبكرة", "ضعف اندفاع البول أو كثرة التبول", "دم في البول أو السائل المنوي", "ضعف الانتصاب",
+        "ألم بالعظام أو الظهر في المراحل المتقدمة"
+      ]
+    },
+    "causes": {
+      "en": ["Age over 50", "Family history (father or brother), BRCA gene changes", "Black ancestry", "Obesity"],
+      "ar": ["السن فوق ٥٠", "تاريخ عائلي (الأب أو الأخ)، وتغيرات جين BRCA", "الأصول الإفريقية", "السمنة"]
+    },
+    "tests": {
+      "en": [
+        "PSA blood test", "Digital rectal examination", "Prostate MRI", "Targeted biopsy (Gleason score / ISUP grade)",
+        "PSMA PET or bone scan to check spread"
+      ],
+      "ar": [
+        "تحليل PSA", "فحص البروستاتا بالإصبع", "رنين مغناطيسي على البروستاتا", "عينة موجهة (درجة جليسون)",
+        "أشعة PSMA PET أو مسح ذري للعظام لمعرفة الانتشار"
+      ]
+    },
+    "treatment": {
+      "en": [
+        "Active surveillance for low-risk cancer", "Radical prostatectomy",
+        "Radiotherapy (external or brachytherapy) with hormone therapy when needed",
+        "Hormone therapy (androgen deprivation) plus newer agents for spread disease", "Chemotherapy, radioligand therapy and bone-protecting drugs"
+      ],
+      "ar": [
+        "مراقبة نشطة للسرطان منخفض الخطورة", "استئصال البروستاتا جراحيًا", "علاج إشعاعي خارجي أو داخلي مع علاج هرموني عند الحاجة",
+        "علاج هرموني مع أدوية حديثة للحالات المنتشرة", "كيماوي وعلاج إشعاعي موجّه وأدوية لحماية العظام"
+      ]
+    },
+    "prevention": {
+      "en": ["Discuss PSA testing with your doctor from age 50 (45 if high risk)", "Healthy weight and regular exercise"],
+      "ar": ["مناقشة تحليل PSA مع الطبيب من سن ٥٠ (٤٥ لمن لديهم خطورة عالية)", "الحفاظ على وزن صحي وممارسة الرياضة"]
+    },
+    "redFlags": {
+      "en": [
+        "New back pain with leg weakness or numbness (spinal cord compression)", "Unable to pass urine", "Severe bone pain",
+        "Loss of bladder or bowel control"
+      ],
+      "ar": [
+        "ألم جديد بالظهر مع ضعف أو تنميل بالرجلين (ضغط على النخاع الشوكي)", "عدم القدرة على التبول", "ألم شديد بالعظام",
+        "فقدان التحكم في البول أو البراز"
+      ]
+    }
+  },
+  "clinical": {
+    "summary": "Prostatic adenocarcinoma arising in the posterior peripheral zone. Risk stratification combines PSA, ISUP grade group and clinical T stage (EAU/NCCN); spread is to pelvic (obturator, internal/external iliac) nodes, then osteoblastic bone metastases, with visceral metastases late.",
+    "mechanism": [
+      "Androgen-receptor signalling drives growth of prostatic luminal epithelium; genetic alterations (e.g. TMPRSS2–ERG, PTEN loss, BRCA2) promote carcinogenesis.",
+      "High-grade prostatic intraepithelial neoplasia progresses to invasive adenocarcinoma, mostly in the peripheral zone.",
+      "Local extension breaches the capsule and invades the seminal vesicles (T3).",
+      "Lymphatic spread to pelvic nodes and haematogenous spread to the axial skeleton produce sclerotic metastases.",
+      "Androgen deprivation controls disease until castration resistance develops."
+    ]
+  }
+}

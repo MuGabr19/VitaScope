@@ -1,0 +1,225 @@
+{
+  "id": "multiple-sclerosis",
+  "system": "nervous",
+  "name": { "en": "Multiple Sclerosis", "ar": "التصلب المتعدد" },
+  "synonyms": [
+    "multiple sclerosis", "ms", "relapsing remitting ms", "rrms", "demyelinating disease", "demyelination", "التصلب المتعدد", "التصلب اللويحي",
+    "تصلب متعدد", "مرض التصلب المتعدد", "ام اس"
+  ],
+  "complaints": [
+    "blurred vision", "eye pain", "numbness", "tingling", "fatigue", "weakness", "balance problems", "bladder urgency", "زغللة", "ألم في العين",
+    "تنميل", "شكشكة", "إرهاق", "ضعف", "عدم اتزان"
+  ],
+  "focus": "head",
+  "sex": null,
+  "involves": "^White matter of telencephalon \\((left|right)\\)$|^Walls of lateral ventricle$|^Pons \\(left\\)$|^Cerebellum \\(right\\)$",
+  "reveal": ["nerves"],
+  "scale": {
+    "kind": "stage",
+    "levels": [
+      { "at": 0.0, "en": "First episode", "ar": "النوبة الأولى" },
+      { "at": 0.35, "en": "Relapsing-remitting", "ar": "انتكاس وتحسن" },
+      { "at": 0.75, "en": "Progressive", "ar": "متدرج التقدم" }
+    ]
+  },
+  "default": 0.45,
+  "effects": [
+    {
+      "type": "mass",
+      "in": "^White matter of telencephalon \\(left\\)$",
+      "rel": [0.5, 0.5, 0.5],
+      "radius": 0.0035,
+      "kind": "nodule",
+      "count": 7,
+      "spread": 0.4
+    },
+    { "type": "mass", "in": "^Frontal lobe$", "rel": [0.35, 0.6, 0.6], "radius": 0.003, "kind": "nodule", "count": 3, "spread": 0.3, "from": 0.3 },
+    { "type": "mass", "in": "^Pons \\(left\\)$", "rel": [0.4, 0.5, 0.5], "radius": 0.003, "kind": "nodule", "from": 0.4 },
+    { "type": "mass", "in": "^Cerebellum \\(right\\)$", "rel": [0.6, 0.6, 0.6], "radius": 0.003, "kind": "nodule", "from": 0.55 },
+    {
+      "type": "lesion",
+      "targets": "^White matter of telencephalon \\(right\\)$",
+      "at": { "structure": "^White matter of telencephalon \\(right\\)$", "rel": [0.6, 0.5, 0.45] },
+      "kind": "inflammation",
+      "radius": 0.008
+    },
+    {
+      "type": "shrink",
+      "structures": "^Frontal lobe$|^Parietal lobe$|^Temporal lobe$|^Occipital lobe$",
+      "factor": 0.94,
+      "toward": [0.5, 0.4, 0.5],
+      "from": 0.75
+    },
+    { "type": "enlarge", "structures": "^Walls of lateral ventricle$|^Third ventricle$", "factor": 1.2, "from": 0.75 }
+  ],
+  "story": [
+    {
+      "title": { "en": "Insulated nerve wires", "ar": "أسلاك عصبية معزولة" },
+      "text": {
+        "en": "Messages travel along nerve fibres in the brain's white matter. Each fibre is wrapped in myelin, an insulating coat that lets signals travel fast, like plastic around an electric wire.",
+        "ar": "تنتقل الإشارات عبر الألياف العصبية في المادة البيضاء بالمخ، وكل ليفة مغلفة بالميالين، وهو غلاف عازل يجعل الإشارة سريعة مثل البلاستيك حول السلك الكهربائي."
+      },
+      "stage": 0,
+      "camera": { "structure": "^White matter of telencephalon \\(left\\)$", "angle": "front", "zoom": 1.1 },
+      "labels": [
+        { "structure": "^White matter of telencephalon \\(left\\)$", "text": {"en": "White matter", "ar": "المادة البيضاء"} },
+        { "structure": "^Walls of lateral ventricle$", "text": {"en": "Ventricles", "ar": "تجاويف المخ"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "impulse",
+          "count": 8,
+          "duration": 1.6,
+          "path": [
+            { "structure": "^Frontal lobe$", "rel": [0.78, 0.85, 0.12] },
+            { "structure": "^Projections fibres of telencephalon$", "rel": [0.7, 0.5, 0.5] },
+            { "structure": "^Brainstem$" },
+            { "along": "^Spinal dura$" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "The immune system attacks", "ar": "المناعة تهاجم" },
+      "text": {
+        "en": "In MS the immune system mistakenly attacks myelin. Small inflamed spots (plaques) form, and signals through them slow down or stop. This is called demyelination.",
+        "ar": "في التصلب المتعدد يهاجم جهاز المناعة الميالين عن طريق الخطأ، فتتكون بقع صغيرة ملتهبة (لويحات) تبطئ الإشارات أو توقفها. وهذا يسمى إزالة الميالين."
+      },
+      "stage": 0.15,
+      "camera": { "structure": "^White matter of telencephalon \\(right\\)$", "angle": "front", "zoom": 1.2 },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "immune",
+          "count": 8,
+          "duration": 3,
+          "path": [{"along": "^Basilar artery$"}, {"structure": "^White matter of telencephalon \\(left\\)$", "rel": [0.5, 0.5, 0.5]}],
+          "size": 0.0022
+        },
+        {
+          "type": "pulse",
+          "at": { "structure": "^White matter of telencephalon \\(left\\)$", "rel": [0.5, 0.5, 0.5] },
+          "kind": "immune",
+          "radius": 0.03,
+          "period": 1.8
+        }
+      ]
+    },
+    {
+      "title": { "en": "Plaques in many places", "ar": "لويحات في أماكن متعددة" },
+      "text": {
+        "en": "Over time plaques appear in different places: around the fluid spaces, near the surface of the brain, in the brainstem, the cerebellum and the spinal cord.",
+        "ar": "مع الوقت تظهر لويحات في أماكن مختلفة: حول تجاويف المخ، وقرب سطحه، وفي جذع المخ والمخيخ والحبل الشوكي."
+      },
+      "stage": 0.55,
+      "camera": { "focus": "head" },
+      "labels": [
+        { "structure": "^Pons \\(left\\)$", "text": {"en": "Brainstem", "ar": "جذع المخ"} },
+        { "structure": "^Cerebellum \\(right\\)$", "text": {"en": "Cerebellum", "ar": "المخيخ"} }
+      ],
+      "motions": [{"type": "grow", "from": 0.15, "to": 0.6, "duration": 5}]
+    },
+    {
+      "title": { "en": "What you feel", "ar": "ماذا تشعر" },
+      "text": {
+        "en": "Symptoms depend on where plaques are: blurred or painful vision in one eye, numbness or tingling, weakness, unsteadiness, tiredness or bladder urgency. They often come in attacks and then improve.",
+        "ar": "تعتمد الأعراض على مكان اللويحات: زغللة أو ألم في عين واحدة، تنميل أو شكشكة، ضعف، عدم اتزان، إرهاق أو استعجال في التبول. وكثيرًا ما تأتي في نوبات ثم تتحسن."
+      },
+      "stage": 0.45,
+      "camera": { "focus": "head" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "impulse",
+          "count": 3,
+          "duration": 4.5,
+          "path": [
+            { "structure": "^Frontal lobe$", "rel": [0.78, 0.85, 0.12] },
+            { "structure": "^Projections fibres of telencephalon$", "rel": [0.7, 0.5, 0.5] },
+            { "structure": "^Brainstem$" },
+            { "along": "^Spinal dura$" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "If it progresses", "ar": "إذا تقدم المرض" },
+      "text": {
+        "en": "In some people, nerve fibres are slowly lost and the brain shrinks a little. Disability then increases gradually between or without attacks.",
+        "ar": "عند بعض المرضى تُفقد الألياف العصبية ببطء ويصغر حجم المخ قليلًا، فتزداد الإعاقة تدريجيًا بين النوبات أو بدونها."
+      },
+      "stage": 1,
+      "camera": { "structure": "^Walls of lateral ventricle$", "angle": "front", "zoom": 0.8 }
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "Steroids shorten attacks. Disease-modifying medicines, started early, greatly reduce new attacks and plaques. Physiotherapy, exercise and not smoking also help.",
+        "ar": "يقصّر الكورتيزون مدة النوبات، والأدوية المعدِّلة للمرض عند بدئها مبكرًا تقلل كثيرًا من النوبات واللويحات الجديدة. ويفيد أيضًا العلاج الطبيعي والرياضة والامتناع عن التدخين."
+      },
+      "stage": 0.35,
+      "camera": { "structure": "^White matter of telencephalon \\(left\\)$", "angle": "front" }
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Blurred or painful vision in one eye (optic neuritis)", "Numbness or tingling", "Weakness or stiffness of limbs",
+        "Balance problems and dizziness", "Fatigue", "Bladder urgency"
+      ],
+      "ar": [
+        "زغللة أو ألم في عين واحدة (التهاب العصب البصري)", "تنميل أو شكشكة", "ضعف أو تيبس في الأطراف", "عدم اتزان ودوخة", "إرهاق شديد",
+        "استعجال في التبول"
+      ]
+    },
+    "causes": {
+      "en": [
+        "Autoimmune attack on myelin", "Low vitamin D and little sunlight", "Smoking", "Past Epstein–Barr virus infection", "Genetic tendency",
+        "More common in young women"
+      ],
+      "ar": [
+        "هجوم مناعي ذاتي على الميالين", "نقص فيتامين د وقلة التعرض للشمس", "التدخين", "عدوى سابقة بفيروس إبشتاين-بار", "استعداد وراثي",
+        "أكثر شيوعًا في الشابات"
+      ]
+    },
+    "tests": {
+      "en": [
+        "MRI of brain and spinal cord with contrast", "Lumbar puncture (oligoclonal bands)", "Visual evoked potentials",
+        "Blood tests to exclude mimics"
+      ],
+      "ar": [
+        "رنين مغناطيسي على المخ والحبل الشوكي بالصبغة", "بزل قطني (الأشرطة قليلة النسيلة)", "اختبار الجهد البصري المستحث",
+        "تحاليل دم لاستبعاد أمراض مشابهة"
+      ]
+    },
+    "treatment": {
+      "en": [
+        "High-dose steroids for attacks", "Disease-modifying therapies (injections, tablets or infusions)", "Physiotherapy and rehabilitation",
+        "Treatment of fatigue, spasticity and bladder symptoms"
+      ],
+      "ar": [
+        "جرعات عالية من الكورتيزون أثناء النوبات", "علاجات معدِّلة للمرض (حقن أو أقراص أو محاليل)", "العلاج الطبيعي والتأهيل",
+        "علاج الإرهاق والتيبس ومشاكل المثانة"
+      ]
+    },
+    "prevention": {
+      "en": ["Do not smoke", "Keep vitamin D at healthy levels", "Stay active"],
+      "ar": ["الامتناع عن التدخين", "الحفاظ على مستوى فيتامين د طبيعيًا", "النشاط البدني"]
+    },
+    "redFlags": {
+      "en": ["Sudden loss of vision", "New weakness, numbness or unsteadiness lasting more than 24 hours", "Loss of bladder or bowel control"],
+      "ar": ["فقدان مفاجئ للرؤية", "ضعف أو تنميل أو عدم اتزان جديد يستمر أكثر من ٢٤ ساعة", "فقدان التحكم في البول أو البراز"]
+    }
+  },
+  "clinical": {
+    "summary": "Immune-mediated inflammatory demyelinating disease of the CNS. Diagnosis (McDonald 2017 criteria) requires dissemination in space (periventricular, juxtacortical/cortical, infratentorial, spinal cord lesions) and in time (new or simultaneously enhancing and non-enhancing lesions, or CSF-specific oligoclonal bands). Most patients start with relapsing-remitting disease; high-efficacy disease-modifying therapy started early reduces relapses and disability accrual.",
+    "mechanism": [
+      "Autoreactive T and B lymphocytes cross the blood–brain barrier.",
+      "Perivenular inflammation strips myelin from axons, forming plaques (often ovoid and perpendicular to the ventricles).",
+      "Demyelinated axons conduct slowly or block conduction, producing relapses; remyelination and redistribution of sodium channels allow recovery.",
+      "Repeated inflammation and chronic compartmentalised inflammation cause axonal loss.",
+      "Cumulative neurodegeneration leads to brain atrophy and progressive disability."
+    ]
+  }
+}

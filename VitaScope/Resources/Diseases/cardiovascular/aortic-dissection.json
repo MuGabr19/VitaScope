@@ -1,0 +1,214 @@
+{
+  "id": "aortic-dissection",
+  "system": "cardiovascular",
+  "name": { "en": "Aortic Dissection", "ar": "تسلّخ الشريان الأورطي" },
+  "synonyms": [
+    "aortic dissection", "dissecting aneurysm", "type a dissection", "stanford type a", "type b dissection", "acute aortic syndrome", "aortic tear",
+    "تسلخ الأورطي", "تسلّخ الشريان الأورطي", "تسلخ الأبهر", "تمزق جدار الأورطي", "شق في الأورطي"
+  ],
+  "complaints": [
+    "tearing chest pain", "sudden severe chest pain", "pain radiating to back", "ripping back pain", "ألم ممزق في الصدر", "ألم شديد مفاجئ في الصدر",
+    "ألم يمتد للظهر", "ألم بين الكتفين"
+  ],
+  "focus": "chest",
+  "sex": null,
+  "involves": "^Ascending aorta$|^Aortic arch$|^Thoracic aorta$|^Abdominal aorta$|^Aorta$",
+  "reveal": ["arteries", "organs"],
+  "scale": {
+    "kind": "stage",
+    "levels": [
+      { "at": 0.0, "en": "Tear in ascending aorta", "ar": "تمزق في الأورطي الصاعد" },
+      { "at": 0.35, "en": "Extends to the arch", "ar": "يمتد للقوس" },
+      { "at": 0.6, "en": "Down the chest", "ar": "يمتد في الصدر" },
+      { "at": 0.85, "en": "Into the abdomen", "ar": "يصل إلى البطن" }
+    ]
+  },
+  "default": 0.45,
+  "effects": [
+    {
+      "type": "lesion",
+      "targets": "^Ascending aorta$",
+      "at": { "structure": "^Ascending aorta$", "rel": [0.5, 0.5, 0.6] },
+      "kind": "hemorrhage",
+      "radius": 0.025
+    },
+    { "type": "highlight", "structures": "^Ascending aorta$" },
+    { "type": "aneurysm", "vessel": "^Ascending aorta$", "factor": 1.35 },
+    { "type": "heartRate", "value": 1.35 },
+    {
+      "type": "lesion",
+      "targets": "^Aortic arch$|^Aorta$",
+      "at": { "structure": "^Aortic arch$", "rel": [0.5, 0.5, 0.5] },
+      "kind": "hemorrhage",
+      "radius": 0.025,
+      "from": 0.35
+    },
+    {
+      "type": "lesion",
+      "targets": "^Thoracic aorta$",
+      "at": { "structure": "^Vertebra T6$", "rel": [0.65, 0.5, 1.0] },
+      "kind": "hemorrhage",
+      "radius": 0.06,
+      "from": 0.6
+    },
+    {
+      "type": "lesion",
+      "targets": "^Abdominal aorta$",
+      "at": { "structure": "^Vertebra L1$", "rel": [0.6, 0.5, 1.0] },
+      "kind": "hemorrhage",
+      "radius": 0.06,
+      "from": 0.85
+    },
+    { "type": "pallor", "value": 0.5, "from": 0.6 },
+    { "type": "circulation", "value": 0.75, "from": 0.85 }
+  ],
+  "story": [
+    {
+      "title": { "en": "The aorta", "ar": "الشريان الأورطي" },
+      "text": {
+        "en": "The aorta leaves the heart, arches over it and runs down the chest and belly. Its wall has three layers that stay firmly stuck together.",
+        "ar": "يخرج الأورطي من القلب ويتقوس فوقه ثم ينزل في الصدر والبطن، وجداره له ثلاث طبقات ملتصقة ببعضها بإحكام."
+      },
+      "stage": 0,
+      "camera": { "focus": "chest" },
+      "labels": [
+        { "structure": "^Ascending aorta$", "text": {"en": "Ascending aorta", "ar": "الأورطي الصاعد"} },
+        { "structure": "^Aortic arch$", "text": {"en": "Aortic arch", "ar": "قوس الأورطي"} },
+        { "structure": "^Abdominal aorta$", "text": {"en": "Abdominal aorta", "ar": "الأورطي البطني"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "oxygen",
+          "count": 14,
+          "duration": 3,
+          "path": [
+            { "structure": "^Left ventricle$", "rel": [0.4, 0.55, 0.5] },
+            { "along": "^Ascending aorta$" },
+            { "along": "^Aortic arch$" },
+            { "along": "^Thoracic aorta$" },
+            { "along": "^Abdominal aorta$" }
+          ],
+          "size": 0.0028
+        }
+      ]
+    },
+    {
+      "title": { "en": "A tear in the lining", "ar": "تمزق في البطانة" },
+      "text": {
+        "en": "High blood pressure or a weak wall lets the inner lining tear. Blood rushes in and splits the layers apart, creating a false channel.",
+        "ar": "ارتفاع الضغط أو ضعف الجدار يسمح بتمزق البطانة الداخلية، فيندفع الدم بين الطبقات ويفصلها مكوّنًا قناة كاذبة."
+      },
+      "stage": 0.1,
+      "camera": { "structure": "^Ascending aorta$", "angle": "front", "zoom": 1.3 },
+      "highlight": "^Ascending aorta$",
+      "motions": [{"type": "pulse", "at": {"structure": "^Ascending aorta$", "rel": [0.5, 0.5, 0.6]}, "kind": "blood", "radius": 0.025, "period": 0.8}]
+    },
+    {
+      "title": { "en": "The split spreads", "ar": "امتداد التسلخ" },
+      "text": {
+        "en": "The split can travel along the aorta in seconds, up into the arch and down the chest. It feels like a sudden tearing pain moving to the back.",
+        "ar": "قد يمتد التسلخ على طول الأورطي في ثوانٍ، إلى القوس ثم لأسفل في الصدر، ويُشعر به كألم ممزق مفاجئ يتحرك إلى الظهر."
+      },
+      "stage": 0.6,
+      "camera": { "focus": "chest", "angle": "left" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "blood",
+          "count": 10,
+          "duration": 3,
+          "path": [
+            { "structure": "^Ascending aorta$", "rel": [0.6, 0.5, 0.7] },
+            { "along": "^Aortic arch$" },
+            { "along": "^Thoracic aorta$" },
+            { "along": "^Abdominal aorta$", "end": 0.5 }
+          ],
+          "size": 0.0026
+        },
+        { "type": "grow", "from": 0.2, "to": 0.8, "duration": 5 }
+      ]
+    },
+    {
+      "title": { "en": "Dangerous effects", "ar": "مضاعفات خطيرة" },
+      "text": {
+        "en": "The false channel can block branches to the brain, gut, kidneys or legs, or burst. A tear near the heart can leak around it. This is a life-threatening emergency.",
+        "ar": "قد تسد القناة الكاذبة فروع المخ أو الأمعاء أو الكلى أو الساقين، أو تنفجر، والتمزق قرب القلب قد يسرب الدم حوله. هذه حالة طارئة تهدد الحياة."
+      },
+      "stage": 1,
+      "camera": { "focus": "body" }
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "Tears in the ascending aorta (type A) need emergency surgery. Type B tears are treated with strong blood pressure control and sometimes a stent-graft.",
+        "ar": "تمزق الأورطي الصاعد (النوع A) يحتاج جراحة عاجلة، أما النوع B فيُعالج بضبط الضغط بشدة وأحيانًا بدعامة مغطاة."
+      },
+      "stage": 0.3,
+      "camera": { "structure": "^Ascending aorta$", "angle": "front" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "medicine",
+          "count": 6,
+          "duration": 2.5,
+          "path": [{"along": "^Superior vena cava$"}, {"structure": "^Right atrium$"}],
+          "size": 0.002
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Sudden, severe tearing or ripping chest pain", "Pain moving to the back or between the shoulder blades", "Fainting",
+        "Different blood pressure or pulse in the two arms", "Stroke-like weakness"
+      ],
+      "ar": ["ألم مفاجئ شديد ممزق في الصدر", "ألم يتحرك إلى الظهر أو بين لوحي الكتف", "إغماء", "اختلاف الضغط أو النبض بين الذراعين", "ضعف يشبه السكتة"]
+    },
+    "causes": {
+      "en": [
+        "Uncontrolled high blood pressure (main cause)", "Marfan and other connective-tissue disorders",
+        "Bicuspid aortic valve or existing aortic dilatation", "Cocaine use", "Previous heart surgery or catheter injury"
+      ],
+      "ar": [
+        "ارتفاع الضغط غير المنضبط (السبب الرئيسي)", "متلازمة مارفان وأمراض النسيج الضام", "صمام أورطي ثنائي الشُرفات أو تمدد سابق في الأورطي",
+        "تعاطي الكوكايين", "جراحة قلب سابقة أو إصابة بالقسطرة"
+      ]
+    },
+    "tests": {
+      "en": [
+        "CT angiography of the whole aorta", "Transoesophageal echo", "ECG and troponin to exclude heart attack",
+        "D-dimer (normal makes it less likely)"
+      ],
+      "ar": ["أشعة مقطعية بالصبغة على الأورطي كله", "إيكو عن طريق المريء", "رسم قلب وتروبونين لاستبعاد الجلطة", "تحليل دي-دايمر (الطبيعي يقلل الاحتمال)"]
+    },
+    "treatment": {
+      "en": [
+        "IV beta-blocker to lower heart rate and pressure", "Strong pain relief", "Emergency open surgery for type A",
+        "Endovascular stent-graft (TEVAR) for complicated type B", "Lifelong blood pressure control and imaging follow-up"
+      ],
+      "ar": [
+        "حاصر بيتا بالوريد لخفض النبض والضغط", "مسكنات قوية", "جراحة عاجلة للنوع A", "دعامة مغطاة بالقسطرة للنوع B المصحوب بمضاعفات",
+        "ضبط الضغط مدى الحياة ومتابعة بالأشعة"
+      ]
+    },
+    "prevention": {
+      "en": ["Control blood pressure", "Regular aortic imaging if you have Marfan syndrome or a dilated aorta", "Avoid cocaine and stimulants"],
+      "ar": ["ضبط ضغط الدم", "متابعة الأورطي بالأشعة لمرضى مارفان أو من لديهم تمدد", "تجنب الكوكايين والمنشطات"]
+    },
+    "redFlags": {
+      "en": ["Sudden tearing chest or back pain: call an ambulance", "Fainting, weakness or loss of speech", "Cold, painful leg or severe belly pain"],
+      "ar": ["ألم ممزق مفاجئ في الصدر أو الظهر: اطلب الإسعاف", "إغماء أو ضعف أو فقدان الكلام", "ساق باردة مؤلمة أو ألم شديد في البطن"]
+    }
+  },
+  "clinical": {
+    "summary": "Acute Stanford type A (DeBakey I) aortic dissection: an intimal tear in the ascending aorta with antegrade propagation of a false lumen through the arch into the descending and abdominal aorta. Type A is a surgical emergency (mortality rises ~1–2% per hour untreated); type B is managed with anti-impulse therapy and TEVAR if complicated (ESC 2024 aortic guidelines).",
+    "mechanism": [
+      "Medial degeneration (hypertension, connective-tissue disease) weakens the aortic wall.",
+      "An intimal tear lets blood enter the media, creating a false lumen.", "Pulsatile pressure propagates the dissection flap along the aorta.",
+      "Branch malperfusion causes stroke, mesenteric, renal or limb ischaemia.",
+      "Proximal extension causes aortic regurgitation, coronary occlusion or tamponade; external rupture causes exsanguination."
+    ]
+  }
+}

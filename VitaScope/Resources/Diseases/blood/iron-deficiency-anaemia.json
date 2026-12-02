@@ -1,0 +1,242 @@
+{
+  "id": "iron-deficiency-anaemia",
+  "system": "blood",
+  "name": { "en": "Iron-Deficiency Anaemia", "ar": "الأنيميا بسبب نقص الحديد" },
+  "synonyms": [
+    "iron deficiency anaemia", "iron deficiency anemia", "iron-deficiency anaemia", "ida", "microcytic anaemia", "microcytic anemia", "low iron",
+    "low ferritin", "أنيميا نقص الحديد", "انيميا نقص الحديد", "فقر الدم بسبب نقص الحديد", "نقص الحديد", "فقر دم", "أنيميا", "انيميا"
+  ],
+  "complaints": [
+    "tiredness", "fatigue", "pale skin", "pallor", "breathless on exertion", "palpitations", "dizziness", "hair loss", "brittle nails",
+    "craving ice", "تعب", "إرهاق", "شحوب", "وش أصفر", "نهجان", "خفقان", "دوخة", "تساقط الشعر", "تكسر الأظافر"
+  ],
+  "focus": "body",
+  "sex": null,
+  "involves": "^Stomach$|^Duodenum$|^Left ventricle$",
+  "reveal": ["organs"],
+  "scale": {
+    "kind": "severity",
+    "levels": [{"at": 0.0, "en": "Mild", "ar": "بسيطة"}, {"at": 0.4, "en": "Moderate", "ar": "متوسطة"}, {"at": 0.75, "en": "Severe", "ar": "شديدة"}]
+  },
+  "default": 0.45,
+  "effects": [
+    { "type": "pallor", "value": 0.75 },
+    { "type": "heartRate", "value": 1.35 },
+    { "type": "circulation", "value": 1.15 },
+    { "type": "respRate", "value": 1.2, "from": 0.4 },
+    { "type": "cardiomegaly", "value": 1.1, "from": 0.8 }
+  ],
+  "story": [
+    {
+      "title": { "en": "Red blood cells", "ar": "كرات الدم الحمراء" },
+      "text": {
+        "en": "Red blood cells carry oxygen from the lungs to every organ. They need iron to make haemoglobin, the red protein that holds the oxygen.",
+        "ar": "تحمل كرات الدم الحمراء الأكسجين من الرئتين إلى كل الأعضاء، وتحتاج الحديد لتصنع الهيموجلوبين، البروتين الأحمر الذي يحمل الأكسجين."
+      },
+      "stage": 0,
+      "camera": { "focus": "body" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "oxygen",
+          "count": 16,
+          "duration": 4,
+          "path": [
+            { "structure": "^Femur \\(right\\)$", "rel": [0.5, 0.7, 0.5] },
+            { "along": "^Inferior vena cava-ab$" },
+            { "along": "^Inferior vena cava-th$" },
+            { "structure": "^Right atrium$" }
+          ],
+          "size": 0.0022
+        }
+      ]
+    },
+    {
+      "title": { "en": "Where iron goes missing", "ar": "أين يُفقد الحديد" },
+      "text": {
+        "en": "Iron is absorbed in the upper bowel. It runs low with heavy periods, pregnancy, poor diet, worms, or slow bleeding from the stomach or bowel.",
+        "ar": "يُمتص الحديد في الجزء الأول من الأمعاء، وينقص مع الدورة الشهرية الغزيرة أو الحمل أو سوء التغذية أو الديدان أو النزيف البطيء من المعدة أو الأمعاء."
+      },
+      "stage": 0.1,
+      "camera": { "focus": "upperAbdomen" },
+      "labels": [
+        { "structure": "^Duodenum$", "text": {"en": "Iron absorbed here", "ar": "هنا يُمتص الحديد"} },
+        { "structure": "^Stomach$", "text": {"en": "Possible slow bleeding", "ar": "نزيف بطيء محتمل"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "blood",
+          "count": 6,
+          "duration": 3,
+          "path": [{"structure": "^Stomach$", "rel": [0.4, 0.3, 0.6]}, {"along": "^Duodenum$"}],
+          "size": 0.002
+        },
+        { "type": "pulse", "at": {"structure": "^Duodenum$"}, "kind": "blood", "radius": 0.025, "period": 1.6 }
+      ]
+    },
+    {
+      "title": { "en": "Pale and tired", "ar": "شحوب وتعب" },
+      "text": {
+        "en": "With less haemoglobin, less oxygen reaches the body. The skin, lips and inner eyelids look pale and you tire easily.",
+        "ar": "مع قلة الهيموجلوبين يقل الأكسجين الواصل للجسم، فيبدو الجلد والشفتان وباطن الجفون شاحبة وتتعب بسرعة."
+      },
+      "stage": 0.5,
+      "camera": { "focus": "body" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "oxygen",
+          "count": 4,
+          "duration": 4.5,
+          "path": [
+            { "structure": "^Femur \\(right\\)$", "rel": [0.5, 0.7, 0.5] },
+            { "along": "^Inferior vena cava-ab$" },
+            { "along": "^Inferior vena cava-th$" },
+            { "structure": "^Right atrium$" }
+          ],
+          "size": 0.0018
+        }
+      ]
+    },
+    {
+      "title": { "en": "The heart works harder", "ar": "القلب يعمل أكثر" },
+      "text": {
+        "en": "To deliver enough oxygen, the heart beats faster and pumps more blood. You may feel palpitations and get breathless on stairs.",
+        "ar": "لتوصيل أكسجين كافٍ يسرع القلب ويضخ دمًا أكثر، فقد تشعر بخفقان ونهجان عند صعود السلم."
+      },
+      "stage": 0.85,
+      "camera": { "focus": "heart" },
+      "labels": [{"structure": "^Left ventricle$", "text": {"en": "Faster heartbeat", "ar": "نبض أسرع"}}],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "deoxygenated",
+          "count": 10,
+          "duration": 1.8,
+          "path": [
+            { "along": "^Superior vena cava$" },
+            { "structure": "^Right atrium$" },
+            { "structure": "^Right ventricle$" },
+            { "along": "^Pulmonary trunk$" },
+            { "along": "^Right pulmonary artery$" }
+          ],
+          "size": 0.0028
+        },
+        {
+          "type": "flow",
+          "kind": "oxygen",
+          "count": 10,
+          "duration": 1.8,
+          "path": [
+            { "structure": "^Left superior pulmonary vein$" },
+            { "structure": "^Left atrium$" },
+            { "structure": "^Left ventricle$", "rel": [0.4, 0.55, 0.5] },
+            { "along": "^Ascending aorta$" },
+            { "along": "^Aortic arch$" },
+            { "along": "^Thoracic aorta$", "end": 0.4 }
+          ],
+          "size": 0.0028
+        }
+      ]
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "Iron tablets (often once a day or every other day) for about 3 months after the blood count recovers, or iron through a drip. Finding and treating the cause is essential.",
+        "ar": "أقراص الحديد (غالبًا مرة يوميًا أو يوم بعد يوم) لمدة حوالي ٣ أشهر بعد تحسن صورة الدم، أو الحديد بالوريد. ومعرفة السبب وعلاجه أمر أساسي."
+      },
+      "stage": 0.2,
+      "camera": { "focus": "body" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "medicine",
+          "count": 10,
+          "duration": 4,
+          "path": [{"along": "^Duodenum$"}, {"structure": "^Superior mesenteric vein$"}, {"structure": "^Femur \\(right\\)$", "rel": [0.5, 0.7, 0.5]}],
+          "size": 0.002
+        },
+        {
+          "type": "flow",
+          "kind": "oxygen",
+          "count": 14,
+          "duration": 4,
+          "path": [
+            { "structure": "^Femur \\(right\\)$", "rel": [0.5, 0.7, 0.5] },
+            { "along": "^Inferior vena cava-ab$" },
+            { "along": "^Inferior vena cava-th$" },
+            { "structure": "^Right atrium$" }
+          ],
+          "size": 0.0022
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Tiredness and weakness", "Pale skin and inner eyelids", "Breathlessness and palpitations on effort", "Headache and dizziness",
+        "Brittle nails, hair loss, sore tongue", "Craving ice or clay (pica)"
+      ],
+      "ar": [
+        "تعب وضعف عام", "شحوب الجلد وباطن الجفون", "نهجان وخفقان مع المجهود", "صداع ودوخة", "تكسر الأظافر وتساقط الشعر والتهاب اللسان",
+        "الرغبة في أكل الثلج أو الطين"
+      ]
+    },
+    "causes": {
+      "en": [
+        "Heavy menstrual periods", "Pregnancy and breastfeeding", "Diet low in iron", "Hookworm and other parasites",
+        "Stomach or bowel bleeding (ulcer, NSAIDs, cancer)", "Poor absorption (coeliac disease, H. pylori, after gastric surgery)"
+      ],
+      "ar": [
+        "الدورة الشهرية الغزيرة", "الحمل والرضاعة", "غذاء فقير في الحديد", "الإنكلستوما والطفيليات",
+        "نزيف من المعدة أو الأمعاء (قرحة، المسكنات، أورام)", "سوء الامتصاص (حساسية القمح، جرثومة المعدة، بعد جراحات المعدة)"
+      ]
+    },
+    "tests": {
+      "en": [
+        "Complete blood count (low Hb, small red cells)", "Ferritin (low)", "Stool test for blood and parasites",
+        "Endoscopy and colonoscopy in men and older women"
+      ],
+      "ar": [
+        "صورة دم كاملة (هيموجلوبين منخفض وكرات صغيرة)", "مخزون الحديد (فيريتين منخفض)", "تحليل براز للدم والطفيليات",
+        "منظار المعدة والقولون للرجال والسيدات بعد سن اليأس"
+      ]
+    },
+    "treatment": {
+      "en": [
+        "Oral iron, taken with vitamin C and away from tea", "Intravenous iron if tablets fail or are not tolerated",
+        "Treat the cause (heavy periods, ulcer, worms)", "Blood transfusion only if severe with symptoms"
+      ],
+      "ar": [
+        "أقراص الحديد مع فيتامين سي وبعيدًا عن الشاي", "حديد بالوريد إذا لم تنجح الأقراص أو لم تُتحمل",
+        "علاج السبب (الدورة الغزيرة، القرحة، الديدان)", "نقل دم فقط في الحالات الشديدة مع الأعراض"
+      ]
+    },
+    "prevention": {
+      "en": [
+        "Iron-rich foods: red meat, liver, lentils, beans, green leaves", "Avoid tea with meals", "Iron supplements in pregnancy",
+        "Deworming and clean water"
+      ],
+      "ar": [
+        "أطعمة غنية بالحديد: اللحوم الحمراء والكبدة والعدس والفول والخضروات الورقية", "تجنب الشاي مع الأكل", "مكملات الحديد أثناء الحمل",
+        "علاج الديدان والمياه النظيفة"
+      ]
+    },
+    "redFlags": {
+      "en": ["Black, tarry stools or vomiting blood", "Chest pain or fainting", "Weight loss or change in bowel habit"],
+      "ar": ["براز أسود أو قيء دم", "ألم في الصدر أو إغماء", "نقص الوزن أو تغير في عادات الإخراج"]
+    }
+  },
+  "clinical": {
+    "summary": "Microcytic hypochromic anaemia due to depleted iron stores (ferritin <30 µg/L; <15 µg/L diagnostic). In men and post-menopausal women, unexplained IDA warrants bidirectional endoscopy. Treatment is oral iron (alternate-day dosing improves absorption) or IV iron, plus correction of the underlying cause. The anatomy model has no blood or marrow to show, so the condition is depicted by pallor and the hyperdynamic circulation.",
+    "mechanism": [
+      "Iron loss (bleeding) or inadequate intake/absorption exceeds needs.",
+      "Ferritin stores fall first; then serum iron falls and transferrin rises.",
+      "Haem synthesis is limited, producing small, pale red cells and low haemoglobin.",
+      "Reduced oxygen-carrying capacity triggers tachycardia and increased cardiac output.",
+      "Severe chronic anaemia can cause high-output heart failure."
+    ]
+  }
+}

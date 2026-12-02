@@ -1,0 +1,205 @@
+{
+  "id": "gerd",
+  "system": "digestive",
+  "name": { "en": "Reflux Disease (GERD)", "ar": "ارتجاع المريء" },
+  "synonyms": [
+    "gerd", "gord", "reflux", "acid reflux", "gastro-oesophageal reflux disease", "gastroesophageal reflux disease", "reflux oesophagitis",
+    "reflux esophagitis", "heartburn", "hiatus hernia", "barrett's oesophagus", "ارتجاع المريء", "ارتجاع", "حرقان المريء", "التهاب المريء",
+    "ارتداد المريء", "فتق الحجاب الحاجز", "حموضة"
+  ],
+  "complaints": [
+    "heartburn", "acid regurgitation", "chest burning", "sour taste", "chronic cough", "hoarseness", "difficulty swallowing", "حرقان", "حموضة",
+    "حرقان في الصدر", "طعم حامض في الفم", "كحة مزمنة", "بحة"
+  ],
+  "focus": "chest",
+  "sex": null,
+  "involves": "^Oesophagus$|^Stomach$|^Diaphragm$",
+  "reveal": ["organs"],
+  "scale": {
+    "kind": "grade",
+    "levels": [
+      { "at": 0.0, "en": "LA grade A", "ar": "الدرجة A" },
+      { "at": 0.3, "en": "LA grade B", "ar": "الدرجة B" },
+      { "at": 0.6, "en": "LA grade C", "ar": "الدرجة C" },
+      { "at": 0.85, "en": "LA grade D", "ar": "الدرجة D" }
+    ]
+  },
+  "default": 0.35,
+  "effects": [
+    {
+      "type": "lesion",
+      "targets": "^Oesophagus$",
+      "at": { "structure": "^Oesophagus$", "rel": [0.5, 0.03, 0.5] },
+      "kind": "inflammation",
+      "radius": 0.05
+    },
+    { "type": "highlight", "structures": "^Oesophagus$" },
+    {
+      "type": "lesion",
+      "targets": "^Oesophagus$",
+      "at": { "structure": "^Oesophagus$", "rel": [0.5, 0.03, 0.5] },
+      "kind": "hemorrhage",
+      "radius": 0.012,
+      "from": 0.85
+    }
+  ],
+  "story": [
+    {
+      "title": { "en": "Food pipe and stomach", "ar": "المريء والمعدة" },
+      "text": {
+        "en": "The food pipe (oesophagus) carries food to the stomach. A ring of muscle at its lower end, helped by the diaphragm, closes to keep stomach acid down.",
+        "ar": "ينقل المريء الطعام إلى المعدة، وفي نهايته السفلية حلقة عضلية تساعدها عضلة الحجاب الحاجز، تُغلق لتمنع صعود حمض المعدة."
+      },
+      "stage": 0,
+      "camera": { "structure": "^Oesophagus$", "angle": "front", "zoom": 0.9 },
+      "labels": [
+        { "structure": "^Oesophagus$", "text": {"en": "Oesophagus", "ar": "المريء"} },
+        { "structure": "^Stomach$", "text": {"en": "Stomach", "ar": "المعدة"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "food",
+          "count": 4,
+          "duration": 3,
+          "path": [{"along": "^Oesophagus$"}, {"structure": "^Stomach$", "rel": [0.65, 0.85, 0.5]}],
+          "size": 0.005
+        }
+      ]
+    },
+    {
+      "title": { "en": "The valve leaks", "ar": "ضعف الصمام" },
+      "text": {
+        "en": "If the muscle ring relaxes too often, or part of the stomach slides up through the diaphragm (hiatus hernia), acid flows back up. Weight gain, big late meals and smoking make it worse.",
+        "ar": "إذا ارتخت الحلقة العضلية كثيرًا، أو انزلق جزء من المعدة لأعلى عبر الحجاب الحاجز (فتق الحجاب)، يرتد الحمض لأعلى. ويزيد الأمر سوءًا زيادة الوزن والوجبات الكبيرة المتأخرة والتدخين."
+      },
+      "stage": 0.15,
+      "camera": { "structure": "^Stomach$", "angle": "front", "zoom": 0.8 },
+      "labels": [{"structure": "^Diaphragm$", "text": {"en": "Diaphragm", "ar": "الحجاب الحاجز"}}],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "acid",
+          "count": 14,
+          "duration": 2,
+          "path": [{"structure": "^Stomach$", "rel": [0.65, 0.85, 0.5]}, {"along": "^Oesophagus$", "end": 0.35}],
+          "size": 0.0022
+        }
+      ]
+    },
+    {
+      "title": { "en": "Inflamed lining", "ar": "التهاب البطانة" },
+      "text": {
+        "en": "Acid irritates the lining of the lower food pipe. You feel heartburn behind the breastbone and a sour taste, often after meals or when lying down.",
+        "ar": "يهيج الحمض بطانة الجزء السفلي من المريء، فتشعر بحرقان خلف عظمة القص وطعم حامض في الفم، غالبًا بعد الأكل أو عند الاستلقاء."
+      },
+      "stage": 0.45,
+      "camera": { "structure": "^Oesophagus$", "angle": "front", "zoom": 0.6 },
+      "highlight": "^Oesophagus$",
+      "motions": [
+        { "type": "pulse", "at": {"structure": "^Oesophagus$", "rel": [0.5, 0.03, 0.5]}, "kind": "acid", "radius": 0.02, "period": 1.2 },
+        {
+          "type": "flow",
+          "kind": "acid",
+          "count": 8,
+          "duration": 2.2,
+          "path": [{"structure": "^Stomach$", "rel": [0.65, 0.85, 0.5]}, {"along": "^Oesophagus$", "end": 0.2}],
+          "size": 0.002
+        }
+      ]
+    },
+    {
+      "title": { "en": "Long-term effects", "ar": "التأثيرات طويلة المدى" },
+      "text": {
+        "en": "Severe reflux can cause bleeding sores or narrowing. Over years the lining may change (Barrett's oesophagus), which needs check-ups because of a small cancer risk.",
+        "ar": "قد يسبب الارتجاع الشديد قرحًا نازفة أو ضيقًا في المريء، ومع السنين قد تتغير البطانة (مريء باريت)، وهذا يحتاج متابعة بسبب خطر بسيط للإصابة بالسرطان."
+      },
+      "stage": 1,
+      "camera": { "structure": "^Oesophagus$", "angle": "front", "zoom": 0.6 },
+      "motions": [{"type": "grow", "from": 0.5, "to": 1.0, "duration": 5}]
+    },
+    {
+      "title": { "en": "What helps", "ar": "ما الذي يساعد" },
+      "text": {
+        "en": "Lose weight if needed, eat smaller meals at least 3 hours before bed, raise the head of the bed and stop smoking. Acid-reducing medicines heal the lining.",
+        "ar": "إنقاص الوزن عند الحاجة، ووجبات أصغر قبل النوم بثلاث ساعات على الأقل، ورفع رأس السرير، والإقلاع عن التدخين. وأدوية تقليل الحموضة تعالج البطانة."
+      },
+      "stage": 0.1,
+      "camera": { "structure": "^Oesophagus$", "angle": "front", "zoom": 0.9 },
+      "motions": [
+        { "type": "pulse", "at": {"structure": "^Stomach$", "rel": [0.5, 0.5, 0.5]}, "kind": "medicine", "radius": 0.04, "period": 1.6 },
+        {
+          "type": "flow",
+          "kind": "food",
+          "count": 4,
+          "duration": 3,
+          "path": [{"along": "^Oesophagus$"}, {"structure": "^Stomach$", "rel": [0.65, 0.85, 0.5]}],
+          "size": 0.005
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Heartburn behind the breastbone", "Sour or bitter fluid coming up", "Worse after meals, bending or lying down",
+        "Chronic cough, hoarse voice or throat clearing", "Chest pain (heart causes must be excluded)"
+      ],
+      "ar": [
+        "حرقان خلف عظمة القص", "صعود سائل حامض أو مر للفم", "يزيد بعد الأكل أو الانحناء أو الاستلقاء", "كحة مزمنة أو بحة أو تنحنح مستمر",
+        "ألم في الصدر (يجب استبعاد أسباب القلب)"
+      ]
+    },
+    "causes": {
+      "en": [
+        "Weak lower oesophageal sphincter", "Hiatus hernia", "Overweight and pregnancy", "Large, fatty or late meals",
+        "Smoking, coffee, chocolate and some medicines"
+      ],
+      "ar": [
+        "ضعف الصمام السفلي للمريء", "فتق الحجاب الحاجز", "زيادة الوزن والحمل", "الوجبات الكبيرة أو الدسمة أو المتأخرة",
+        "التدخين والقهوة والشوكولاتة وبعض الأدوية"
+      ]
+    },
+    "tests": {
+      "en": [
+        "Diagnosis from typical symptoms and response to treatment", "Upper endoscopy if alarm signs or no response",
+        "24-hour pH monitoring when the diagnosis is unclear", "Heart tests if chest pain is unclear"
+      ],
+      "ar": [
+        "التشخيص من الأعراض المميزة والاستجابة للعلاج", "منظار علوي عند وجود علامات خطر أو عدم الاستجابة",
+        "قياس الحموضة على مدار ٢٤ ساعة عند عدم وضوح التشخيص", "فحوص القلب إذا كان ألم الصدر غير واضح"
+      ]
+    },
+    "treatment": {
+      "en": [
+        "Lifestyle changes", "Proton pump inhibitors for 4–8 weeks", "Antacids or alginates for occasional symptoms",
+        "Surgery (fundoplication) for selected patients"
+      ],
+      "ar": [
+        "تغيير نمط الحياة", "مثبطات مضخة البروتون لمدة ٤–٨ أسابيع", "مضادات الحموضة أو الألجينات للأعراض العارضة",
+        "جراحة (تثنية قاع المعدة) لحالات مختارة"
+      ]
+    },
+    "prevention": {
+      "en": ["Healthy weight", "Avoid lying down within 3 hours of eating", "Stop smoking", "Limit trigger foods"],
+      "ar": ["وزن صحي", "تجنب الاستلقاء خلال ٣ ساعات من الأكل", "الإقلاع عن التدخين", "تقليل الأطعمة المهيجة"]
+    },
+    "redFlags": {
+      "en": [
+        "Difficulty or pain swallowing", "Vomiting blood or black stools", "Unexplained weight loss",
+        "Chest pain with sweating or breathlessness (could be the heart)"
+      ],
+      "ar": ["صعوبة أو ألم في البلع", "ترجيع دم أو براز أسود", "نقص وزن بدون سبب", "ألم في الصدر مع عرق أو ضيق تنفس (قد يكون من القلب)"]
+    }
+  },
+  "clinical": {
+    "summary": "Gastro-oesophageal reflux disease: troublesome symptoms or mucosal injury from reflux of gastric contents. Erosive oesophagitis is graded by the Los Angeles classification (A–D); Lyon consensus defines conclusive evidence (LA C/D, long-segment Barrett's, peptic stricture, acid exposure time > 6%). Empirical PPI trial is appropriate without alarm features; endoscopy for alarm signs or refractory symptoms. Barrett's oesophagus requires surveillance.",
+    "mechanism": [
+      "Transient lower oesophageal sphincter relaxations increase; hiatus hernia disrupts the anti-reflux barrier.",
+      "Acid, pepsin and bile reflux into the distal oesophagus, with impaired clearance.",
+      "Mucosal injury produces erosions extending proximally from the gastro-oesophageal junction (LA A–D).",
+      "Chronic injury may cause peptic stricture or bleeding.",
+      "Columnar intestinal metaplasia (Barrett's) can progress through dysplasia to adenocarcinoma."
+    ]
+  }
+}

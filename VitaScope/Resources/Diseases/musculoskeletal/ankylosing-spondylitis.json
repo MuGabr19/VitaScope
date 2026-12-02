@@ -1,0 +1,198 @@
+{
+  "id": "ankylosing-spondylitis",
+  "system": "musculoskeletal",
+  "name": { "en": "Ankylosing Spondylitis (Axial Spondyloarthritis)", "ar": "التهاب الفقار اللاصق" },
+  "synonyms": [
+    "ankylosing spondylitis", "axial spondyloarthritis", "axspa", "spondyloarthritis", "bechterew disease", "sacroiliitis", "bamboo spine",
+    "التهاب الفقار اللاصق", "التهاب الفقرات التصلبي", "التهاب المفاصل العجزية الحرقفية", "التهاب الفقرات اللاصق", "تيبس العمود الفقري"
+  ],
+  "complaints": [
+    "inflammatory back pain", "low back pain at night", "morning back stiffness", "buttock pain", "back pain better with exercise", "stiff spine",
+    "ألم أسفل الظهر بالليل", "تيبس الظهر الصبح", "ألم في الأرداف", "ألم ظهر يتحسن بالحركة", "تيبس العمود الفقري"
+  ],
+  "focus": "pelvis",
+  "sex": null,
+  "involves": "^Sacrum|^Hip bone \\((left|right)\\)$|^Ilium \\((left|right)\\) \\(female pelvis\\)$|^Vertebra (L[1-5]|T1[0-2])$",
+  "reveal": ["skeleton"],
+  "scale": {
+    "kind": "stage",
+    "levels": [
+      { "at": 0.0, "en": "Sacroiliac inflammation", "ar": "التهاب المفاصل العجزية" },
+      { "at": 0.4, "en": "Lower spine involved", "ar": "إصابة أسفل العمود الفقري" },
+      { "at": 0.75, "en": "Spinal fusion", "ar": "التحام الفقرات" }
+    ]
+  },
+  "default": 0.4,
+  "effects": [
+    {
+      "type": "lesion",
+      "targets": "^Sacrum|^Hip bone \\(right\\)$|^Ilium \\(right\\) \\(female pelvis\\)$|^Vertebra L5$",
+      "at": { "structure": "^Gluteus maximus muscle \\(right\\)$", "rel": [0.7, 0.82, 0.54] },
+      "kind": "inflammation",
+      "radius": 0.03
+    },
+    {
+      "type": "lesion",
+      "targets": "^Hip bone \\(left\\)$|^Ilium \\(left\\) \\(female pelvis\\)$|^Vertebra L5$",
+      "at": { "structure": "^Gluteus maximus muscle \\(left\\)$", "rel": [0.3, 0.82, 0.54] },
+      "kind": "inflammation",
+      "radius": 0.03
+    },
+    {
+      "type": "lesion",
+      "targets": "^Vertebra (L[1-5])$",
+      "at": { "structure": "^Vertebra L3$", "rel": [0.5, 0.5, 0.5] },
+      "kind": "inflammation",
+      "radius": 0.07,
+      "from": 0.4
+    },
+    { "type": "highlight", "structures": "^Vertebra (L[1-5]|T1[0-2])$", "from": 0.75 },
+    { "type": "breathingDepth", "value": 0.85, "from": 0.8 }
+  ],
+  "story": [
+    {
+      "title": { "en": "Spine and pelvis", "ar": "العمود الفقري والحوض" },
+      "text": {
+        "en": "The base of the spine (sacrum) joins the pelvis at two sacroiliac joints. Above, the vertebrae are linked by joints and ligaments that let the back bend and twist.",
+        "ar": "تتصل قاعدة العمود الفقري (العجز) بالحوض عند مفصلين عجزيين حرقفيين، وفوقها ترتبط الفقرات بمفاصل وأربطة تسمح للظهر بالانحناء والالتفاف."
+      },
+      "stage": 0,
+      "camera": { "structure": "^Vertebra L5$", "angle": "back", "zoom": 1.2 },
+      "labels": [
+        { "structure": "^Vertebra L5$", "text": {"en": "Base of the spine", "ar": "قاعدة العمود الفقري"} },
+        { "structure": "^Vertebra L3$", "text": {"en": "Lumbar spine", "ar": "الفقرات القطنية"} }
+      ]
+    },
+    {
+      "title": { "en": "Inflammation starts low", "ar": "الالتهاب يبدأ من أسفل" },
+      "text": {
+        "en": "In axial spondyloarthritis, the immune system inflames the places where ligaments attach to bone, usually starting in both sacroiliac joints. It is linked to a gene called HLA-B27.",
+        "ar": "في هذا المرض يسبب جهاز المناعة التهابًا في أماكن اتصال الأربطة بالعظام، ويبدأ عادة في المفصلين العجزيين الحرقفيين، ويرتبط بجين يسمى HLA-B27."
+      },
+      "stage": 0.2,
+      "camera": { "structure": "^Vertebra L5$", "angle": "back", "zoom": 1.4 },
+      "motions": [{"type": "pulse", "at": {"structure": "^Vertebra L5$", "rel": [0.5, 0.0, 0.5]}, "kind": "immune", "radius": 0.04, "period": 1.6}]
+    },
+    {
+      "title": { "en": "Moving up the spine", "ar": "الصعود في العمود الفقري" },
+      "text": {
+        "en": "Inflammation can spread up the lumbar and thoracic spine, causing pain and stiffness that are worst in the morning and at night and improve with movement.",
+        "ar": "قد ينتشر الالتهاب لأعلى في الفقرات القطنية والصدرية مسببًا ألمًا وتيبسًا يزيدان في الصباح وبالليل ويتحسنان بالحركة."
+      },
+      "stage": 0.55,
+      "camera": { "structure": "^Vertebra L3$", "angle": "left", "zoom": 0.9 },
+      "highlight": "^Vertebra (L[1-5])$",
+      "motions": [
+        {
+          "type": "wave",
+          "sequence": ["^Sacrum|^Vertebra L5$", "^Vertebra L4$", "^Vertebra L(1|2|3)$", "^Vertebra T1[0-2]$"],
+          "period": 0.8,
+          "cumulative": true
+        },
+        { "type": "grow", "from": 0.3, "to": 0.75, "duration": 5 }
+      ]
+    },
+    {
+      "title": { "en": "Bony bridges", "ar": "جسور عظمية" },
+      "text": {
+        "en": "In some people, healing forms new bone that bridges the vertebrae. The spine can fuse and stiffen (bamboo spine), and chest expansion becomes limited.",
+        "ar": "عند بعض المرضى يكوّن الالتئام عظمًا جديدًا يربط الفقرات ببعضها، فيلتحم العمود الفقري ويتيبس (العمود الخيزراني)، ويقل تمدد الصدر."
+      },
+      "stage": 1,
+      "camera": { "structure": "^Vertebra L1$", "angle": "left", "zoom": 0.7 },
+      "motions": [{"type": "grow", "from": 0.75, "to": 1.0, "duration": 4}]
+    },
+    {
+      "title": { "en": "What you feel", "ar": "ماذا تشعر" },
+      "text": {
+        "en": "Back or buttock pain starting before age 45, waking you in the second half of the night, with morning stiffness over 30 minutes. Some get painful red eyes, heel pain or psoriasis.",
+        "ar": "ألم في الظهر أو الأرداف يبدأ قبل سن ٤٥ ويوقظك في النصف الثاني من الليل، مع تيبس صباحي أكثر من ٣٠ دقيقة. وقد يصاب البعض باحمرار وألم في العين أو ألم بالكعب أو صدفية."
+      },
+      "stage": 0.4,
+      "camera": { "focus": "pelvis" }
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "Daily stretching exercise and anti-inflammatory tablets are the base of treatment. If symptoms stay active, biologic medicines (anti-TNF or anti-IL-17) work well. Stopping smoking helps.",
+        "ar": "التمارين اليومية للإطالة ومضادات الالتهاب هي أساس العلاج، وإذا ظل المرض نشطًا تفيد الأدوية البيولوجية (مضادات TNF أو IL-17) كثيرًا. والإقلاع عن التدخين مفيد."
+      },
+      "stage": 0.3,
+      "camera": { "structure": "^Vertebra L5$", "angle": "back" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "medicine",
+          "count": 8,
+          "duration": 3,
+          "path": [{"along": "^Abdominal aorta$"}, {"structure": "^Vertebra L5$", "rel": [0.5, 0.0, 0.5]}],
+          "size": 0.002
+        },
+        { "type": "grow", "from": 0.6, "to": 0.2, "duration": 5 }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Low back or buttock pain for over 3 months, starting before 45", "Pain at night and morning stiffness, better with exercise",
+        "Reduced spinal movement", "Painful red eye (uveitis)", "Heel or other tendon pain", "Tiredness"
+      ],
+      "ar": [
+        "ألم أسفل الظهر أو الأرداف لأكثر من ٣ أشهر يبدأ قبل سن ٤٥", "ألم ليلي وتيبس صباحي يتحسن بالحركة", "محدودية حركة العمود الفقري",
+        "عين حمراء مؤلمة (التهاب القزحية)", "ألم بالكعب أو أوتار أخرى", "إرهاق"
+      ]
+    },
+    "causes": {
+      "en": [
+        "Autoimmune inflammation of ligament attachments", "HLA-B27 gene (most patients)", "Family history", "More common in young men",
+        "Linked with psoriasis and inflammatory bowel disease"
+      ],
+      "ar": [
+        "التهاب مناعي في أماكن اتصال الأربطة بالعظم", "جين HLA-B27 (عند معظم المرضى)", "تاريخ عائلي", "أكثر شيوعًا في الشباب من الذكور",
+        "مرتبط بالصدفية والتهاب الأمعاء المزمن"
+      ]
+    },
+    "tests": {
+      "en": ["MRI of the sacroiliac joints (early inflammation)", "X-ray of the pelvis and spine", "HLA-B27 blood test", "CRP and ESR"],
+      "ar": [
+        "رنين مغناطيسي على المفاصل العجزية الحرقفية (الالتهاب المبكر)", "أشعة عادية على الحوض والعمود الفقري", "تحليل جين HLA-B27",
+        "تحليل CRP وسرعة الترسيب"
+      ]
+    },
+    "treatment": {
+      "en": [
+        "Daily exercise and physiotherapy", "NSAIDs (first line)", "Biologics: anti-TNF or anti-IL-17", "JAK inhibitors",
+        "Steroid injection into sacroiliac joints in selected cases"
+      ],
+      "ar": [
+        "التمارين اليومية والعلاج الطبيعي", "مضادات الالتهاب غير الستيرويدية (الخط الأول)", "الأدوية البيولوجية: مضادات TNF أو IL-17", "مثبطات JAK",
+        "حقن الكورتيزون في المفاصل العجزية لحالات مختارة"
+      ]
+    },
+    "prevention": {
+      "en": ["Do not smoke", "Keep moving and maintain good posture", "Early diagnosis if back pain fits an inflammatory pattern"],
+      "ar": ["عدم التدخين", "الاستمرار في الحركة والحفاظ على قوام سليم", "التشخيص المبكر إذا كان ألم الظهر بنمط التهابي"]
+    },
+    "redFlags": {
+      "en": [
+        "Painful red eye with blurred vision (see an eye doctor the same day)",
+        "Neck or back pain after even a minor fall (fused spine fractures easily)", "New weakness or numbness in the limbs"
+      ],
+      "ar": [
+        "عين حمراء مؤلمة مع زغللة (راجع طبيب العيون في نفس اليوم)", "ألم بالرقبة أو الظهر بعد وقعة حتى لو بسيطة (العمود الملتحم ينكسر بسهولة)",
+        "ضعف أو تنميل جديد في الأطراف"
+      ]
+    }
+  },
+  "clinical": {
+    "summary": "Axial spondyloarthritis (radiographic form = ankylosing spondylitis): HLA-B27-associated chronic inflammation of the sacroiliac joints and spine with enthesitis, classified by ASAS criteria. Starts with bilateral sacroiliitis (MRI bone-marrow oedema), ascends to the lumbar and thoracic spine with Romanus lesions and syndesmophytes, potentially culminating in ankylosis ('bamboo spine') and restricted chest expansion. Treat with exercise and NSAIDs, escalating to TNF or IL-17 inhibitors or JAK inhibitors.",
+    "mechanism": [
+      "HLA-B27 misfolding and gut–joint immune interactions activate the IL-23/IL-17 axis.",
+      "Enthesitis and osteitis begin at the sacroiliac joints (subchondral bone-marrow oedema).",
+      "Inflammation at vertebral corners and discovertebral junctions causes erosions (Romanus lesions).",
+      "Repair through new bone formation produces syndesmophytes bridging adjacent vertebrae.",
+      "Progressive ankylosis leads to kyphosis, fragile spine fractures and reduced costovertebral motion."
+    ]
+  }
+}

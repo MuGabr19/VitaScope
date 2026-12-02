@@ -1,0 +1,206 @@
+{
+  "id": "lymphoma",
+  "system": "blood",
+  "name": { "en": "Lymphoma", "ar": "سرطان الغدد الليمفاوية (الليمفوما)" },
+  "synonyms": [
+    "lymphoma", "hodgkin lymphoma", "hodgkin's lymphoma", "hodgkin disease", "non-hodgkin lymphoma", "nhl", "diffuse large b-cell lymphoma", "dlbcl",
+    "follicular lymphoma", "lymph node cancer", "ليمفوما", "الليمفوما", "سرطان الغدد الليمفاوية", "سرطان الغدد اللمفاوية", "ورم الغدد الليمفاوية",
+    "ليمفوما هودجكن"
+  ],
+  "complaints": [
+    "swollen lymph nodes", "lump in neck", "painless lump", "night sweats", "fever", "weight loss", "itching", "تضخم الغدد", "ورم في الرقبة",
+    "كتلة غير مؤلمة", "عرق بالليل", "سخونية", "نقص الوزن", "حكة"
+  ],
+  "focus": "body",
+  "sex": null,
+  "involves": "^Spleen$|segment of liver",
+  "reveal": ["organs"],
+  "scale": {
+    "kind": "stage",
+    "levels": [
+      { "at": 0.0, "en": "Stage I", "ar": "المرحلة الأولى" },
+      { "at": 0.35, "en": "Stage II", "ar": "المرحلة الثانية" },
+      { "at": 0.6, "en": "Stage III", "ar": "المرحلة الثالثة" },
+      { "at": 0.85, "en": "Stage IV", "ar": "المرحلة الرابعة" }
+    ]
+  },
+  "default": 0.45,
+  "effects": [
+    { "type": "lymphNodes", "stations": ["neck-right", "supraclavicular-right"], "size": 0.013 },
+    { "type": "lymphNodes", "stations": ["neck-left", "axillary-right", "paratracheal", "subcarinal"], "size": 0.012, "from": 0.35 },
+    {
+      "type": "lymphNodes",
+      "stations": ["para-aortic", "mesenteric", "iliac-right", "iliac-left", "inguinal-right", "inguinal-left", "axillary-left"],
+      "size": 0.012,
+      "from": 0.6
+    },
+    { "type": "enlarge", "structures": "^Spleen$", "factor": 1.7, "from": 0.6 },
+    { "type": "pallor", "value": 0.35, "from": 0.6 },
+    { "type": "metastases", "to": ["liver", "bone", "lung"], "count": 2, "size": 0.01, "from": 0.85 }
+  ],
+  "story": [
+    {
+      "title": { "en": "The lymph system", "ar": "الجهاز الليمفاوي" },
+      "text": {
+        "en": "Lymph nodes are small bean-shaped filters in the neck, armpits, chest, belly and groin. With the spleen they hold white cells that fight infection.",
+        "ar": "الغدد الليمفاوية مصافٍ صغيرة تشبه حبة الفول في الرقبة والإبط والصدر والبطن وأعلى الفخذ، وتحتوي مع الطحال على كرات بيضاء تقاوم العدوى."
+      },
+      "stage": 0,
+      "camera": { "focus": "body" },
+      "labels": [{"structure": "^Spleen$", "text": {"en": "Spleen", "ar": "الطحال"}}],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "immune",
+          "count": 12,
+          "duration": 6,
+          "path": [
+            { "station": "inguinal-right" },
+            { "station": "iliac-right" },
+            { "station": "para-aortic" },
+            { "structure": "^Thoracic aorta$" },
+            { "station": "paratracheal" },
+            { "station": "supraclavicular-left" }
+          ],
+          "size": 0.0022
+        }
+      ]
+    },
+    {
+      "title": { "en": "A lymphocyte goes wrong", "ar": "خلل في خلية ليمفاوية" },
+      "text": {
+        "en": "A lymphocyte (a type of white cell) changes and multiplies out of control inside a lymph node. The node swells into a painless lump, often in the neck.",
+        "ar": "تتغير إحدى الخلايا الليمفاوية (نوع من الكرات البيضاء) وتتكاثر بلا توقف داخل الغدة، فتتضخم الغدة إلى كتلة غير مؤلمة، غالبًا في الرقبة."
+      },
+      "stage": 0.15,
+      "camera": { "focus": "head", "angle": "right" },
+      "motions": [
+        { "type": "pulse", "at": {"station": "neck-right"}, "kind": "cells", "radius": 0.03, "period": 1.4 },
+        { "type": "grow", "from": 0.0, "to": 0.3, "duration": 5 }
+      ]
+    },
+    {
+      "title": { "en": "Spread above the diaphragm", "ar": "الانتشار أعلى الحجاب الحاجز" },
+      "text": {
+        "en": "In stage II, groups of nodes on the same side of the diaphragm are involved, for example in the neck, armpit and middle of the chest.",
+        "ar": "في المرحلة الثانية تُصاب مجموعات من الغدد في نفس الجهة من الحجاب الحاجز، مثل الرقبة والإبط ووسط الصدر."
+      },
+      "stage": 0.45,
+      "camera": { "focus": "chest" },
+      "labels": [{"structure": "^Trachea$", "text": {"en": "Chest nodes", "ar": "غدد الصدر"}}],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "cells",
+          "count": 8,
+          "duration": 5,
+          "path": [{"station": "neck-right"}, {"station": "supraclavicular-right"}, {"station": "paratracheal"}, {"station": "axillary-right"}],
+          "size": 0.0026
+        },
+        { "type": "grow", "from": 0.3, "to": 0.6, "duration": 5 }
+      ]
+    },
+    {
+      "title": { "en": "Both sides and the spleen", "ar": "الجهتان والطحال" },
+      "text": {
+        "en": "In stage III nodes above and below the diaphragm are enlarged, often with the spleen. Stage IV means organs such as the liver, bone or lungs are involved.",
+        "ar": "في المرحلة الثالثة تتضخم الغدد أعلى وأسفل الحجاب الحاجز، وغالبًا الطحال أيضًا. والمرحلة الرابعة تعني إصابة أعضاء مثل الكبد أو العظام أو الرئة."
+      },
+      "stage": 1,
+      "camera": { "focus": "body" },
+      "labels": [{"structure": "^Spleen$", "text": {"en": "Enlarged spleen", "ar": "تضخم الطحال"}}],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "cells",
+          "count": 8,
+          "duration": 5,
+          "path": [{"station": "paratracheal"}, {"station": "subcarinal"}, {"station": "para-aortic"}, {"station": "mesenteric"}],
+          "size": 0.0026
+        },
+        {
+          "type": "flow",
+          "kind": "cells",
+          "count": 6,
+          "duration": 3,
+          "path": [{"station": "para-aortic"}, {"structure": "^Spleen$"}],
+          "size": 0.0026
+        },
+        { "type": "grow", "from": 0.6, "to": 1.0, "duration": 5 }
+      ]
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "Many lymphomas respond very well. Treatment uses chemotherapy with immunotherapy (such as rituximab), sometimes radiotherapy, and newer targeted or cell therapies.",
+        "ar": "كثير من أنواع الليمفوما تستجيب جيدًا للعلاج، ويشمل العلاج الكيماوي مع العلاج المناعي (مثل ريتوكسيماب)، وأحيانًا الإشعاع، وعلاجات حديثة موجهة أو خلوية."
+      },
+      "stage": 0.3,
+      "camera": { "focus": "body" },
+      "motions": [
+        { "type": "pulse", "at": {"station": "neck-right"}, "kind": "medicine", "radius": 0.04, "period": 1.4 },
+        { "type": "grow", "from": 0.8, "to": 0.1, "duration": 5 }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Painless swelling in the neck, armpit or groin", "Fevers, drenching night sweats, weight loss (B symptoms)", "Tiredness", "Itching",
+        "Cough or breathlessness from chest nodes", "Fullness under the left ribs"
+      ],
+      "ar": [
+        "تورم غير مؤلم في الرقبة أو الإبط أو أعلى الفخذ", "سخونية وعرق ليلي غزير ونقص الوزن", "تعب", "حكة", "كحة أو نهجان بسبب غدد الصدر",
+        "امتلاء تحت الضلوع اليسرى"
+      ]
+    },
+    "causes": {
+      "en": [
+        "Usually no clear cause", "Weak immune system (HIV, transplant drugs)", "Epstein–Barr virus", "Hepatitis C and H. pylori in some types",
+        "Autoimmune diseases"
+      ],
+      "ar": [
+        "غالبًا بدون سبب واضح", "ضعف المناعة (فيروس نقص المناعة، أدوية زرع الأعضاء)", "فيروس إبشتاين-بار", "فيروس سي وجرثومة المعدة في بعض الأنواع",
+        "أمراض المناعة الذاتية"
+      ]
+    },
+    "tests": {
+      "en": [
+        "Excision biopsy of a lymph node", "PET-CT for staging", "Blood count, LDH, liver and kidney tests", "Hepatitis B/C and HIV tests",
+        "Bone-marrow biopsy in some cases"
+      ],
+      "ar": [
+        "استئصال غدة كاملة لأخذ عينة", "أشعة PET-CT لتحديد المرحلة", "صورة دم وإنزيم LDH ووظائف كبد وكلى", "تحاليل فيروس بي وسي ونقص المناعة",
+        "عينة من النخاع في بعض الحالات"
+      ]
+    },
+    "treatment": {
+      "en": [
+        "ABVD or similar chemotherapy for Hodgkin lymphoma", "R-CHOP or Pola-R-CHP for diffuse large B-cell lymphoma",
+        "Radiotherapy for limited disease", "Targeted drugs, antibody therapies and CAR-T for relapse", "Watch-and-wait for some slow-growing types"
+      ],
+      "ar": [
+        "علاج كيماوي مثل ABVD لليمفوما هودجكن", "R-CHOP أو Pola-R-CHP لليمفوما الخلايا البائية الكبيرة", "إشعاع للمرض المحدود",
+        "أدوية موجهة وأجسام مضادة وخلايا CAR-T عند الانتكاس", "المتابعة دون علاج لبعض الأنواع بطيئة النمو"
+      ]
+    },
+    "prevention": {
+      "en": ["Prevent and treat HIV and hepatitis C", "Treat H. pylori infection"],
+      "ar": ["الوقاية من فيروس نقص المناعة وفيروس سي وعلاجهما", "علاج جرثومة المعدة"]
+    },
+    "redFlags": {
+      "en": ["A lump that keeps growing for more than 3–4 weeks", "Swelling of the face/neck with breathlessness", "Fever during chemotherapy"],
+      "ar": ["كتلة تستمر في الكبر أكثر من ٣-٤ أسابيع", "تورم الوجه والرقبة مع نهجان", "سخونية أثناء العلاج الكيماوي"]
+    }
+  },
+  "clinical": {
+    "summary": "Lymphoma is a malignant clonal proliferation of lymphocytes, broadly Hodgkin lymphoma (Reed–Sternberg cells, contiguous nodal spread) and non-Hodgkin lymphoma (most commonly DLBCL). Staging uses the Lugano classification with PET-CT: I single nodal region, II ≥2 regions on one side of the diaphragm, III both sides or spleen, IV non-contiguous extranodal involvement (liver, bone marrow, lung).",
+    "mechanism": [
+      "Genetic events (translocations, viral drivers such as EBV) transform a B or T lymphocyte.",
+      "The clone proliferates in a lymph node, effacing normal architecture.",
+      "Spread occurs to adjacent nodal stations (contiguous in Hodgkin) and the spleen.",
+      "Extranodal and haematogenous spread involves liver, bone marrow and lung.",
+      "Cytokines cause B symptoms; marrow involvement causes cytopenias."
+    ]
+  }
+}

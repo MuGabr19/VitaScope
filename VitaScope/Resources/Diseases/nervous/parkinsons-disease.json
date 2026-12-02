@@ -1,0 +1,203 @@
+{
+  "id": "parkinsons-disease",
+  "system": "nervous",
+  "name": { "en": "Parkinson's Disease", "ar": "مرض باركنسون (الشلل الرعاش)" },
+  "synonyms": [
+    "parkinson's disease", "parkinsons disease", "parkinson disease", "parkinson", "parkinsonism", "paralysis agitans", "pd", "باركنسون",
+    "مرض باركنسون", "الشلل الرعاش", "شلل رعاش", "الرعاش"
+  ],
+  "complaints": [
+    "tremor", "shaking hands", "slowness", "stiffness", "shuffling walk", "small handwriting", "loss of smell", "رعشة", "رعشة في الإيد",
+    "بطء الحركة", "تيبس", "مشي بخطوات قصيرة", "فقدان الشم"
+  ],
+  "focus": "head",
+  "sex": null,
+  "involves": "^Midbrain \\((left|right)\\)$|^Grey matter of tegmentum of midbrain$|^Corpus striatum$|^Dorsal striatum$|^Globus pallidus \\((left|right)\\)$",
+  "reveal": ["nerves"],
+  "scale": {
+    "kind": "stage",
+    "levels": [
+      { "at": 0.0, "en": "Early, one side", "ar": "مبكر، جانب واحد" },
+      { "at": 0.35, "en": "Both sides", "ar": "الجانبان" },
+      { "at": 0.65, "en": "Balance problems", "ar": "مشاكل الاتزان" },
+      { "at": 0.9, "en": "Advanced", "ar": "متقدم" }
+    ]
+  },
+  "default": 0.4,
+  "effects": [
+    { "type": "highlight", "structures": "^Midbrain \\((left|right)\\)$" },
+    { "type": "highlight", "structures": "^Corpus striatum$|^Dorsal striatum$", "from": 0.2 },
+    { "type": "highlight", "structures": "^Globus pallidus \\((left|right)\\)$", "from": 0.4 },
+    { "type": "shrink", "structures": "^Limbic lobe$|^Temporal lobe$", "factor": 0.93, "toward": [0.5, 0.4, 0.5], "from": 0.85 }
+  ],
+  "story": [
+    {
+      "title": { "en": "The movement circuit", "ar": "دائرة الحركة" },
+      "text": {
+        "en": "In the midbrain, a small dark area called the substantia nigra makes dopamine. Dopamine travels to the striatum, deep in the brain, and helps you start and smooth out movements.",
+        "ar": "في المخ الأوسط منطقة صغيرة داكنة تسمى المادة السوداء تصنع الدوبامين، الذي ينتقل إلى الجسم المخطط في عمق المخ ويساعد على بدء الحركة وجعلها سلسة."
+      },
+      "stage": 0,
+      "camera": { "structure": "^Midbrain \\(left\\)$", "angle": "left", "zoom": 1.3 },
+      "labels": [
+        { "structure": "^Midbrain \\(left\\)$", "text": {"en": "Substantia nigra area", "ar": "منطقة المادة السوداء"} },
+        { "structure": "^Corpus striatum$", "text": {"en": "Striatum", "ar": "الجسم المخطط"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "dopamine",
+          "count": 10,
+          "duration": 1.4,
+          "path": [{"structure": "^Midbrain \\(left\\)$"}, {"structure": "^Corpus striatum$", "rel": [0.75, 0.5, 0.55]}],
+          "size": 0.0018
+        },
+        {
+          "type": "flow",
+          "kind": "dopamine",
+          "count": 10,
+          "duration": 1.4,
+          "path": [{"structure": "^Midbrain \\(right\\)$"}, {"structure": "^Corpus striatum$", "rel": [0.25, 0.5, 0.55]}],
+          "size": 0.0018
+        }
+      ]
+    },
+    {
+      "title": { "en": "Dopamine cells are lost", "ar": "فقدان خلايا الدوبامين" },
+      "text": {
+        "en": "In Parkinson's, these dopamine-making cells slowly die, partly because a protein called alpha-synuclein clumps inside them. Symptoms appear once about half are lost.",
+        "ar": "في مرض باركنسون تموت خلايا الدوبامين ببطء، جزئيًا بسبب تكتل بروتين يسمى ألفا-سينوكلين داخلها، وتظهر الأعراض بعد فقدان نحو نصفها."
+      },
+      "stage": 0.25,
+      "camera": { "structure": "^Midbrain \\(left\\)$", "angle": "front", "zoom": 1.3 },
+      "highlight": "^Midbrain \\((left|right)\\)$",
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "dopamine",
+          "count": 3,
+          "duration": 2.2,
+          "path": [{"structure": "^Midbrain \\(left\\)$"}, {"structure": "^Corpus striatum$", "rel": [0.75, 0.5, 0.55]}],
+          "size": 0.0018
+        },
+        {
+          "type": "flow",
+          "kind": "dopamine",
+          "count": 3,
+          "duration": 2.2,
+          "path": [{"structure": "^Midbrain \\(right\\)$"}, {"structure": "^Corpus striatum$", "rel": [0.25, 0.5, 0.55]}],
+          "size": 0.0018
+        },
+        { "type": "grow", "from": 0.05, "to": 0.45, "duration": 5 }
+      ]
+    },
+    {
+      "title": { "en": "The circuit is out of balance", "ar": "اختلال توازن الدائرة" },
+      "text": {
+        "en": "With too little dopamine reaching the striatum, the movement circuit through the basal ganglia works poorly. Movements become slow, small and stiff, and a resting tremor appears.",
+        "ar": "مع قلة الدوبامين الواصل للجسم المخطط تضطرب دائرة الحركة في العقد القاعدية، فتصبح الحركة بطيئة وصغيرة ومتيبسة وتظهر رعشة أثناء الراحة."
+      },
+      "stage": 0.5,
+      "camera": { "structure": "^Corpus striatum$", "angle": "front", "zoom": 1.1 },
+      "labels": [{"structure": "^Globus pallidus \\(left\\)$", "text": {"en": "Basal ganglia", "ar": "العقد القاعدية"}}],
+      "motions": [
+        {
+          "type": "wave",
+          "sequence": ["^Corpus striatum$|^Dorsal striatum$", "^Globus pallidus \\((left|right)\\)$", "^Midbrain \\((left|right)\\)$"],
+          "period": 0.35
+        }
+      ]
+    },
+    {
+      "title": { "en": "What you notice", "ar": "ماذا تلاحظ" },
+      "text": {
+        "en": "A tremor of one hand at rest, slowness, stiffness, smaller handwriting and a shuffling walk. Loss of smell, constipation and acting out dreams can start years earlier.",
+        "ar": "رعشة في يد واحدة أثناء الراحة، وبطء وتيبس، وصغر حجم الكتابة، ومشي بخطوات قصيرة. وقد يسبق ذلك بسنوات فقدان الشم والإمساك والحركة أثناء الأحلام."
+      },
+      "stage": 0.4,
+      "camera": { "focus": "body" }
+    },
+    {
+      "title": { "en": "Later stages", "ar": "المراحل المتأخرة" },
+      "text": {
+        "en": "Over many years, balance worsens and falls become more likely. Some people develop memory or thinking problems as the changes spread to other parts of the brain.",
+        "ar": "على مدى سنوات طويلة يضعف الاتزان ويزداد خطر السقوط، وقد تظهر مشاكل في الذاكرة أو التفكير عند بعض المرضى مع امتداد التغيرات لأجزاء أخرى من المخ."
+      },
+      "stage": 1,
+      "camera": { "focus": "head" }
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "Levodopa and other medicines replace or mimic dopamine and work well for years. Regular exercise and physiotherapy help. For some, deep brain stimulation is an option.",
+        "ar": "يعوّض الليفودوبا وأدوية أخرى الدوبامين أو تحاكيه وتفيد لسنوات. والرياضة المنتظمة والعلاج الطبيعي مفيدان، وقد يكون تحفيز المخ العميق خيارًا لبعض المرضى."
+      },
+      "stage": 0.4,
+      "camera": { "structure": "^Globus pallidus \\(left\\)$", "angle": "front", "zoom": 1.1 },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "medicine",
+          "count": 8,
+          "duration": 2.4,
+          "path": [{"along": "^Basilar artery$"}, {"structure": "^Midbrain \\(left\\)$"}, {"structure": "^Corpus striatum$", "rel": [0.75, 0.5, 0.55]}],
+          "size": 0.002
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Tremor at rest, usually starting in one hand", "Slowness of movement", "Muscle stiffness", "Shuffling walk and balance problems",
+        "Soft voice, small handwriting, less facial expression", "Loss of smell, constipation, sleep problems"
+      ],
+      "ar": [
+        "رعشة أثناء الراحة تبدأ غالبًا في يد واحدة", "بطء الحركة", "تيبس العضلات", "مشي بخطوات قصيرة ومشاكل في الاتزان",
+        "صوت منخفض وكتابة صغيرة وقلة تعبيرات الوجه", "فقدان الشم والإمساك واضطراب النوم"
+      ]
+    },
+    "causes": {
+      "en": [
+        "Loss of dopamine-producing nerve cells (cause usually unknown)", "Older age", "Male sex", "Some genetic variants",
+        "Pesticide exposure and head injury"
+      ],
+      "ar": [
+        "فقدان الخلايا العصبية المنتجة للدوبامين (السبب غالبًا غير معروف)", "التقدم في السن", "الذكور أكثر عرضة", "بعض العوامل الوراثية",
+        "التعرض للمبيدات وإصابات الرأس"
+      ]
+    },
+    "tests": {
+      "en": ["Clinical examination by a neurologist", "Response to levodopa", "MRI to exclude other causes", "DaT scan in uncertain cases"],
+      "ar": [
+        "الفحص السريري بواسطة طبيب المخ والأعصاب", "الاستجابة لدواء الليفودوبا", "رنين مغناطيسي لاستبعاد أسباب أخرى",
+        "أشعة DaT في الحالات غير الواضحة"
+      ]
+    },
+    "treatment": {
+      "en": [
+        "Levodopa–carbidopa", "Dopamine agonists and MAO-B inhibitors", "Exercise, physiotherapy and speech therapy",
+        "Deep brain stimulation in selected patients"
+      ],
+      "ar": ["ليفودوبا مع كاربيدوبا", "منبهات الدوبامين ومثبطات MAO-B", "الرياضة والعلاج الطبيعي وعلاج التخاطب", "تحفيز المخ العميق لحالات مختارة"]
+    },
+    "prevention": {
+      "en": ["Regular physical exercise", "Avoid pesticide exposure and head injuries"],
+      "ar": ["ممارسة الرياضة بانتظام", "تجنب التعرض للمبيدات وإصابات الرأس"]
+    },
+    "redFlags": {
+      "en": ["Frequent falls", "Choking or trouble swallowing", "Hallucinations or sudden confusion", "Stopping medicines suddenly (can be dangerous)"],
+      "ar": ["السقوط المتكرر", "الشرقة أو صعوبة البلع", "هلاوس أو تشوش مفاجئ", "إيقاف الأدوية فجأة (قد يكون خطيرًا)"]
+    }
+  },
+  "clinical": {
+    "summary": "Idiopathic Parkinson's disease: a synucleinopathy with degeneration of dopaminergic neurons of the substantia nigra pars compacta (ventral midbrain) and nigrostriatal denervation, diagnosed clinically by bradykinesia plus rest tremor and/or rigidity (MDS criteria). The substantia nigra is not a separate structure in this model; the midbrain is highlighted. Levodopa remains the most effective therapy; DBS (STN or GPi) helps motor fluctuations.",
+    "mechanism": [
+      "Misfolded alpha-synuclein aggregates into Lewy bodies and Lewy neurites.",
+      "Pathology often begins in the olfactory bulb and lower brainstem (Braak stages 1–2), explaining prodromal anosmia, constipation and REM sleep behaviour disorder.",
+      "Loss of nigral dopaminergic neurons depletes striatal dopamine; motor signs appear after roughly 50–60% loss.",
+      "Reduced direct-pathway and increased indirect-pathway activity over-inhibit the thalamus via GPi/SNr output, causing bradykinesia and rigidity.",
+      "Cortical spread in later stages causes cognitive decline and visual hallucinations."
+    ]
+  }
+}

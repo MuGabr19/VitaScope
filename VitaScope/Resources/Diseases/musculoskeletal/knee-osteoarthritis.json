@@ -1,0 +1,187 @@
+{
+  "id": "knee-osteoarthritis",
+  "system": "musculoskeletal",
+  "name": { "en": "Knee Osteoarthritis", "ar": "خشونة الركبة (الفصال العظمي)" },
+  "synonyms": [
+    "knee osteoarthritis", "osteoarthritis of the knee", "knee oa", "osteoarthritis", "degenerative joint disease", "knee arthritis", "gonarthrosis",
+    "wear and tear arthritis", "خشونة الركبة", "خشونة الركب", "خشونة المفاصل", "التهاب مفصل الركبة", "الفصال العظمي", "تآكل غضروف الركبة"
+  ],
+  "complaints": [
+    "knee pain", "knee stiffness", "knee swelling", "crunching knee", "pain on stairs", "difficulty walking", "ألم في الركبة", "وجع الركبة",
+    "تيبس الركبة", "تورم الركبة", "طقطقة في الركبة", "ألم مع طلوع السلم"
+  ],
+  "focus": "legs",
+  "sex": null,
+  "involves": "^Femur \\(right\\)$|^Tibia \\(right\\)$|^Fibula \\(right\\)$",
+  "reveal": ["skeleton"],
+  "scale": {
+    "kind": "grade",
+    "levels": [
+      { "at": 0.0, "en": "Grade 1 (doubtful)", "ar": "الدرجة ١ (مشكوك فيها)" },
+      { "at": 0.3, "en": "Grade 2 (mild)", "ar": "الدرجة ٢ (بسيطة)" },
+      { "at": 0.6, "en": "Grade 3 (moderate)", "ar": "الدرجة ٣ (متوسطة)" },
+      { "at": 0.85, "en": "Grade 4 (severe)", "ar": "الدرجة ٤ (شديدة)" }
+    ]
+  },
+  "default": 0.5,
+  "effects": [
+    {
+      "type": "lesion",
+      "targets": "^Femur \\(right\\)$|^Tibia \\(right\\)$|^Fibula \\(right\\)$",
+      "at": { "structure": "^Tibia \\(right\\)$", "rel": [0.62, 0.98, 0.5] },
+      "kind": "inflammation",
+      "radius": 0.04
+    },
+    {
+      "type": "mass",
+      "in": "^Femur \\(right\\)$",
+      "rel": [0.62, 0.03, 0.5],
+      "radius": 0.003,
+      "kind": "nodule",
+      "count": 4,
+      "onSurface": true,
+      "spread": 0.2,
+      "from": 0.3
+    },
+    {
+      "type": "mass",
+      "in": "^Tibia \\(right\\)$",
+      "rel": [0.6, 0.96, 0.5],
+      "radius": 0.003,
+      "kind": "nodule",
+      "count": 3,
+      "onSurface": true,
+      "spread": 0.2,
+      "from": 0.45
+    },
+    { "type": "highlight", "structures": "^Femur \\(right\\)$|^Tibia \\(right\\)$", "from": 0.6 }
+  ],
+  "story": [
+    {
+      "title": { "en": "Your knee joint", "ar": "مفصل الركبة" },
+      "text": {
+        "en": "The knee is where the thigh bone (femur) meets the shin bone (tibia). Their ends are covered by smooth cartilage and cushioned by the menisci, so the joint glides without pain.",
+        "ar": "الركبة هي ملتقى عظمة الفخذ مع عظمة الساق، وأطرافهما مغطاة بغضروف أملس وبينهما غضاريف هلالية تعمل كوسادة، فيتحرك المفصل بسلاسة دون ألم."
+      },
+      "stage": 0,
+      "camera": { "structure": "^Tibia \\(right\\)$", "angle": "front", "zoom": 1.3 },
+      "labels": [
+        { "structure": "^Femur \\(right\\)$", "text": {"en": "Thigh bone", "ar": "عظمة الفخذ"} },
+        { "structure": "^Tibia \\(right\\)$", "text": {"en": "Shin bone", "ar": "عظمة الساق"} }
+      ]
+    },
+    {
+      "title": { "en": "Cartilage wears thin", "ar": "الغضروف يرق" },
+      "text": {
+        "en": "With age, extra weight, past injury or heavy use, the cartilage slowly becomes rough and thin, most often on the inner side of the knee.",
+        "ar": "مع التقدم في السن أو زيادة الوزن أو إصابة سابقة أو كثرة الاستخدام يصبح الغضروف خشنًا ورقيقًا ببطء، وغالبًا في الجانب الداخلي من الركبة."
+      },
+      "stage": 0.3,
+      "camera": { "structure": "^Tibia \\(right\\)$", "angle": "front", "zoom": 1.5 },
+      "motions": [{"type": "grow", "from": 0.1, "to": 0.5, "duration": 5}]
+    },
+    {
+      "title": { "en": "Bone spurs and swelling", "ar": "نتوءات عظمية وتورم" },
+      "text": {
+        "en": "The bone underneath reacts: it hardens and grows small spurs at the joint edges. The joint lining becomes irritated and may make extra fluid, so the knee swells.",
+        "ar": "يتفاعل العظم تحت الغضروف فيتصلب وتنمو نتوءات صغيرة عند حواف المفصل، ويتهيج الغشاء المبطن للمفصل وقد يفرز سائلًا زائدًا فتتورم الركبة."
+      },
+      "stage": 0.6,
+      "camera": { "structure": "^Tibia \\(right\\)$", "angle": "front", "zoom": 1.6 },
+      "labels": [{"structure": "^Femur \\(right\\)$", "text": {"en": "Bone spurs", "ar": "نتوءات عظمية"}}],
+      "motions": [
+        { "type": "pulse", "at": {"structure": "^Tibia \\(right\\)$", "rel": [0.5, 0.97, 0.5]}, "kind": "fluid", "radius": 0.035, "period": 1.8 },
+        { "type": "grow", "from": 0.5, "to": 0.8, "duration": 5 }
+      ]
+    },
+    {
+      "title": { "en": "Bone on bone", "ar": "احتكاك العظم بالعظم" },
+      "text": {
+        "en": "In advanced disease the cartilage is gone and bone rubs on bone. The knee may bow and walking becomes painful and limited.",
+        "ar": "في المرحلة المتقدمة يختفي الغضروف ويحتك العظم بالعظم، وقد تتقوس الركبة ويصبح المشي مؤلمًا ومحدودًا."
+      },
+      "stage": 1,
+      "camera": { "structure": "^Tibia \\(right\\)$", "angle": "left", "zoom": 1.5 },
+      "motions": [{"type": "pulse", "at": {"structure": "^Tibia \\(right\\)$", "rel": [0.5, 0.97, 0.5]}, "kind": "impulse", "radius": 0.03, "period": 0.9}]
+    },
+    {
+      "title": { "en": "What you feel", "ar": "ماذا تشعر" },
+      "text": {
+        "en": "Pain with walking, stairs or kneeling that eases with rest, short morning stiffness (under 30 minutes), crunching and sometimes swelling.",
+        "ar": "ألم مع المشي وطلوع السلم أو السجود يخف مع الراحة، وتيبس صباحي قصير (أقل من ٣٠ دقيقة)، وطقطقة، وأحيانًا تورم."
+      },
+      "stage": 0.5,
+      "camera": { "focus": "legs" }
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "Exercise to strengthen the thigh muscles and weight loss are the most effective treatments. Pain-relief gels or tablets and injections help flare-ups. Severe cases may need a knee replacement.",
+        "ar": "تمارين تقوية عضلات الفخذ وإنقاص الوزن هما أكثر العلاجات فاعلية، وتساعد الكريمات أو الأقراص المسكنة والحقن في النوبات، وقد تحتاج الحالات الشديدة إلى تغيير مفصل الركبة."
+      },
+      "stage": 0.4,
+      "camera": { "structure": "^Tibia \\(right\\)$", "angle": "front", "zoom": 1.3 },
+      "motions": [{"type": "pulse", "at": {"structure": "^Tibia \\(right\\)$", "rel": [0.5, 0.97, 0.5]}, "kind": "medicine", "radius": 0.03, "period": 1.6}]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Knee pain on activity, better with rest", "Short morning stiffness", "Crunching or grating", "Swelling",
+        "Reduced bending and walking distance", "Bowed legs in advanced cases"
+      ],
+      "ar": [
+        "ألم في الركبة مع الحركة يتحسن بالراحة", "تيبس صباحي قصير", "طقطقة أو احتكاك", "تورم", "صعوبة في ثني الركبة وقصر مسافة المشي",
+        "تقوس الساقين في الحالات المتقدمة"
+      ]
+    },
+    "causes": {
+      "en": ["Older age", "Overweight", "Previous knee injury or meniscus tear", "Female sex", "Jobs with kneeling or squatting", "Bow legs or knock knees"],
+      "ar": [
+        "التقدم في السن", "زيادة الوزن", "إصابة سابقة بالركبة أو قطع بالغضروف الهلالي", "الإناث أكثر عرضة",
+        "الأعمال التي تتطلب الجلوس على الركبتين أو القرفصاء", "تقوس الساقين أو تلاصق الركبتين"
+      ]
+    },
+    "tests": {
+      "en": [
+        "Clinical examination (often enough to diagnose)", "Standing knee X-ray (joint-space narrowing, spurs)",
+        "Joint fluid test if swelling is unusual", "MRI rarely needed"
+      ],
+      "ar": [
+        "الفحص السريري (كافٍ غالبًا للتشخيص)", "أشعة عادية على الركبة وقوفًا (ضيق المسافة بين العظام والنتوءات)",
+        "تحليل سائل المفصل إذا كان التورم غير معتاد", "نادرًا ما يُحتاج الرنين المغناطيسي"
+      ]
+    },
+    "treatment": {
+      "en": [
+        "Quadriceps-strengthening exercise and physiotherapy", "Weight loss", "Topical NSAID gels, paracetamol or short courses of NSAID tablets",
+        "Steroid injection for flare-ups", "Walking aids and suitable footwear", "Total or partial knee replacement for severe disease"
+      ],
+      "ar": [
+        "تمارين تقوية عضلات الفخذ والعلاج الطبيعي", "إنقاص الوزن", "جل مضاد للالتهاب أو باراسيتامول أو فترات قصيرة من أقراص مضادات الالتهاب",
+        "حقنة كورتيزون في النوبات", "عصا للمشي وحذاء مناسب", "تغيير مفصل الركبة كليًا أو جزئيًا للحالات الشديدة"
+      ]
+    },
+    "prevention": {
+      "en": ["Keep a healthy weight", "Stay active and strengthen thigh muscles", "Protect knees from injury in sport"],
+      "ar": ["الحفاظ على وزن صحي", "النشاط المستمر وتقوية عضلات الفخذ", "حماية الركبة من الإصابات أثناء الرياضة"]
+    },
+    "redFlags": {
+      "en": [
+        "A hot, red, very swollen knee with fever (possible infection)", "Knee that suddenly locks or gives way",
+        "Calf swelling and pain (possible clot)"
+      ],
+      "ar": ["ركبة ساخنة وحمراء ومتورمة جدًا مع حرارة (احتمال عدوى)", "ركبة تنغلق أو تخذلك فجأة", "تورم وألم في سمانة الرجل (احتمال جلطة)"]
+    }
+  },
+  "clinical": {
+    "summary": "Primary osteoarthritis of the right knee, typically medial tibiofemoral, graded radiographically by Kellgren–Lawrence (1–4). Articular cartilage and menisci are not modelled as separate meshes, so the joint is shown by synovial inflammation at the joint line and marginal osteophytes on the femoral condyles and tibial plateau. First-line care (OARSI/ACR): exercise, weight loss and topical NSAIDs; arthroplasty for end-stage disease.",
+    "mechanism": [
+      "Mechanical overload and ageing chondrocytes shift cartilage metabolism towards catabolism (MMP-13, ADAMTS-5).",
+      "Proteoglycan loss and collagen breakdown cause fibrillation and focal cartilage loss with joint-space narrowing.",
+      "Subchondral bone remodels with sclerosis, bone-marrow lesions and cysts.",
+      "Marginal osteophytes form via endochondral ossification at the joint periphery.",
+      "Low-grade synovitis and effusion contribute to pain; meniscal degeneration accelerates loading imbalance."
+    ]
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "id": "migraine",
+  "system": "nervous",
+  "name": { "en": "Migraine", "ar": "الصداع النصفي (الشقيقة)" },
+  "synonyms": [
+    "migraine", "migraine with aura", "migraine without aura", "chronic migraine", "hemicrania", "صداع نصفي", "الصداع النصفي", "الشقيقة", "شقيقة",
+    "صداع نصفى"
+  ],
+  "complaints": [
+    "one-sided headache", "throbbing headache", "headache with nausea", "light sensitivity", "visual aura", "zigzag lines", "صداع في نص الراس",
+    "صداع نابض", "صداع مع غثيان", "حساسية من الضوء", "زغللة قبل الصداع"
+  ],
+  "focus": "head",
+  "sex": null,
+  "involves": "^Trigeminal nerve \\(V\\) \\(left\\)$|^Middle meningeal artery \\(left\\)$|^Occipital lobe$",
+  "reveal": ["nerves", "arteries"],
+  "scale": {
+    "kind": "severity",
+    "levels": [
+      { "at": 0.0, "en": "Between attacks", "ar": "بين النوبات" },
+      { "at": 0.3, "en": "Aura", "ar": "الهالة (الأورة)" },
+      { "at": 0.6, "en": "Headache phase", "ar": "مرحلة الصداع" },
+      { "at": 0.85, "en": "Severe attack", "ar": "نوبة شديدة" }
+    ]
+  },
+  "default": 0.65,
+  "effects": [
+    { "type": "highlight", "structures": "^Occipital lobe$", "from": 0.3 },
+    { "type": "highlight", "structures": "^Trigeminal nerve \\(V\\) \\(left\\)$", "from": 0.55 },
+    { "type": "enlarge", "structures": "^Middle meningeal artery \\(left\\)$", "factor": 1.3, "from": 0.6 },
+    { "type": "heartRate", "value": 1.1, "from": 0.6 }
+  ],
+  "story": [
+    {
+      "title": { "en": "A sensitive brain", "ar": "مخ حساس" },
+      "text": {
+        "en": "Migraine is a common brain condition, not just a headache. People with migraine have a brain that reacts more strongly to triggers such as lack of sleep, stress, hormones or skipped meals.",
+        "ar": "الصداع النصفي حالة شائعة في المخ وليس مجرد صداع، فمخ مريض الشقيقة يتفاعل بقوة أكبر مع المحفزات مثل قلة النوم والتوتر والهرمونات وتأخير الوجبات."
+      },
+      "stage": 0,
+      "camera": { "focus": "head" },
+      "labels": [
+        { "structure": "^Trigeminal nerve \\(V\\) \\(left\\)$", "text": {"en": "Trigeminal nerve", "ar": "العصب ثلاثي التوائم"} },
+        { "structure": "^Occipital lobe$", "text": {"en": "Vision area", "ar": "منطقة الإبصار"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "impulse",
+          "count": 5,
+          "duration": 1.8,
+          "path": [
+            { "structure": "^Occipital lobe$", "rel": [0.5, 0.5, 0.2] },
+            { "structure": "^Parietal lobe$", "rel": [0.5, 0.7, 0.5] },
+            { "structure": "^Frontal lobe$", "rel": [0.5, 0.6, 0.7] }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "The aura", "ar": "الهالة (الأورة)" },
+      "text": {
+        "en": "In about one in three people, a slow wave of electrical change crosses the brain's surface, often starting in the vision area at the back. This causes flashing or zigzag lines for 5–60 minutes.",
+        "ar": "عند نحو شخص من كل ثلاثة تمر موجة بطيئة من التغير الكهربائي على سطح المخ، تبدأ غالبًا في منطقة الإبصار في الخلف، فتسبب ومضات أو خطوطًا متعرجة لمدة ٥ إلى ٦٠ دقيقة."
+      },
+      "stage": 0.35,
+      "camera": { "structure": "^Occipital lobe$", "angle": "back" },
+      "highlight": "^Occipital lobe$",
+      "motions": [{"type": "wave", "sequence": ["^Occipital lobe$", "^Parietal lobe$", "^Temporal lobe$"], "period": 1.1}]
+    },
+    {
+      "title": { "en": "The pain pathway switches on", "ar": "تنشيط مسار الألم" },
+      "text": {
+        "en": "The trigeminal nerve, which senses pain from the coverings of the brain, becomes activated. It releases substances such as CGRP that inflame and widen the vessels in these coverings.",
+        "ar": "ينشط العصب ثلاثي التوائم المسؤول عن الإحساس بالألم في أغشية المخ، ويفرز مواد مثل CGRP تسبب التهاب الأوعية في هذه الأغشية وتوسعها."
+      },
+      "stage": 0.7,
+      "camera": { "structure": "^Trigeminal nerve \\(V\\) \\(left\\)$", "angle": "left", "zoom": 1.1 },
+      "labels": [{"structure": "^Middle meningeal artery \\(left\\)$", "text": {"en": "Meningeal artery", "ar": "شريان السحايا"}}],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "impulse",
+          "count": 8,
+          "duration": 1.4,
+          "path": [{"along": "^Trigeminal nerve \\(V\\) \\(left\\)$"}, {"structure": "^Pons \\(left\\)$"}]
+        },
+        { "type": "pulse", "at": {"structure": "^Middle meningeal artery \\(left\\)$"}, "kind": "impulse", "radius": 0.03, "period": 0.9 }
+      ]
+    },
+    {
+      "title": { "en": "What you feel", "ar": "ماذا تشعر" },
+      "text": {
+        "en": "A throbbing headache, often on one side, lasting 4–72 hours, worse with movement, with nausea and sensitivity to light and sound. Afterwards you may feel drained for a day.",
+        "ar": "صداع نابض غالبًا في جانب واحد يستمر من ٤ إلى ٧٢ ساعة ويزداد مع الحركة، مع غثيان وحساسية من الضوء والصوت، وقد تشعر بالإرهاق ليوم بعده."
+      },
+      "stage": 0.8,
+      "camera": { "focus": "head" },
+      "motions": [{"type": "pulse", "at": {"structure": "^Frontal lobe$", "rel": [0.75, 0.4, 0.9]}, "kind": "impulse", "radius": 0.05, "period": 0.9}]
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "Take pain relief or a triptan early in the attack and rest in a dark room. Frequent attacks can be prevented with daily medicines or CGRP-blocking treatments. Avoid using painkillers on more than 10 days a month.",
+        "ar": "تناول المسكن أو التريبتان مبكرًا في النوبة واسترح في غرفة مظلمة. ويمكن منع النوبات المتكررة بأدوية يومية أو علاجات تحجب CGRP. وتجنب المسكنات أكثر من ١٠ أيام في الشهر."
+      },
+      "stage": 0.2,
+      "camera": { "focus": "head" }
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Throbbing headache, often one-sided", "Nausea or vomiting", "Sensitivity to light, sound or smells",
+        "Visual aura (zigzag lines, flashes) in some people", "Pain worse with physical activity"
+      ],
+      "ar": [
+        "صداع نابض غالبًا في جانب واحد", "غثيان أو قيء", "حساسية من الضوء أو الصوت أو الروائح", "هالة بصرية (خطوط متعرجة أو ومضات) عند البعض",
+        "ألم يزداد مع المجهود"
+      ]
+    },
+    "causes": {
+      "en": [
+        "Inherited tendency", "Hormonal changes (periods)", "Lack of sleep or oversleeping", "Stress and skipped meals",
+        "Certain foods, alcohol or caffeine withdrawal", "Bright lights or strong smells"
+      ],
+      "ar": [
+        "استعداد وراثي", "التغيرات الهرمونية (الدورة الشهرية)", "قلة النوم أو كثرته", "التوتر وتأخير الوجبات",
+        "بعض الأطعمة أو الكحول أو الانقطاع عن الكافيين", "الأضواء الشديدة أو الروائح القوية"
+      ]
+    },
+    "tests": {
+      "en": ["Diagnosis is clinical (history and examination)", "Headache diary", "Brain imaging only if warning signs are present"],
+      "ar": ["التشخيص سريري (التاريخ المرضي والفحص)", "مفكرة لتسجيل نوبات الصداع", "أشعة على المخ فقط عند وجود علامات إنذار"]
+    },
+    "treatment": {
+      "en": [
+        "Paracetamol, NSAIDs or triptans early in the attack", "Anti-sickness medicine",
+        "Prevention: propranolol, amitriptyline, topiramate or others", "CGRP antibodies or gepants for frequent migraine",
+        "Botulinum toxin for chronic migraine"
+      ],
+      "ar": [
+        "باراسيتامول أو مضادات الالتهاب أو التريبتانات مبكرًا في النوبة", "أدوية مضادة للغثيان",
+        "الوقاية: بروبرانولول أو أميتريبتيلين أو توبيرامات أو غيرها", "أجسام مضادة لـ CGRP أو الجيبانتات للنوبات المتكررة",
+        "حقن البوتوكس للصداع النصفي المزمن"
+      ]
+    },
+    "prevention": {
+      "en": [
+        "Regular sleep and meals", "Drink enough water", "Identify and avoid personal triggers", "Regular exercise",
+        "Limit painkillers to avoid medication-overuse headache"
+      ],
+      "ar": [
+        "انتظام النوم والوجبات", "شرب كمية كافية من الماء", "معرفة المحفزات الشخصية وتجنبها", "ممارسة الرياضة بانتظام",
+        "الحد من المسكنات لتجنب صداع الإفراط في الأدوية"
+      ]
+    },
+    "redFlags": {
+      "en": [
+        "Sudden, explosive 'worst ever' headache", "Headache with fever, stiff neck or rash",
+        "New headache with weakness, confusion or speech problems", "New headache after age 50 or during pregnancy"
+      ],
+      "ar": [
+        "صداع مفاجئ كالانفجار هو الأشد على الإطلاق", "صداع مع حرارة أو تيبس الرقبة أو طفح جلدي", "صداع جديد مع ضعف أو تشوش أو صعوبة في الكلام",
+        "صداع جديد بعد سن ٥٠ أو أثناء الحمل"
+      ]
+    }
+  },
+  "clinical": {
+    "summary": "Migraine (ICHD-3) is a primary headache disorder with recurrent attacks of 4–72 h, typically unilateral, pulsating, moderate–severe pain aggravated by activity, with nausea and/or photophobia and phonophobia; one third have aura. Visuals here: occipital glow for cortical spreading depolarisation, glowing left trigeminal nerve and a dilated left middle meningeal artery for trigeminovascular activation.",
+    "mechanism": [
+      "Hypothalamic and brainstem changes in the premonitory phase lower the attack threshold.",
+      "Cortical spreading depolarisation (usually starting occipitally) produces aura and can activate meningeal nociceptors.",
+      "Trigeminal afferents release CGRP and other neuropeptides, causing neurogenic inflammation and meningeal vasodilation.",
+      "Peripheral and then central sensitisation in the trigeminocervical complex cause throbbing pain and allodynia.",
+      "Frequent attacks and medication overuse promote chronification."
+    ]
+  }
+}

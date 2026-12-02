@@ -1,0 +1,230 @@
+{
+  "id": "bladder-cancer",
+  "system": "urinary",
+  "name": { "en": "Bladder Cancer", "ar": "سرطان المثانة" },
+  "synonyms": [
+    "bladder cancer", "urothelial carcinoma", "transitional cell carcinoma", "tcc", "bladder tumour", "bladder tumor",
+    "squamous cell carcinoma of the bladder", "bladder mass", "سرطان المثانة", "ورم بالمثانة", "ورم في المثانة", "ورم المثانة", "كانسر المثانة",
+    "سرطان المثانة البلهارسي"
+  ],
+  "complaints": [
+    "painless blood in urine", "visible haematuria", "visible hematuria", "frequent urination", "burning urine", "pelvic pain",
+    "دم في البول بدون ألم", "كثرة التبول", "حرقان في البول", "ألم في الحوض"
+  ],
+  "focus": "pelvis",
+  "sex": null,
+  "involves": "^Urinary bladder$|^Ureter \\((left|right)\\)$",
+  "reveal": ["organs"],
+  "scale": {
+    "kind": "stage",
+    "levels": [
+      { "at": 0.0, "en": "Non-muscle-invasive", "ar": "سطحي (غير غازٍ للعضلة)" },
+      { "at": 0.35, "en": "Muscle-invasive", "ar": "غازٍ لعضلة المثانة" },
+      { "at": 0.6, "en": "Lymph nodes", "ar": "وصل للغدد الليمفاوية" },
+      { "at": 0.85, "en": "Metastatic", "ar": "منتشر" }
+    ]
+  },
+  "default": 0.3,
+  "effects": [
+    { "type": "tumor", "in": "^Urinary bladder$", "rel": [0.18, 0.4, 0.4], "radius": 0.014, "style": "lobulated" },
+    { "type": "highlight", "structures": "^Urinary bladder$" },
+    { "type": "lymphNodes", "stations": ["iliac-right", "iliac-left"], "size": 0.009, "from": 0.6 },
+    { "type": "enlarge", "structures": "^Renal pelvis \\(right\\)$", "factor": 1.4, "from": 0.6 },
+    { "type": "lymphNodes", "stations": ["para-aortic"], "size": 0.009, "from": 0.8 },
+    { "type": "metastases", "to": ["lung", "bone", "liver"], "count": 2, "from": 0.85 },
+    { "type": "pallor", "value": 0.4, "from": 0.4 }
+  ],
+  "story": [
+    {
+      "title": { "en": "Your bladder", "ar": "المثانة" },
+      "text": {
+        "en": "The bladder is a muscular bag in the pelvis that stores urine. It is lined by a special layer (urothelium) that is in contact with urine all day.",
+        "ar": "المثانة كيس عضلي في الحوض يخزن البول، وتبطنها طبقة خاصة (الظهارة البولية) تلامس البول طوال اليوم."
+      },
+      "stage": 0,
+      "camera": { "structure": "^Urinary bladder$", "angle": "front", "zoom": 1.2 },
+      "labels": [
+        { "structure": "^Urinary bladder$", "text": {"en": "Bladder", "ar": "المثانة"} },
+        { "structure": "^Ureter \\(right\\)$", "text": {"en": "Ureter", "ar": "الحالب"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "urine",
+          "count": 8,
+          "duration": 3,
+          "path": [{"along": "^Ureter \\(left\\)$"}, {"structure": "^Urinary bladder$"}],
+          "size": 0.0018
+        },
+        {
+          "type": "flow",
+          "kind": "urine",
+          "count": 8,
+          "duration": 3,
+          "path": [{"along": "^Ureter \\(right\\)$"}, {"structure": "^Urinary bladder$"}],
+          "size": 0.0018
+        }
+      ]
+    },
+    {
+      "title": { "en": "How it starts", "ar": "كيف يبدأ" },
+      "text": {
+        "en": "Harmful chemicals from smoking are filtered into urine and irritate the lining for years. In Egypt, long-standing bilharzia (schistosomiasis) is another cause.",
+        "ar": "تنتقل مواد ضارة من التدخين إلى البول وتهيج بطانة المثانة لسنوات، وفي مصر تُعد البلهارسيا المزمنة سببًا آخر."
+      },
+      "stage": 0.05,
+      "camera": { "structure": "^Urinary bladder$", "angle": "front", "zoom": 1.2 },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "smoke",
+          "count": 10,
+          "duration": 3,
+          "path": [{"along": "^Ureter \\(right\\)$"}, {"structure": "^Urinary bladder$", "rel": [0.18, 0.4, 0.4]}],
+          "size": 0.002
+        },
+        {
+          "type": "flow",
+          "kind": "smoke",
+          "count": 8,
+          "duration": 3,
+          "path": [{"along": "^Ureter \\(left\\)$"}, {"structure": "^Urinary bladder$"}],
+          "size": 0.002
+        }
+      ]
+    },
+    {
+      "title": { "en": "The tumour", "ar": "الورم" },
+      "text": {
+        "en": "Most tumours grow like small cauliflowers from the lining into the bladder. Found early, they have not grown into the muscle wall.",
+        "ar": "تنمو معظم الأورام مثل زهرة قرنبيط صغيرة من البطانة إلى داخل المثانة، وعند اكتشافها مبكرًا لا تكون قد وصلت إلى العضلة."
+      },
+      "stage": 0.25,
+      "camera": { "structure": "^Urinary bladder$", "angle": "right", "zoom": 1.3 },
+      "highlight": "^Urinary bladder$",
+      "labels": [{"structure": "^Urinary bladder$", "text": {"en": "Tumour", "ar": "الورم"}}],
+      "motions": [{"type": "grow", "from": 0.03, "to": 0.3, "duration": 5}]
+    },
+    {
+      "title": { "en": "Deeper spread", "ar": "الانتشار العميق" },
+      "text": {
+        "en": "If it grows into the muscle, it can block a ureter so the kidney swells, and spread to lymph nodes in the pelvis and later to the lungs, liver or bones.",
+        "ar": "إذا امتد الورم إلى العضلة فقد يسد الحالب فتتضخم الكلية، وينتشر إلى الغدد الليمفاوية بالحوض ثم إلى الرئة أو الكبد أو العظام."
+      },
+      "stage": 0.9,
+      "camera": { "focus": "abdomen" },
+      "labels": [{"structure": "^Renal pelvis \\(right\\)$", "text": {"en": "Swollen kidney", "ar": "كلية متضخمة"}}],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "cells",
+          "count": 6,
+          "duration": 4,
+          "path": [{"structure": "^Urinary bladder$", "rel": [0.18, 0.4, 0.4]}, {"station": "iliac-right"}, {"station": "para-aortic"}],
+          "size": 0.0026
+        },
+        { "type": "grow", "from": 0.4, "to": 0.9, "duration": 5 }
+      ]
+    },
+    {
+      "title": { "en": "The warning sign", "ar": "العلامة التحذيرية" },
+      "text": {
+        "en": "The most common sign is blood in the urine without pain, even once. Always tell your doctor; it needs a camera test of the bladder.",
+        "ar": "أشهر علامة هي ظهور دم في البول بدون ألم ولو مرة واحدة، فأخبر طبيبك دائمًا لأنه يحتاج إلى منظار على المثانة."
+      },
+      "stage": 0.25,
+      "camera": { "focus": "pelvis" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "blood",
+          "count": 10,
+          "duration": 2.5,
+          "path": [
+            { "structure": "^Urinary bladder$", "rel": [0.18, 0.4, 0.4] },
+            { "structure": "^Urinary bladder$", "rel": [0.45, 0.2, 0.5] },
+            { "structure": "^Urinary bladder$", "rel": [0.5, 0.0, 0.55] }
+          ],
+          "size": 0.002
+        }
+      ]
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "Early tumours are scraped out through a scope, often followed by medicine (BCG) put into the bladder. Muscle-invasive cancer needs chemotherapy with bladder removal or radiotherapy.",
+        "ar": "تُكشط الأورام المبكرة بالمنظار، وغالبًا يتبعها دواء (BCG) يوضع داخل المثانة، أما الورم الغازي للعضلة فيحتاج إلى كيماوي مع استئصال المثانة أو علاج إشعاعي."
+      },
+      "stage": 0.2,
+      "camera": { "structure": "^Urinary bladder$", "angle": "front", "zoom": 1.2 },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "medicine",
+          "count": 10,
+          "duration": 3,
+          "path": [
+            { "structure": "^Urinary bladder$", "rel": [0.5, 0.0, 0.55] },
+            { "structure": "^Urinary bladder$", "rel": [0.5, 0.5, 0.5] },
+            { "structure": "^Urinary bladder$", "rel": [0.18, 0.4, 0.4] }
+          ],
+          "size": 0.0022
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": ["Painless blood in the urine", "Passing urine often or urgently", "Burning on passing urine", "Pelvic or back pain in advanced disease"],
+      "ar": ["دم في البول بدون ألم", "كثرة أو إلحاح التبول", "حرقان أثناء التبول", "ألم بالحوض أو الظهر في المراحل المتقدمة"]
+    },
+    "causes": {
+      "en": [
+        "Smoking (main cause)", "Chronic bilharzia (schistosomiasis)", "Chemical exposure (dyes, rubber, paint industries)",
+        "Older age and male sex", "Previous pelvic radiation or cyclophosphamide"
+      ],
+      "ar": [
+        "التدخين (السبب الرئيسي)", "البلهارسيا المزمنة", "التعرض لمواد كيميائية (صناعات الأصباغ والمطاط والدهانات)", "التقدم في السن والذكور",
+        "إشعاع سابق على الحوض أو دواء سيكلوفوسفاميد"
+      ]
+    },
+    "tests": {
+      "en": [
+        "Cystoscopy (camera into the bladder)", "Urine cytology", "CT urography", "Biopsy/resection (TURBT) for stage and grade",
+        "CT or MRI to check spread"
+      ],
+      "ar": [
+        "منظار على المثانة", "فحص خلايا البول", "أشعة مقطعية على المسالك البولية بالصبغة", "استئصال بالمنظار لتحديد المرحلة والدرجة",
+        "أشعة مقطعية أو رنين لمعرفة الانتشار"
+      ]
+    },
+    "treatment": {
+      "en": [
+        "Transurethral resection (TURBT)", "BCG or chemotherapy into the bladder", "Neoadjuvant chemotherapy then radical cystectomy",
+        "Bladder-sparing chemoradiotherapy", "Immunotherapy and other drugs for advanced disease"
+      ],
+      "ar": [
+        "استئصال الورم بالمنظار", "BCG أو كيماوي داخل المثانة", "كيماوي ثم استئصال المثانة", "علاج كيماوي وإشعاعي مع الحفاظ على المثانة",
+        "علاج مناعي وأدوية أخرى للمراحل المتقدمة"
+      ]
+    },
+    "prevention": {
+      "en": ["Stop smoking", "Avoid swimming in canals and treat bilharzia", "Workplace protection from chemicals"],
+      "ar": ["الإقلاع عن التدخين", "تجنب الاستحمام في الترع وعلاج البلهارسيا", "الحماية من المواد الكيميائية في العمل"]
+    },
+    "redFlags": {
+      "en": ["Any blood in the urine", "Unable to pass urine or passing clots", "Very little urine with swelling (kidney blockage)", "New bone pain"],
+      "ar": ["أي دم في البول", "عدم القدرة على التبول أو نزول جلطات", "قلة البول مع تورم (انسداد الكلى)", "ألم جديد في العظام"]
+    }
+  },
+  "clinical": {
+    "summary": "Urothelial carcinoma of the right lateral bladder wall (squamous cell carcinoma is relatively more frequent with chronic schistosomiasis). Key distinction: non-muscle-invasive (Ta, Tis, T1) versus muscle-invasive (≥ T2); N1–N3 pelvic/common iliac nodes; M1 distant spread. Ureteric orifice involvement causes hydronephrosis.",
+    "mechanism": [
+      "Urinary carcinogens (aromatic amines from tobacco, industrial chemicals) or chronic schistosomal inflammation cause field mutagenesis of the urothelium.",
+      "Low-grade papillary tumours (FGFR3 pathway) tend to recur but rarely invade.",
+      "High-grade tumours and CIS (TP53/RB1 pathway) invade the lamina propria and detrusor muscle.",
+      "Invasion near the ureteric orifice obstructs the ureter, causing hydronephrosis.",
+      "Lymphatic spread to pelvic nodes precedes haematogenous metastasis to lung, liver and bone."
+    ]
+  }
+}

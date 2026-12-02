@@ -1,0 +1,158 @@
+{
+  "id": "uterine-fibroids",
+  "system": "reproductive",
+  "name": { "en": "Uterine Fibroids", "ar": "الأورام الليفية بالرحم" },
+  "synonyms": [
+    "uterine fibroids", "fibroids", "fibroid", "leiomyoma", "uterine leiomyoma", "myoma", "fibroid uterus", "myomas", "ألياف الرحم",
+    "الأورام الليفية", "ورم ليفي بالرحم", "تليفات الرحم", "ليفة بالرحم", "ألياف رحمية"
+  ],
+  "complaints": [
+    "heavy periods", "heavy menstrual bleeding", "pelvic pressure", "frequent urination", "lower abdominal swelling", "anaemia", "infertility",
+    "دورة غزيرة", "نزيف مع الدورة", "ضغط في الحوض", "كثرة التبول", "انتفاخ أسفل البطن", "أنيميا", "تأخر الحمل"
+  ],
+  "focus": "pelvis",
+  "sex": "female",
+  "involves": "^Uterus$|^Cervix of uterus$|^Uterine tube|^Ovary|^Urinary bladder$",
+  "reveal": ["organs"],
+  "scale": {
+    "kind": "severity",
+    "levels": [
+      { "at": 0.0, "en": "Small", "ar": "صغيرة" },
+      { "at": 0.4, "en": "Moderate", "ar": "متوسطة" },
+      { "at": 0.75, "en": "Large / multiple", "ar": "كبيرة / متعددة" }
+    ]
+  },
+  "default": 0.5,
+  "effects": [
+    { "type": "mass", "in": "^Uterus$", "rel": [0.5, 0.6, 0.5], "radius": 0.011, "kind": "fibroid", "count": 3, "spread": 0.4, "onSurface": true },
+    { "type": "mass", "in": "^Uterus$", "rel": [0.35, 0.55, 0.45], "radius": 0.013, "kind": "fibroid", "count": 1, "spread": 0 },
+    { "type": "mass", "in": "^Uterus$", "rel": [0.6, 0.7, 0.55], "radius": 0.007, "kind": "fibroid", "count": 1, "spread": 0, "from": 0.4 },
+    { "type": "enlarge", "structures": "^Uterus$", "factor": 1.45 },
+    { "type": "pallor", "value": 0.4, "from": 0.4 }
+  ],
+  "story": [
+    {
+      "title": { "en": "Your womb", "ar": "الرحم" },
+      "text": {
+        "en": "The womb (uterus) is a pear-sized muscular organ in the pelvis, behind the bladder. Each month its lining builds up and sheds as a period.",
+        "ar": "الرحم عضو عضلي بحجم الكمثرى في الحوض خلف المثانة، وتنمو بطانته كل شهر ثم تنزل مع الدورة الشهرية."
+      },
+      "stage": 0,
+      "camera": { "structure": "^Uterus$", "angle": "front", "zoom": 0.7 },
+      "labels": [
+        { "structure": "^Uterus$", "text": {"en": "Uterus", "ar": "الرحم"} },
+        { "structure": "^Ovary \\(right\\)$", "text": {"en": "Ovary", "ar": "المبيض"} },
+        { "structure": "^Urinary bladder$", "text": {"en": "Bladder", "ar": "المثانة"} }
+      ]
+    },
+    {
+      "title": { "en": "What fibroids are", "ar": "ما هي الألياف" },
+      "text": {
+        "en": "Fibroids are non-cancerous lumps of muscle that grow in the wall of the womb. They are very common, especially after 30, and grow under the effect of oestrogen.",
+        "ar": "الألياف كتل عضلية غير سرطانية تنمو في جدار الرحم، وهي شائعة جدًا خاصة بعد سن الثلاثين، وتنمو بتأثير هرمون الإستروجين."
+      },
+      "stage": 0.2,
+      "camera": { "structure": "^Uterus$", "angle": "front", "zoom": 0.6 },
+      "motions": [{"type": "grow", "from": 0.05, "to": 0.4, "duration": 5}]
+    },
+    {
+      "title": { "en": "Where they grow", "ar": "أماكن نموها" },
+      "text": {
+        "en": "They can bulge outward from the surface, sit inside the muscle wall, or push into the cavity. Those inside the cavity cause the heaviest bleeding.",
+        "ar": "قد تبرز للخارج من سطح الرحم، أو تكون داخل الجدار العضلي، أو تندفع إلى تجويف الرحم، والأخيرة تسبب أكثر نزيف."
+      },
+      "stage": 0.55,
+      "camera": { "structure": "^Uterus$", "angle": "front", "zoom": 0.6 },
+      "highlight": "^Uterus$",
+      "motions": [{"type": "grow", "from": 0.4, "to": 0.8, "duration": 5}]
+    },
+    {
+      "title": { "en": "Symptoms", "ar": "الأعراض" },
+      "text": {
+        "en": "Large fibroids enlarge the womb. They can cause heavy, long periods and anaemia, pressure on the bladder or bowel, pain, and sometimes difficulty getting pregnant.",
+        "ar": "الألياف الكبيرة تُكبّر الرحم، وقد تسبب دورة غزيرة وطويلة وأنيميا، وضغطًا على المثانة أو الأمعاء، وألمًا، وأحيانًا صعوبة في الحمل."
+      },
+      "stage": 1,
+      "camera": { "focus": "pelvis" },
+      "labels": [{"structure": "^Urinary bladder$", "text": {"en": "Pressed bladder", "ar": "ضغط على المثانة"}}],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "blood",
+          "count": 10,
+          "duration": 3,
+          "path": [{"structure": "^Uterus$"}, {"structure": "^Cervix of uterus$"}, {"structure": "^Vagina$", "rel": [0.5, 0.2, 0.6]}],
+          "size": 0.002
+        }
+      ]
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "Fibroids without symptoms need no treatment. Medicines reduce bleeding or shrink them. Fibroids can be removed (myomectomy), their blood supply blocked, or the womb removed if family is complete.",
+        "ar": "الألياف بدون أعراض لا تحتاج علاجًا. الأدوية تقلل النزيف أو تصغّر الألياف، ويمكن استئصالها مع الحفاظ على الرحم، أو سد الشريان المغذي لها، أو استئصال الرحم إذا اكتملت الأسرة."
+      },
+      "stage": 0.4,
+      "camera": { "structure": "^Uterus$", "angle": "front", "zoom": 0.7 },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "hormone",
+          "count": 8,
+          "duration": 3,
+          "path": [{"along": "^Abdominal aorta$"}, {"structure": "^Uterus$"}],
+          "size": 0.0018
+        },
+        { "type": "grow", "from": 0.8, "to": 0.3, "duration": 5 }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Heavy or long periods", "Tiredness from anaemia", "Pelvic pressure or swelling", "Frequent urination or constipation",
+        "Pain during periods or sex", "Often no symptoms"
+      ],
+      "ar": [
+        "دورة غزيرة أو طويلة", "إرهاق بسبب الأنيميا", "ضغط أو انتفاخ في الحوض", "كثرة التبول أو الإمساك", "ألم مع الدورة أو العلاقة الزوجية",
+        "غالبًا بدون أعراض"
+      ]
+    },
+    "causes": {
+      "en": ["Hormones (oestrogen and progesterone)", "Age 30–50", "Family history", "Obesity", "Never having been pregnant"],
+      "ar": ["الهرمونات (الإستروجين والبروجسترون)", "السن بين ٣٠ و٥٠", "تاريخ عائلي", "السمنة", "عدم الحمل من قبل"]
+    },
+    "tests": {
+      "en": [
+        "Pelvic ultrasound (abdominal and transvaginal)", "Blood count for anaemia", "MRI before some procedures",
+        "Hysteroscopy for fibroids inside the cavity"
+      ],
+      "ar": ["سونار على الحوض (على البطن أو مهبلي)", "صورة دم للأنيميا", "رنين قبل بعض الإجراءات", "منظار رحمي للألياف داخل التجويف"]
+    },
+    "treatment": {
+      "en": [
+        "Watchful waiting if no symptoms", "Tranexamic acid, hormonal IUD or pills for bleeding", "GnRH-based medicines to shrink fibroids",
+        "Myomectomy (open, keyhole or hysteroscopic)", "Uterine artery embolisation or hysterectomy"
+      ],
+      "ar": [
+        "المتابعة فقط إذا لم توجد أعراض", "حمض الترانيكساميك أو اللولب الهرموني أو الحبوب للنزيف",
+        "أدوية تؤثر على هرمونات الغدة النخامية لتصغير الألياف", "استئصال الألياف (جراحة مفتوحة أو بالمنظار)", "سد شريان الرحم أو استئصال الرحم"
+      ]
+    },
+    "prevention": { "en": ["Keep a healthy weight", "Treat anaemia early"], "ar": ["الحفاظ على وزن صحي", "علاج الأنيميا مبكرًا"] },
+    "redFlags": {
+      "en": ["Very heavy bleeding soaking a pad every hour", "Dizziness or fainting", "Sudden severe pelvic pain", "Rapid growth after menopause"],
+      "ar": ["نزيف شديد جدًا يملأ الفوطة كل ساعة", "دوخة أو إغماء", "ألم مفاجئ شديد في الحوض", "نمو سريع بعد انقطاع الدورة"]
+    }
+  },
+  "clinical": {
+    "summary": "Benign monoclonal smooth-muscle tumours of the myometrium (leiomyomas), classified by FIGO PALM-COEIN (types 0–8: submucosal, intramural, subserosal). Present with heavy menstrual bleeding, bulk symptoms and subfertility (mainly submucosal). Management depends on symptoms and fertility wishes: medical (tranexamic acid, LNG-IUS, relugolix combination therapy), hysteroscopic or laparoscopic myomectomy, uterine artery embolisation or hysterectomy. Rapid postmenopausal growth warrants evaluation for leiomyosarcoma.",
+    "mechanism": [
+      "Somatic mutations (e.g. MED12) in a single myometrial cell create a clonal smooth-muscle tumour.",
+      "Oestrogen and progesterone drive growth; fibroids shrink after menopause.",
+      "Abundant extracellular matrix gives a firm, whorled, pseudo-encapsulated mass.",
+      "Submucosal fibroids enlarge and distort the endometrial surface, increasing menstrual blood loss.",
+      "Large fibroids enlarge the uterus and compress the bladder, bowel or ureters."
+    ]
+  }
+}

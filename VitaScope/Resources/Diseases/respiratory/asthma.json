@@ -1,0 +1,269 @@
+{
+  "id": "asthma",
+  "system": "respiratory",
+  "name": { "en": "Asthma", "ar": "الربو" },
+  "synonyms": [
+    "asthma", "bronchial asthma", "acute asthma", "asthma attack", "asthma exacerbation", "bronchospasm", "reactive airway disease", "ربو", "الربو",
+    "أزمة ربو", "حساسية صدر", "حساسية على الصدر", "ربو شعبي", "أزمة صدرية"
+  ],
+  "complaints": ["wheeze", "wheezing", "chest tightness", "shortness of breath", "night cough", "تزييق", "صفير", "كتمة في الصدر", "كحة بالليل", "ضيق نفس"],
+  "focus": "lungs",
+  "sex": null,
+  "involves": "bronch|^Trachea$",
+  "reveal": ["organs"],
+  "scale": {
+    "kind": "severity",
+    "levels": [
+      { "at": 0.0, "en": "Mild attack", "ar": "نوبة بسيطة" },
+      { "at": 0.35, "en": "Moderate", "ar": "متوسطة" },
+      { "at": 0.65, "en": "Severe", "ar": "شديدة" },
+      { "at": 0.88, "en": "Life-threatening", "ar": "مهددة للحياة" }
+    ]
+  },
+  "default": 0.4,
+  "effects": [
+    { "type": "highlight", "structures": "bronch" },
+    {
+      "type": "lesion",
+      "targets": "bronch",
+      "at": { "structure": "^Trachea$", "rel": [0.5, 0.0, 0.5] },
+      "kind": "inflammation",
+      "radius": 0.12,
+      "from": 0.2
+    },
+    { "type": "hyperinflation", "value": 1.08, "from": 0.35 },
+    { "type": "respRate", "value": 1.7 },
+    { "type": "breathingDepth", "value": 0.55 },
+    { "type": "heartRate", "value": 1.35 },
+    { "type": "cyanosis", "value": 0.5, "from": 0.85 }
+  ],
+  "story": [
+    {
+      "title": { "en": "Your airways", "ar": "الشعب الهوائية" },
+      "text": {
+        "en": "The windpipe divides into branching tubes called bronchi. A thin ring of muscle surrounds them, and they stay open so air flows freely.",
+        "ar": "تتفرع القصبة الهوائية إلى أنابيب تُسمى الشعب الهوائية، تحيط بها عضلات رقيقة، وتظل مفتوحة ليمر الهواء بسهولة."
+      },
+      "stage": 0,
+      "camera": { "focus": "lungs" },
+      "labels": [
+        { "structure": "^Trachea$", "text": {"en": "Windpipe", "ar": "القصبة الهوائية"} },
+        { "structure": "^Left main bronchus$", "text": {"en": "Bronchi", "ar": "الشعب الهوائية"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "air",
+          "count": 10,
+          "duration": 2.2,
+          "path": [
+            { "along": "^Trachea$" },
+            { "along": "^Right main bronchus$" },
+            { "along": "^Right inferior lobar bronchus$" },
+            { "structure": "^Inferior lobe of right lung$", "rel": [0.4, 0.3, 0.5] }
+          ],
+          "size": 0.0025
+        },
+        {
+          "type": "flow",
+          "kind": "air",
+          "count": 10,
+          "duration": 2.2,
+          "path": [
+            { "along": "^Trachea$" },
+            { "along": "^Left main bronchus$" },
+            { "along": "^Left inferior lobar bronchus$" },
+            { "structure": "^Inferior lobe of left lung$", "rel": [0.6, 0.3, 0.5] }
+          ],
+          "size": 0.0025
+        }
+      ]
+    },
+    {
+      "title": { "en": "Sensitive airways", "ar": "شعب حساسة" },
+      "text": {
+        "en": "In asthma the airway lining is always slightly inflamed and over-sensitive. Dust, pollen, smoke, cold air, exercise or a cold can trigger an attack.",
+        "ar": "في الربو تكون بطانة الشعب ملتهبة قليلًا وشديدة الحساسية دائمًا، ويمكن أن تثير النوبة الأتربة أو حبوب اللقاح أو الدخان أو الهواء البارد أو المجهود أو البرد."
+      },
+      "stage": 0.1,
+      "camera": { "structure": "^Right main bronchus$", "angle": "front", "zoom": 0.8 },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "protein",
+          "count": 12,
+          "duration": 2.6,
+          "path": [{"along": "^Trachea$"}, {"along": "^Right main bronchus$"}],
+          "size": 0.0016
+        },
+        { "type": "pulse", "at": {"structure": "^Right main bronchus$"}, "kind": "immune", "radius": 0.03, "period": 1.4 }
+      ]
+    },
+    {
+      "title": { "en": "During an attack", "ar": "أثناء النوبة" },
+      "text": {
+        "en": "The muscle around the airways tightens, the lining swells and sticky mucus builds up. Air, especially breathing out, squeezes through narrow tubes and makes a wheeze.",
+        "ar": "تنقبض العضلات حول الشعب وتتورم بطانتها ويتكون مخاط لزج، فيمر الهواء بصعوبة خاصة في الزفير ويحدث صفير."
+      },
+      "stage": 0.5,
+      "camera": { "structure": "^Right main bronchus$", "angle": "front", "zoom": 0.8 },
+      "highlight": "bronch",
+      "labels": [{"structure": "^Right inferior lobar bronchus$", "text": {"en": "Narrowed airway", "ar": "شعبة ضيقة"}}],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "air",
+          "count": 4,
+          "duration": 3.5,
+          "path": [
+            { "along": "^Trachea$" },
+            { "along": "^Right main bronchus$" },
+            { "along": "^Right inferior lobar bronchus$" },
+            { "structure": "^Inferior lobe of right lung$", "rel": [0.4, 0.3, 0.5] }
+          ],
+          "size": 0.0025
+        },
+        {
+          "type": "flow",
+          "kind": "air",
+          "count": 4,
+          "duration": 3.5,
+          "path": [
+            { "along": "^Trachea$" },
+            { "along": "^Left main bronchus$" },
+            { "along": "^Left inferior lobar bronchus$" },
+            { "structure": "^Inferior lobe of left lung$", "rel": [0.6, 0.3, 0.5] }
+          ],
+          "size": 0.0025
+        },
+        { "type": "grow", "from": 0.3, "to": 0.7, "duration": 4 },
+        { "type": "wave", "sequence": ["^Trachea$", "^(Right|Left) main bronchus$", "lobar bronchus", "segmental bronchus"], "period": 0.5 }
+      ]
+    },
+    {
+      "title": { "en": "A severe attack", "ar": "النوبة الشديدة" },
+      "text": {
+        "en": "Air gets trapped and the lungs over-inflate. Speaking becomes hard, oxygen falls and lips may turn blue. This needs emergency care.",
+        "ar": "يُحبس الهواء وتنتفخ الرئتان، ويصعب الكلام وينخفض الأكسجين وقد تزرق الشفاه، وهذا يحتاج إلى طوارئ فورًا."
+      },
+      "stage": 1,
+      "camera": { "focus": "chest" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "air",
+          "count": 2,
+          "duration": 4.5,
+          "path": [
+            { "along": "^Trachea$" },
+            { "along": "^Right main bronchus$" },
+            { "along": "^Right inferior lobar bronchus$" },
+            { "structure": "^Inferior lobe of right lung$", "rel": [0.4, 0.3, 0.5] }
+          ],
+          "size": 0.0025
+        },
+        {
+          "type": "flow",
+          "kind": "air",
+          "count": 2,
+          "duration": 4.5,
+          "path": [
+            { "along": "^Trachea$" },
+            { "along": "^Left main bronchus$" },
+            { "along": "^Left inferior lobar bronchus$" },
+            { "structure": "^Inferior lobe of left lung$", "rel": [0.6, 0.3, 0.5] }
+          ],
+          "size": 0.0025
+        }
+      ]
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "A daily preventer inhaler containing a steroid calms the inflammation; a reliever opens the airways in minutes. With good control most people live normally.",
+        "ar": "بخاخ وقائي يومي يحتوي على كورتيزون يهدئ الالتهاب، وبخاخ إسعافي يفتح الشعب خلال دقائق. ومع التحكم الجيد يعيش معظم المرضى حياة طبيعية."
+      },
+      "stage": 0.1,
+      "camera": { "focus": "lungs" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "medicine",
+          "count": 12,
+          "duration": 2,
+          "path": [
+            { "along": "^Trachea$" },
+            { "along": "^Right main bronchus$" },
+            { "along": "^Right inferior lobar bronchus$" },
+            { "structure": "^Inferior lobe of right lung$", "rel": [0.4, 0.3, 0.5] }
+          ],
+          "size": 0.0022
+        },
+        {
+          "type": "flow",
+          "kind": "medicine",
+          "count": 12,
+          "duration": 2,
+          "path": [
+            { "along": "^Trachea$" },
+            { "along": "^Left main bronchus$" },
+            { "along": "^Left inferior lobar bronchus$" },
+            { "structure": "^Inferior lobe of left lung$", "rel": [0.6, 0.3, 0.5] }
+          ],
+          "size": 0.0022
+        },
+        { "type": "grow", "from": 0.7, "to": 0.05, "duration": 5 }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": ["Wheezing", "Shortness of breath", "Chest tightness", "Cough, often at night or early morning", "Symptoms with exercise or cold air"],
+      "ar": ["صفير في الصدر", "ضيق في التنفس", "كتمة في الصدر", "كحة خاصة بالليل أو الصباح الباكر", "أعراض مع المجهود أو الهواء البارد"]
+    },
+    "causes": {
+      "en": [
+        "Allergies and eczema in the person or family", "House dust mites, pollen, pets, mould", "Tobacco smoke and air pollution", "Viral colds",
+        "Some medicines (aspirin, beta-blockers) in some people"
+      ],
+      "ar": [
+        "الحساسية والإكزيما لدى المريض أو العائلة", "حشرة التراب والأتربة وحبوب اللقاح والحيوانات الأليفة والعفن", "دخان السجائر وتلوث الهواء",
+        "نزلات البرد الفيروسية", "بعض الأدوية (الأسبرين وحاصرات بيتا) لدى بعض المرضى"
+      ]
+    },
+    "tests": {
+      "en": ["Spirometry with reversibility test", "Peak flow monitoring", "FeNO (exhaled nitric oxide)", "Allergy tests when useful"],
+      "ar": ["اختبار وظائف التنفس قبل وبعد موسع الشعب", "قياس ذروة التدفق بالمنزل", "قياس أكسيد النيتريك في هواء الزفير", "اختبارات الحساسية عند الحاجة"]
+    },
+    "treatment": {
+      "en": [
+        "Inhaled corticosteroid as the daily preventer", "Combined steroid–formoterol inhaler as reliever (GINA)",
+        "Correct inhaler technique and a written action plan", "Steroid tablets for severe attacks", "Biologic injections for severe asthma"
+      ],
+      "ar": [
+        "بخاخ كورتيزون كعلاج وقائي يومي", "بخاخ مركب كورتيزون وفورموتيرول كعلاج إسعافي", "استخدام البخاخ بالطريقة الصحيحة وخطة مكتوبة للنوبات",
+        "أقراص كورتيزون في النوبات الشديدة", "حقن بيولوجية للربو الشديد"
+      ]
+    },
+    "prevention": {
+      "en": ["Take the preventer inhaler every day", "Avoid known triggers and smoke", "Yearly flu vaccine"],
+      "ar": ["استخدام البخاخ الوقائي يوميًا", "تجنب المثيرات المعروفة والدخان", "تطعيم الإنفلونزا السنوي"]
+    },
+    "redFlags": {
+      "en": [
+        "Too breathless to speak in full sentences", "Reliever not helping or needed every few hours", "Blue lips or drowsiness",
+        "Silent chest (very little air movement)"
+      ],
+      "ar": ["ضيق تنفس يمنع الكلام بجمل كاملة", "البخاخ الإسعافي لا يفيد أو مطلوب كل بضع ساعات", "ازرقاق الشفاه أو نعاس", "صدر صامت (حركة هواء ضعيفة جدًا)"]
+    }
+  },
+  "clinical": {
+    "summary": "Chronic inflammatory airway disease with variable, reversible airflow obstruction and bronchial hyperresponsiveness. Acute exacerbations are graded moderate, acute severe (PEF 33–50 %, RR ≥ 25, HR ≥ 110, unable to complete sentences) or life-threatening (PEF < 33 %, SpO2 < 92 %, silent chest, exhaustion).",
+    "mechanism": [
+      "Type-2 (eosinophilic) inflammation is driven by Th2 cytokines (IL-4, IL-5, IL-13) and IgE-mediated mast-cell activation.",
+      "Triggers cause bronchial smooth-muscle contraction (bronchospasm).", "Mucosal oedema and mucus plugging further narrow the airways.",
+      "Expiratory flow limitation causes air trapping, hyperinflation and V/Q mismatch.",
+      "Chronic inflammation leads to airway remodelling with thickened basement membrane and smooth-muscle hypertrophy."
+    ]
+  }
+}

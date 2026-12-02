@@ -1,0 +1,205 @@
+{
+  "id": "ulcerative-colitis",
+  "system": "digestive",
+  "name": { "en": "Ulcerative Colitis", "ar": "التهاب القولون التقرحي" },
+  "synonyms": [
+    "ulcerative colitis", "uc", "colitis", "proctitis", "ulcerative proctitis", "pancolitis", "toxic megacolon", "التهاب القولون التقرحي",
+    "قولون تقرحي", "التهاب القولون", "التهاب المستقيم", "القولون التقرحي"
+  ],
+  "complaints": [
+    "bloody diarrhoea", "bloody diarrhea", "blood and mucus in stool", "urgency", "tenesmus", "lower abdominal cramps", "anaemia", "إسهال بدم",
+    "دم ومخاط في البراز", "حاجة ملحة للتبرز", "مغص أسفل البطن", "أنيميا"
+  ],
+  "focus": "abdomen",
+  "sex": null,
+  "involves": "^Colon$|^Descending colon$|^Transverse colon$|^Ascending colon$",
+  "reveal": ["organs"],
+  "scale": {
+    "kind": "severity",
+    "levels": [
+      { "at": 0.0, "en": "Proctitis", "ar": "التهاب المستقيم" },
+      { "at": 0.35, "en": "Left-sided colitis", "ar": "التهاب القولون الأيسر" },
+      { "at": 0.65, "en": "Extensive colitis", "ar": "التهاب القولون الممتد" },
+      { "at": 0.9, "en": "Acute severe colitis", "ar": "التهاب حاد شديد" }
+    ]
+  },
+  "default": 0.45,
+  "effects": [
+    { "type": "lesion", "targets": "^Colon$", "at": {"structure": "^Colon$", "rel": [0.5, 0.5, 0.5]}, "kind": "inflammation", "radius": 0.08 },
+    {
+      "type": "lesion",
+      "targets": "^Descending colon$",
+      "at": { "structure": "^Descending colon$", "rel": [0.6, 0.4, 0.5] },
+      "kind": "inflammation",
+      "radius": 0.16,
+      "from": 0.35
+    },
+    {
+      "type": "lesion",
+      "targets": "^Transverse colon$|^Ascending colon$",
+      "at": { "structure": "^Transverse colon$", "rel": [0.4, 0.4, 0.5] },
+      "kind": "inflammation",
+      "radius": 0.16,
+      "from": 0.65
+    },
+    {
+      "type": "lesion",
+      "targets": "^Colon$",
+      "at": { "structure": "^Colon$", "rel": [0.5, 0.4, 0.6] },
+      "kind": "hemorrhage",
+      "radius": 0.025,
+      "from": 0.3
+    },
+    { "type": "enlarge", "structures": "^Transverse colon$", "factor": 1.6, "from": 0.9 },
+    { "type": "pallor", "value": 0.45, "from": 0.4 },
+    { "type": "heartRate", "value": 1.25, "from": 0.7 }
+  ],
+  "story": [
+    {
+      "title": { "en": "Your large bowel", "ar": "الأمعاء الغليظة" },
+      "text": {
+        "en": "The large bowel runs up the right side, across the top and down the left side of the belly, ending in the rectum. Its lining absorbs water from stool.",
+        "ar": "تصعد الأمعاء الغليظة في الجانب الأيمن من البطن وتعبر أعلاه ثم تنزل في الجانب الأيسر وتنتهي بالمستقيم، وتمتص بطانتها الماء من البراز."
+      },
+      "stage": 0,
+      "camera": { "focus": "abdomen" },
+      "labels": [
+        { "structure": "^Transverse colon$", "text": {"en": "Colon", "ar": "القولون"} },
+        { "structure": "^Colon$", "text": {"en": "Rectum", "ar": "المستقيم"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "food",
+          "count": 10,
+          "duration": 7,
+          "path": [{"along": "^Ascending colon$"}, {"along": "^Transverse colon$"}, {"along": "^Descending colon$"}, {"along": "^Colon$"}],
+          "size": 0.004
+        }
+      ]
+    },
+    {
+      "title": { "en": "It starts in the rectum", "ar": "يبدأ من المستقيم" },
+      "text": {
+        "en": "The immune system inflames the inner lining of the bowel. It always begins in the rectum, causing bleeding, mucus and an urgent need to go.",
+        "ar": "يُحدث جهاز المناعة التهابًا في البطانة الداخلية للأمعاء، ويبدأ دائمًا من المستقيم مسببًا نزيفًا ومخاطًا وحاجة ملحة للتبرز."
+      },
+      "stage": 0.2,
+      "camera": { "structure": "^Colon$", "angle": "front", "zoom": 0.7 },
+      "highlight": "^Colon$",
+      "motions": [
+        { "type": "pulse", "at": {"structure": "^Colon$", "rel": [0.5, 0.3, 0.5]}, "kind": "immune", "radius": 0.03, "period": 1.5 },
+        { "type": "grow", "from": 0.05, "to": 0.3, "duration": 5 }
+      ]
+    },
+    {
+      "title": { "en": "Spreading upward", "ar": "الامتداد لأعلى" },
+      "text": {
+        "en": "In some people the inflammation extends continuously up the left side, or along the whole colon. The more bowel involved, the more diarrhoea and blood.",
+        "ar": "عند بعض المرضى يمتد الالتهاب بشكل متصل لأعلى في الجانب الأيسر أو على طول القولون كله، وكلما زاد الجزء المصاب زاد الإسهال والدم."
+      },
+      "stage": 0.7,
+      "camera": { "focus": "abdomen" },
+      "labels": [{"structure": "^Descending colon$", "text": {"en": "Left colon", "ar": "القولون الأيسر"}}],
+      "motions": [
+        {
+          "type": "wave",
+          "sequence": ["^Colon$", "^Descending colon$", "^Transverse colon$", "^Ascending colon$"],
+          "period": 0.8,
+          "cumulative": true
+        },
+        { "type": "grow", "from": 0.3, "to": 0.75, "duration": 5 }
+      ]
+    },
+    {
+      "title": { "en": "A severe flare", "ar": "نوبة شديدة" },
+      "text": {
+        "en": "A severe flare brings many bloody stools a day, fever and a fast pulse. Rarely the colon swells dangerously (toxic megacolon). This needs hospital care.",
+        "ar": "تسبب النوبة الشديدة تبرزًا بالدم مرات كثيرة يوميًا مع حرارة وسرعة النبض، ونادرًا ما يتضخم القولون بشكل خطير (تضخم القولون السمي)، وهذا يستلزم دخول المستشفى."
+      },
+      "stage": 1,
+      "camera": { "structure": "^Transverse colon$", "angle": "front", "zoom": 0.9 },
+      "motions": [{"type": "flow", "kind": "blood", "count": 10, "duration": 3, "path": [{"along": "^Descending colon$"}, {"along": "^Colon$"}], "size": 0.002}]
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "Mesalazine tablets or suppositories control most mild cases. Steroids treat flares, and biological drugs or newer tablets keep it calm. Surgery can cure it if medicines fail.",
+        "ar": "أقراص أو لبوس الميسالازين تسيطر على معظم الحالات البسيطة، والكورتيزون يعالج النوبات، والأدوية البيولوجية أو الأقراص الحديثة تحافظ على الهدوء، والجراحة قد تشفي المرض إذا فشلت الأدوية."
+      },
+      "stage": 0.15,
+      "camera": { "focus": "abdomen" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "medicine",
+          "count": 8,
+          "duration": 3,
+          "path": [{"along": "^Abdominal aorta$", "end": 0.6}, {"structure": "^Colon$"}],
+          "size": 0.0022
+        },
+        { "type": "grow", "from": 0.6, "to": 0.1, "duration": 5 }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Diarrhoea with blood and mucus", "Urgent need to open the bowels", "Cramping lower belly pain", "Feeling of incomplete emptying",
+        "Tiredness and anaemia", "Joint, skin or eye problems"
+      ],
+      "ar": ["إسهال بدم ومخاط", "حاجة ملحة للتبرز", "مغص أسفل البطن", "إحساس بعدم التفريغ الكامل", "إرهاق وأنيميا", "مشاكل في المفاصل أو الجلد أو العين"]
+    },
+    "causes": {
+      "en": [
+        "Abnormal immune response to gut bacteria", "Genetic tendency and family history", "Often starts or flares after stopping smoking",
+        "Not caused by diet or stress, though they may affect symptoms"
+      ],
+      "ar": [
+        "استجابة مناعية غير طبيعية لبكتيريا الأمعاء", "استعداد وراثي وتاريخ عائلي", "قد يبدأ أو ينشط بعد الإقلاع عن التدخين",
+        "ليس بسبب الأكل أو التوتر رغم أنهما قد يؤثران على الأعراض"
+      ]
+    },
+    "tests": {
+      "en": [
+        "Colonoscopy with biopsies", "Stool calprotectin", "Stool tests to exclude infection (including amoebiasis and C. difficile)",
+        "Blood count, CRP, albumin", "Abdominal X-ray in a severe flare"
+      ],
+      "ar": [
+        "منظار قولون مع عينات", "تحليل الكالبروتكتين في البراز", "تحاليل براز لاستبعاد العدوى (ومنها الأميبا)", "صورة دم ودلالة الالتهاب والألبومين",
+        "أشعة عادية على البطن في النوبة الشديدة"
+      ]
+    },
+    "treatment": {
+      "en": [
+        "Mesalazine (5-ASA) by mouth and/or rectally", "Steroids for flares", "Azathioprine",
+        "Biologics (infliximab, vedolizumab, ustekinumab) or JAK inhibitors / S1P modulators", "Colectomy for severe or resistant disease"
+      ],
+      "ar": [
+        "ميسالازين بالفم و/أو عن طريق الشرج", "الكورتيزون للنوبات", "أزاثيوبرين", "أدوية بيولوجية أو مثبطات JAK",
+        "استئصال القولون للحالات الشديدة أو المقاومة"
+      ]
+    },
+    "prevention": {
+      "en": [
+        "Keep taking maintenance medicine even when well", "Colonoscopy surveillance from 8 years after diagnosis",
+        "Avoid unnecessary painkillers (NSAIDs)"
+      ],
+      "ar": ["الاستمرار في العلاج الوقائي حتى في فترات التحسن", "منظار متابعة بعد ٨ سنوات من التشخيص", "تجنب المسكنات غير الضرورية"]
+    },
+    "redFlags": {
+      "en": ["Six or more bloody stools a day", "Fever or fast heartbeat", "Swollen, painful belly", "Dizziness or fainting"],
+      "ar": ["ست مرات أو أكثر من التبرز بالدم يوميًا", "حرارة أو سرعة ضربات القلب", "انتفاخ وألم بالبطن", "دوخة أو إغماء"]
+    }
+  },
+  "clinical": {
+    "summary": "Chronic relapsing mucosal inflammation of the colon, starting in the rectum and extending proximally in continuity (Montreal E1 proctitis, E2 left-sided, E3 extensive). Bloody diarrhoea with urgency is typical. Severity by Mayo score; acute severe UC by Truelove-Witts (≥ 6 bloody stools/day plus systemic toxicity) requires admission, IV steroids and day-3 assessment for rescue therapy or colectomy. Exclude infection (including amoebiasis, common in Egypt).",
+    "mechanism": [
+      "Epithelial barrier dysfunction and dysregulated immune responses to luminal bacteria drive mucosal inflammation.",
+      "Inflammation is confined to mucosa and submucosa, beginning in the rectum and extending continuously.",
+      "Crypt abscesses, ulceration and friable mucosa cause bleeding, mucus and urgency.",
+      "In severe colitis inflammation extends into the muscle layer; the colon may dilate (toxic megacolon > 6 cm) and perforate.",
+      "Long-standing extensive colitis increases colorectal cancer risk; primary sclerosing cholangitis is associated."
+    ]
+  }
+}

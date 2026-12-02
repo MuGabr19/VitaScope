@@ -1,0 +1,281 @@
+{
+  "id": "covid-19-pneumonia",
+  "system": "respiratory",
+  "name": { "en": "COVID-19 Pneumonia", "ar": "الالتهاب الرئوي بسبب كوفيد-١٩" },
+  "synonyms": [
+    "covid-19 pneumonia", "covid pneumonia", "covid-19", "covid", "coronavirus", "sars-cov-2", "viral pneumonia", "corona", "كورونا", "كوفيد",
+    "كوفيد-١٩", "التهاب رئوي كورونا", "فيروس كورونا", "التهاب رئوي فيروسي"
+  ],
+  "complaints": [
+    "fever", "dry cough", "loss of smell", "loss of taste", "breathlessness", "fatigue", "low oxygen", "فقدان الشم", "فقدان التذوق", "كحة ناشفة",
+    "إرهاق شديد", "نقص الأكسجين"
+  ],
+  "focus": "lungs",
+  "sex": null,
+  "involves": "lobe of (right|left) lung$",
+  "reveal": ["organs"],
+  "scale": {
+    "kind": "severity",
+    "levels": [
+      { "at": 0.0, "en": "Mild", "ar": "بسيط" },
+      { "at": 0.3, "en": "Moderate", "ar": "متوسط" },
+      { "at": 0.6, "en": "Severe", "ar": "شديد" },
+      { "at": 0.85, "en": "Critical (ARDS)", "ar": "حرج (متلازمة الضائقة التنفسية)" }
+    ]
+  },
+  "default": 0.45,
+  "effects": [
+    {
+      "type": "lesion",
+      "targets": "^Inferior lobe of right lung$",
+      "at": { "structure": "^Inferior lobe of right lung$", "rel": [0.15, 0.3, 0.2] },
+      "kind": "inflammation",
+      "radius": 0.08
+    },
+    {
+      "type": "lesion",
+      "targets": "^Inferior lobe of left lung$",
+      "at": { "structure": "^Inferior lobe of left lung$", "rel": [0.85, 0.3, 0.2] },
+      "kind": "inflammation",
+      "radius": 0.08
+    },
+    {
+      "type": "lesion",
+      "targets": "^Middle lobe of right lung$",
+      "at": { "structure": "^Middle lobe of right lung$", "rel": [0.15, 0.4, 0.6] },
+      "kind": "inflammation",
+      "radius": 0.05,
+      "from": 0.3
+    },
+    {
+      "type": "lesion",
+      "targets": "^Superior lobe of right lung$",
+      "at": { "structure": "^Superior lobe of right lung$", "rel": [0.15, 0.55, 0.3] },
+      "kind": "inflammation",
+      "radius": 0.06,
+      "from": 0.45
+    },
+    {
+      "type": "lesion",
+      "targets": "^Superior lobe of left lung$",
+      "at": { "structure": "^Superior lobe of left lung$", "rel": [0.85, 0.5, 0.3] },
+      "kind": "inflammation",
+      "radius": 0.06,
+      "from": 0.45
+    },
+    { "type": "respRate", "value": 1.9 },
+    { "type": "breathingDepth", "value": 0.6 },
+    { "type": "heartRate", "value": 1.35 },
+    { "type": "cyanosis", "value": 0.6, "from": 0.6 }
+  ],
+  "story": [
+    {
+      "title": { "en": "Your lungs", "ar": "الرئتان" },
+      "text": {
+        "en": "The right lung has three lobes and the left has two. Their outer edges are full of tiny air sacs where oxygen enters the blood.",
+        "ar": "للرئة اليمنى ثلاثة فصوص وللرئة اليسرى فصان، وأطرافها الخارجية مليئة بحويصلات هوائية صغيرة يدخل منها الأكسجين إلى الدم."
+      },
+      "stage": 0,
+      "camera": { "focus": "lungs" },
+      "labels": [
+        { "structure": "^Inferior lobe of right lung$", "text": {"en": "Right lower lobe", "ar": "الفص السفلي الأيمن"} },
+        { "structure": "^Inferior lobe of left lung$", "text": {"en": "Left lower lobe", "ar": "الفص السفلي الأيسر"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "air",
+          "count": 10,
+          "duration": 2.2,
+          "path": [
+            { "along": "^Trachea$" },
+            { "along": "^Right main bronchus$" },
+            { "along": "^Right inferior lobar bronchus$" },
+            { "structure": "^Inferior lobe of right lung$", "rel": [0.4, 0.3, 0.5] }
+          ],
+          "size": 0.0025
+        },
+        {
+          "type": "flow",
+          "kind": "air",
+          "count": 10,
+          "duration": 2.2,
+          "path": [
+            { "along": "^Trachea$" },
+            { "along": "^Left main bronchus$" },
+            { "along": "^Left inferior lobar bronchus$" },
+            { "structure": "^Inferior lobe of left lung$", "rel": [0.6, 0.3, 0.5] }
+          ],
+          "size": 0.0025
+        }
+      ]
+    },
+    {
+      "title": { "en": "The virus", "ar": "الفيروس" },
+      "text": {
+        "en": "The coronavirus (SARS-CoV-2) spreads in droplets and air. Most people only get a cold-like illness, but in some it reaches deep into the lungs.",
+        "ar": "ينتقل فيروس كورونا عبر الرذاذ والهواء. معظم المصابين يعانون من أعراض تشبه البرد فقط، لكنه يصل عند البعض إلى عمق الرئتين."
+      },
+      "stage": 0.1,
+      "camera": { "focus": "lungs" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "virus",
+          "count": 10,
+          "duration": 2.2,
+          "path": [
+            { "along": "^Trachea$" },
+            { "along": "^Right main bronchus$" },
+            { "along": "^Right inferior lobar bronchus$" },
+            { "structure": "^Inferior lobe of right lung$", "rel": [0.4, 0.3, 0.5] }
+          ],
+          "size": 0.0025
+        },
+        {
+          "type": "flow",
+          "kind": "virus",
+          "count": 10,
+          "duration": 2.2,
+          "path": [
+            { "along": "^Trachea$" },
+            { "along": "^Left main bronchus$" },
+            { "along": "^Left inferior lobar bronchus$" },
+            { "structure": "^Inferior lobe of left lung$", "rel": [0.6, 0.3, 0.5] }
+          ],
+          "size": 0.0025
+        }
+      ]
+    },
+    {
+      "title": { "en": "Patches in both lungs", "ar": "بقع في الرئتين" },
+      "text": {
+        "en": "The virus and the body's immune reaction inflame the air sacs at the outer edges and bottoms of both lungs. On a CT scan these look like hazy 'ground-glass' patches.",
+        "ar": "يلتهب الفيروس ورد فعل المناعة الحويصلات عند الأطراف الخارجية وقاعدة الرئتين، وتظهر في الأشعة المقطعية كبقع ضبابية تشبه الزجاج المصنفر."
+      },
+      "stage": 0.45,
+      "camera": { "focus": "lungs", "angle": "back" },
+      "highlight": "^Inferior lobe of (right|left) lung$",
+      "labels": [
+        { "structure": "^Inferior lobe of right lung$", "text": {"en": "Inflamed edge", "ar": "طرف ملتهب"} },
+        { "structure": "^Inferior lobe of left lung$", "text": {"en": "Inflamed edge", "ar": "طرف ملتهب"} }
+      ],
+      "motions": [
+        {
+          "type": "wave",
+          "sequence": ["^Inferior lobe of (right|left) lung$", "^Middle lobe of right lung$", "^Superior lobe of (right|left) lung$"],
+          "period": 0.9,
+          "cumulative": true
+        },
+        { "type": "grow", "from": 0.15, "to": 0.55, "duration": 5 }
+      ]
+    },
+    {
+      "title": { "en": "Severe disease", "ar": "المرض الشديد" },
+      "text": {
+        "en": "In severe cases inflammation spreads through all lobes and the air sacs fill with fluid. Oxygen drops sharply and breathing support may be needed.",
+        "ar": "في الحالات الشديدة يمتد الالتهاب إلى كل الفصوص وتمتلئ الحويصلات بالسوائل، فينخفض الأكسجين بشدة وقد يحتاج المريض إلى دعم تنفسي."
+      },
+      "stage": 1,
+      "camera": { "focus": "lungs" },
+      "motions": [
+        { "type": "grow", "from": 0.55, "to": 1.0, "duration": 5 },
+        {
+          "type": "flow",
+          "kind": "oxygen",
+          "count": 3,
+          "duration": 3,
+          "path": [{"structure": "^Left superior pulmonary vein$"}, {"structure": "^Left atrium$"}],
+          "size": 0.0026
+        }
+      ]
+    },
+    {
+      "title": { "en": "What you feel", "ar": "ما تشعر به" },
+      "text": {
+        "en": "Fever, dry cough, tiredness, body aches and sometimes loss of smell. Breathlessness usually appears after about a week if the lungs are involved.",
+        "ar": "حرارة وكحة جافة وإرهاق وآلام بالجسم وأحيانًا فقدان الشم، ويظهر ضيق التنفس عادةً بعد حوالي أسبوع إذا أصيبت الرئتان."
+      },
+      "stage": 0.4,
+      "camera": { "focus": "chest" }
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "Mild illness needs rest and fluids. Pneumonia with low oxygen is treated in hospital with oxygen, dexamethasone, blood-clot prevention and sometimes antiviral drugs.",
+        "ar": "الحالات البسيطة تحتاج راحة وسوائل. أما الالتهاب الرئوي مع نقص الأكسجين فيُعالج بالمستشفى بالأكسجين وديكساميثازون ومنع الجلطات، وأحيانًا بأدوية مضادة للفيروسات."
+      },
+      "stage": 0.3,
+      "camera": { "focus": "lungs" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "medicine",
+          "count": 10,
+          "duration": 2.5,
+          "path": [{"along": "^Pulmonary trunk$"}, {"along": "^Right pulmonary artery$"}, {"along": "^Inferior lobar artery of right lung$"}],
+          "size": 0.002
+        },
+        {
+          "type": "flow",
+          "kind": "air",
+          "count": 14,
+          "duration": 1.6,
+          "path": [
+            { "along": "^Trachea$" },
+            { "along": "^Right main bronchus$" },
+            { "along": "^Right inferior lobar bronchus$" },
+            { "structure": "^Inferior lobe of right lung$", "rel": [0.4, 0.3, 0.5] }
+          ],
+          "size": 0.0025
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": ["Fever and chills", "Dry cough", "Tiredness and body aches", "Loss of smell or taste", "Shortness of breath"],
+      "ar": ["حرارة ورعشة", "كحة جافة", "إرهاق وآلام بالجسم", "فقدان الشم أو التذوق", "ضيق في التنفس"]
+    },
+    "causes": {
+      "en": [
+        "SARS-CoV-2 virus spread by droplets and air", "Higher risk: age over 60", "Diabetes, obesity, heart, lung or kidney disease",
+        "Weak immunity", "Not being vaccinated"
+      ],
+      "ar": ["فيروس كورونا ينتقل بالرذاذ والهواء", "خطورة أعلى: السن فوق ٦٠", "السكر والسمنة وأمراض القلب والرئة والكلى", "ضعف المناعة", "عدم التطعيم"]
+    },
+    "tests": {
+      "en": ["PCR or rapid antigen swab", "Oxygen level (pulse oximetry)", "Chest CT or X-ray", "Blood tests (CRP, D-dimer, blood count)"],
+      "ar": ["مسحة PCR أو اختبار سريع", "قياس نسبة الأكسجين", "أشعة مقطعية أو عادية على الصدر", "تحاليل دم (CRP، دي-دايمر، صورة دم)"]
+    },
+    "treatment": {
+      "en": [
+        "Rest, fluids and paracetamol for mild illness", "Antiviral tablets early for high-risk patients",
+        "Oxygen and dexamethasone if oxygen is low", "Blood thinner to prevent clots in hospital",
+        "Prone positioning and ventilator support if critical"
+      ],
+      "ar": [
+        "راحة وسوائل وباراسيتامول للحالات البسيطة", "أدوية مضادة للفيروس مبكرًا لمن لديهم خطورة عالية", "أكسجين وديكساميثازون عند نقص الأكسجين",
+        "مسيل للدم لمنع الجلطات بالمستشفى", "النوم على البطن وجهاز التنفس الصناعي في الحالات الحرجة"
+      ]
+    },
+    "prevention": {
+      "en": ["Updated COVID-19 vaccination", "Ventilate indoor spaces", "Masks in crowded places when cases are high", "Stay home when sick and wash hands"],
+      "ar": ["التطعيم المحدث ضد كوفيد-١٩", "تهوية الأماكن المغلقة", "الكمامة في الزحام عند انتشار الحالات", "البقاء بالمنزل عند المرض وغسل اليدين"]
+    },
+    "redFlags": {
+      "en": ["Oxygen saturation below 94 %", "Breathlessness at rest", "Chest pain or pressure", "Confusion or blue lips"],
+      "ar": ["نسبة الأكسجين أقل من ٩٤٪", "ضيق تنفس أثناء الراحة", "ألم أو ضغط في الصدر", "تشوش أو ازرقاق الشفاه"]
+    }
+  },
+  "clinical": {
+    "summary": "SARS-CoV-2 pneumonia with bilateral, peripheral, posterior and lower-zone-predominant ground-glass opacities progressing to consolidation and ARDS. WHO severity: non-severe, severe (SpO2 < 90 %, RR > 30, severe distress) and critical (ARDS, sepsis); corticosteroids are indicated for patients requiring oxygen.",
+    "mechanism": [
+      "SARS-CoV-2 binds ACE2 on type II pneumocytes and airway epithelium.",
+      "Viral cytopathy and a dysregulated immune response cause diffuse alveolar damage.",
+      "Peripheral and basal alveoli fill with oedema and inflammatory cells (ground glass, then consolidation).",
+      "Endothelial injury and hypercoagulability cause microthrombi and V/Q mismatch, producing marked hypoxaemia.",
+      "Severe cases progress to ARDS with reduced compliance and refractory hypoxaemia."
+    ]
+  }
+}

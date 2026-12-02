@@ -1,0 +1,235 @@
+{
+  "id": "pneumonia",
+  "system": "respiratory",
+  "name": { "en": "Pneumonia (Right Lower Lobe)", "ar": "الالتهاب الرئوي (الفص السفلي الأيمن)" },
+  "synonyms": [
+    "pneumonia", "lobar pneumonia", "community-acquired pneumonia", "cap", "bacterial pneumonia", "consolidation",
+    "lower respiratory tract infection", "lrti", "chest infection", "التهاب رئوي", "التهاب الرئة", "التهاب بالرئة", "التهاب في الرئة", "عدوى صدرية",
+    "نزلة شعبية رئوية"
+  ],
+  "complaints": [
+    "cough", "fever", "sputum", "phlegm", "pleuritic chest pain", "shortness of breath", "chills", "كحة", "سعال", "حرارة", "سخونية", "بلغم", "رعشة",
+    "نهجان"
+  ],
+  "focus": "lungs",
+  "sex": null,
+  "involves": "^Inferior lobe of right lung$|^Middle lobe of right lung$|^Right inferior lobar bronchus$",
+  "reveal": ["organs"],
+  "scale": {
+    "kind": "severity",
+    "levels": [{"at": 0.0, "en": "Mild", "ar": "بسيط"}, {"at": 0.4, "en": "Moderate", "ar": "متوسط"}, {"at": 0.7, "en": "Severe", "ar": "شديد"}]
+  },
+  "default": 0.45,
+  "effects": [
+    {
+      "type": "lesion",
+      "targets": "^Inferior lobe of right lung$",
+      "at": { "structure": "^Inferior lobe of right lung$", "rel": [0.35, 0.3, 0.55] },
+      "kind": "infection",
+      "radius": 0.08
+    },
+    {
+      "type": "lesion",
+      "targets": "^Middle lobe of right lung$",
+      "at": { "structure": "^Middle lobe of right lung$", "rel": [0.35, 0.3, 0.5] },
+      "kind": "infection",
+      "radius": 0.04,
+      "from": 0.7
+    },
+    { "type": "respRate", "value": 1.8 },
+    { "type": "breathingDepth", "value": 0.65 },
+    { "type": "heartRate", "value": 1.3 },
+    { "type": "cyanosis", "value": 0.4, "from": 0.7 }
+  ],
+  "story": [
+    {
+      "title": { "en": "Your lungs", "ar": "الرئتان" },
+      "text": {
+        "en": "Each lung is divided into lobes filled with millions of tiny air sacs. Oxygen passes from these sacs into your blood with every breath.",
+        "ar": "تنقسم كل رئة إلى فصوص مليئة بملايين الحويصلات الهوائية الصغيرة، ومنها ينتقل الأكسجين إلى الدم مع كل نفس."
+      },
+      "stage": 0,
+      "camera": { "focus": "lungs" },
+      "labels": [
+        { "structure": "^Trachea$", "text": {"en": "Windpipe", "ar": "القصبة الهوائية"} },
+        { "structure": "^Inferior lobe of right lung$", "text": {"en": "Right lower lobe", "ar": "الفص السفلي الأيمن"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "air",
+          "count": 10,
+          "duration": 2.2,
+          "path": [
+            { "along": "^Trachea$" },
+            { "along": "^Right main bronchus$" },
+            { "along": "^Right inferior lobar bronchus$" },
+            { "structure": "^Inferior lobe of right lung$", "rel": [0.4, 0.3, 0.5] }
+          ],
+          "size": 0.0025
+        },
+        {
+          "type": "flow",
+          "kind": "air",
+          "count": 10,
+          "duration": 2.2,
+          "path": [
+            { "along": "^Trachea$" },
+            { "along": "^Left main bronchus$" },
+            { "along": "^Left inferior lobar bronchus$" },
+            { "structure": "^Inferior lobe of left lung$", "rel": [0.6, 0.3, 0.5] }
+          ],
+          "size": 0.0025
+        }
+      ]
+    },
+    {
+      "title": { "en": "How it starts", "ar": "كيف يبدأ" },
+      "text": {
+        "en": "Germs, most often bacteria such as pneumococcus or viruses, are breathed in and reach the air sacs when the body's defences are weakened.",
+        "ar": "تصل الميكروبات، وأشهرها بكتيريا المكورات الرئوية أو الفيروسات، مع التنفس إلى الحويصلات الهوائية عندما تضعف مناعة الجسم."
+      },
+      "stage": 0.1,
+      "camera": { "structure": "^Inferior lobe of right lung$", "angle": "front" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "bacteria",
+          "count": 12,
+          "duration": 2.6,
+          "path": [
+            { "along": "^Trachea$" },
+            { "along": "^Right main bronchus$" },
+            { "along": "^Right inferior lobar bronchus$" },
+            { "structure": "^Inferior lobe of right lung$", "rel": [0.4, 0.3, 0.5] }
+          ],
+          "size": 0.0018
+        }
+      ]
+    },
+    {
+      "title": { "en": "The infected lobe", "ar": "الفص المصاب" },
+      "text": {
+        "en": "The air sacs fill with fluid, pus and white blood cells. This part of the lung becomes solid (consolidation) and can no longer take in oxygen.",
+        "ar": "تمتلئ الحويصلات بالسوائل والصديد وكرات الدم البيضاء، فيصبح هذا الجزء من الرئة متماسكًا (Consolidation) ولا يستطيع امتصاص الأكسجين."
+      },
+      "stage": 0.45,
+      "camera": { "structure": "^Inferior lobe of right lung$", "angle": "right" },
+      "highlight": "^Inferior lobe of right lung$",
+      "labels": [{"structure": "^Inferior lobe of right lung$", "text": {"en": "Infected lobe", "ar": "الفص الملتهب"}}],
+      "motions": [
+        {
+          "type": "pulse",
+          "at": { "structure": "^Inferior lobe of right lung$", "rel": [0.35, 0.3, 0.5] },
+          "kind": "immune",
+          "radius": 0.04,
+          "period": 1.5
+        },
+        {
+          "type": "flow",
+          "kind": "immune",
+          "count": 8,
+          "duration": 3,
+          "path": [{"along": "^Right pulmonary artery$"}, {"structure": "^Inferior lobe of right lung$", "rel": [0.35, 0.3, 0.5]}],
+          "size": 0.002
+        },
+        { "type": "grow", "from": 0.2, "to": 0.55, "duration": 5 }
+      ]
+    },
+    {
+      "title": { "en": "When it is severe", "ar": "عندما يشتد" },
+      "text": {
+        "en": "The infection can spread to the neighbouring lobe. Oxygen falls, breathing becomes fast and the heart races. Severe pneumonia needs hospital care.",
+        "ar": "قد تمتد العدوى إلى الفص المجاور، فينخفض الأكسجين ويسرع التنفس وضربات القلب. الالتهاب الرئوي الشديد يحتاج إلى علاج في المستشفى."
+      },
+      "stage": 1,
+      "camera": { "focus": "lungs" },
+      "labels": [{"structure": "^Middle lobe of right lung$", "text": {"en": "Spread to middle lobe", "ar": "امتداد للفص الأوسط"}}],
+      "motions": [
+        { "type": "grow", "from": 0.55, "to": 1.0, "duration": 5 },
+        {
+          "type": "flow",
+          "kind": "air",
+          "count": 4,
+          "duration": 3,
+          "path": [{"along": "^Trachea$"}, {"along": "^Right main bronchus$"}, {"along": "^Right inferior lobar bronchus$"}],
+          "size": 0.0025
+        }
+      ]
+    },
+    {
+      "title": { "en": "What you feel", "ar": "ما تشعر به" },
+      "text": {
+        "en": "Fever, shivering, a cough with phlegm, chest pain when breathing in and shortness of breath. Older people may only feel confused or weak.",
+        "ar": "حرارة ورعشة وكحة ببلغم وألم في الصدر مع الشهيق وضيق في التنفس. وقد يشعر كبار السن بالتشوش أو الضعف فقط."
+      },
+      "stage": 0.45,
+      "camera": { "focus": "chest" }
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "Antibiotics clear bacterial pneumonia, with rest, fluids and fever medicine. Most people recover in a few weeks; the lung usually heals completely.",
+        "ar": "تعالج المضادات الحيوية الالتهاب البكتيري، مع الراحة والسوائل وخافض الحرارة. يتعافى معظم المرضى خلال أسابيع، وغالبًا تلتئم الرئة تمامًا."
+      },
+      "stage": 0.15,
+      "camera": { "structure": "^Inferior lobe of right lung$", "angle": "front" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "medicine",
+          "count": 10,
+          "duration": 2.5,
+          "path": [{"along": "^Pulmonary trunk$"}, {"along": "^Right pulmonary artery$"}, {"along": "^Inferior lobar artery of right lung$"}],
+          "size": 0.002
+        },
+        { "type": "grow", "from": 0.6, "to": 0.1, "duration": 5 }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Fever and chills", "Cough with yellow or green phlegm", "Sharp chest pain on breathing in", "Shortness of breath",
+        "Tiredness, confusion in the elderly"
+      ],
+      "ar": ["حرارة ورعشة", "كحة ببلغم أصفر أو أخضر", "ألم حاد في الصدر مع الشهيق", "ضيق في التنفس", "إرهاق، وتشوش عند كبار السن"]
+    },
+    "causes": {
+      "en": [
+        "Bacteria (pneumococcus is the most common)", "Viruses such as influenza or COVID-19", "Smoking", "Age over 65 or very young children",
+        "Chronic illness such as diabetes, COPD or heart failure"
+      ],
+      "ar": [
+        "البكتيريا (المكورات الرئوية الأكثر شيوعًا)", "الفيروسات مثل الإنفلونزا أو كوفيد-19", "التدخين", "السن فوق ٦٥ أو الأطفال الصغار",
+        "الأمراض المزمنة مثل السكر والسدة الرئوية وضعف القلب"
+      ]
+    },
+    "tests": {
+      "en": ["Listening to the chest", "Chest X-ray", "Oxygen level (pulse oximetry)", "Blood tests (blood count, CRP)", "Sputum culture in some cases"],
+      "ar": ["سماع الصدر بالسماعة", "أشعة عادية على الصدر", "قياس نسبة الأكسجين", "تحاليل دم (صورة دم، CRP)", "مزرعة بلغم في بعض الحالات"]
+    },
+    "treatment": {
+      "en": ["Antibiotics for bacterial pneumonia", "Rest and plenty of fluids", "Paracetamol for fever and pain", "Oxygen and hospital care if severe"],
+      "ar": ["مضادات حيوية للالتهاب البكتيري", "راحة وسوائل كثيرة", "باراسيتامول للحرارة والألم", "أكسجين وعلاج بالمستشفى في الحالات الشديدة"]
+    },
+    "prevention": {
+      "en": ["Pneumococcal vaccine", "Yearly flu vaccine", "Stop smoking", "Regular hand washing"],
+      "ar": ["تطعيم المكورات الرئوية", "تطعيم الإنفلونزا السنوي", "الإقلاع عن التدخين", "غسل اليدين باستمرار"]
+    },
+    "redFlags": {
+      "en": ["Breathlessness at rest or blue lips", "Confusion or drowsiness", "Fast breathing over 30 per minute", "Chest pain that keeps getting worse"],
+      "ar": ["ضيق تنفس أثناء الراحة أو ازرقاق الشفاه", "تشوش أو نعاس شديد", "تنفس سريع أكثر من ٣٠ مرة في الدقيقة", "ألم بالصدر يزداد باستمرار"]
+    }
+  },
+  "clinical": {
+    "summary": "Community-acquired lobar pneumonia of the right lower lobe, most commonly Streptococcus pneumoniae. Severity is assessed with CURB-65 (confusion, urea > 7 mmol/L, respiratory rate ≥ 30, low blood pressure, age ≥ 65) together with oxygen saturation and imaging extent.",
+    "mechanism": [
+      "Aspirated or inhaled pathogens overcome mucociliary and alveolar macrophage defences.",
+      "Alveolar inflammation floods the air spaces with protein-rich exudate, neutrophils and fibrin (consolidation).",
+      "Consolidated lung is perfused but not ventilated (shunt), causing hypoxaemia.",
+      "Systemic inflammation causes fever, tachycardia and tachypnoea; severe cases progress to sepsis or respiratory failure.",
+      "Complications include parapneumonic effusion, empyema and lung abscess."
+    ]
+  }
+}

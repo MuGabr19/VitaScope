@@ -1,0 +1,196 @@
+{
+  "id": "hydrocephalus",
+  "system": "nervous",
+  "name": { "en": "Hydrocephalus (Water on the Brain)", "ar": "الاستسقاء الدماغي (المياه على المخ)" },
+  "synonyms": [
+    "hydrocephalus", "normal pressure hydrocephalus", "nph", "water on the brain", "obstructive hydrocephalus", "استسقاء دماغي", "مية على المخ",
+    "مياه على المخ", "استسقاء المخ"
+  ],
+  "complaints": [
+    "headache with vomiting", "large head baby", "walking difficulty", "urinary incontinence", "memory problems", "صداع مع ترجيع", "رأس الطفل بيكبر",
+    "صعوبة المشي", "عدم التحكم في البول"
+  ],
+  "focus": "head",
+  "sex": null,
+  "involves": "^Walls of lateral ventricle$|^Third ventricle$|^Fourth ventricle$",
+  "reveal": ["nerves"],
+  "scale": {
+    "kind": "severity",
+    "levels": [{"at": 0.0, "en": "Mild", "ar": "بسيط"}, {"at": 0.4, "en": "Moderate", "ar": "متوسط"}, {"at": 0.75, "en": "Severe", "ar": "شديد"}]
+  },
+  "default": 0.55,
+  "effects": [
+    { "type": "enlarge", "structures": "^Walls of lateral ventricle$", "factor": 1.7 },
+    { "type": "enlarge", "structures": "^Third ventricle$", "factor": 1.4 },
+    {
+      "type": "shrink",
+      "structures": "^Frontal lobe$|^Parietal lobe$|^White matter of telencephalon \\((left|right)\\)$",
+      "factor": 0.96,
+      "toward": [0.5, 0.5, 0.5],
+      "from": 0.4
+    },
+    {
+      "type": "lesion",
+      "targets": "^White matter of telencephalon \\((left|right)\\)$|^Projections fibres of telencephalon$",
+      "at": { "structure": "^Walls of lateral ventricle$", "rel": [0.5, 0.5, 0.5] },
+      "kind": "fluid",
+      "radius": 0.04,
+      "from": 0.3
+    }
+  ],
+  "story": [
+    {
+      "title": { "en": "The brain's fluid system", "ar": "نظام سوائل المخ" },
+      "text": {
+        "en": "Inside the brain are linked spaces called ventricles. They make about half a litre of clear fluid a day, which flows out around the brain and spinal cord and is absorbed.",
+        "ar": "داخل المخ تجاويف متصلة تسمى البطينات، تفرز حوالي نصف لتر يوميًا من سائل شفاف يخرج ليحيط بالمخ والنخاع الشوكي ثم يُمتص."
+      },
+      "stage": 0,
+      "camera": { "structure": "^Walls of lateral ventricle$", "angle": "left", "zoom": 1.3 },
+      "highlight": "^Walls of lateral ventricle$|^Third ventricle$|^Fourth ventricle$",
+      "labels": [{"structure": "^Walls of lateral ventricle$", "text": {"en": "Ventricles", "ar": "البطينات"}}],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "fluid",
+          "count": 14,
+          "duration": 3,
+          "path": [
+            { "structure": "^Walls of lateral ventricle$" },
+            { "structure": "^Third ventricle$" },
+            { "structure": "^Fourth ventricle$" },
+            { "along": "^Spinal dura$" }
+          ],
+          "size": 0.0016
+        }
+      ]
+    },
+    {
+      "title": { "en": "The flow is blocked", "ar": "انسداد مجرى السائل" },
+      "text": {
+        "en": "If the narrow channels are blocked (by a tumour, bleeding, infection or a birth defect) or the fluid isn't absorbed, it builds up.",
+        "ar": "إذا انسدت القنوات الضيقة بسبب ورم أو نزيف أو التهاب أو عيب خلقي، أو لم يُمتص السائل، فإنه يتراكم."
+      },
+      "stage": 0.3,
+      "camera": { "structure": "^Third ventricle$|^Fourth ventricle$", "angle": "left", "zoom": 1.3 },
+      "highlight": "^Fourth ventricle$",
+      "labels": [{"structure": "^Fourth ventricle$", "text": {"en": "Narrow outlet", "ar": "مخرج ضيق"}}],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "fluid",
+          "count": 16,
+          "duration": 2.5,
+          "path": [
+            { "structure": "^Walls of lateral ventricle$" },
+            { "structure": "^Third ventricle$" },
+            { "structure": "^Fourth ventricle$", "rel": [0.5, 0.8, 0.5] }
+          ],
+          "size": 0.0016
+        },
+        { "type": "grow", "from": 0.1, "to": 0.45, "duration": 5 }
+      ]
+    },
+    {
+      "title": { "en": "Pressure builds", "ar": "الضغط يرتفع" },
+      "text": {
+        "en": "The ventricles balloon and press the brain against the skull. In babies the head grows bigger; in adults pressure causes headache and vomiting.",
+        "ar": "تتمدد البطينات وتضغط المخ على الجمجمة. عند الرضع يكبر حجم الرأس، وعند الكبار يسبب الضغط صداعًا وقيئًا."
+      },
+      "stage": 0.8,
+      "camera": { "focus": "head", "angle": "front" },
+      "highlight": "^Walls of lateral ventricle$|^Third ventricle$|^Fourth ventricle$",
+      "motions": [
+        { "type": "pulse", "at": {"structure": "^Walls of lateral ventricle$"}, "kind": "fluid", "radius": 0.06, "period": 2.0 },
+        { "type": "grow", "from": 0.45, "to": 0.9, "duration": 5 }
+      ]
+    },
+    {
+      "title": { "en": "What you notice", "ar": "ماذا تلاحظ" },
+      "text": {
+        "en": "Headache, sickness, blurred vision and sleepiness. In older adults it can cause a shuffling walk, poor bladder control and memory problems.",
+        "ar": "صداع وغثيان وزغللة ونعاس. وعند كبار السن قد يسبب مشية متثاقلة وضعف التحكم في البول ومشكلات في الذاكرة."
+      },
+      "stage": 0.6,
+      "camera": { "focus": "head" }
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "A thin tube (shunt) drains the extra fluid to the tummy, or a small opening is made inside the brain (ventriculostomy) so the fluid can bypass the block.",
+        "ar": "أنبوب رفيع (صمام) يصرف السائل الزائد إلى البطن، أو يُعمل ثقب صغير داخل المخ (منظار) ليتجاوز السائل مكان الانسداد."
+      },
+      "stage": 0.2,
+      "camera": { "focus": "body" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "fluid",
+          "count": 12,
+          "duration": 4,
+          "path": [
+            { "structure": "^Walls of lateral ventricle$", "rel": [0.8, 0.5, 0.2] },
+            { "structure": "^Bones of cranium$", "rel": [0.9, 0.3, 0.2] },
+            { "along": "^Internal jugular vein \\(left\\)$" },
+            { "structure": "^Intercostal nerves \\(left\\)$", "rel": [0.5, 0.2, 0.8] }
+          ],
+          "size": 0.0018
+        },
+        { "type": "grow", "from": 0.7, "to": 0.2, "duration": 5 }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Headache, worse in the morning", "Nausea and vomiting", "Blurred or double vision", "Sleepiness",
+        "In babies: enlarging head, bulging soft spot", "In older adults: unsteady walk, incontinence, memory loss"
+      ],
+      "ar": [
+        "صداع يزداد صباحًا", "غثيان وقيء", "زغللة أو رؤية مزدوجة", "نعاس", "عند الرضع: كبر حجم الرأس وبروز اليافوخ",
+        "عند كبار السن: عدم ثبات في المشي وسلس بول ونسيان"
+      ]
+    },
+    "causes": {
+      "en": [
+        "Birth defects (aqueduct narrowing, spina bifida)", "Bleeding in the brain", "Meningitis", "Brain tumours", "Head injury",
+        "Normal-pressure hydrocephalus in older adults"
+      ],
+      "ar": [
+        "عيوب خلقية (ضيق القناة الدماغية أو الصلب المشقوق)", "نزيف في المخ", "التهاب سحائي", "أورام المخ", "إصابات الرأس",
+        "استسقاء طبيعي الضغط عند كبار السن"
+      ]
+    },
+    "tests": {
+      "en": ["CT or MRI of the brain", "Ultrasound of the head in babies", "Lumbar drainage test in older adults", "Eye examination"],
+      "ar": ["أشعة مقطعية أو رنين مغناطيسي على المخ", "سونار على رأس الرضيع", "اختبار سحب السائل من الظهر لكبار السن", "فحص قاع العين"]
+    },
+    "treatment": {
+      "en": ["Ventriculo-peritoneal shunt", "Endoscopic third ventriculostomy", "Treating the cause (tumour, bleeding)"],
+      "ar": ["صمام بين المخ والبطن", "فتح البطين الثالث بالمنظار", "علاج السبب (ورم أو نزيف)"]
+    },
+    "prevention": {
+      "en": ["Folic acid before and during early pregnancy", "Head protection, vaccines against meningitis"],
+      "ar": ["تناول حمض الفوليك قبل الحمل وفي بدايته", "حماية الرأس وتطعيمات الالتهاب السحائي"]
+    },
+    "redFlags": {
+      "en": [
+        "Severe headache with vomiting or drowsiness", "Shunt patient with fever, headache or redness along the tube",
+        "Baby with bulging soft spot, poor feeding or downward-looking eyes"
+      ],
+      "ar": [
+        "صداع شديد مع قيء أو نعاس", "مريض بصمام لديه سخونية أو صداع أو احمرار على مسار الأنبوب",
+        "رضيع بيافوخ بارز أو رفض الرضاعة أو العينين متجهتين لأسفل"
+      ]
+    }
+  },
+  "clinical": {
+    "summary": "Hydrocephalus is ventricular dilatation from impaired CSF flow (obstructive, e.g. aqueductal stenosis, posterior fossa tumour) or absorption (communicating, e.g. post-haemorrhagic, post-meningitic). Acute hydrocephalus raises ICP (headache, vomiting, papilloedema, reduced consciousness); normal-pressure hydrocephalus presents with gait apraxia, urinary incontinence and dementia. Treatment is CSF diversion (VP shunt, ETV) or treating the cause.",
+    "mechanism": [
+      "CSF is produced by the choroid plexus (~500 mL/day) and flows lateral → third → fourth ventricle → subarachnoid space.",
+      "Obstruction or impaired absorption at the arachnoid granulations causes CSF accumulation and ventricular dilatation.",
+      "Raised pressure compresses periventricular white matter (transependymal oedema) and stretches corticospinal fibres to the legs.",
+      "Untreated acute hydrocephalus leads to herniation; chronic forms cause progressive cognitive and gait decline."
+    ]
+  }
+}

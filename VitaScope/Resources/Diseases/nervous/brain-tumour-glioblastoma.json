@@ -1,0 +1,179 @@
+{
+  "id": "brain-tumour-glioblastoma",
+  "system": "nervous",
+  "name": { "en": "Brain Tumour (Glioblastoma)", "ar": "ورم بالمخ (الورم الأرومي الدبقي)" },
+  "synonyms": [
+    "glioblastoma", "glioblastoma multiforme", "gbm", "glioma", "high grade glioma", "brain tumor", "brain tumour", "malignant brain tumour",
+    "astrocytoma grade 4", "ورم بالمخ", "ورم في المخ", "ورم دماغي", "ورم خبيث بالمخ", "جليوبلاستوما", "ورم دبقي"
+  ],
+  "complaints": [
+    "headache", "morning headache", "seizure", "personality change", "progressive weakness", "confusion", "memory problems", "صداع", "صداع الصبح",
+    "تشنجات", "تغير في الشخصية", "ضعف يزيد تدريجيًا", "نسيان"
+  ],
+  "focus": "head",
+  "sex": null,
+  "involves": "^Frontal lobe$|^White matter of telencephalon \\(left\\)$|^Commissural fibres of telencephalon$",
+  "reveal": ["nerves"],
+  "scale": {
+    "kind": "severity",
+    "levels": [
+      { "at": 0.0, "en": "Small tumour", "ar": "ورم صغير" },
+      { "at": 0.4, "en": "Growing, with swelling", "ar": "ورم يكبر مع تورم" },
+      { "at": 0.7, "en": "Large tumour", "ar": "ورم كبير" },
+      { "at": 0.85, "en": "Crossing to other side", "ar": "عبور للنصف الآخر" }
+    ]
+  },
+  "default": 0.5,
+  "effects": [
+    { "type": "tumor", "in": "^Frontal lobe$", "rel": [0.75, 0.45, 0.55], "radius": 0.022, "style": "infiltrative" },
+    {
+      "type": "lesion",
+      "targets": "^Frontal lobe$|^White matter of telencephalon \\(left\\)$|^Insula$|^Corpus striatum$",
+      "at": { "structure": "^Frontal lobe$", "rel": [0.75, 0.45, 0.55] },
+      "kind": "fluid",
+      "radius": 0.04,
+      "from": 0.3
+    },
+    { "type": "tumor", "in": "^Commissural fibres of telencephalon$", "rel": [0.5, 0.5, 0.5], "radius": 0.009, "style": "infiltrative", "from": 0.85 },
+    { "type": "shrink", "structures": "^Walls of lateral ventricle$", "factor": 0.85, "toward": [0.2, 0.5, 0.5], "from": 0.6 }
+  ],
+  "story": [
+    {
+      "title": { "en": "Your brain", "ar": "المخ" },
+      "text": {
+        "en": "The brain is made of nerve cells and supporting cells called glial cells. The frontal lobe, behind the forehead, guides movement, planning and personality.",
+        "ar": "يتكون المخ من خلايا عصبية وخلايا داعمة تسمى الخلايا الدبقية. والفص الجبهي خلف الجبهة مسؤول عن الحركة والتخطيط والشخصية."
+      },
+      "stage": 0,
+      "camera": { "structure": "^Frontal lobe$", "angle": "left" },
+      "labels": [
+        { "structure": "^Frontal lobe$", "text": {"en": "Frontal lobe", "ar": "الفص الجبهي"} },
+        { "structure": "^Parietal lobe$", "text": {"en": "Parietal lobe", "ar": "الفص الجداري"} }
+      ]
+    },
+    {
+      "title": { "en": "How it starts", "ar": "كيف يبدأ" },
+      "text": {
+        "en": "A glial cell's genes change and it starts dividing without control. Usually there is no clear cause; it is not caused by anything you did.",
+        "ar": "تتغير جينات إحدى الخلايا الدبقية فتبدأ في الانقسام بلا ضابط. في الغالب لا يوجد سبب واضح، وهو ليس نتيجة لشيء فعلته."
+      },
+      "stage": 0.05,
+      "camera": { "structure": "^Frontal lobe$", "angle": "front", "zoom": 1.2 },
+      "motions": [{"type": "grow", "from": 0.02, "to": 0.3, "duration": 4}]
+    },
+    {
+      "title": { "en": "The tumour grows", "ar": "الورم يكبر" },
+      "text": {
+        "en": "Glioblastoma grows fast and sends cells into the healthy brain around it, so it has no clear edge. Fluid collects around it and adds to the pressure.",
+        "ar": "ينمو الورم الأرومي الدبقي بسرعة ويرسل خلاياه إلى المخ السليم حوله فلا تكون له حدود واضحة، وتتجمع حوله سوائل تزيد الضغط."
+      },
+      "stage": 0.5,
+      "camera": { "structure": "^Frontal lobe$", "angle": "front", "zoom": 1.1 },
+      "highlight": "^Frontal lobe$",
+      "labels": [{"structure": "^Frontal lobe$", "text": {"en": "Tumour", "ar": "الورم"}}],
+      "motions": [
+        { "type": "grow", "from": 0.25, "to": 0.75, "duration": 5 },
+        { "type": "pulse", "at": {"structure": "^Frontal lobe$", "rel": [0.75, 0.45, 0.55]}, "kind": "fluid", "radius": 0.05, "period": 2.2 }
+      ]
+    },
+    {
+      "title": { "en": "Spread across the brain", "ar": "الانتشار عبر المخ" },
+      "text": {
+        "en": "It can travel along the bridge of fibres joining the two halves of the brain. It almost never spreads outside the brain.",
+        "ar": "قد ينتقل عبر جسر الألياف الذي يربط نصفي المخ، لكنه نادرًا جدًا ما ينتشر خارج المخ."
+      },
+      "stage": 1,
+      "camera": { "structure": "^Commissural fibres of telencephalon$", "angle": "top", "zoom": 0.8 },
+      "labels": [{"structure": "^Commissural fibres of telencephalon$", "text": {"en": "Corpus callosum", "ar": "الجسم الثفني"}}],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "cells",
+          "count": 7,
+          "duration": 4,
+          "path": [
+            { "structure": "^Frontal lobe$", "rel": [0.75, 0.45, 0.55] },
+            { "along": "^Commissural fibres of telencephalon$" },
+            { "structure": "^Frontal lobe$", "rel": [0.25, 0.45, 0.55] }
+          ],
+          "size": 0.0028
+        },
+        { "type": "grow", "from": 0.7, "to": 1.0, "duration": 4 }
+      ]
+    },
+    {
+      "title": { "en": "What you notice", "ar": "ماذا تلاحظ" },
+      "text": {
+        "en": "Headaches that are worse in the morning, seizures, weakness on one side, or changes in behaviour, memory or speech that build up over weeks.",
+        "ar": "صداع يزداد في الصباح، أو تشنجات، أو ضعف في جانب واحد، أو تغيرات في السلوك أو الذاكرة أو الكلام تزداد على مدى أسابيع."
+      },
+      "stage": 0.6,
+      "camera": { "focus": "head" }
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "Surgeons remove as much tumour as is safely possible. Radiotherapy with temozolomide chemotherapy follows. Steroids reduce swelling and medicines control seizures.",
+        "ar": "يستأصل الجراح أكبر قدر ممكن من الورم بأمان، ثم يأتي العلاج الإشعاعي مع الكيماوي (تيموزولوميد). وتقلل الكورتيزونات التورم وتمنع الأدوية التشنجات."
+      },
+      "stage": 0.4,
+      "camera": { "structure": "^Frontal lobe$", "angle": "left" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "medicine",
+          "count": 8,
+          "duration": 2.6,
+          "path": [
+            { "along": "^Internal carotid artery \\(left\\)$" },
+            { "along": "^Middle cerebral artery \\(M1-segment\\) \\(left\\)$" },
+            { "structure": "^Frontal lobe$", "rel": [0.75, 0.45, 0.55] }
+          ],
+          "size": 0.0022
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Headache, often worse in the morning", "Seizures", "Weakness or numbness on one side", "Personality or behaviour change",
+        "Memory or speech problems", "Nausea and vomiting"
+      ],
+      "ar": ["صداع يزداد غالبًا في الصباح", "تشنجات", "ضعف أو تنميل في جانب واحد", "تغير في الشخصية أو السلوك", "مشاكل في الذاكرة أو الكلام", "غثيان وقيء"]
+    },
+    "causes": {
+      "en": ["Usually no identifiable cause", "Previous radiation to the head", "Rare inherited syndromes", "More common with age (peak 55–75)"],
+      "ar": ["غالبًا لا يوجد سبب محدد", "التعرض السابق لإشعاع على الرأس", "متلازمات وراثية نادرة", "أكثر شيوعًا مع التقدم في السن (من ٥٥ إلى ٧٥ سنة)"]
+    },
+    "tests": {
+      "en": ["MRI of the brain with contrast", "Biopsy or surgery for tissue diagnosis", "Molecular tests (IDH, MGMT)", "Neurological examination"],
+      "ar": ["رنين مغناطيسي على المخ بالصبغة", "عينة أو جراحة لتأكيد التشخيص", "تحاليل جزيئية للورم (IDH وMGMT)", "فحص عصبي"]
+    },
+    "treatment": {
+      "en": [
+        "Maximal safe surgical removal", "Radiotherapy", "Temozolomide chemotherapy", "Tumour-treating fields in selected patients",
+        "Steroids and anti-seizure medicines", "Supportive and palliative care"
+      ],
+      "ar": [
+        "استئصال أكبر جزء ممكن من الورم بأمان", "العلاج الإشعاعي", "العلاج الكيماوي بالتيموزولوميد", "المجالات الكهربائية لعلاج الورم لحالات مختارة",
+        "الكورتيزون وأدوية منع التشنجات", "الرعاية الداعمة والتلطيفية"
+      ]
+    },
+    "prevention": { "en": [], "ar": [] },
+    "redFlags": {
+      "en": ["A first seizure", "Severe headache with vomiting or drowsiness", "Rapidly worsening weakness or confusion"],
+      "ar": ["أول نوبة تشنج", "صداع شديد مع قيء أو نعاس", "ضعف أو تشوش يزداد بسرعة"]
+    }
+  },
+  "clinical": {
+    "summary": "Glioblastoma, IDH-wildtype (CNS WHO grade 4), here in the left frontal lobe: a diffusely infiltrative astrocytic tumour with necrosis and microvascular proliferation, ring-enhancing on MRI with surrounding vasogenic oedema. Standard care is maximal safe resection followed by radiotherapy with concurrent and adjuvant temozolomide (Stupp protocol), with MGMT promoter methylation predicting benefit; median survival is around 15–20 months.",
+    "mechanism": [
+      "Genetic alterations (e.g. EGFR amplification, PTEN loss, TERT promoter mutation, CDKN2A deletion) drive uncontrolled glial proliferation.",
+      "Tumour cells infiltrate along white-matter tracts far beyond the enhancing margin.",
+      "Hypoxia drives necrosis and VEGF-mediated leaky neovascularisation.",
+      "Blood–brain barrier breakdown produces vasogenic oedema and mass effect.",
+      "Spread across the corpus callosum produces a 'butterfly' pattern; extracranial metastasis is rare."
+    ]
+  }
+}

@@ -1,0 +1,198 @@
+{
+  "id": "cervical-cancer",
+  "system": "reproductive",
+  "name": { "en": "Cervical Cancer", "ar": "سرطان عنق الرحم" },
+  "synonyms": [
+    "cervical cancer", "cancer of the cervix", "cervical carcinoma", "squamous cell carcinoma of cervix", "cin", "cervical dysplasia", "hpv",
+    "سرطان عنق الرحم", "ورم بعنق الرحم", "ورم في عنق الرحم", "كانسر عنق الرحم", "فيروس الورم الحليمي"
+  ],
+  "complaints": [
+    "bleeding after sex", "postcoital bleeding", "bleeding between periods", "postmenopausal bleeding", "abnormal vaginal discharge", "pelvic pain",
+    "نزيف بعد العلاقة", "نزيف بين الدورات", "نزيف بعد انقطاع الدورة", "إفرازات مهبلية غير طبيعية", "ألم في الحوض"
+  ],
+  "focus": "pelvis",
+  "sex": "female",
+  "involves": "^Cervix of uterus$|^Uterus$|^Vagina$|^Urinary bladder$|^Ureter|^Renal pelvis",
+  "reveal": ["organs"],
+  "scale": {
+    "kind": "stage",
+    "levels": [
+      { "at": 0.0, "en": "Stage I", "ar": "المرحلة الأولى" },
+      { "at": 0.35, "en": "Stage II", "ar": "المرحلة الثانية" },
+      { "at": 0.6, "en": "Stage III", "ar": "المرحلة الثالثة" },
+      { "at": 0.85, "en": "Stage IV", "ar": "المرحلة الرابعة" }
+    ]
+  },
+  "default": 0.4,
+  "effects": [
+    { "type": "tumor", "in": "^Cervix of uterus$", "rel": [0.5, 0.45, 0.6], "radius": 0.016, "style": "infiltrative" },
+    { "type": "tumor", "in": "^Vagina$", "rel": [0.5, 0.88, 0.6], "radius": 0.009, "style": "infiltrative", "from": 0.35 },
+    { "type": "lymphNodes", "stations": ["iliac-right", "iliac-left"], "size": 0.009, "from": 0.5 },
+    { "type": "enlarge", "structures": "^Renal pelvis \\((left|right)\\)$|^Ureter \\((left|right)\\)$", "factor": 1.6, "from": 0.65 },
+    { "type": "lymphNodes", "stations": ["para-aortic"], "size": 0.009, "from": 0.7 },
+    { "type": "metastases", "to": ["lung", "bone", "liver"], "count": 2, "from": 0.88 },
+    { "type": "pallor", "value": 0.35, "from": 0.4 }
+  ],
+  "story": [
+    {
+      "title": { "en": "Your cervix", "ar": "عنق الرحم" },
+      "text": {
+        "en": "The cervix is the narrow lower part of the womb that opens into the vagina. Its surface is where most changes caused by HPV happen.",
+        "ar": "عنق الرحم هو الجزء السفلي الضيق من الرحم الذي يفتح على المهبل، وعلى سطحه تحدث معظم التغيرات التي يسببها فيروس الورم الحليمي."
+      },
+      "stage": 0,
+      "camera": { "structure": "^Cervix of uterus$", "angle": "front", "zoom": 0.6 },
+      "labels": [
+        { "structure": "^Cervix of uterus$", "text": {"en": "Cervix", "ar": "عنق الرحم"} },
+        { "structure": "^Uterus$", "text": {"en": "Uterus", "ar": "الرحم"} },
+        { "structure": "^Vagina$", "text": {"en": "Vagina", "ar": "المهبل"} }
+      ]
+    },
+    {
+      "title": { "en": "The HPV virus", "ar": "فيروس الورم الحليمي" },
+      "text": {
+        "en": "Almost all cervical cancers are caused by long-lasting infection with high-risk HPV, a very common virus passed during sex. Usually the body clears it on its own.",
+        "ar": "يكاد يكون كل سرطان عنق الرحم ناتجًا عن عدوى مستمرة بأنواع عالية الخطورة من فيروس الورم الحليمي، وهو فيروس شائع جدًا ينتقل بالعلاقة الزوجية، وغالبًا يتخلص منه الجسم وحده."
+      },
+      "stage": 0.05,
+      "camera": { "structure": "^Cervix of uterus$", "angle": "front", "zoom": 0.5 },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "virus",
+          "count": 12,
+          "duration": 3,
+          "path": [{"structure": "^Vagina$", "rel": [0.5, 0.2, 0.6]}, {"structure": "^Cervix of uterus$", "rel": [0.5, 0.45, 0.6]}],
+          "size": 0.0016
+        },
+        { "type": "pulse", "at": {"structure": "^Cervix of uterus$", "rel": [0.5, 0.45, 0.6]}, "kind": "immune", "radius": 0.02, "period": 1.8 }
+      ]
+    },
+    {
+      "title": { "en": "Pre-cancer to cancer", "ar": "من تغيرات مبكرة إلى سرطان" },
+      "text": {
+        "en": "If the virus stays, cervix cells change slowly over 10–15 years into pre-cancer and then cancer. Screening finds these changes early, when they are easy to treat.",
+        "ar": "إذا استمر الفيروس تتغير خلايا عنق الرحم ببطء على مدى ١٠–١٥ سنة إلى تغيرات ما قبل السرطان ثم إلى سرطان، والفحص الدوري يكتشف هذه التغيرات مبكرًا حين يسهل علاجها."
+      },
+      "stage": 0.3,
+      "camera": { "structure": "^Cervix of uterus$", "angle": "front", "zoom": 0.5 },
+      "highlight": "^Cervix of uterus$",
+      "motions": [{"type": "grow", "from": 0.05, "to": 0.4, "duration": 5}]
+    },
+    {
+      "title": { "en": "Spread", "ar": "الانتشار" },
+      "text": {
+        "en": "The tumour can grow into the vagina and the tissues beside the womb, block the tubes from the kidneys, and reach pelvic lymph nodes, the bladder or rectum.",
+        "ar": "قد يمتد الورم إلى المهبل والأنسجة المحيطة بالرحم، ويسد الحالبين القادمين من الكليتين، ويصل إلى الغدد الليمفاوية بالحوض أو المثانة أو المستقيم."
+      },
+      "stage": 1,
+      "camera": { "focus": "pelvis" },
+      "labels": [{"structure": "^Ureter \\(right\\)$", "text": {"en": "Blocked ureter", "ar": "حالب مسدود"}}],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "cells",
+          "count": 6,
+          "duration": 4,
+          "path": [{"structure": "^Cervix of uterus$", "rel": [0.5, 0.45, 0.6]}, {"station": "iliac-right"}, {"station": "para-aortic"}],
+          "size": 0.0026
+        },
+        {
+          "type": "flow",
+          "kind": "cells",
+          "count": 6,
+          "duration": 4,
+          "path": [{"structure": "^Cervix of uterus$", "rel": [0.5, 0.45, 0.6]}, {"station": "iliac-left"}, {"station": "para-aortic"}],
+          "size": 0.0026
+        },
+        { "type": "grow", "from": 0.4, "to": 0.9, "duration": 5 }
+      ]
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "Early cancer is treated with surgery. More advanced cancer is treated with radiotherapy and chemotherapy together, sometimes with immunotherapy. Many women are cured.",
+        "ar": "يُعالج السرطان المبكر بالجراحة، والأكثر تقدمًا بالعلاج الإشعاعي والكيماوي معًا وأحيانًا مع العلاج المناعي، وتُشفى كثير من السيدات."
+      },
+      "stage": 0.3,
+      "camera": { "structure": "^Cervix of uterus$", "angle": "front", "zoom": 0.6 },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "medicine",
+          "count": 8,
+          "duration": 3,
+          "path": [{"along": "^Abdominal aorta$"}, {"structure": "^Cervix of uterus$", "rel": [0.5, 0.45, 0.6]}],
+          "size": 0.0022
+        }
+      ]
+    },
+    {
+      "title": { "en": "Prevention", "ar": "الوقاية" },
+      "text": {
+        "en": "The HPV vaccine, ideally at age 9–14, prevents most cervical cancers. Regular HPV or Pap screening from age 25–30 finds changes before cancer forms.",
+        "ar": "تطعيم فيروس الورم الحليمي، ويفضل بين سن ٩ و١٤، يمنع معظم حالات سرطان عنق الرحم، والفحص الدوري (تحليل الفيروس أو مسحة عنق الرحم) من سن ٢٥–٣٠ يكتشف التغيرات قبل أن تصبح سرطانًا."
+      },
+      "stage": 0,
+      "camera": { "structure": "^Cervix of uterus$", "angle": "front", "zoom": 0.6 },
+      "motions": [{"type": "pulse", "at": {"structure": "^Cervix of uterus$", "rel": [0.5, 0.45, 0.6]}, "kind": "immune", "radius": 0.04, "period": 1.6}]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Bleeding after sex", "Bleeding between periods or after menopause", "Unusual or smelly vaginal discharge", "Pelvic or back pain (later)",
+        "Often none in early stages"
+      ],
+      "ar": [
+        "نزيف بعد العلاقة الزوجية", "نزيف بين الدورات أو بعد انقطاعها", "إفرازات مهبلية غير معتادة أو كريهة الرائحة",
+        "ألم في الحوض أو الظهر (لاحقًا)", "غالبًا بدون أعراض في البداية"
+      ]
+    },
+    "causes": {
+      "en": [
+        "Persistent high-risk HPV infection (types 16 and 18)", "Smoking", "Weak immunity (e.g. HIV)", "Never having been screened",
+        "Many pregnancies or long-term pill use (small effect)"
+      ],
+      "ar": [
+        "عدوى مستمرة بفيروس الورم الحليمي عالي الخطورة (النوع ١٦ و١٨)", "التدخين", "ضعف المناعة (مثل الإيدز)", "عدم إجراء الفحص الدوري",
+        "كثرة الولادات أو استخدام الحبوب لفترة طويلة (تأثير بسيط)"
+      ]
+    },
+    "tests": {
+      "en": ["HPV test and/or Pap smear", "Colposcopy with biopsy", "Pelvic MRI", "PET-CT or CT for spread"],
+      "ar": ["تحليل فيروس الورم الحليمي و/أو مسحة عنق الرحم", "منظار عنق الرحم مع عينة", "رنين على الحوض", "أشعة PET-CT أو مقطعية لمعرفة الانتشار"]
+    },
+    "treatment": {
+      "en": [
+        "Treating pre-cancer (LEEP/cone)", "Radical hysterectomy for early stages", "Chemoradiotherapy with brachytherapy for stages IB3–IVA",
+        "Immunotherapy (e.g. pembrolizumab) in selected cases"
+      ],
+      "ar": [
+        "علاج تغيرات ما قبل السرطان (استئصال مخروطي)", "استئصال جذري للرحم في المراحل المبكرة",
+        "علاج إشعاعي وكيماوي مع إشعاع داخلي للمراحل الأكثر تقدمًا", "علاج مناعي (مثل بيمبروليزوماب) في حالات مختارة"
+      ]
+    },
+    "prevention": {
+      "en": ["HPV vaccination", "Regular cervical screening", "Do not smoke", "Condoms reduce HPV spread"],
+      "ar": ["تطعيم فيروس الورم الحليمي", "الفحص الدوري لعنق الرحم", "عدم التدخين", "الواقي الذكري يقلل انتقال الفيروس"]
+    },
+    "redFlags": {
+      "en": [
+        "Heavy vaginal bleeding", "Passing very little urine or swelling (kidney blockage)", "Leakage of urine or stool from the vagina",
+        "Severe back or leg pain"
+      ],
+      "ar": ["نزيف مهبلي شديد", "قلة شديدة في البول أو تورم (انسداد الكلى)", "تسرب بول أو براز من المهبل", "ألم شديد في الظهر أو الساق"]
+    }
+  },
+  "clinical": {
+    "summary": "Squamous cell carcinoma (≈ 75%) or adenocarcinoma of the cervix caused by persistent high-risk HPV (16/18). FIGO 2018 staging incorporates imaging and pathology: I confined to cervix, II beyond uterus but not pelvic wall or lower third of vagina, III lower vagina/pelvic wall/hydronephrosis/nodes (IIIC1 pelvic, IIIC2 para-aortic), IV bladder/rectal mucosa or distant. Early disease: radical hysterectomy; locally advanced: cisplatin-based chemoradiation plus brachytherapy, with pembrolizumab for high-risk disease. Screening coverage in Egypt is low, so presentation is often late.",
+    "mechanism": [
+      "High-risk HPV infects the basal cells of the transformation zone.",
+      "Viral E6 and E7 oncoproteins inactivate p53 and Rb, driving uncontrolled proliferation (CIN 1–3).",
+      "High-grade CIN breaches the basement membrane to become invasive carcinoma.",
+      "Local spread into the parametria and vagina; parametrial extension compresses the ureters, causing hydronephrosis.",
+      "Lymphatic spread follows pelvic then para-aortic nodes; late haematogenous spread reaches lung, liver and bone."
+    ]
+  }
+}

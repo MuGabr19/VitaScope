@@ -1,0 +1,241 @@
+{
+  "id": "peripheral-artery-disease",
+  "system": "cardiovascular",
+  "name": { "en": "Peripheral Artery Disease", "ar": "مرض الشرايين الطرفية" },
+  "synonyms": [
+    "peripheral artery disease", "peripheral arterial disease", "pad", "pvd", "peripheral vascular disease", "intermittent claudication",
+    "claudication", "critical limb ischaemia", "chronic limb-threatening ischemia", "leg artery stenosis", "ضيق شرايين الساقين", "ضيق شرايين الرجل",
+    "انسداد شرايين الساق", "قصور الدورة الدموية الطرفية", "العرج المتقطع", "مرض الشرايين الطرفية"
+  ],
+  "complaints": [
+    "calf pain when walking", "leg pain on walking", "cramping calf", "cold foot", "foot ulcer", "non-healing wound", "ألم في السمانة مع المشي",
+    "ألم في الرجل مع المشي", "برودة القدم", "قرحة في القدم", "جرح لا يلتئم"
+  ],
+  "focus": "legs",
+  "sex": null,
+  "involves": "^(Femoral|Popliteal) artery \\((left|right)\\)$|tibial artery \\(right\\)$|^Fibular artery \\(right\\)$|gastrocnemius \\(right\\)$|^Soleus muscle \\(right\\)$",
+  "reveal": ["arteries", "muscles"],
+  "scale": {
+    "kind": "stage",
+    "levels": [
+      { "at": 0.0, "en": "No symptoms", "ar": "بدون أعراض" },
+      { "at": 0.35, "en": "Claudication", "ar": "ألم مع المشي" },
+      { "at": 0.7, "en": "Rest pain", "ar": "ألم أثناء الراحة" },
+      { "at": 0.88, "en": "Ulcer / gangrene", "ar": "قرحة أو غرغرينا" }
+    ]
+  },
+  "default": 0.45,
+  "effects": [
+    {
+      "type": "stenosis",
+      "vessels": "^(Femoral|Popliteal) artery \\(right\\)$|^(Anterior|Posterior) tibial artery \\(right\\)$|^Fibular artery \\(right\\)$",
+      "plaques": 14
+    },
+    { "type": "stenosis", "vessels": "^(Femoral|Popliteal) artery \\(left\\)$", "plaques": 5, "from": 0.3 },
+    {
+      "type": "lesion",
+      "targets": "gastrocnemius \\(right\\)$|^Soleus muscle \\(right\\)$",
+      "at": { "structure": "^Soleus muscle \\(right\\)$", "rel": [0.5, 0.65, 0.4] },
+      "kind": "ischemia",
+      "radius": 0.06,
+      "from": 0.35
+    },
+    {
+      "type": "occlusion",
+      "vessels": "^Popliteal artery \\(right\\)$|^(Anterior|Posterior) tibial artery \\(right\\)$|^Fibular artery \\(right\\)$|^Dorsalis pedis artery \\(right\\)$",
+      "clotIn": "^Popliteal artery \\(right\\)$",
+      "at": [0.5, 0.7, 0.5],
+      "from": 0.7
+    },
+    {
+      "type": "lesion",
+      "targets": "^Phalanges of foot$",
+      "at": { "structure": "^Phalanges of foot$", "rel": [0.4, 0.5, 0.7] },
+      "kind": "infarct",
+      "radius": 0.02,
+      "from": 0.88
+    }
+  ],
+  "story": [
+    {
+      "title": { "en": "Arteries of the legs", "ar": "شرايين الساقين" },
+      "text": {
+        "en": "The femoral artery in the thigh continues behind the knee and divides into three arteries that feed the calf and foot.",
+        "ar": "يستمر الشريان الفخذي من الفخذ إلى خلف الركبة، ثم ينقسم إلى ثلاثة شرايين تغذي السمانة والقدم."
+      },
+      "stage": 0,
+      "camera": { "focus": "legs" },
+      "labels": [
+        { "structure": "^Femoral artery \\(right\\)$", "text": {"en": "Femoral artery", "ar": "الشريان الفخذي"} },
+        { "structure": "^Popliteal artery \\(right\\)$", "text": {"en": "Knee artery", "ar": "شريان الركبة"} },
+        { "structure": "^Anterior tibial artery \\(right\\)$", "text": {"en": "Shin artery", "ar": "شريان الساق"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "oxygen",
+          "count": 14,
+          "duration": 3,
+          "path": [
+            { "along": "^Abdominal aorta$", "start": 0.6 },
+            { "along": "^Common iliac artery \\(right\\)$" },
+            { "along": "^External iliac artery \\(right\\)$" },
+            { "along": "^Femoral artery \\(right\\)$" },
+            { "along": "^Popliteal artery \\(right\\)$" },
+            { "along": "^Posterior tibial artery \\(right\\)$" }
+          ],
+          "size": 0.0024
+        }
+      ]
+    },
+    {
+      "title": { "en": "Plaques narrow the arteries", "ar": "اللويحات تضيّق الشرايين" },
+      "text": {
+        "en": "The same hardening that affects heart arteries builds plaques in the leg arteries. Smoking and diabetes are the strongest causes.",
+        "ar": "نفس التصلب الذي يصيب شرايين القلب يكوّن لويحات في شرايين الساقين، وأقوى الأسباب التدخين والسكر."
+      },
+      "stage": 0.25,
+      "camera": { "structure": "^Femoral artery \\(right\\)$", "angle": "front" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "plaque",
+          "count": 10,
+          "duration": 3.5,
+          "path": [{"along": "^External iliac artery \\(right\\)$"}, {"along": "^Femoral artery \\(right\\)$"}, {"along": "^Popliteal artery \\(right\\)$"}],
+          "size": 0.0016
+        },
+        { "type": "grow", "from": 0.1, "to": 0.4, "duration": 5 }
+      ]
+    },
+    {
+      "title": { "en": "Pain when walking", "ar": "ألم مع المشي" },
+      "text": {
+        "en": "Walking makes the calf muscles need more blood than the narrow arteries can bring. A cramping pain forces you to stop and fades after a few minutes of rest.",
+        "ar": "المشي يجعل عضلات السمانة تحتاج دمًا أكثر مما تستطيع الشرايين الضيقة توصيله، فيظهر ألم يشبه الشد يجبرك على التوقف ويختفي بعد دقائق من الراحة."
+      },
+      "stage": 0.5,
+      "camera": { "structure": "^Soleus muscle \\(right\\)$", "angle": "back" },
+      "labels": [{"structure": "^Soleus muscle \\(right\\)$", "text": {"en": "Calf short of blood", "ar": "سمانة ينقصها الدم"}}],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "oxygen",
+          "count": 4,
+          "duration": 4.5,
+          "path": [
+            { "along": "^Abdominal aorta$", "start": 0.6 },
+            { "along": "^Common iliac artery \\(right\\)$" },
+            { "along": "^External iliac artery \\(right\\)$" },
+            { "along": "^Femoral artery \\(right\\)$" },
+            { "along": "^Popliteal artery \\(right\\)$" },
+            { "along": "^Posterior tibial artery \\(right\\)$" }
+          ],
+          "size": 0.0022
+        },
+        { "type": "pulse", "at": {"structure": "^Soleus muscle \\(right\\)$"}, "kind": "impulse", "radius": 0.04, "period": 1.0 }
+      ]
+    },
+    {
+      "title": { "en": "Threatened limb", "ar": "خطر على الطرف" },
+      "text": {
+        "en": "If an artery closes, the foot may hurt even at rest, feel cold, and wounds on the toes stop healing. This needs urgent care to save the leg.",
+        "ar": "إذا انسد الشريان قد تؤلم القدم حتى أثناء الراحة وتصبح باردة، ولا تلتئم جروح الأصابع، وهذا يحتاج رعاية عاجلة لإنقاذ الساق."
+      },
+      "stage": 1,
+      "camera": { "structure": "^Phalanges of foot$", "angle": "front", "zoom": 0.8 },
+      "labels": [{"structure": "^Phalanges of foot$", "text": {"en": "Toes at risk", "ar": "أصابع معرضة للخطر"}}],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "oxygen",
+          "count": 3,
+          "duration": 4.5,
+          "path": [
+            { "along": "^Abdominal aorta$", "start": 0.6 },
+            { "along": "^Common iliac artery \\(right\\)$" },
+            { "along": "^External iliac artery \\(right\\)$" },
+            { "along": "^Femoral artery \\(right\\)$" },
+            { "along": "^Popliteal artery \\(right\\)$" }
+          ],
+          "size": 0.0022
+        },
+        { "type": "grow", "from": 0.7, "to": 1.0, "duration": 4 }
+      ]
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "Stop smoking, walk daily through mild pain, and take aspirin or clopidogrel and a statin. Severe narrowing is opened with a balloon or stent, or bypassed surgically.",
+        "ar": "أقلع عن التدخين، وامشِ يوميًا رغم الألم البسيط، وتناول الأسبرين أو كلوبيدوجريل مع الستاتين. الضيق الشديد يُفتح بالبالون أو الدعامة أو بجراحة تحويل مسار."
+      },
+      "stage": 0.45,
+      "camera": { "focus": "legs" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "oxygen",
+          "count": 12,
+          "duration": 3,
+          "path": [
+            { "along": "^Abdominal aorta$", "start": 0.6 },
+            { "along": "^Common iliac artery \\(right\\)$" },
+            { "along": "^External iliac artery \\(right\\)$" },
+            { "along": "^Femoral artery \\(right\\)$" },
+            { "along": "^Popliteal artery \\(right\\)$" },
+            { "along": "^Posterior tibial artery \\(right\\)$" }
+          ],
+          "size": 0.0024
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Calf, thigh or buttock pain when walking, relieved by rest", "Cold or numb foot", "Weak or absent foot pulses",
+        "Shiny skin, hair loss on the leg", "Sores on the toes or feet that do not heal"
+      ],
+      "ar": [
+        "ألم في السمانة أو الفخذ أو الأرداف مع المشي يزول بالراحة", "برودة أو تنميل في القدم", "نبض ضعيف أو غائب في القدم",
+        "جلد لامع وتساقط شعر الساق", "قرح في الأصابع أو القدم لا تلتئم"
+      ]
+    },
+    "causes": {
+      "en": ["Smoking", "Diabetes", "High blood pressure", "High cholesterol", "Age over 50 and kidney disease"],
+      "ar": ["التدخين", "مرض السكر", "ارتفاع ضغط الدم", "ارتفاع الكوليسترول", "السن فوق ٥٠ وأمراض الكلى"]
+    },
+    "tests": {
+      "en": ["Ankle-brachial index (ABI below 0.9)", "Duplex ultrasound", "CT or MR angiography before treatment"],
+      "ar": ["مؤشر الضغط بين الكاحل والذراع (أقل من ٠٫٩)", "دوبلر على الشرايين", "أشعة مقطعية أو رنين بالصبغة قبل العلاج"]
+    },
+    "treatment": {
+      "en": [
+        "Stop smoking completely", "Supervised walking exercise", "Antiplatelet (aspirin or clopidogrel) and high-intensity statin",
+        "Low-dose rivaroxaban with aspirin in selected patients", "Angioplasty/stent or bypass surgery"
+      ],
+      "ar": [
+        "الإقلاع التام عن التدخين", "برنامج مشي تحت إشراف", "مضاد للصفائح (أسبرين أو كلوبيدوجريل) وستاتين بجرعة عالية",
+        "جرعة صغيرة من ريفاروكسابان مع الأسبرين لبعض المرضى", "توسيع بالبالون أو دعامة أو جراحة تحويل مسار"
+      ]
+    },
+    "prevention": {
+      "en": ["Don't smoke", "Control diabetes, pressure and cholesterol", "Daily foot checks and well-fitting shoes if diabetic"],
+      "ar": ["عدم التدخين", "ضبط السكر والضغط والكوليسترول", "فحص القدم يوميًا وحذاء مناسب لمرضى السكر"]
+    },
+    "redFlags": {
+      "en": ["Sudden cold, pale, painful or numb leg", "Pain in the foot at night or at rest", "Black toe or a wound that is getting worse"],
+      "ar": ["ساق باردة شاحبة مؤلمة أو منملة فجأة", "ألم في القدم ليلًا أو أثناء الراحة", "إصبع أسود أو جرح يزداد سوءًا"]
+    }
+  },
+  "clinical": {
+    "summary": "Atherosclerotic lower-extremity artery disease, here femoropopliteal and infrapopliteal disease of the right leg with milder contralateral involvement. Staging follows Fontaine/Rutherford: asymptomatic → intermittent claudication → ischaemic rest pain → tissue loss (chronic limb-threatening ischaemia). Toe tissue loss is drawn on the foot phalanges because the model has no separate foot skin.",
+    "mechanism": [
+      "Atherosclerotic plaques narrow the femoral, popliteal and tibial arteries.",
+      "Exercise-induced supply–demand mismatch causes calf muscle ischaemia (claudication).",
+      "Collaterals partly compensate until further stenosis or thrombosis occludes the vessel.",
+      "Resting perfusion becomes inadequate: rest pain, especially at night.",
+      "Tissue necrosis, ulceration and gangrene follow; infection threatens the limb."
+    ]
+  }
+}

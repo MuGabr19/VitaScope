@@ -1,0 +1,247 @@
+{
+  "id": "leukaemia",
+  "system": "blood",
+  "name": { "en": "Leukaemia", "ar": "سرطان الدم (اللوكيميا)" },
+  "synonyms": [
+    "leukaemia", "leukemia", "acute leukaemia", "acute leukemia", "aml", "acute myeloid leukaemia", "acute lymphoblastic leukaemia",
+    "chronic myeloid leukaemia", "cml", "chronic lymphocytic leukaemia", "cll", "blood cancer", "سرطان الدم", "لوكيميا", "اللوكيميا", "ابيضاض الدم",
+    "سرطان الدم الحاد", "سرطان الدم المزمن"
+  ],
+  "complaints": [
+    "fatigue", "pallor", "easy bruising", "nosebleeds", "bleeding gums", "recurrent infections", "fever", "night sweats", "bone pain",
+    "left upper abdominal fullness", "تعب", "شحوب", "كدمات بسهولة", "نزيف من الأنف", "نزيف اللثة", "عدوى متكررة", "سخونية", "عرق بالليل",
+    "ألم في العظام"
+  ],
+  "focus": "body",
+  "sex": null,
+  "involves": "^Spleen$|segment of liver|^Femur \\((left|right)\\)$|^Body of sternum$",
+  "reveal": ["organs", "skeleton"],
+  "scale": {
+    "kind": "severity",
+    "levels": [{"at": 0.0, "en": "Early", "ar": "مبكر"}, {"at": 0.4, "en": "Active", "ar": "نشط"}, {"at": 0.75, "en": "Advanced", "ar": "متقدم"}]
+  },
+  "default": 0.5,
+  "effects": [
+    { "type": "highlight", "structures": "^Femur \\((left|right)\\)$|^Humerus \\((left|right)\\)$|^Body of sternum$|^Vertebral column$" },
+    { "type": "pallor", "value": 0.65 },
+    { "type": "heartRate", "value": 1.25 },
+    { "type": "enlarge", "structures": "^Spleen$", "factor": 2.0, "from": 0.2 },
+    {
+      "type": "lymphNodes",
+      "stations": ["neck-right", "neck-left", "axillary-right", "axillary-left", "inguinal-right", "inguinal-left"],
+      "size": 0.009,
+      "from": 0.35
+    },
+    { "type": "enlarge", "structures": "segment of liver", "factor": 1.15, "from": 0.55 },
+    {
+      "type": "lesion",
+      "targets": "^Inferior lobe of right lung$",
+      "at": { "structure": "^Inferior lobe of right lung$", "rel": [0.5, 0.3, 0.5] },
+      "kind": "infection",
+      "radius": 0.05,
+      "from": 0.8
+    }
+  ],
+  "story": [
+    {
+      "title": { "en": "Where blood is made", "ar": "أين يُصنع الدم" },
+      "text": {
+        "en": "Blood cells are made in the soft marrow inside bones such as the hip, spine, breastbone and thigh. Marrow makes red cells, white cells and platelets.",
+        "ar": "تُصنع خلايا الدم في النخاع داخل العظام مثل الحوض والعمود الفقري وعظمة القص والفخذ، وينتج النخاع كرات حمراء وبيضاء وصفائح دموية."
+      },
+      "stage": 0,
+      "camera": { "focus": "body" },
+      "labels": [
+        { "structure": "^Body of sternum$", "text": {"en": "Breastbone marrow", "ar": "نخاع عظمة القص"} },
+        { "structure": "^Femur \\(right\\)$", "text": {"en": "Thigh-bone marrow", "ar": "نخاع عظمة الفخذ"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "blood",
+          "count": 14,
+          "duration": 4,
+          "path": [
+            { "structure": "^Femur \\(right\\)$", "rel": [0.5, 0.7, 0.5] },
+            { "along": "^Inferior vena cava-ab$" },
+            { "along": "^Inferior vena cava-th$" },
+            { "structure": "^Right atrium$" }
+          ],
+          "size": 0.0022
+        },
+        {
+          "type": "flow",
+          "kind": "immune",
+          "count": 5,
+          "duration": 4,
+          "path": [
+            { "structure": "^Femur \\(right\\)$", "rel": [0.5, 0.7, 0.5] },
+            { "along": "^Inferior vena cava-ab$" },
+            { "along": "^Inferior vena cava-th$" },
+            { "structure": "^Right atrium$" }
+          ],
+          "size": 0.0024
+        }
+      ]
+    },
+    {
+      "title": { "en": "Abnormal white cells", "ar": "كرات بيضاء غير طبيعية" },
+      "text": {
+        "en": "In leukaemia, a white blood cell's genes change and it multiplies out of control. These immature cells fill the marrow and spill into the blood.",
+        "ar": "في اللوكيميا تتغير جينات إحدى كرات الدم البيضاء فتتكاثر بلا توقف، وتملأ هذه الخلايا غير الناضجة النخاع وتنتشر في الدم."
+      },
+      "stage": 0.2,
+      "camera": { "structure": "^Femur \\(right\\)$", "angle": "front", "zoom": 0.8 },
+      "highlight": "^Femur \\((left|right)\\)$|^Body of sternum$|^Vertebral column$",
+      "motions": [
+        { "type": "pulse", "at": {"structure": "^Femur \\(right\\)$", "rel": [0.5, 0.7, 0.5]}, "kind": "cells", "radius": 0.03, "period": 1.4 },
+        {
+          "type": "flow",
+          "kind": "cells",
+          "count": 14,
+          "duration": 4,
+          "path": [
+            { "structure": "^Femur \\(right\\)$", "rel": [0.5, 0.7, 0.5] },
+            { "along": "^Inferior vena cava-ab$" },
+            { "along": "^Inferior vena cava-th$" },
+            { "structure": "^Right atrium$" }
+          ],
+          "size": 0.0026
+        },
+        { "type": "grow", "from": 0.1, "to": 0.4, "duration": 5 }
+      ]
+    },
+    {
+      "title": { "en": "Normal cells are crowded out", "ar": "طرد الخلايا الطبيعية" },
+      "text": {
+        "en": "Fewer red cells cause pallor and tiredness; fewer platelets cause bruising and bleeding; too few working white cells allow infections.",
+        "ar": "نقص الكرات الحمراء يسبب الشحوب والتعب، ونقص الصفائح يسبب الكدمات والنزيف، ونقص الكرات البيضاء السليمة يسمح بالعدوى."
+      },
+      "stage": 0.45,
+      "camera": { "focus": "body" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "cells",
+          "count": 20,
+          "duration": 4,
+          "path": [
+            { "structure": "^Femur \\(right\\)$", "rel": [0.5, 0.7, 0.5] },
+            { "along": "^Inferior vena cava-ab$" },
+            { "along": "^Inferior vena cava-th$" },
+            { "structure": "^Right atrium$" }
+          ],
+          "size": 0.0026
+        },
+        {
+          "type": "flow",
+          "kind": "blood",
+          "count": 3,
+          "duration": 4,
+          "path": [
+            { "structure": "^Femur \\(right\\)$", "rel": [0.5, 0.7, 0.5] },
+            { "along": "^Inferior vena cava-ab$" },
+            { "along": "^Inferior vena cava-th$" },
+            { "structure": "^Right atrium$" }
+          ],
+          "size": 0.0022
+        }
+      ]
+    },
+    {
+      "title": { "en": "Spleen and lymph nodes", "ar": "الطحال والغدد الليمفاوية" },
+      "text": {
+        "en": "Leukaemia cells collect in the spleen, liver and lymph nodes, which enlarge. A big spleen can cause fullness under the left ribs.",
+        "ar": "تتجمع خلايا اللوكيميا في الطحال والكبد والغدد الليمفاوية فتكبر، والطحال الكبير قد يسبب إحساسًا بالامتلاء تحت الضلوع اليسرى."
+      },
+      "stage": 0.75,
+      "camera": { "focus": "upperAbdomen" },
+      "labels": [{"structure": "^Spleen$", "text": {"en": "Enlarged spleen", "ar": "تضخم الطحال"}}],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "cells",
+          "count": 10,
+          "duration": 3,
+          "path": [{"along": "^Abdominal aorta$", "end": 0.25}, {"along": "^Coeliac trunk$"}, {"structure": "^Spleen$"}],
+          "size": 0.0026
+        },
+        { "type": "grow", "from": 0.45, "to": 0.85, "duration": 5 }
+      ]
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "Treatment depends on the type: chemotherapy, targeted tablets (for example for CML), immunotherapy and sometimes a stem-cell transplant. Many patients achieve remission.",
+        "ar": "يعتمد العلاج على النوع: العلاج الكيماوي، أو أقراص موجهة (مثلًا في اللوكيميا النخاعية المزمنة)، أو العلاج المناعي، وأحيانًا زرع الخلايا الجذعية. ويصل كثير من المرضى إلى الهدوء التام للمرض."
+      },
+      "stage": 0.3,
+      "camera": { "focus": "body" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "medicine",
+          "count": 10,
+          "duration": 4,
+          "path": [{"structure": "^Right atrium$"}, {"along": "^Abdominal aorta$"}, {"structure": "^Femur \\(right\\)$", "rel": [0.5, 0.7, 0.5]}],
+          "size": 0.0022
+        },
+        { "type": "grow", "from": 0.7, "to": 0.15, "duration": 5 }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Tiredness and pallor", "Easy bruising, nosebleeds or bleeding gums", "Frequent or severe infections and fever", "Bone pain",
+        "Swollen glands or a full feeling under the left ribs", "Night sweats and weight loss"
+      ],
+      "ar": [
+        "تعب وشحوب", "كدمات بسهولة أو نزيف من الأنف أو اللثة", "عدوى متكررة أو شديدة وسخونية", "ألم في العظام",
+        "تضخم الغدد أو امتلاء تحت الضلوع اليسرى", "عرق ليلي ونقص الوزن"
+      ]
+    },
+    "causes": {
+      "en": [
+        "Usually no clear cause", "Previous chemotherapy or radiation", "Benzene and some chemical exposures",
+        "Genetic syndromes such as Down syndrome", "Smoking (AML)"
+      ],
+      "ar": [
+        "غالبًا بدون سبب واضح", "علاج كيماوي أو إشعاعي سابق", "التعرض للبنزين وبعض الكيماويات", "متلازمات وراثية مثل متلازمة داون",
+        "التدخين (اللوكيميا النخاعية الحادة)"
+      ]
+    },
+    "tests": {
+      "en": [
+        "Complete blood count and blood film", "Bone-marrow aspirate and biopsy", "Flow cytometry, cytogenetics and molecular tests",
+        "Ultrasound for spleen and liver size"
+      ],
+      "ar": ["صورة دم كاملة وشريحة دم", "بزل وعينة من النخاع", "تحاليل الخلايا والجينات (فلوسيتومتري وغيرها)", "سونار لقياس حجم الطحال والكبد"]
+    },
+    "treatment": {
+      "en": [
+        "Chemotherapy (induction then consolidation)", "Targeted therapy, e.g. imatinib for CML", "Immunotherapy and CAR-T in some types",
+        "Stem-cell (bone-marrow) transplant", "Supportive care: transfusions, antibiotics"
+      ],
+      "ar": [
+        "العلاج الكيماوي (مرحلة الحث ثم التثبيت)", "علاج موجه مثل إيماتينيب للوكيميا النخاعية المزمنة", "العلاج المناعي وخلايا CAR-T لبعض الأنواع",
+        "زرع الخلايا الجذعية (النخاع)", "رعاية داعمة: نقل دم ومضادات حيوية"
+      ]
+    },
+    "prevention": { "en": ["Avoid smoking and benzene exposure"], "ar": ["تجنب التدخين والتعرض للبنزين"] },
+    "redFlags": {
+      "en": ["Fever during chemotherapy: go to hospital immediately", "Bleeding that will not stop", "Severe headache, confusion or breathlessness"],
+      "ar": ["سخونية أثناء العلاج الكيماوي: توجه للمستشفى فورًا", "نزيف لا يتوقف", "صداع شديد أو تشوش أو نهجان"]
+    }
+  },
+  "clinical": {
+    "summary": "Leukaemia is a clonal malignancy of haematopoietic cells: acute forms (AML, ALL) with ≥20% marrow blasts and rapid bone-marrow failure, and chronic forms (CML with BCR::ABL1, CLL) with organomegaly and lymphadenopathy. Diagnosis rests on blood film, marrow, immunophenotype and genetics (WHO 2022/ICC). The model has no visible marrow, so marrow involvement is shown by glowing marrow-bearing bones.",
+    "mechanism": [
+      "Acquired mutations in a haematopoietic stem or progenitor cell confer proliferative advantage and block maturation.",
+      "The malignant clone expands in the marrow and displaces normal haematopoiesis.",
+      "Cytopenias cause anaemia, thrombocytopenic bleeding and neutropenic infection.",
+      "Leukaemic cells infiltrate spleen, liver, lymph nodes and occasionally CNS, skin or gums.",
+      "Very high counts may cause leukostasis; tumour lysis can occur with treatment."
+    ]
+  }
+}

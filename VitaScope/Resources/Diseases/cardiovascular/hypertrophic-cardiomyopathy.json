@@ -1,0 +1,212 @@
+{
+  "id": "hypertrophic-cardiomyopathy",
+  "system": "cardiovascular",
+  "name": { "en": "Hypertrophic Cardiomyopathy", "ar": "اعتلال عضلة القلب التضخمي" },
+  "synonyms": [
+    "hypertrophic cardiomyopathy", "hcm", "hocm", "hypertrophic obstructive cardiomyopathy", "asymmetric septal hypertrophy", "thick heart muscle",
+    "اعتلال عضلة القلب التضخمي", "تضخم عضلة القلب", "تضخم الحاجز بين البطينين", "سماكة عضلة القلب"
+  ],
+  "complaints": [
+    "fainting on exertion", "syncope", "palpitations", "exertional chest pain", "breathless on effort", "family sudden death", "إغماء مع المجهود",
+    "خفقان", "ألم في الصدر مع المجهود", "وفاة مفاجئة في العائلة"
+  ],
+  "focus": "heart",
+  "sex": null,
+  "involves": "^Left ventricle$|^Left atrium$|^(Left coronary|Right coronary|Non-coronary) leaflet$",
+  "reveal": ["organs"],
+  "scale": {
+    "kind": "severity",
+    "levels": [
+      { "at": 0.0, "en": "Mild thickening", "ar": "سماكة بسيطة" },
+      { "at": 0.45, "en": "Obstructive", "ar": "مع انسداد المخرج" },
+      { "at": 0.8, "en": "Advanced", "ar": "متقدم" }
+    ]
+  },
+  "default": 0.5,
+  "effects": [
+    { "type": "enlarge", "structures": "^Left ventricle$", "factor": 1.25 },
+    { "type": "highlight", "structures": "^Left ventricle$", "from": 0.45 },
+    { "type": "enlarge", "structures": "^Left atrium$", "factor": 1.25, "from": 0.4 },
+    {
+      "type": "lesion",
+      "targets": "^Left ventricle$",
+      "at": { "structure": "^Left ventricle$", "rel": [0.2, 0.45, 0.65] },
+      "kind": "fibrosis",
+      "radius": 0.02,
+      "from": 0.65
+    },
+    { "type": "heartRate", "value": 1.15, "from": 0.45 },
+    { "type": "irregularRhythm", "from": 0.82 },
+    {
+      "type": "lesion",
+      "targets": "^Inferior lobe of right lung$",
+      "at": { "structure": "^Inferior lobe of right lung$", "rel": [0.5, 0.25, 0.45] },
+      "kind": "fluid",
+      "radius": 0.045,
+      "from": 0.9
+    },
+    {
+      "type": "lesion",
+      "targets": "^Inferior lobe of left lung$",
+      "at": { "structure": "^Inferior lobe of left lung$", "rel": [0.5, 0.25, 0.45] },
+      "kind": "fluid",
+      "radius": 0.045,
+      "from": 0.9
+    }
+  ],
+  "story": [
+    {
+      "title": { "en": "A normal heart wall", "ar": "جدار القلب الطبيعي" },
+      "text": {
+        "en": "The wall of the left ventricle is normally about 1 cm thick. The middle wall between the two ventricles is called the septum.",
+        "ar": "سُمك جدار البطين الأيسر عادة حوالي ١ سم، والجدار الأوسط بين البطينين يسمى الحاجز."
+      },
+      "stage": 0,
+      "camera": { "structure": "^Left ventricle$", "angle": "front" },
+      "labels": [
+        { "structure": "^Left ventricle$", "text": {"en": "Left ventricle", "ar": "البطين الأيسر"} },
+        { "structure": "^Right ventricle$", "text": {"en": "Right ventricle", "ar": "البطين الأيمن"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "deoxygenated",
+          "count": 8,
+          "duration": 3.2,
+          "path": [
+            { "along": "^Superior vena cava$" },
+            { "structure": "^Right atrium$" },
+            { "structure": "^Right ventricle$" },
+            { "along": "^Pulmonary trunk$" },
+            { "along": "^Right pulmonary artery$" }
+          ],
+          "size": 0.0028
+        },
+        {
+          "type": "flow",
+          "kind": "oxygen",
+          "count": 8,
+          "duration": 3.2,
+          "path": [
+            { "structure": "^Left superior pulmonary vein$" },
+            { "structure": "^Left atrium$" },
+            { "structure": "^Left ventricle$", "rel": [0.4, 0.55, 0.5] },
+            { "along": "^Ascending aorta$" },
+            { "along": "^Aortic arch$" },
+            { "along": "^Thoracic aorta$", "end": 0.4 }
+          ],
+          "size": 0.0028
+        }
+      ]
+    },
+    {
+      "title": { "en": "An inherited thick muscle", "ar": "سماكة موروثة" },
+      "text": {
+        "en": "In HCM a gene change makes the muscle grow thick (15 mm or more) without a cause such as high blood pressure. The septum is often thickest.",
+        "ar": "في هذا المرض يؤدي تغيّر جيني إلى سماكة العضلة (١٥ مم أو أكثر) دون سبب مثل الضغط العالي، وغالبًا يكون الحاجز هو الأكثر سماكة."
+      },
+      "stage": 0.3,
+      "camera": { "structure": "^Left ventricle$", "angle": "front", "zoom": 1.2 },
+      "highlight": "^Left ventricle$",
+      "motions": [{"type": "grow", "from": 0.05, "to": 0.5, "duration": 5}]
+    },
+    {
+      "title": { "en": "Blocked outflow", "ar": "انسداد مخرج الدم" },
+      "text": {
+        "en": "In many patients the thick septum and the mitral valve narrow the exit of the ventricle during each beat, especially on exertion. This can cause dizziness or fainting.",
+        "ar": "عند كثير من المرضى يضيّق الحاجز السميك مع الصمام الميترالي مخرج البطين أثناء كل نبضة، خاصة مع المجهود، وقد يسبب ذلك دوخة أو إغماء."
+      },
+      "stage": 0.6,
+      "camera": { "focus": "heart", "angle": "front" },
+      "labels": [{"structure": "^Right coronary leaflet$", "text": {"en": "Outflow to the aorta", "ar": "مخرج الدم للأورطي"}}],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "oxygen",
+          "count": 5,
+          "duration": 3.2,
+          "path": [
+            { "structure": "^Left atrium$" },
+            { "structure": "^Left ventricle$", "rel": [0.4, 0.55, 0.5] },
+            { "structure": "^Non-coronary leaflet$" },
+            { "along": "^Ascending aorta$" }
+          ],
+          "size": 0.0026
+        },
+        { "type": "pulse", "at": {"structure": "^Non-coronary leaflet$"}, "kind": "blood", "radius": 0.02, "period": 0.9 }
+      ]
+    },
+    {
+      "title": { "en": "Scarring and rhythm problems", "ar": "التليف واضطراب النبض" },
+      "text": {
+        "en": "Over time scars may form in the muscle and the atrium enlarges. This raises the risk of atrial fibrillation and, rarely, dangerous ventricular rhythms.",
+        "ar": "مع الوقت قد يتكون تليف في العضلة ويكبر الأذين، فيزيد خطر الرجفان الأذيني، ونادرًا اضطرابات خطيرة في البطين."
+      },
+      "stage": 1,
+      "camera": { "focus": "heart", "angle": "left" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "impulse",
+          "count": 6,
+          "duration": 0.8,
+          "path": [
+            { "structure": "^Left ventricle$", "rel": [0.2, 0.6, 0.6] },
+            { "structure": "^Left ventricle$", "rel": [0.5, 0.3, 0.7] },
+            { "structure": "^Left ventricle$", "rel": [0.3, 0.5, 0.4] }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "Treatment and family", "ar": "العلاج والعائلة" },
+      "text": {
+        "en": "Beta-blockers or mavacamten ease obstruction; septal reduction helps if needed. An ICD protects those at high risk. Close relatives should be screened.",
+        "ar": "حاصرات بيتا أو مافاكامتن تخفف الانسداد، وتقليل الحاجز يفيد عند الحاجة، وجهاز الصدمات يحمي المعرضين للخطر. ويجب فحص الأقارب من الدرجة الأولى."
+      },
+      "stage": 0.5,
+      "camera": { "focus": "heart" }
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": ["Often none", "Breathlessness or chest pain on effort", "Dizziness or fainting during or right after exercise", "Palpitations"],
+      "ar": ["غالبًا بدون أعراض", "نهجان أو ألم في الصدر مع المجهود", "دوخة أو إغماء أثناء الرياضة أو بعدها مباشرة", "خفقان"]
+    },
+    "causes": {
+      "en": ["Inherited change in a heart-muscle (sarcomere) gene", "Autosomal dominant: each child of a patient has a 50% chance"],
+      "ar": ["تغيّر وراثي في جينات عضلة القلب", "وراثة سائدة: كل طفل لمريض لديه احتمال ٥٠٪"]
+    },
+    "tests": {
+      "en": ["Echocardiogram (wall thickness, outflow gradient)", "Cardiac MRI (scar)", "ECG and 24–48 h Holter", "Genetic testing and family screening"],
+      "ar": ["إيكو (سُمك الجدار وفرق الضغط عند المخرج)", "رنين على القلب (التليف)", "رسم قلب وهولتر ٢٤-٤٨ ساعة", "تحليل جيني وفحص العائلة"]
+    },
+    "treatment": {
+      "en": [
+        "Beta-blocker or verapamil", "Mavacamten (cardiac myosin inhibitor) for obstruction", "Septal myectomy or alcohol septal ablation",
+        "ICD for high sudden-death risk", "Anticoagulation if atrial fibrillation"
+      ],
+      "ar": [
+        "حاصر بيتا أو فيراباميل", "مافاكامتن لتخفيف الانسداد", "استئصال جزء من الحاجز جراحيًا أو بالكحول عبر القسطرة",
+        "جهاز صدمات لمن لديهم خطر وفاة مفاجئة", "مسيّل للدم عند الرجفان الأذيني"
+      ]
+    },
+    "prevention": {
+      "en": ["Screen first-degree relatives with ECG and echo", "Avoid dehydration", "Discuss which sports are safe with your cardiologist"],
+      "ar": ["فحص الأقارب من الدرجة الأولى برسم قلب وإيكو", "تجنب الجفاف", "مناقشة الرياضات الآمنة مع طبيب القلب"]
+    },
+    "redFlags": {
+      "en": ["Fainting, especially during exercise", "Chest pain at rest", "Fast, pounding palpitations with dizziness"],
+      "ar": ["إغماء خاصة أثناء الرياضة", "ألم في الصدر أثناء الراحة", "خفقان سريع وقوي مع دوخة"]
+    }
+  },
+  "clinical": {
+    "summary": "Hypertrophic cardiomyopathy: LV wall thickness ≥15 mm (≥13 mm in relatives) not explained by loading conditions, usually from sarcomeric gene variants. About two thirds have dynamic LVOT obstruction (gradient ≥30 mmHg) from septal hypertrophy and systolic anterior motion of the mitral valve. The 3D model lacks a separate septum and anterior mitral leaflet, so hypertrophy is shown as LV enlargement, obstruction as a throbbing LV, and replacement fibrosis as a scar on the septal side.",
+    "mechanism": [
+      "Sarcomere mutations cause hypercontractility, myocyte disarray and hypertrophy.",
+      "Asymmetric septal thickening plus SAM of the mitral valve obstructs the LV outflow tract.",
+      "Diastolic dysfunction raises filling pressures and enlarges the left atrium.", "Microvascular ischaemia leads to replacement fibrosis.",
+      "Fibrosis and disarray form a substrate for AF and ventricular arrhythmias (sudden cardiac death)."
+    ]
+  }
+}

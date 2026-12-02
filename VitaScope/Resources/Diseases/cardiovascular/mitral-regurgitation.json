@@ -1,0 +1,215 @@
+{
+  "id": "mitral-regurgitation",
+  "system": "cardiovascular",
+  "name": { "en": "Mitral Regurgitation", "ar": "ارتجاع الصمام الميترالي" },
+  "synonyms": [
+    "mitral regurgitation", "mitral insufficiency", "mitral incompetence", "leaking mitral valve", "mitral valve prolapse",
+    "rheumatic mitral regurgitation", "ارتجاع الصمام الميترالي", "ارتجاع الميترالي", "قصور الصمام الميترالي", "ارتخاء الصمام الميترالي",
+    "تسريب الصمام الميترالي"
+  ],
+  "complaints": ["breathless on effort", "palpitations", "fatigue", "heart murmur", "نهجان", "خفقان", "إرهاق", "لغط في القلب"],
+  "focus": "heart",
+  "sex": null,
+  "involves": "^Left atrium$|^Left ventricle$|^Posterior leaflet of left atrioventricular valve$|papillary muscle of left ventricle",
+  "reveal": ["organs"],
+  "scale": {
+    "kind": "severity",
+    "levels": [{"at": 0.0, "en": "Mild", "ar": "بسيط"}, {"at": 0.4, "en": "Moderate", "ar": "متوسط"}, {"at": 0.7, "en": "Severe", "ar": "شديد"}]
+  },
+  "default": 0.6,
+  "effects": [
+    { "type": "highlight", "structures": "^Posterior leaflet of left atrioventricular valve$" },
+    { "type": "enlarge", "structures": "^Left atrium$", "factor": 1.45 },
+    { "type": "enlarge", "structures": "^Left ventricle$", "factor": 1.15, "from": 0.4 },
+    { "type": "enlarge", "structures": "pulmonary vein", "factor": 1.3, "from": 0.6 },
+    { "type": "irregularRhythm", "from": 0.7 },
+    { "type": "heartRate", "value": 1.25, "from": 0.6 },
+    { "type": "contractility", "value": 0.8, "from": 0.85 },
+    {
+      "type": "lesion",
+      "targets": "^Inferior lobe of right lung$",
+      "at": { "structure": "^Inferior lobe of right lung$", "rel": [0.5, 0.25, 0.45] },
+      "kind": "fluid",
+      "radius": 0.055,
+      "from": 0.85
+    },
+    {
+      "type": "lesion",
+      "targets": "^Inferior lobe of left lung$",
+      "at": { "structure": "^Inferior lobe of left lung$", "rel": [0.5, 0.25, 0.45] },
+      "kind": "fluid",
+      "radius": 0.055,
+      "from": 0.85
+    }
+  ],
+  "story": [
+    {
+      "title": { "en": "The mitral valve", "ar": "الصمام الميترالي" },
+      "text": {
+        "en": "The mitral valve lets blood flow from the left atrium into the left ventricle, then shuts tight so that every beat sends blood forward into the aorta.",
+        "ar": "يسمح الصمام الميترالي بمرور الدم من الأذين الأيسر إلى البطين الأيسر، ثم ينغلق بإحكام حتى تدفع كل نبضة الدم للأمام إلى الأورطي."
+      },
+      "stage": 0,
+      "camera": { "focus": "heart", "angle": "left" },
+      "labels": [
+        { "structure": "^Posterior leaflet of left atrioventricular valve$", "text": {"en": "Mitral valve", "ar": "الصمام الميترالي"} },
+        { "structure": "^Left atrium$", "text": {"en": "Left atrium", "ar": "الأذين الأيسر"} },
+        { "structure": "^Left ventricle$", "text": {"en": "Left ventricle", "ar": "البطين الأيسر"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "oxygen",
+          "count": 10,
+          "duration": 3,
+          "path": [
+            { "structure": "^Left superior pulmonary vein$" },
+            { "structure": "^Left atrium$" },
+            { "structure": "^Posterior leaflet of left atrioventricular valve$" },
+            { "structure": "^Left ventricle$", "rel": [0.4, 0.55, 0.5] },
+            { "along": "^Ascending aorta$" }
+          ],
+          "size": 0.0026
+        }
+      ]
+    },
+    {
+      "title": { "en": "A leaking valve", "ar": "صمام يسرّب" },
+      "text": {
+        "en": "If a leaflet is floppy (prolapse), scarred by rheumatic fever, or the ventricle is stretched, the valve no longer seals and blood leaks back into the atrium.",
+        "ar": "إذا كانت إحدى الشُرفات مرتخية، أو متليفة بسبب الحمى الروماتيزمية، أو كان البطين متمددًا، لا يُحكم الصمام الغلق فيرتد الدم إلى الأذين."
+      },
+      "stage": 0.3,
+      "camera": { "focus": "heart", "angle": "left" },
+      "highlight": "^Posterior leaflet of left atrioventricular valve$",
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "oxygen",
+          "count": 8,
+          "duration": 1.2,
+          "path": [
+            { "structure": "^Left ventricle$", "rel": [0.4, 0.55, 0.5] },
+            { "structure": "^Posterior leaflet of left atrioventricular valve$" },
+            { "structure": "^Left atrium$" }
+          ],
+          "size": 0.0024
+        },
+        {
+          "type": "flow",
+          "kind": "oxygen",
+          "count": 6,
+          "duration": 1.6,
+          "path": [{"structure": "^Left ventricle$", "rel": [0.4, 0.55, 0.5]}, {"along": "^Ascending aorta$"}],
+          "size": 0.0024
+        }
+      ]
+    },
+    {
+      "title": { "en": "The heart enlarges", "ar": "تضخم القلب" },
+      "text": {
+        "en": "The extra blood going back and forth stretches the left atrium and then the left ventricle. For years the heart copes and you may feel well.",
+        "ar": "الدم الزائد الذي يذهب ويعود يمدد الأذين الأيسر ثم البطين الأيسر، ويتأقلم القلب لسنوات وقد تشعر بأنك بخير."
+      },
+      "stage": 0.6,
+      "camera": { "focus": "heart", "angle": "left" },
+      "labels": [{"structure": "^Left atrium$", "text": {"en": "Enlarged atrium", "ar": "أذين متضخم"}}],
+      "motions": [{"type": "grow", "from": 0.3, "to": 0.7, "duration": 5}]
+    },
+    {
+      "title": { "en": "Later problems", "ar": "مشاكل لاحقة" },
+      "text": {
+        "en": "A large atrium often develops atrial fibrillation. Pressure backs into the lung veins, causing breathlessness, and the pump can weaken.",
+        "ar": "الأذين الكبير يصاب كثيرًا بالرجفان الأذيني، ويرتد الضغط إلى أوردة الرئة مسببًا النهجان، وقد تضعف المضخة."
+      },
+      "stage": 1,
+      "camera": { "focus": "chest" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "fluid",
+          "count": 10,
+          "duration": 3,
+          "path": [
+            { "structure": "^Left atrium$" },
+            { "structure": "^Left superior pulmonary vein$" },
+            { "structure": "^Inferior lobe of left lung$", "rel": [0.5, 0.2, 0.5] }
+          ],
+          "size": 0.002
+        }
+      ]
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "Mild leaks need only regular echo checks. Severe leaks are best repaired surgically, or treated with a clip placed by catheter (TEER) in selected patients.",
+        "ar": "التسريب البسيط يحتاج متابعة بالإيكو فقط. أما الشديد فالأفضل إصلاحه جراحيًا، أو وضع مشبك بالقسطرة (TEER) لبعض المرضى."
+      },
+      "stage": 0.6,
+      "camera": { "focus": "heart", "angle": "left" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "oxygen",
+          "count": 10,
+          "duration": 3,
+          "path": [
+            { "structure": "^Left superior pulmonary vein$" },
+            { "structure": "^Left atrium$" },
+            { "structure": "^Posterior leaflet of left atrioventricular valve$" },
+            { "structure": "^Left ventricle$", "rel": [0.4, 0.55, 0.5] },
+            { "along": "^Ascending aorta$" }
+          ],
+          "size": 0.0026
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": ["Often none when mild", "Breathlessness on effort", "Tiredness", "Palpitations (often atrial fibrillation)", "A murmur heard by the doctor"],
+      "ar": ["غالبًا بدون أعراض في الحالات البسيطة", "نهجان مع المجهود", "إرهاق", "خفقان (غالبًا رجفان أذيني)", "لغط يسمعه الطبيب"]
+    },
+    "causes": {
+      "en": [
+        "Mitral valve prolapse (degenerative)", "Rheumatic heart disease (common in Egypt)",
+        "Dilated left ventricle after heart attack or cardiomyopathy", "Infective endocarditis", "Ruptured chord after a heart attack"
+      ],
+      "ar": [
+        "ارتخاء الصمام الميترالي", "الحمى الروماتيزمية (شائعة في مصر)", "تمدد البطين الأيسر بعد جلطة أو اعتلال العضلة",
+        "التهاب بطانة القلب الميكروبي", "تمزق أحد أوتار الصمام بعد جلطة"
+      ]
+    },
+    "tests": {
+      "en": ["Echocardiogram", "Transoesophageal echo to plan repair", "ECG", "Chest X-ray"],
+      "ar": ["إيكو على القلب", "إيكو عن طريق المريء للتخطيط للإصلاح", "رسم قلب", "أشعة على الصدر"]
+    },
+    "treatment": {
+      "en": [
+        "Echo follow-up every 1–2 years when mild/moderate", "Surgical mitral repair (preferred) or replacement",
+        "Transcatheter edge-to-edge repair (MitraClip/TEER)", "Heart-failure medicines and diuretics", "Anticoagulation if atrial fibrillation"
+      ],
+      "ar": [
+        "متابعة بالإيكو كل سنة أو سنتين في البسيط والمتوسط", "إصلاح الصمام جراحيًا (الأفضل) أو تغييره", "مشبك الصمام بالقسطرة",
+        "أدوية هبوط القلب ومدرات البول", "مسيّل للدم عند وجود رجفان أذيني"
+      ]
+    },
+    "prevention": {
+      "en": ["Prompt antibiotics for strep throat", "Monthly penicillin injections after rheumatic fever as prescribed", "Good dental care"],
+      "ar": ["مضاد حيوي سريع لالتهاب الحلق البكتيري", "حقنة البنسلين الشهرية بعد الحمى الروماتيزمية حسب وصف الطبيب", "العناية بالأسنان"]
+    },
+    "redFlags": {
+      "en": ["Sudden severe breathlessness", "Fever with a known valve problem", "Sudden weakness or speech difficulty"],
+      "ar": ["نهجان شديد مفاجئ", "سخونية مع وجود مشكلة معروفة بالصمام", "ضعف مفاجئ أو صعوبة في الكلام"]
+    }
+  },
+  "clinical": {
+    "summary": "Chronic mitral regurgitation, primary (degenerative prolapse/flail, rheumatic) or secondary (ventricular dilatation). Severe MR (EROA ≥0.4 cm², regurgitant volume ≥60 mL) causes LA and LV volume overload. Surgery (repair preferred) is indicated for symptoms, LVEF ≤60% or LVESD ≥40 mm; TEER is an option for high surgical risk or secondary MR.",
+    "mechanism": [
+      "Leaflet, chordal, annular or ventricular abnormality prevents systolic coaptation.", "A regurgitant jet enters the left atrium each systole.",
+      "Volume overload causes LA dilatation and eccentric LV hypertrophy.",
+      "Raised left atrial pressure causes pulmonary venous congestion and atrial fibrillation.",
+      "Untreated, the LV decompensates with falling contractility and heart failure."
+    ]
+  }
+}

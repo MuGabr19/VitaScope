@@ -1,0 +1,1344 @@
+import Combine
+import Foundation
+import RealityKit
+import UIKit
+
+struct StructureSummary: Identifiable, Equatable {
+    let id: String
+    let name: String
+    let layer: AnatomyLayer
+    let tissue: String
+    let members: [String]
+}
+
+/// The real, layered anatomical body (Z-Anatomy derived assets) plus everything
+/// that animates it: heartbeat, breathing, pulse waves and disease overlays.
+///
+/// All meshes share one body coordinate space: metres, Y up, facing +Z,
+/// +X = patient's LEFT side, feet at y = 0, height ≈ 1.74 m.
+@MainActor
+final class BodyScene {
+    enum Motion: String {
+        case still = "", heart, atria, lungR, lungL, diaphragm, chest, chestSkin
+    }
+
+    @MainActor
+    final class Node {
+        let id: String
+        let info: AnatomyManifest.Structure
+        let entity: Entity
+        let models: [Entity]
+        let tissue: Tissue
+        let layer: AnatomyLayer
+        let motion: Motion
+        let restPosition: Vec3
+        var deformScale = Vec3(repeating: 1)
+        var deformCenter = Vec3.zero
+        var look = Look()
+        /// Material state currently on the entity (materials are only reassigned when it changes).
+        var materialKey: MaterialKey?
+        /// Part of the current condition (stays solid in focus mode).
+        var involved = false
+        var opacity: Float = 1
+        /// Faded background context in focus mode (may be culled when far from the view).
+        var background = false
+        var culled = false
+
+        init(id: String, info: AnatomyManifest.Structure, entity: Entity, models: [Entity], layer: AnatomyLayer) {
+            self.id = id
+            self.info = info
+            self.entity = entity
+            self.models = models
+            self.layer = layer
+            tissue = Self.tissue(info)
+            // The bronchial tree stays in one piece: only some segmental bronchi carry the lung's
+            // breathing motion in the asset, which tore them away from the lobar bronchi and trachea.
+            let airway = info.name.lowercased().contains("bronch") || info.name == "Trachea"
+            motion = airway ? .still : (Motion(rawValue: info.motion) ?? .still)
+            restPosition = entity.position
+        }
+
+        /// The asset labels most muscle bellies "tendon"; only real tendons, fasciae and tracts keep that look.
+        private static func tissue(_ info: AnatomyManifest.Structure) -> Tissue {
+            let t = Tissue(rawValue: info.tissue) ?? .organ
+            guard t == .tendon, info.layer == AnatomyLayer.muscles.rawValue else { return t }
+            let fibrous = ["tendon", "aponeuros", "retinacul", "fascia", "tract", "ligament", "sheath"]
+            let name = info.name.lowercased()
+            return fibrous.contains(where: { name.contains($0) }) ? .tendon : .muscle
+        }
+    }
+
+    // MARK: Public state
+    let anchor = AnchorEntity(world: .zero)
+    let camera = CameraRig()
+    let physiology = PhysiologyClock()
+    let heightScale: Float
+    private(set) var isLoaded = false
+    private(set) var loadError: String?
+    var paused = false { didSet { if oldValue != paused { refreshMaterials() } } }
+    var speed: Float = 1 { didSet { if oldValue != speed { refreshMaterials() } } }
+
+    // MARK: Structure
+    private let manifest = AnatomyManifest.load()
+    private let body = Entity()
+    private var layerRoots: [AnatomyLayer: Entity] = [:]
+    private var nodes: [String: Node] = [:]
+    private var orderedNodes: [Node] = []
+    private var pickCache: [Entity.ID: PickMesh] = [:]
+    private var animated: [Node] = []
+    private var hiddenBySex: Set<String> = []
+    private var userHidden: Set<String> = []
+    private let sex: Sex
+    /// Composite meshes that duplicate finer structures (drawn together they z-fight).
+    private static let redundantNames: Set<String> = ["Liver"]
+    private var matchCache: [String: [Node]] = [:]
+    private var vertexCache: [String: [Vec3]] = [:]
+
+    // Motion anchors (body coordinates).
+    private var heartCenter = Vec3(0.035, 1.285, 0.03)
+    private var atriaCenter = Vec3(0.0, 1.30, 0.02)
+    private var lungAnchorR = Vec3(-0.03, 1.42, -0.02)
+    private var lungAnchorL = Vec3(0.03, 1.42, -0.02)
+    private var chestAnchor = Vec3(0, 1.28, -0.08)
+
+    // Visual state.
+    private var globals = MaterialGlobals()
+    private let baseAppearance: BodyAppearance
+    private var appearance: BodyAppearance
+    private var layerSettings = AnatomyLayer.defaults
+    /// Fades structures that are not part of the condition so the pathology stands out.
+    var focusMode = true { didSet { if oldValue != focusMode { applyOpacities() } } }
+    private(set) var involvedCount = 0
+    private var overlays: [(entity: ModelEntity, tissue: Tissue)] = []
+    /// Parent for pathology that belongs to no single structure (lymph nodes).
+    private let pathologyRoot = Entity()
+    private let motionRoot = Entity()
+    private lazy var motionPlayer: MotionPlayer = {
+        let player = MotionPlayer(root: motionRoot)
+        player.setSignal = { [weak self] ids in self?.setSignal(ids) }
+        return player
+    }()
+    private var currentMotions: [StoryMotion] = []
+    private var signalled: Set<String> = []
+    /// Structures a chapter animation runs over; kept solid in focus mode.
+    private var motionInvolved: Set<String> = []
+    private var deformed: [Node] = []
+    private(set) var selectedID: String?
+    private var elapsed: Float = 0
+    private weak var arView: ARView?
+    private var updateSubscription: Cancellable?
+    private let frames = PerfLog.Frames()
+
+    // MARK: Init
+
+    init(patient: Patient) {
+        heightScale = Float(patient.effectiveHeightCm / 174)
+        sex = patient.sex
+
+        body.name = "Body"
+        body.isEnabled = false
+        body.scale = Vec3(repeating: heightScale)
+        anchor.addChild(body)
+        anchor.addChild(camera.entity)
+
+        body.addChild(pathologyRoot)
+        body.addChild(motionRoot)
+        for layer in AnatomyLayer.allCases {
+            let root = Entity()
+            root.name = layer.title
+            body.addChild(root)
+            layerRoots[layer] = root
+        }
+
+        // Habitus and systemic signs measured in the patient (the skin shader draws them).
+        var a = BodyAppearance()
+        a.female = patient.sex == .female
+        if let bmi = patient.bmi { a.adiposity = clampf((Float(bmi) - 23) / 15, -0.3, 1.2) }
+        if let o = patient.spo2 { a.cyanosis = clampf(Float(88 - o) / 12, 0, 1) }
+        if let hb = patient.labs.hemoglobin { a.pallor = clampf(Float(11 - hb) / 5, 0, 1) }
+        if let bili = patient.labs.bilirubin { a.jaundice = clampf(Float(bili - 2.5) / 10, 0, 1) }
+        baseAppearance = a
+        appearance = a
+
+        addLights()
+        let f = focusPoint(.body)
+        camera.jump(target: f.target, distance: f.distance)
+    }
+
+    func attach(to view: ARView) {
+        arView = view
+        view.environment.background = .color(globals.mri ? .black : Theme.sceneBackground)
+        view.scene.addAnchor(anchor)
+        updateSubscription = view.scene.subscribe(to: SceneEvents.Update.self) { [weak self] event in
+            MainActor.assumeIsolated {
+                self?.tick(Float(event.deltaTime))
+            }
+        }
+    }
+
+    // MARK: Loading
+
+    /// Called every other frame (label projection).
+    var onFrame: (() -> Void)?
+    private var frameCount = 0
+
+    /// Screen position (view points) of a world-space point, or nil when behind the camera.
+    func project(_ world: Vec3) -> CGPoint? {
+        guard let arView else { return nil }
+        let m = camera.entity.transformMatrix(relativeTo: nil)
+        let forward = -Vec3(m.columns.2.x, m.columns.2.y, m.columns.2.z)
+        let eye = Vec3(m.columns.3.x, m.columns.3.y, m.columns.3.z)
+        guard simd_dot(world - eye, forward) > 0.01 else { return nil }
+        return arView.project(world)
+    }
+
+    /// Called after the layers that are hidden by default finish loading in the background.
+    var onDeferredLayersLoaded: (() -> Void)?
+
+    /// Loads the layers visible right now first (so the body appears quickly),
+    /// then the hidden ones (muscles, nervous system…) in the background.
+    func load() async {
+        guard let manifest else {
+            loadError = "Anatomy assets are missing from the app bundle."
+            return
+        }
+        var files: [(AnatomyLayer, String)] = []
+        for layer in AnatomyLayer.allCases {
+            if let entry = manifest.layers[layer.rawValue] { files.append((layer, entry.file)) }
+            if sex == .female, let entry = manifest.femaleLayers?[layer.rawValue] { files.append((layer, entry.file)) }
+        }
+        let shownNow = { (layer: AnatomyLayer) in (self.layerSettings[layer] ?? layer.defaultSetting).visible }
+        let firstFiles = files.filter { shownNow($0.0) }
+        await load(firstFiles, manifest: manifest)
+        isLoaded = !nodes.isEmpty || firstFiles.isEmpty
+        PerfLog.measure("initial materials") { refreshMaterials() }
+        applyOpacities()
+        // Reveal once the shaders have had a few frames to compile (avoids placeholder flashes).
+        try? await Task.sleep(nanoseconds: 350_000_000)
+        body.isEnabled = true
+        PerfLog.mark("scene ready")
+        if !currentMotions.isEmpty { setMotions(currentMotions) }
+
+        let deferred = files.filter { !shownNow($0.0) }
+        guard !deferred.isEmpty else { return }
+        Task { @MainActor [weak self] in
+            guard let self else { return }
+            await self.load(deferred, manifest: manifest)
+            PerfLog.mark("deferred layers ready")
+            // Paths through layers that were still loading can be resolved now.
+            if !self.currentMotions.isEmpty { self.setMotions(self.currentMotions) }
+            self.onDeferredLayersLoaded?()
+        }
+    }
+
+    private func load(_ files: [(AnatomyLayer, String)], manifest: AnatomyManifest) async {
+        // Start every file at once; RealityKit parses them concurrently.
+        let loads = files.map { layer, file in
+            (layer, file, Task { @MainActor () -> Entity? in
+                guard let url = AnatomyManifest.resourceURL(file) else { return nil }
+                do {
+                    let root = try await Entity(contentsOf: url)
+                    PerfLog.mark("parsed \(file)")
+                    return root
+                } catch {
+                    print("VitaScope: failed to load \(file) – \(error)")
+                    return nil
+                }
+            })
+        }
+        for (layer, file, task) in loads {
+            guard let root = await task.value else {
+                loadError = "Could not load \(file)."
+                continue
+            }
+            layerRoots[layer]?.addChild(root)
+            index(root, layer: layer, manifest: manifest)
+        }
+
+        orderedNodes = nodes.values.sorted { $0.id < $1.id }
+        computeAnchors()
+        applySexVisibility()
+        for node in orderedNodes where Self.redundantNames.contains(node.info.name) {
+            node.entity.isEnabled = false
+            hiddenBySex.insert(node.id)
+        }
+        matchCache.removeAll()
+        animated = orderedNodes.filter { $0.motion != .still }
+    }
+
+    private func index(_ root: Entity, layer: AnatomyLayer, manifest: AnatomyManifest) {
+        for e in descendants(of: root) {
+            guard e.name.count == 5, e.name.hasPrefix("s") || e.name.hasPrefix("f"), nodes[e.name] == nil,
+                  let info = manifest.structures[e.name] else { continue }
+            let models = descendants(of: e).filter { $0.components[ModelComponent.self] != nil }
+            guard !models.isEmpty else { continue }
+            let node = Node(id: e.name, info: info, entity: e, models: models, layer: layer)
+            nodes[e.name] = node
+        }
+    }
+
+    private func descendants(of e: Entity) -> [Entity] {
+        var out: [Entity] = []
+        var stack: [Entity] = [e]
+        while let x = stack.popLast() {
+            out.append(x)
+            stack.append(contentsOf: Array(x.children))
+        }
+        return out
+    }
+
+    private func union(_ motion: Motion) -> Bounds? {
+        let list = orderedNodes.filter { $0.motion == motion }
+        guard let first = list.first else { return nil }
+        return list.dropFirst().reduce(first.info.bounds) { $0.union($1.info.bounds) }
+    }
+
+    private func computeAnchors() {
+        if let h = union(.heart) {
+            heartCenter = h.center
+            if let a = union(.atria) { heartCenter = h.union(a).center }
+        }
+        if let a = union(.atria) { atriaCenter = a.center }
+        // Lungs expand down, out and forward from the hilum/apex region.
+        if let r = union(.lungR) { lungAnchorR = Vec3(r.hi.x, r.hi.y, r.lo.z + r.size.z * 0.3) }
+        if let l = union(.lungL) { lungAnchorL = Vec3(l.lo.x, l.hi.y, l.lo.z + l.size.z * 0.3) }
+        if let c = union(.chest) { chestAnchor = Vec3(0, c.center.y, c.lo.z + 0.02) }
+    }
+
+    /// Hides structures of the other sex (male skin, pelvis and genitalia are replaced for female patients).
+    private func applySexVisibility() {
+        let other = sex == .female ? "male" : "female"
+        for node in orderedNodes where node.info.sex == other {
+            node.entity.isEnabled = false
+            hiddenBySex.insert(node.id)
+        }
+    }
+
+    // MARK: Layers, cross-section, MRI
+
+    func applyLayers(_ settings: [AnatomyLayer: LayerSetting]) {
+        layerSettings = settings
+        for (layer, root) in layerRoots {
+            let s = settings[layer] ?? layer.defaultSetting
+            root.isEnabled = s.visible && s.opacity > 0.02
+        }
+        applyOpacities()
+    }
+
+    // MARK: Culling
+
+    /// Faded background structures far from what the camera looks at are not drawn at all:
+    /// hundreds of nearly invisible translucent parts (leg vessels while viewing the brain) were
+    /// the main cost per frame.
+    private var cullCenter = Vec3(repeating: 1e6)
+    private var cullRadius: Float = 0
+
+    private func updateCulling(force: Bool = false) {
+        let c = camera.target / heightScale
+        // Well beyond the screen edges (even for parts behind the target), so nothing on screen is cut.
+        let r = max(camera.distance / heightScale * 1.35 + 0.08, 0.4)
+        guard force || simd_distance(c, cullCenter) > r * 0.12 || abs(r - cullRadius) > r * 0.12 else { return }
+        cullCenter = c
+        cullRadius = r
+        for n in orderedNodes {
+            let cull = n.background && n.info.bounds.distance(to: c) > r
+            guard cull != n.culled else { continue }
+            n.culled = cull
+            n.entity.isEnabled = !cull && !hiddenBySex.contains(n.id) && !userHidden.contains(n.id)
+        }
+    }
+
+    /// Layer opacity × focus-mode fading, set per structure and only where it changed.
+    private func applyOpacities() {
+        defer { updateCulling(force: true) }
+        let fading = focusMode && involvedCount > 0
+        // The rest of the affected organ (e.g. the other lung lobes) stays as clear context.
+        let contextTissues = Set(orderedNodes.filter(\.involved).map(\.tissue)).subtracting([.artery, .vein, .bone, .muscle])
+        for n in orderedNodes {
+            var o = (layerSettings[n.layer] ?? n.layer.defaultSetting).opacity
+            n.background = false
+            if fading && !n.involved && !motionInvolved.contains(n.id) && n.layer != .scan {
+                n.background = n.layer != .skin && !contextTissues.contains(n.tissue)
+                if contextTissues.contains(n.tissue) {
+                    // Brain lobes wrap the deep nuclei in several layers, so they fade further.
+                    o *= n.tissue == .brain ? 0.2 : 0.45
+                } else {
+                    switch n.layer {
+                    case .skin: o *= 0.45
+                    case .skeleton: o *= 0.14
+                    case .organs: o *= 0.18
+                    default: o *= 0.12
+                    }
+                }
+            }
+            guard abs(o - n.opacity) > 0.001 else { continue }
+            n.opacity = o
+            if LaunchOptions.xNoTransparency, n.layer != .skin { o = 1 }
+            if o < 0.995 {
+                n.entity.components.set(OpacityComponent(opacity: o))
+            } else {
+                n.entity.components.remove(OpacityComponent.self)
+            }
+        }
+    }
+
+    func setMRIMode(_ on: Bool) {
+        guard globals.mri != on else { return }
+        globals.mri = on
+        arView?.environment.background = .color(on ? .black : Theme.sceneBackground)
+        refreshMaterials()
+    }
+
+    /// Open view: cuts the body through what the camera is looking at, removing the half facing the
+    /// camera, so the organ is seen from inside with its chambers, walls and the flow within.
+    func openViewPlane() -> ClipPlane {
+        let t = camera.target / heightScale
+        var clip = ClipPlane()
+        if camera.pitch > 0.9 {
+            clip.mode = .axial
+            clip.at = t.y
+        } else if abs(cos(camera.yaw)) >= abs(sin(camera.yaw)) {
+            clip.mode = .coronal
+            clip.reversed = cos(camera.yaw) < 0
+            clip.at = t.z
+        } else {
+            clip.mode = .sagittal
+            clip.reversed = sin(camera.yaw) > 0
+            clip.at = t.x
+        }
+        return clip
+    }
+
+    func setClip(_ clip: ClipPlane) {
+        guard globals.clip != clip else { return }
+        globals.clip = clip
+        refreshMaterials()
+    }
+
+    // MARK: Patient scan
+
+    private var scanNodes: [Node] = []
+    private var scanAlignment = Vec3.zero
+    /// Manual correction added to the automatic scan alignment (metres, body space).
+    var scanOffset = Vec3.zero { didSet { layerRoots[.scan]?.position = scanAlignment + scanOffset } }
+    var hasScan: Bool { !scanNodes.isEmpty }
+
+    /// Adds on-device reconstructed surfaces (already in body coordinates) and aligns them.
+    func setScan(meshes: [ScanMesh], regionHint: String) {
+        clearScan()
+        guard let root = layerRoots[.scan] else { return }
+        for (i, m) in meshes.enumerated() where !m.indices.isEmpty {
+            var d = MeshDescriptor(name: m.name)
+            d.positions = MeshBuffers.Positions(m.positions)
+            d.normals = MeshBuffers.Normals(m.normals)
+            d.primitives = .triangles(m.indices)
+            guard let mesh = try? MeshResource.generate(from: [d]) else { continue }
+            let e = ModelEntity(mesh: mesh, materials: [])
+            e.name = "scan\(i)"
+            root.addChild(e)
+            var lo = m.positions[0], hi = m.positions[0]
+            for p in m.positions { lo = simd_min(lo, p); hi = simd_max(hi, p) }
+            addScanNode(e, name: "Patient scan – \(m.name)", tissue: m.tissue, bounds: Bounds(lo: lo, hi: hi))
+        }
+        alignScan(regionHint: regionHint)
+        finishScan()
+    }
+
+    /// Adds a segmented anatomy package produced by Tools/segment_scan.py (already aligned).
+    func setScan(packageURL: URL) async {
+        clearScan()
+        guard let root = layerRoots[.scan] else { return }
+        do {
+            let pkg = try await Entity(contentsOf: packageURL)
+            root.addChild(pkg)
+            for e in descendants(of: pkg) where e.components[ModelComponent.self] != nil {
+                let label = e.name.isEmpty ? (e.parent?.name ?? "structure") : e.name
+                let b = e.visualBounds(relativeTo: root)
+                addScanNode(e, name: "Patient – " + Self.prettyLabel(label), tissue: Self.tissue(forLabel: label),
+                            bounds: Bounds(lo: b.min, hi: b.max))
+            }
+        } catch {
+            loadError = "Could not open the segmented scan: \(error.localizedDescription)"
+        }
+        scanAlignment = .zero
+        finishScan()
+    }
+
+    func clearScan() {
+        for n in scanNodes {
+            for m in n.models { pickCache[m.id] = nil }
+            nodes[n.id] = nil
+        }
+        orderedNodes.removeAll { $0.id.hasPrefix("scan") }
+        scanNodes.removeAll()
+        matchCache.removeAll()
+        vertexCache = vertexCache.filter { !$0.key.hasPrefix("scan") }
+        layerRoots[.scan]?.children.removeAll()
+    }
+
+    private func addScanNode(_ e: Entity, name: String, tissue: Tissue, bounds: Bounds) {
+        let id = "scan\(scanNodes.count)"
+        let info = AnatomyManifest.Structure(name: name, layer: AnatomyLayer.scan.rawValue, tissue: tissue.rawValue, motion: "",
+                                             min: [bounds.lo.x, bounds.lo.y, bounds.lo.z], max: [bounds.hi.x, bounds.hi.y, bounds.hi.z],
+                                             triangles: 0, members: [], sex: nil)
+        let models = descendants(of: e).filter { $0.components[ModelComponent.self] != nil }
+        let node = Node(id: id, info: info, entity: e, models: models, layer: .scan)
+        nodes[id] = node
+        scanNodes.append(node)
+    }
+
+    private func finishScan() {
+        orderedNodes = nodes.values.sorted { $0.id < $1.id }
+        matchCache.removeAll()
+        layerRoots[.scan]?.position = scanAlignment + scanOffset
+        refreshMaterials()
+        applyOpacities()
+    }
+
+    /// Lungs are the most reliable landmark; otherwise centre the scan on the region it covers.
+    private func alignScan(regionHint: String) {
+        let lungs = scanNodes.filter { $0.tissue == .lung }
+        let all = scanNodes
+        guard let first = all.first else { return }
+        let scanBox = all.dropFirst().reduce(first.info.bounds) { $0.union($1.info.bounds) }
+        if let l0 = lungs.first,
+           case let scanLungs = lungs.dropFirst().reduce(l0.info.bounds, { $0.union($1.info.bounds) }),
+           scanLungs.size.y > 0.15 {   // only when (nearly) the whole lungs were scanned
+            let atlas = [union(.lungR), union(.lungL)].compactMap { $0 }
+            if let a0 = atlas.first {
+                let atlasLungs = atlas.dropFirst().reduce(a0) { $0.union($1) }
+                scanAlignment = atlasLungs.center - scanLungs.center
+                return
+            }
+        }
+        let hint = regionHint.lowercased()
+        let y: Float
+        if hint.contains("head") || hint.contains("brain") || hint.contains("skull") || hint.contains("neck") { y = 1.58 }
+        else if hint.contains("chest") || hint.contains("thorax") || hint.contains("lung") || hint.contains("cardiac") { y = 1.28 }
+        else if hint.contains("pelvis") { y = 0.92 }
+        else if hint.contains("abd") { y = 1.05 }
+        else if hint.contains("knee") || hint.contains("leg") { y = 0.5 }
+        else { y = 1.1 }
+        scanAlignment = Vec3(0, y, 0) - scanBox.center
+    }
+
+    static func prettyLabel(_ label: String) -> String {
+        let s = label.replacingOccurrences(of: "_", with: " ")
+        return s.prefix(1).uppercased() + s.dropFirst()
+    }
+
+    /// Maps TotalSegmentator class names to tissues.
+    static func tissue(forLabel label: String) -> Tissue {
+        let l = label.lowercased()
+        let table: [(String, Tissue)] = [
+            ("lung", .lung), ("trachea", .airway), ("bronch", .airway), ("liver", .liver), ("kidney", .kidney),
+            ("spleen", .spleen), ("pancreas", .pancreas), ("stomach", .stomach), ("gallbladder", .gallbladder),
+            ("urinary_bladder", .bladder), ("heart", .heartMuscle), ("atrial_append", .atrium), ("aorta", .artery),
+            ("artery", .artery), ("trunk", .pulmonaryArtery), ("vena_cava", .vein), ("vein", .vein), ("portal", .vein),
+            ("brain", .brain), ("spinal_cord", .nerve), ("esophagus", .intestine), ("duodenum", .intestine),
+            ("small_bowel", .intestine), ("colon", .intestine), ("adrenal", .gland), ("thyroid", .gland), ("prostate", .gland),
+            ("vertebra", .bone), ("rib", .bone), ("sternum", .bone), ("costal_cartilage", .cartilage), ("skull", .bone),
+            ("femur", .bone), ("hip", .bone), ("sacrum", .bone), ("humerus", .bone), ("scapula", .bone), ("clavicula", .bone),
+            ("gluteus", .muscle), ("iliopsoas", .muscle), ("autochthon", .muscle), ("muscle", .muscle)
+        ]
+        return table.first { l.contains($0.0) }?.1 ?? .organ
+    }
+
+    // MARK: Structures
+
+    var structureCount: Int { nodes.count }
+
+    func summary(_ id: String) -> StructureSummary? {
+        guard let n = nodes[id] else { return nil }
+        return StructureSummary(id: n.id, name: n.info.name, layer: n.layer, tissue: n.tissue.title, members: n.info.members)
+    }
+
+    func search(_ query: String, limit: Int = 40) -> [StructureSummary] {
+        let q = query.trimmingCharacters(in: .whitespaces)
+        guard q.count >= 2 else { return [] }
+        return orderedNodes
+            .filter { !hiddenBySex.contains($0.id) }
+            .filter { $0.info.name.localizedCaseInsensitiveContains(q) || $0.info.members.contains { $0.localizedCaseInsensitiveContains(q) } }
+            .prefix(limit)
+            .compactMap { summary($0.id) }
+    }
+
+    /// The structure under a screen ray (world space), found by intersecting the actual triangles
+    /// of visible structures. Faded context structures are only picked when nothing solid is hit,
+    /// and parts removed by the cross-section are ignored.
+    func pick(origin: Vec3, direction: Vec3) -> String? {
+        var best: (t: Float, id: String)?
+        var bestFaded: (t: Float, id: String)?
+        for n in orderedNodes where n.layer != .skin && n.opacity > 0.05 && n.entity.isEnabledInHierarchy {
+            for model in n.models where model.isEnabledInHierarchy {
+                guard let mesh = pickMesh(model) else { continue }
+                // Ray in the model's own space; t stays comparable across structures.
+                let o = model.convert(position: origin, from: nil)
+                let d = model.convert(position: origin + direction, from: nil) - o
+                guard let t = mesh.intersect(origin: o, direction: d, accept: { !self.isClipped($0) }) else { continue }
+                if n.opacity >= 0.5 {
+                    if t < (best?.t ?? .infinity) { best = (t, n.id) }
+                } else if t < (bestFaded?.t ?? .infinity) {
+                    bestFaded = (t, n.id)
+                }
+            }
+        }
+        return (best ?? bestFaded)?.id
+    }
+
+    /// Picks along the camera's line of sight (perf diagnostics).
+    func debugPickCenter() -> String? {
+        let m = camera.entity.transformMatrix(relativeTo: nil)
+        let forward = -Vec3(m.columns.2.x, m.columns.2.y, m.columns.2.z)
+        return pick(origin: Vec3(m.columns.3.x, m.columns.3.y, m.columns.3.z), direction: forward)
+    }
+
+    private func isClipped(_ p: Vec3) -> Bool {
+        let c = globals.clip
+        switch c.mode {
+        case .off: return false
+        case .axial: return p.y > c.position
+        case .coronal: return p.z > c.position
+        case .sagittal: return p.x < c.position
+        }
+    }
+
+    private func pickMesh(_ model: Entity) -> PickMesh? {
+        if let hit = pickCache[model.id] { return hit }
+        guard let resource = model.components[ModelComponent.self]?.mesh,
+              let mesh = PickMesh(resource) else { return nil }
+        pickCache[model.id] = mesh
+        return mesh
+    }
+
+    func select(_ id: String?) {
+        if let old = selectedID, let n = nodes[old] {
+            n.look.highlighted = emphasised.contains(old)
+            refresh(n)
+        }
+        selectedID = id
+        if let id, let n = nodes[id] {
+            n.look.highlighted = true
+            refresh(n)
+        }
+    }
+
+    func setHidden(_ id: String, hidden: Bool) {
+        guard let n = nodes[id] else { return }
+        if hidden { userHidden.insert(id) } else { userHidden.remove(id) }
+        n.entity.isEnabled = !hidden && !hiddenBySex.contains(id) && !n.culled
+    }
+
+    var hiddenCount: Int { userHidden.count }
+
+    func showAllHidden() {
+        for id in userHidden { nodes[id]?.entity.isEnabled = !hiddenBySex.contains(id) && !(nodes[id]?.culled ?? false) }
+        userHidden.removeAll()
+    }
+
+    func focus(onStructure id: String) {
+        guard let n = nodes[id] else { return }
+        let b = n.info.bounds
+        let size = max(simd_reduce_max(b.size), 0.04)
+        camera.focus(target: b.center * heightScale, distance: clampf(size * 2.6, 0.22, 2.6) * heightScale)
+    }
+
+    // MARK: Camera
+
+    func focusPoint(_ region: FocusRegion) -> (target: Vec3, distance: Float) {
+        let h = heightScale
+        switch region {
+        case .body: return (pt(0, 0.9, 0) * h, 2.6 * h)
+        case .head: return (pt(0, 1.6, 0) * h, 0.55 * h)
+        case .chest: return (pt(0, 1.27, 0) * h, 0.9 * h)
+        case .heart: return (heartCenter * h, 0.36 * h)
+        case .lungs: return (pt(0, 1.3, 0) * h, 0.72 * h)
+        case .upperAbdomen: return (pt(-0.005, 1.15, 0.02) * h, 0.62 * h)
+        case .abdomen: return (pt(0, 1.05, 0) * h, 0.8 * h)
+        case .pelvis: return (pt(0, 0.92, 0.02) * h, 0.6 * h)
+        case .legs: return (pt(0, 0.42, 0.02) * h, 1.3 * h)
+        }
+    }
+
+    func focus(_ region: FocusRegion) {
+        let f = focusPoint(region)
+        camera.focus(target: f.target, distance: f.distance, frontal: true)
+    }
+
+    /// Union of the bounds of every visible structure matching `pattern` (body space).
+    func bounds(matching pattern: String) -> Bounds? {
+        let list = matching(pattern)
+        guard let first = list.first else { return nil }
+        return list.dropFirst().reduce(first.info.bounds) { $0.union($1.info.bounds) }
+    }
+
+    /// Frames a story chapter: a region or a structure, seen from a named side.
+    func frame(_ cam: StoryChapter.Camera) {
+        let h = heightScale
+        var target: Vec3, distance: Float
+        if let pattern = cam.structure, let b = bounds(matching: pattern) {
+            target = b.center * h
+            distance = clampf(simd_reduce_max(b.size) * 2.6, 0.3, 2.6) * h
+        } else {
+            let f = focusPoint(cam.focus ?? .body)
+            target = f.target
+            distance = f.distance
+        }
+        distance /= clampf(cam.zoom ?? 1, 0.3, 3)
+        let (yaw, pitch): (Float, Float)
+        switch cam.angle ?? "front" {
+        case "left": (yaw, pitch) = (.pi / 2, 0.08)
+        case "right": (yaw, pitch) = (-.pi / 2, 0.08)
+        case "back": (yaw, pitch) = (.pi, 0.1)
+        case "top": (yaw, pitch) = (0, 1.15)
+        default: (yaw, pitch) = (0, 0.06)
+        }
+        camera.focus(target: target, distance: distance, yaw: yaw, pitch: pitch)
+    }
+
+    /// Emphasises the structures of the current story chapter (soft teal pulse).
+    func setEmphasis(_ pattern: String?) {
+        let wanted = Set((pattern.map { matching($0) } ?? []).map(\.id))
+        for n in orderedNodes where n.look.highlighted != (wanted.contains(n.id) || n.id == selectedID) {
+            n.look.highlighted = wanted.contains(n.id) || n.id == selectedID
+            refresh(n)
+        }
+        emphasised = wanted
+    }
+    private var emphasised: Set<String> = []
+
+    // MARK: Story motions
+
+    /// Starts the mechanism animations of a story chapter (replacing the previous ones).
+    func setMotions(_ list: [StoryMotion]) {
+        currentMotions = LaunchOptions.xNoMotion ? [] : list
+        motionPlayer.clear()
+        let list = currentMotions
+        guard isLoaded else { return }
+        let waveIDs = Set(list.flatMap { ($0.sequence ?? []).flatMap { matching($0).map(\.id) } })
+        if waveIDs != motionInvolved {
+            motionInvolved = waveIDs
+            applyOpacities()
+        }
+        for m in list {
+            switch m.type {
+            case "flow":
+                let (points, radii) = pathSamples(m.path ?? [])
+                guard points.count > 1 else { continue }
+                let kind = ParticleKind(name: m.kind)
+                if kind.streams {
+                    motionPlayer.addStream(path: points, radii: radii, kind: kind, pulses: m.count ?? 6, duration: m.duration ?? 3)
+                } else {
+                    motionPlayer.addFlow(path: points, radii: radii, kind: kind, count: m.count ?? 6,
+                                         size: m.size ?? 0.004, duration: m.duration ?? 3, loop: m.loop ?? true)
+                }
+            case "wave":
+                let steps = (m.sequence ?? []).map { Set(matching($0).map(\.id)) }.filter { !$0.isEmpty }
+                motionPlayer.addWave(steps: steps, period: m.period ?? 0.6, cumulative: m.cumulative ?? false)
+            case "pulse":
+                guard let at = m.at, let p = point(at) else { continue }
+                motionPlayer.addPulse(at: p, radius: m.radius ?? 0.04, period: m.period ?? 1.6, kind: ParticleKind(name: m.kind ?? "impulse"))
+            default:
+                break // "grow" is driven by the viewer model (it animates the stage).
+            }
+        }
+    }
+
+    /// Body-space points of a motion path; `along` steps follow the structure's centre line.
+    func path(_ steps: [PathStep]) -> [Vec3] { pathSamples(steps).points }
+
+    /// Path points plus the lumen radius at each (from the vessel/duct a run follows), so flows
+    /// can be drawn at the real calibre of the vessel they travel in.
+    func pathSamples(_ steps: [PathStep]) -> (points: [Vec3], radii: [Float]) {
+        var out: [Vec3] = []
+        var radii: [Float] = []
+        for (i, step) in steps.enumerated() {
+            if let along = step.along {
+                var line = centerline(along)
+                guard let first = line.first, let end = line.last else { continue }
+                // Orientation: continue from where the path already is; otherwise head toward the next
+                // step; a run on its own goes head-to-feet (`reverse`: feet-to-head).
+                if let last = out.last {
+                    if simd_distance(first, last) > simd_distance(end, last) { line.reverse() }
+                } else if i + 1 < steps.count, let next = anchor(steps[i + 1]) {
+                    if simd_distance(first, next) < simd_distance(end, next) { line.reverse() }
+                } else if (first.y < end.y) != (step.reverse == true) {
+                    line.reverse()
+                }
+                let piece = Centerline.slice(line, start: step.start ?? 0, end: step.end ?? 1)
+                let r = matching(along).compactMap { tubeRadius($0) }.max() ?? 0.003
+                out += piece
+                radii += Array(repeating: r, count: piece.count)
+            } else if let p = point(step) {
+                out.append(p)
+                radii.append(radii.last ?? 0.003)
+            }
+        }
+        // Drop duplicates that would stall the travel.
+        var points: [Vec3] = [], rs: [Float] = []
+        for (p, r) in zip(out, radii) {
+            if let last = points.last, simd_distance(last, p) < 0.001 { continue }
+            points.append(p)
+            rs.append(r)
+        }
+        return (points, rs)
+    }
+    private var centerlineCache: [String: [Vec3]] = [:]
+
+    private func centerline(_ pattern: String) -> [Vec3] {
+        if let hit = centerlineCache[pattern] { return hit }
+        let line = Centerline.compute(matching(pattern).flatMap { vertices(of: $0) })
+        if !line.isEmpty { centerlineCache[pattern] = line }
+        return line
+    }
+
+    /// A representative point of a step, used to orient the run before it.
+    private func anchor(_ step: PathStep) -> Vec3? {
+        if step.along != nil { return step.along.flatMap { bounds(matching: $0)?.center } }
+        return point(step)
+    }
+
+    private func point(_ step: PathStep) -> Vec3? {
+        if let name = step.station, let station = LymphStation(rawValue: name) {
+            return Self.stationPoints[station]?.first
+        }
+        guard let pattern = step.structure, let b = bounds(matching: pattern) else { return nil }
+        let r = step.rel ?? [0.5, 0.5, 0.5]
+        return b.point(rel: Vec3(r.count > 0 ? r[0] : 0.5, r.count > 1 ? r[1] : 0.5, r.count > 2 ? r[2] : 0.5))
+    }
+
+    /// Structures a wave is passing over glow in signal colour.
+    private func setSignal(_ ids: Set<String>) {
+        guard ids != signalled else { return }
+        let changed = ids.symmetricDifference(signalled)
+        signalled = ids
+        for id in changed {
+            guard let n = nodes[id] else { continue }
+            n.look.signal = ids.contains(id)
+            refresh(n)
+        }
+    }
+
+    /// World-space anchor for a label: the centre of the matching structures, nudged toward the camera.
+    func labelAnchor(_ pattern: String) -> Vec3? {
+        guard let b = bounds(matching: pattern) else { return nil }
+        return b.center * heightScale
+    }
+
+    // MARK: Disease
+
+    /// Applies a condition at a given severity, respecting any measured vitals.
+    /// `anatomyOnly` shows the healthy body but keeps the condition's organs in focus (healthy comparison).
+    func apply(_ disease: DiseaseTemplate, severity raw: Float, patient: Patient, anatomyOnly: Bool = false) {
+        let s = clampf(raw, 0, 1)
+        clearPathology()
+
+        var hr: Float = 1, rr: Float = 1, depth: Float = 1, contract: Float = 1
+        var heart: Float = 1, lung: Float = 1, circ: Float = 1
+        var irregular = false
+        var look = baseAppearance
+        var involved: [Node] = []
+        func involve(_ pattern: String) { involved.append(contentsOf: matching(pattern)) }
+        if let pattern = disease.involves { involve(pattern) }
+
+        /// Applies one effect at local severity `s` (0…1).
+        func run(_ effect: DiseaseEffect, _ s: Float) {
+            func scaled(_ f: Float) -> Float { 1 + (f - 1) * s }
+            switch effect {
+            case .staged(let from, let inner):
+                guard s >= from - 0.0001 else { return }
+                run(inner, clampf((s - from) / max(1 - from, 0.01), 0, 1))
+            case .heartRate(let f): hr *= scaled(f)
+            case .respRate(let f): rr *= scaled(f)
+            case .breathingDepth(let f): depth *= scaled(f)
+            case .contractility(let f): contract *= scaled(f)
+            case .cardiomegaly(let f): heart *= scaled(f)
+            case .hyperinflation(let f): lung *= scaled(f)
+            case .circulation(let f): circ *= scaled(f)
+            case .irregularRhythm: irregular = true
+            case .lesion(let targets, let anchor, let kind, let radius):
+                involve(targets)
+                addLesion(targets: targets, anchor: anchor, kind: kind, radius: radius * (0.45 + 0.55 * s))
+            case .occlusion(let vessels, let clotIn, let clotAt):
+                involve(vessels)
+                involve(clotIn)
+                addOcclusion(vessels: vessels, clotIn: clotIn, rel: clotAt, severity: s)
+            case .stenosis(let vessels, let plaques):
+                involve(vessels)
+                addStenosis(vessels: vessels, plaques: max(1, Int((Float(plaques) * (0.35 + 0.65 * s)).rounded())), severity: s)
+            case .enlarge(let pattern, let f):
+                involve(pattern)
+                for n in matching(pattern) {
+                    if let r = tubeRadius(n) {
+                        // Vessels, ducts and nerves widen in place; varicose veins become lumpy and tortuous.
+                        // Superficial and deep limb veins are 2.5–4 mm in radius; the mesh estimate can be off.
+                        let radius = n.tissue == .vein ? clampf(r, 0.0025, 0.004) : r
+                        n.look.inflate = (scaled(f) - 1) * radius * (n.tissue == .vein ? 1.9 : 1)
+                        n.look.nodular = n.tissue == .vein && f > 1.5
+                        if LaunchOptions.perf { PerfLog.mark("inflate \(n.info.name) r=\(r) amount=\(n.look.inflate)") }
+                    } else {
+                        if LaunchOptions.perf { PerfLog.mark("scale \(n.info.name)") }
+                        deform(n, scale: Vec3(repeating: scaled(f)))
+                    }
+                }
+            case .aneurysm(let pattern, let f):
+                involve(pattern)
+                for n in matching(pattern) {
+                    let r = tubeRadius(n) ?? simd_reduce_min(n.info.bounds.size) * 0.5
+                    let b = n.info.bounds
+                    n.look.inflate = (scaled(f) - 1) * r
+                    // A fusiform bulge in the lower part of a long vertical vessel (e.g. infrarenal aorta),
+                    // the whole of a short one.
+                    n.look.inflateY = b.size.y > 0.12 ? b.lo.y + b.size.y * 0.35 : 0
+                    n.look.glow = true
+                }
+            case .bullae(let count):
+                involve("lobe of (right|left) lung$")
+                addBullae(count: max(3, Int(Float(count) * (0.4 + 0.6 * s))), severity: s)
+            case .mass(let pattern, let rel, let radius, let tissue, let count, let onSurface, let spread):
+                involve(pattern)
+                let n = count > 1 ? max(1, Int((Float(count) * (0.4 + 0.6 * s)).rounded())) : 1
+                addMasses(in: pattern, rel: rel, radius: radius * (0.45 + 0.55 * s), tissue: tissue, count: n,
+                          onSurface: onSurface, spread: spread)
+            case .shrink(let pattern, let factor, let toward):
+                involve(pattern)
+                let list = matching(pattern)
+                guard let first = list.first else { return }
+                let box = list.dropFirst().reduce(first.info.bounds) { $0.union($1.info.bounds) }
+                let center = box.point(rel: toward)
+                for n in list {
+                    deform(n, scale: Vec3(repeating: scaled(factor)))
+                    n.deformCenter = center
+                }
+            case .glow(let pattern):
+                involve(pattern)
+                for n in matching(pattern) { n.look.glow = true }
+            case .jaundice(let f):
+                look.jaundice = max(look.jaundice, f * s)
+            case .cyanosis(let f):
+                look.cyanosis = max(look.cyanosis, f * s)
+            case .pallor(let f):
+                look.pallor = max(look.pallor, f * s)
+            case .ascites(let f):
+                look.ascites = max(look.ascites, f * s)
+                addAscites(amount: f * s)
+            case .legEdema(let left, let right):
+                look.edemaLeft = max(look.edemaLeft, left * s)
+                look.edemaRight = max(look.edemaRight, right * s)
+            case .tumor(let pattern, let rel, let radius, let style):
+                involve(pattern)
+                addTumor(in: pattern, rel: rel, radius: radius * (0.35 + 0.65 * s), style: style, seed: 1)
+            case .lymphNodes(let stations, let size):
+                addLymphNodes(stations, size: size * (0.6 + 0.4 * s))
+            case .metastases(let sites, let count, let size):
+                for site in sites {
+                    involved.append(contentsOf: addMetastases(site, count: max(1, Int((Float(count) * (0.4 + 0.6 * s)).rounded())),
+                                                              size: size * (0.6 + 0.4 * s)))
+                }
+            }
+        }
+        if !anatomyOnly {
+            for effect in disease.effects { run(effect, s) }
+        }
+        appearance = look
+        for n in orderedNodes { n.involved = false }
+        for n in involved { n.involved = true }
+        involvedCount = involved.count
+        for n in orderedNodes where n.tissue == .eye { n.look.jaundice = look.jaundice }
+
+        var p = PhysiologyParams()
+        // Measured vitals always win over the template's estimate.
+        p.heartRate = Float(patient.heartRate ?? patient.baselineHeartRate * Double(hr))
+        p.respRate = Float(patient.respiratoryRate ?? patient.baselineRespRate * Double(rr))
+        p.contractility = contract
+        p.heartScale = heart
+        p.irregular = irregular
+        p.breathingDepth = depth
+        p.lungScale = lung
+        p.circulation = circ
+        physiology.params = p
+
+        for n in deformed where n.motion == .still { place(n, sm: Vec3(repeating: 1), cm: .zero, extra: .zero) }
+        refreshMaterials()
+        applyOpacities()
+    }
+
+    private func matching(_ pattern: String) -> [Node] {
+        if let hit = matchCache[pattern] { return hit }
+        let found = orderedNodes.filter {
+            !hiddenBySex.contains($0.id) && $0.info.name.range(of: pattern, options: [.regularExpression, .caseInsensitive]) != nil
+        }
+        matchCache[pattern] = found
+        return found
+    }
+
+    private func clearPathology() {
+        for (e, _) in overlays { e.removeFromParent() }
+        overlays.removeAll()
+        for n in deformed {
+            n.deformScale = Vec3(repeating: 1)
+            n.entity.position = n.restPosition
+            n.entity.scale = Vec3(repeating: 1)
+        }
+        deformed.removeAll()
+        for n in orderedNodes {
+            let highlighted = n.look.highlighted
+            let signal = n.look.signal
+            n.look = Look()
+            n.look.highlighted = highlighted
+            n.look.signal = signal
+        }
+    }
+
+    /// Mean wall distance from the centre line for elongated structures (vessels, ducts, nerves);
+    /// nil for compact organs, which are scaled instead.
+    private func tubeRadius(_ n: Node) -> Float? {
+        if let hit = tubeRadiusCache[n.id] { return hit }
+        if compactNodes.contains(n.id) { return nil }
+        let size = n.info.bounds.size
+        let dims = [size.x, size.y, size.z].sorted()
+        var result: Float?
+        if dims[2] > dims[1] * 2.2 || [Tissue.artery, .vein, .coronary, .pulmonaryArtery, .pulmonaryVein, .nerve].contains(n.tissue) {
+            let verts = vertices(of: n)
+            let line = Centerline.compute(verts)
+            if line.count > 1 {
+                let stride = max(1, verts.count / 400)
+                var total: Float = 0, count: Float = 0
+                for i in Swift.stride(from: 0, to: verts.count, by: stride) {
+                    let v = verts[i]
+                    total += line.map { simd_distance($0, v) }.min() ?? 0
+                    count += 1
+                }
+                result = clampf(total / max(count, 1), 0.0008, 0.03)
+            }
+        }
+        if let result { tubeRadiusCache[n.id] = result } else { compactNodes.insert(n.id) }
+        return result
+    }
+    private var tubeRadiusCache: [String: Float] = [:]
+    private var compactNodes: Set<String> = []
+
+    private func deform(_ n: Node, scale: Vec3) {
+        n.deformScale = scale
+        n.deformCenter = n.info.bounds.center
+        if !deformed.contains(where: { $0 === n }) { deformed.append(n) }
+    }
+
+    private func vertices(of n: Node) -> [Vec3] {
+        if let hit = vertexCache[n.id] { return hit }
+        var out: [Vec3] = []
+        for model in n.models {
+            guard let mesh = model.components[ModelComponent.self]?.mesh else { continue }
+            for m in mesh.contents.models {
+                for part in m.parts {
+                    out.append(contentsOf: part.positions.elements)
+                }
+            }
+        }
+        vertexCache[n.id] = out
+        return out
+    }
+
+    private func resolve(_ anchor: LesionAnchor) -> Vec3? {
+        switch anchor {
+        case .point(let pattern, let rel):
+            return matching(pattern).first?.info.bounds.point(rel: rel)
+        case .vesselTerritory(let pattern, let fraction):
+            let verts = matching(pattern).flatMap { vertices(of: $0) }
+            guard let minY = verts.map(\.y).min(), let maxY = verts.map(\.y).max() else { return nil }
+            let cut = minY + (maxY - minY) * fraction
+            let distal = verts.filter { $0.y <= cut }
+            guard !distal.isEmpty else { return nil }
+            return distal.reduce(Vec3.zero, +) / Float(distal.count)
+        }
+    }
+
+    private func addLesion(targets: String, anchor: LesionAnchor, kind: LesionKind, radius: Float) {
+        guard let center = resolve(anchor) else { return }
+        for n in matching(targets) where n.info.bounds.distance(to: center) < radius {
+            n.look.lesion = Look.Lesion(center: center, radius: radius, kind: kind)
+        }
+    }
+
+    private func addOcclusion(vessels: String, clotIn: String, rel: Vec3, severity s: Float) {
+        for n in matching(vessels) { n.look.occluded = true }
+        guard let vessel = matching(clotIn).first else { return }
+        let target = vessel.info.bounds.point(rel: rel)
+        let verts = vertices(of: vessel)
+        guard let nearest = verts.min(by: { simd_distance_squared($0, target) < simd_distance_squared($1, target) }) else { return }
+        let r: Float = 0.0035 + 0.002 * s
+        addOverlay(.clot, at: nearest, radii: Vec3(r, r * 1.5, r), parent: vessel.entity)
+    }
+
+    private func addStenosis(vessels: String, plaques: Int, severity s: Float) {
+        let list = matching(vessels)
+        for n in list { n.look.flowFactor = 1 - 0.6 * s }
+        let candidates = list.flatMap { n in vertices(of: n).map { (n, $0) } }
+        guard !candidates.isEmpty else { return }
+        for i in 0..<plaques {
+            let f = (Float(i) * 0.618_034 + 0.13).truncatingRemainder(dividingBy: 1)
+            let (node, v) = candidates[min(candidates.count - 1, Int(f * Float(candidates.count)))]
+            let r: Float = 0.0018 + 0.0016 * s
+            addOverlay(.plaque, at: v, radii: Vec3(r * 1.3, r * 1.8, r * 1.3), parent: node.entity)
+        }
+    }
+
+    private func addBullae(count: Int, severity s: Float) {
+        let lobes = matching("^Superior lobe of (right|left) lung$")
+        guard !lobes.isEmpty else { return }
+        for i in 0..<count {
+            let lobe = lobes[i % lobes.count]
+            let fi = Float(i)
+            let rel = Vec3(0.3 + 0.4 * (fi * 0.618_034).truncatingRemainder(dividingBy: 1),
+                           0.55 + 0.4 * (fi * 0.414_214).truncatingRemainder(dividingBy: 1),
+                           0.3 + 0.4 * (fi * 0.732_051).truncatingRemainder(dividingBy: 1))
+            let r: Float = 0.006 + 0.007 * s
+            addOverlay(.bulla, at: lobe.info.bounds.point(rel: rel), radii: Vec3(repeating: r), parent: lobe.entity)
+        }
+    }
+
+    /// A 3D tumour inside the first structure matching `pattern`; the host becomes glass-like.
+    @discardableResult
+    private func addTumor(in pattern: String, rel: Vec3, radius: Float, style: TumorStyle, seed: Int,
+                          glassHost: Bool = true) -> Node? {
+        guard let host = matching(pattern).first else { return nil }
+        let p = host.info.bounds.point(rel: rel)
+        addOverlay(.tumor, at: p, radii: Vec3(repeating: radius), parent: host.entity, mesh: LesionMesh.mesh(style, seed: seed))
+        if glassHost && host.layer != .skeleton { host.look.glass = true }
+        return host
+    }
+
+    /// Body-space positions of the lymph-node stations (2–3 nodes each).
+    private static let stationPoints: [LymphStation: [Vec3]] = [
+        .neckRight: [Vec3(-0.036, 1.505, 0.018), Vec3(-0.04, 1.485, 0.012)],
+        .neckLeft: [Vec3(0.036, 1.505, 0.018), Vec3(0.04, 1.485, 0.012)],
+        .supraclavicularRight: [Vec3(-0.052, 1.44, 0.012), Vec3(-0.064, 1.437, 0.004)],
+        .supraclavicularLeft: [Vec3(0.052, 1.44, 0.012), Vec3(0.064, 1.437, 0.004)],
+        .axillaryRight: [Vec3(-0.15, 1.315, 0.012), Vec3(-0.142, 1.298, -0.004), Vec3(-0.158, 1.33, 0.0)],
+        .axillaryLeft: [Vec3(0.15, 1.315, 0.012), Vec3(0.142, 1.298, -0.004), Vec3(0.158, 1.33, 0.0)],
+        .paratracheal: [Vec3(-0.018, 1.405, 0.0), Vec3(-0.02, 1.385, -0.004)],
+        .subcarinal: [Vec3(0.008, 1.335, -0.018), Vec3(0.0, 1.327, -0.012)],
+        .hilarRight: [Vec3(-0.045, 1.338, -0.008), Vec3(-0.05, 1.325, -0.016)],
+        .hilarLeft: [Vec3(0.058, 1.332, -0.012), Vec3(0.063, 1.32, -0.02)],
+        .paraAortic: [Vec3(-0.018, 1.07, 0.004), Vec3(0.03, 1.06, 0.002), Vec3(-0.016, 1.03, 0.006)],
+        .mesenteric: [Vec3(0.0, 1.03, 0.06), Vec3(0.018, 1.01, 0.055), Vec3(-0.015, 1.045, 0.058)],
+        .portaHepatis: [Vec3(-0.022, 1.152, 0.03), Vec3(-0.012, 1.145, 0.036)],
+        .iliacRight: [Vec3(-0.048, 0.955, 0.012), Vec3(-0.055, 0.935, 0.016)],
+        .iliacLeft: [Vec3(0.048, 0.955, 0.012), Vec3(0.055, 0.935, 0.016)],
+        .inguinalRight: [Vec3(-0.075, 0.862, 0.072), Vec3(-0.085, 0.85, 0.066)],
+        .inguinalLeft: [Vec3(0.075, 0.862, 0.072), Vec3(0.085, 0.85, 0.066)]
+    ]
+
+    private func addLymphNodes(_ stations: [LymphStation], size: Float) {
+        for (i, station) in stations.enumerated() {
+            for (j, p) in (Self.stationPoints[station] ?? []).enumerated() {
+                let k = 0.8 + 0.3 * abs(sin(Float(i * 7 + j) * 1.7))
+                addOverlay(.lymphNode, at: p, radii: Vec3(size * k, size * k * 0.75, size * k * 0.85), parent: pathologyRoot,
+                           mesh: LesionMesh.mesh(.smooth, seed: i * 5 + j))
+            }
+        }
+    }
+
+    /// Secondary deposits; returns the host structures.
+    private func addMetastases(_ site: MetastasisSite, count: Int, size: Float) -> [Node] {
+        let pattern: String
+        switch site {
+        case .liver: pattern = "segment of liver"
+        case .lung: pattern = "lobe of (right|left) lung$"
+        case .bone: pattern = "^Vertebra (T|L)\\d+$|^Hip bone|^Femur"
+        case .brain: pattern = "^(Frontal|Parietal|Occipital|Temporal) lobe$"
+        case .adrenal: pattern = "^Suprarenal gland"
+        case .peritoneum: pattern = "^Mesocolon$|^Transverse colon$|^Jejunum$"
+        }
+        let hosts = matching(pattern)
+        guard !hosts.isEmpty else { return [] }
+        var used: [Node] = []
+        for i in 0..<count {
+            let fi = Float(i + 1)
+            let host = hosts[(i * 7 + 3) % hosts.count]
+            let rel = Vec3(0.25 + 0.5 * (fi * 0.618_034).truncatingRemainder(dividingBy: 1),
+                           0.25 + 0.5 * (fi * 0.414_214).truncatingRemainder(dividingBy: 1),
+                           site == .bone ? 0.8 : 0.3 + 0.4 * (fi * 0.732_051).truncatingRemainder(dividingBy: 1))
+            let r = size * (0.7 + 0.5 * abs(sin(fi * 2.1)))
+            addOverlay(.tumor, at: host.info.bounds.point(rel: rel), radii: Vec3(repeating: r), parent: host.entity,
+                       mesh: LesionMesh.mesh(site == .peritoneum ? .smooth : .lobulated, seed: 20 + i))
+            if site != .bone { host.look.glass = true }
+            used.append(host)
+        }
+        return used
+    }
+
+    /// Free fluid in the peritoneal cavity, pooling in the dependent abdomen around the bowel.
+    private func addAscites(amount: Float) {
+        guard amount > 0.05, let root = layerRoots[.organs] else { return }
+        // Upright patient: fluid pools in the lower abdomen and pelvis, behind and around the bowel.
+        let r = Vec3(0.12, 0.065, 0.07) * (0.7 + 0.4 * amount)
+        addOverlay(.ascites, at: Vec3(0, 0.92 + r.y * 0.4, 0.0), radii: r, parent: root)
+    }
+
+    private func addMasses(in pattern: String, rel: Vec3, radius: Float, tissue: Tissue, count: Int, onSurface: Bool, spread: Float) {
+        guard let node = matching(pattern).first(where: { !hiddenBySex.contains($0.id) }) else { return }
+        let b = node.info.bounds
+        let verts = onSurface ? vertices(of: node) : []
+        for i in 0..<max(1, count) {
+            let fi = Float(i)
+            // Spread multiple masses around the requested point.
+            let jitter = count > 1
+                ? Vec3(sin(fi * 2.4), cos(fi * 1.7), sin(fi * 3.1 + 1)) * spread : .zero
+            var p = b.point(rel: simd_clamp(rel + jitter, Vec3(repeating: 0.05), Vec3(repeating: 0.95)))
+            if onSurface, let nearest = verts.min(by: { simd_distance_squared($0, p) < simd_distance_squared($1, p) }) {
+                p = nearest
+            }
+            let r = radius * (count > 1 ? (0.6 + 0.4 * abs(sin(fi * 1.3 + 0.5))) : 1)
+            addOverlay(tissue, at: p, radii: Vec3(r, r * 0.9, r), parent: node.entity)
+        }
+    }
+
+    private func addOverlay(_ tissue: Tissue, at position: Vec3, radii: Vec3, parent: Entity, mesh: MeshResource = MeshFactory.unitSphere) {
+        let e = ModelEntity(mesh: mesh, materials: [])
+        e.name = tissue.title
+        e.position = position
+        e.scale = radii
+        parent.addChild(e)
+        overlays.append((e, tissue))
+    }
+
+    // MARK: Materials
+
+    private func currentGlobals() -> MaterialGlobals {
+        var g = globals
+        let p = physiology.params
+        // Quantised so small heart-rate changes don't rebuild every vessel material.
+        g.wavesPerSecond = paused ? 0 : (p.heartRate / 60 * speed * p.circulation * 20).rounded() / 20
+        return g
+    }
+
+    /// Reassigns materials only on structures whose visual state changed.
+    func refreshMaterials() {
+        guard isLoaded else { return }
+        let g = currentGlobals()
+        for n in orderedNodes { refresh(n, globals: g) }
+        for (e, tissue) in overlays {
+            var look = Look()
+            look.glow = ![.cyst, .fibroid, .stone, .ascites, .varix].contains(tissue)
+            let key = MaterialKey(tissue: tissue, look: look, globals: g, appearance: nil)
+            setMaterial(MaterialLibrary.material(for: key), on: [e])
+        }
+    }
+
+    private func refresh(_ n: Node, globals g: MaterialGlobals? = nil) {
+        let g = g ?? currentGlobals()
+        var look = n.look
+        // Pulse waves only matter on vessels; keep other keys independent of the heart rate.
+        var globals = g
+        if n.tissue.flow == .none { globals.wavesPerSecond = 0 }
+        if look.lesion != nil { globals.wavesPerSecond = 0 }
+        if n.tissue != .eye { look.jaundice = 0 }
+        let key = MaterialKey(tissue: n.tissue, look: look, globals: globals,
+                              appearance: n.layer == .skin ? appearance : nil)
+        guard key != n.materialKey else { return }
+        n.materialKey = key
+        setMaterial(MaterialLibrary.material(for: key), on: n.models)
+    }
+
+    private func setMaterial(_ material: RealityKit.Material, on entities: [Entity]) {
+        for e in entities {
+            guard var mc = e.components[ModelComponent.self] else { continue }
+            mc.materials = Array(repeating: material, count: max(1, mc.materials.count))
+            e.components.set(mc)
+        }
+    }
+
+    // MARK: Frame loop
+
+    private func tick(_ rawDT: Float) {
+        frames.add(rawDT)
+        frameCount += 1
+        if frameCount % 2 == 0 { onFrame?() }
+        let realDT = clampf(rawDT, 0, 0.1)
+        if LaunchOptions.orbit && isLoaded { camera.orbit(dx: -realDT * 40, dy: 0) }
+        camera.update(realDT)
+        let dt = paused ? 0 : realDT * speed
+        elapsed += dt
+        physiology.advance(dt)
+        guard isLoaded else { return }
+        motionPlayer.update(dt)
+        if frameCount % 12 == 0 { updateCulling() }
+
+        let p = physiology.params
+        let c = physiology.contraction
+        let insp = p.breathingDepth * physiology.breath
+
+        let heartS = Vec3(repeating: p.heartScale * (1 - 0.07 * p.contractility * c))
+        let atrialK: Float = p.irregular
+            ? 1 + 0.035 * sin(elapsed * 47) * sin(elapsed * 13 + 0.7)
+            : 1 - 0.1 * physiology.atrialContraction
+        let lungS = Vec3(1 + 0.05 * insp, 1 + 0.08 * insp, 1 + 0.06 * insp) * p.lungScale
+        let chestS = Vec3(1 + 0.022 * insp, 1, 1 + 0.035 * insp)
+        let chestSkinS = Vec3(1 + 0.012 * insp, 1, 1 + 0.02 * insp)
+        let one = Vec3(repeating: 1)
+
+        for n in animated {
+            switch n.motion {
+            case .heart:
+                place(n, sm: heartS, cm: heartCenter, extra: .zero)
+            case .atria:
+                n.deformCenter = atriaCenter
+                n.deformScale = Vec3(repeating: atrialK)
+                place(n, sm: Vec3(repeating: p.heartScale), cm: heartCenter, extra: .zero)
+            case .lungR:
+                place(n, sm: lungS, cm: lungAnchorR, extra: .zero)
+            case .lungL:
+                place(n, sm: lungS, cm: lungAnchorL, extra: .zero)
+            case .chest:
+                place(n, sm: chestS, cm: chestAnchor, extra: .zero)
+            case .chestSkin:
+                place(n, sm: chestSkinS, cm: chestAnchor, extra: .zero)
+            case .diaphragm:
+                place(n, sm: one, cm: .zero, extra: Vec3(0, -0.02 * insp, 0))
+            case .still:
+                break
+            }
+        }
+    }
+
+    /// Positions a node: first its own deformation (scale `deformScale` about
+    /// `deformCenter`), then the motion scale `sm` about `cm`, then a translation.
+    private func place(_ n: Node, sm: Vec3, cm: Vec3, extra: Vec3) {
+        let sd = n.deformScale
+        let cd = n.deformCenter
+        let s = sm * sd
+        n.entity.position = n.restPosition + cm + sm * (cd - cm) - s * cd + extra
+        n.entity.scale = s
+    }
+
+    private func addLights() {
+        let key = DirectionalLight()
+        key.light.intensity = 2800
+        key.look(at: .zero, from: pt(1.2, 2.4, 2.2), relativeTo: nil)
+        anchor.addChild(key)
+
+        if LaunchOptions.xTwoLights {
+            key.light.intensity = 3600
+            let rim = DirectionalLight()
+            rim.light.intensity = 1600
+            rim.look(at: .zero, from: pt(-1.2, 1.2, -2.0), relativeTo: nil)
+            anchor.addChild(rim)
+            return
+        }
+        let fill = DirectionalLight()
+        fill.light.intensity = 1100
+        fill.look(at: .zero, from: pt(-2, 0.8, 1.4), relativeTo: nil)
+        anchor.addChild(fill)
+
+        let rim = DirectionalLight()
+        rim.light.intensity = 1500
+        rim.look(at: .zero, from: pt(0, 1.5, -2.5), relativeTo: nil)
+        anchor.addChild(rim)
+
+        let under = DirectionalLight()
+        under.light.intensity = 500
+        under.look(at: .zero, from: pt(0.3, -2, 1), relativeTo: nil)
+        anchor.addChild(under)
+    }
+}

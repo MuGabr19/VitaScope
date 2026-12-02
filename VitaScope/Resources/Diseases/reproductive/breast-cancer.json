@@ -1,0 +1,229 @@
+{
+  "id": "breast-cancer",
+  "system": "reproductive",
+  "name": { "en": "Breast Cancer", "ar": "سرطان الثدي" },
+  "synonyms": [
+    "breast cancer", "breast carcinoma", "breast lump", "ductal carcinoma", "invasive ductal carcinoma", "dcis", "mastectomy", "سرطان الثدي",
+    "ورم في الثدي", "كتلة في الثدي", "ورم بالثدي", "سرطان ثدي"
+  ],
+  "complaints": [
+    "breast lump", "nipple discharge", "breast skin dimpling", "armpit lump", "كتلة في الثدي", "إفرازات من الحلمة", "تغير في جلد الثدي",
+    "كتلة تحت الإبط"
+  ],
+  "focus": "chest",
+  "sex": "female",
+  "involves": "^Skin – chest wall$",
+  "reveal": ["organs"],
+  "scale": {
+    "kind": "stage",
+    "levels": [
+      { "at": 0.0, "en": "Stage 0–I", "ar": "المرحلة صفر–الأولى" },
+      { "at": 0.35, "en": "Stage II", "ar": "المرحلة الثانية" },
+      { "at": 0.6, "en": "Stage III", "ar": "المرحلة الثالثة" },
+      { "at": 0.85, "en": "Stage IV", "ar": "المرحلة الرابعة" }
+    ]
+  },
+  "default": 0.35,
+  "effects": [
+    { "type": "tumor", "in": "^Skin – chest wall$", "rel": [0.77, 0.67, 0.86], "radius": 0.016, "style": "spiculated" },
+    { "type": "lymphNodes", "stations": ["axillary-left"], "size": 0.008, "from": 0.35 },
+    { "type": "lymphNodes", "stations": ["supraclavicular-left"], "size": 0.008, "from": 0.6 },
+    { "type": "metastases", "to": ["bone", "liver", "lung"], "count": 2, "from": 0.85 },
+    { "type": "metastases", "to": ["brain"], "count": 1, "from": 0.92 }
+  ],
+  "story": [
+    {
+      "title": { "en": "Inside the breast", "ar": "داخل الثدي" },
+      "text": {
+        "en": "The breast is made of milk glands and ducts in fatty tissue. Its lymph fluid drains mostly to the nodes in the armpit.",
+        "ar": "يتكون الثدي من غدد وقنوات للبن داخل نسيج دهني، ويُصرف السائل الليمفاوي منه غالبًا إلى الغدد الليمفاوية تحت الإبط."
+      },
+      "stage": 0,
+      "camera": { "structure": "^Skin – chest wall$", "angle": "front", "zoom": 1.4 },
+      "labels": [{"structure": "^Skin – chest wall$", "text": {"en": "Breast", "ar": "الثدي"}}],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "immune",
+          "count": 10,
+          "duration": 4,
+          "path": [{"structure": "^Skin – chest wall$", "rel": [0.77, 0.67, 0.86]}, {"station": "axillary-left"}, {"station": "supraclavicular-left"}],
+          "size": 0.002
+        }
+      ]
+    },
+    {
+      "title": { "en": "How it starts", "ar": "كيف يبدأ" },
+      "text": {
+        "en": "Cells lining a milk duct change and start multiplying without control. Age, family history, hormones and lifestyle all play a part.",
+        "ar": "تتغير خلايا تبطن قناة اللبن وتبدأ في التكاثر بلا تحكم. يلعب السن والتاريخ العائلي والهرمونات ونمط الحياة دورًا في ذلك."
+      },
+      "stage": 0.05,
+      "camera": { "structure": "^Skin – chest wall$", "angle": "front", "zoom": 1.6 },
+      "motions": [
+        { "type": "pulse", "at": {"structure": "^Skin – chest wall$", "rel": [0.77, 0.67, 0.86]}, "kind": "cells", "radius": 0.02, "period": 1.5 },
+        { "type": "grow", "from": 0.0, "to": 0.2, "duration": 4 }
+      ]
+    },
+    {
+      "title": { "en": "A lump forms", "ar": "تتكون كتلة" },
+      "text": {
+        "en": "The cells form a hard, usually painless lump, most often in the upper outer part of the breast. Found early, it is very treatable.",
+        "ar": "تتجمع الخلايا في كتلة صلبة غير مؤلمة غالبًا، وأكثر ما تظهر في الجزء العلوي الخارجي من الثدي. واكتشافها مبكرًا يجعل علاجها ناجحًا جدًا."
+      },
+      "stage": 0.3,
+      "camera": { "structure": "^Skin – chest wall$", "angle": "front", "zoom": 1.6 },
+      "motions": [{"type": "grow", "from": 0.15, "to": 0.5, "duration": 5}]
+    },
+    {
+      "title": { "en": "Spread to the armpit", "ar": "الانتشار للإبط" },
+      "text": {
+        "en": "Cancer cells can travel in the lymph to the armpit nodes, then to nodes above the collarbone.",
+        "ar": "قد تنتقل الخلايا السرطانية مع السائل الليمفاوي إلى غدد الإبط، ثم إلى الغدد فوق عظمة الترقوة."
+      },
+      "stage": 0.65,
+      "camera": { "structure": "^Skin – chest wall$", "angle": "front", "zoom": 1.1 },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "cells",
+          "count": 6,
+          "duration": 4,
+          "path": [{"structure": "^Skin – chest wall$", "rel": [0.77, 0.67, 0.86]}, {"station": "axillary-left"}, {"station": "supraclavicular-left"}],
+          "size": 0.0026
+        },
+        { "type": "grow", "from": 0.4, "to": 0.75, "duration": 5 }
+      ]
+    },
+    {
+      "title": { "en": "Advanced disease", "ar": "المرحلة المتقدمة" },
+      "text": {
+        "en": "In stage IV, cells carried by the blood settle in bones, liver, lungs or brain. Treatment can still control it for years.",
+        "ar": "في المرحلة الرابعة تستقر خلايا ينقلها الدم في العظام أو الكبد أو الرئتين أو المخ، ويمكن للعلاج أن يسيطر عليه لسنوات."
+      },
+      "stage": 1,
+      "camera": { "focus": "body" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "cells",
+          "count": 3,
+          "duration": 6,
+          "path": [
+            { "structure": "^Skin – chest wall$", "rel": [0.77, 0.67, 0.86] },
+            { "along": "^Axillary vein \\(left\\)$" },
+            { "structure": "^Superior vena cava$" },
+            { "structure": "^Right atrium$" },
+            { "structure": "^Right ventricle$" },
+            { "along": "^Pulmonary trunk$" },
+            { "along": "^Right pulmonary artery$" },
+            { "structure": "^Inferior lobe of right lung$" }
+          ],
+          "size": 0.0028
+        },
+        {
+          "type": "flow",
+          "kind": "cells",
+          "count": 3,
+          "duration": 6,
+          "path": [
+            { "structure": "^Skin – chest wall$", "rel": [0.77, 0.67, 0.86] },
+            { "along": "^Axillary vein \\(left\\)$" },
+            { "structure": "^Superior vena cava$" },
+            { "structure": "^Right atrium$" },
+            { "structure": "^Vertebra T8$" }
+          ],
+          "size": 0.0028
+        }
+      ]
+    },
+    {
+      "title": { "en": "Screening and treatment", "ar": "الكشف المبكر والعلاج" },
+      "text": {
+        "en": "Check your breasts monthly and have a mammogram as advised (usually from age 40–50). Treatment combines surgery, radiotherapy, hormone tablets, chemotherapy and targeted drugs.",
+        "ar": "افحصي ثدييك شهريًا واعملي أشعة الماموجرام حسب نصيحة الطبيب (عادة من سن ٤٠–٥٠). ويجمع العلاج بين الجراحة والإشعاع والعلاج الهرموني والكيماوي والأدوية الموجهة."
+      },
+      "stage": 0.2,
+      "camera": { "structure": "^Skin – chest wall$", "angle": "front", "zoom": 1.4 },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "medicine",
+          "count": 8,
+          "duration": 3,
+          "path": [{"along": "^Axillary vein \\(left\\)$"}, {"structure": "^Skin – chest wall$", "rel": [0.77, 0.67, 0.86]}],
+          "size": 0.0022
+        },
+        { "type": "grow", "from": 0.4, "to": 0.05, "duration": 5 }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "A painless lump in the breast or armpit", "Change in breast size or shape", "Skin dimpling or 'orange-peel' skin",
+        "Nipple turning inward or bloody discharge", "Redness or scaling of the nipple"
+      ],
+      "ar": [
+        "كتلة غير مؤلمة في الثدي أو تحت الإبط", "تغير في حجم الثدي أو شكله", "انكماش الجلد أو شكل قشر البرتقال",
+        "انقلاب الحلمة للداخل أو إفرازات دموية", "احمرار أو قشور على الحلمة"
+      ]
+    },
+    "causes": {
+      "en": [
+        "Older age", "Family history, BRCA genes", "Early first period, late menopause", "No pregnancies or late first pregnancy, no breastfeeding",
+        "Obesity after menopause, alcohol, inactivity", "Long-term combined hormone therapy"
+      ],
+      "ar": [
+        "التقدم في السن", "التاريخ العائلي وجينات BRCA", "بلوغ مبكر وانقطاع طمث متأخر", "عدم الحمل أو تأخر أول حمل وعدم الرضاعة",
+        "السمنة بعد انقطاع الطمث والكحول وقلة الحركة", "العلاج الهرموني المركب لفترات طويلة"
+      ]
+    },
+    "tests": {
+      "en": ["Mammogram and breast ultrasound", "Core-needle biopsy", "Hormone receptor and HER2 tests on the biopsy", "CT or bone scan for staging"],
+      "ar": [
+        "أشعة الماموجرام والسونار على الثدي", "عينة بالإبرة", "تحليل مستقبلات الهرمونات وHER2 على العينة",
+        "أشعة مقطعية أو مسح ذري على العظام لتحديد المرحلة"
+      ]
+    },
+    "treatment": {
+      "en": [
+        "Breast-conserving surgery or mastectomy, with armpit node surgery", "Radiotherapy", "Hormone therapy (tamoxifen, aromatase inhibitors)",
+        "Chemotherapy", "Targeted therapy (e.g. trastuzumab for HER2-positive)"
+      ],
+      "ar": [
+        "استئصال الورم مع الحفاظ على الثدي أو استئصال الثدي، مع جراحة غدد الإبط", "العلاج الإشعاعي",
+        "العلاج الهرموني (تاموكسيفين ومثبطات الأروماتيز)", "العلاج الكيماوي", "العلاج الموجه (مثل تراستوزوماب للنوع HER2 الإيجابي)"
+      ]
+    },
+    "prevention": {
+      "en": [
+        "Monthly self-examination", "Mammogram screening as advised", "Breastfeeding, healthy weight, physical activity",
+        "Genetic counselling for strong family history"
+      ],
+      "ar": [
+        "الفحص الذاتي الشهري", "أشعة الماموجرام الدورية حسب النصيحة", "الرضاعة الطبيعية والوزن الصحي والنشاط البدني",
+        "استشارة وراثية عند وجود تاريخ عائلي قوي"
+      ]
+    },
+    "redFlags": {
+      "en": [
+        "Any new breast lump: see a doctor within two weeks", "Bloody nipple discharge or skin changes",
+        "Bone pain, breathlessness or headaches after breast cancer"
+      ],
+      "ar": [
+        "أي كتلة جديدة في الثدي: راجعي الطبيب خلال أسبوعين", "إفرازات دموية من الحلمة أو تغيرات في الجلد",
+        "ألم في العظام أو ضيق تنفس أو صداع بعد الإصابة بسرطان الثدي"
+      ]
+    }
+  },
+  "clinical": {
+    "summary": "Breast cancer, most often invasive ductal carcinoma of no special type, is the commonest cancer in women worldwide and in Egypt. Management depends on stage and biology (ER/PR, HER2, Ki-67): breast-conserving surgery or mastectomy with sentinel node biopsy/axillary clearance, adjuvant radiotherapy, endocrine therapy for hormone-receptor-positive disease, chemotherapy and anti-HER2 therapy. Lymphatic spread is primarily to axillary nodes; haematogenous spread to bone, liver, lung and brain.",
+    "mechanism": [
+      "Accumulating mutations (BRCA1/2, TP53, PIK3CA) in ductal/lobular epithelium cause clonal proliferation; oestrogen drives growth of ER-positive tumours.",
+      "Carcinoma in situ breaches the basement membrane to become invasive, often provoking a desmoplastic (spiculated) reaction.",
+      "Tumour cells enter lymphatics, reaching axillary then supraclavicular/internal mammary nodes.",
+      "Haematogenous dissemination seeds bone (often osteolytic), liver, lung and brain."
+    ]
+  }
+}

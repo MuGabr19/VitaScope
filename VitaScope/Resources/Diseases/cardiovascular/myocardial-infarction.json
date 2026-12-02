@@ -1,0 +1,315 @@
+{
+  "id": "myocardial-infarction",
+  "system": "cardiovascular",
+  "name": { "en": "Heart Attack (Myocardial Infarction)", "ar": "الجلطة القلبية (احتشاء عضلة القلب)" },
+  "synonyms": [
+    "myocardial infarction", "heart attack", "stemi", "anterior stemi", "nstemi", "acute mi", "mi", "acute coronary syndrome", "acs",
+    "lad occlusion", "احتشاء عضلة القلب", "جلطة القلب", "جلطه القلب", "جلطة في القلب", "جلطة بالقلب", "ازمة قلبية", "أزمة قلبية", "ذبحة قلبية"
+  ],
+  "complaints": [
+    "chest pain", "crushing chest pain", "chest tightness", "left arm pain", "jaw pain", "cold sweat", "sweating", "ألم في الصدر", "الم في الصدر",
+    "وجع في الصدر", "ألم في الذراع الشمال", "عرق بارد"
+  ],
+  "focus": "heart",
+  "sex": null,
+  "involves": "^Left ventricle$|^Right ventricle$|^Anterior interventricular artery|papillary muscle of left ventricle",
+  "reveal": ["organs", "arteries"],
+  "scale": {
+    "kind": "severity",
+    "levels": [
+      { "at": 0.0, "en": "Small infarct", "ar": "احتشاء صغير" },
+      { "at": 0.4, "en": "Moderate", "ar": "متوسط" },
+      { "at": 0.7, "en": "Large infarct", "ar": "احتشاء كبير" },
+      { "at": 0.88, "en": "With heart failure", "ar": "مع هبوط القلب" }
+    ]
+  },
+  "default": 0.5,
+  "effects": [
+    {
+      "type": "occlusion",
+      "vessels": "^Anterior interventricular artery|^Septal branches of anterior interventricular artery$",
+      "clotIn": "^Anterior interventricular artery",
+      "at": [0.25, 0.85, 0.6]
+    },
+    {
+      "type": "lesion",
+      "targets": "^Left ventricle$|^Right ventricle$|papillary muscle of left ventricle",
+      "territory": { "vessel": "^Anterior interventricular artery", "fraction": 0.5 },
+      "kind": "infarct",
+      "radius": 0.04
+    },
+    { "type": "contractility", "value": 0.45 },
+    { "type": "heartRate", "value": 1.3 },
+    { "type": "pallor", "value": 0.35, "from": 0.4 },
+    {
+      "type": "lesion",
+      "targets": "^Inferior lobe of right lung$",
+      "at": { "structure": "^Inferior lobe of right lung$", "rel": [0.5, 0.25, 0.45] },
+      "kind": "fluid",
+      "radius": 0.06,
+      "from": 0.75
+    },
+    {
+      "type": "lesion",
+      "targets": "^Inferior lobe of left lung$",
+      "at": { "structure": "^Inferior lobe of left lung$", "rel": [0.5, 0.25, 0.45] },
+      "kind": "fluid",
+      "radius": 0.06,
+      "from": 0.75
+    },
+    { "type": "respRate", "value": 1.4, "from": 0.75 },
+    { "type": "circulation", "value": 0.75, "from": 0.8 },
+    { "type": "irregularRhythm", "from": 0.9 }
+  ],
+  "story": [
+    {
+      "title": { "en": "Your heart", "ar": "قلبك" },
+      "text": {
+        "en": "Your heart is a muscle that pumps all day. It gets its own oxygen from small arteries on its surface, the coronary arteries.",
+        "ar": "القلب عضلة تضخ الدم طوال الوقت، ويحصل على الأكسجين الخاص به من شرايين صغيرة على سطحه تسمى الشرايين التاجية."
+      },
+      "stage": 0,
+      "camera": { "focus": "heart" },
+      "labels": [
+        { "structure": "^Anterior interventricular artery", "text": {"en": "Front heart artery (LAD)", "ar": "الشريان الأمامي (LAD)"} },
+        { "structure": "^Left ventricle$", "text": {"en": "Left ventricle", "ar": "البطين الأيسر"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "deoxygenated",
+          "count": 10,
+          "duration": 3.2,
+          "path": [
+            { "along": "^Superior vena cava$" },
+            { "structure": "^Right atrium$" },
+            { "structure": "^Right ventricle$" },
+            { "along": "^Pulmonary trunk$" },
+            { "along": "^Right pulmonary artery$" }
+          ],
+          "size": 0.0028
+        },
+        {
+          "type": "flow",
+          "kind": "oxygen",
+          "count": 10,
+          "duration": 3.2,
+          "path": [
+            { "structure": "^Left superior pulmonary vein$" },
+            { "structure": "^Left atrium$" },
+            { "structure": "^Left ventricle$", "rel": [0.4, 0.55, 0.5] },
+            { "along": "^Ascending aorta$" },
+            { "along": "^Aortic arch$" },
+            { "along": "^Thoracic aorta$", "end": 0.4 }
+          ],
+          "size": 0.0028
+        },
+        {
+          "type": "flow",
+          "kind": "blood",
+          "count": 10,
+          "duration": 2.2,
+          "path": [
+            { "along": "^Ascending aorta$", "end": 0.15 },
+            { "along": "^Left coronary artery$" },
+            { "along": "^Anterior interventricular artery", "end": 1.0 }
+          ],
+          "size": 0.0018
+        }
+      ]
+    },
+    {
+      "title": { "en": "A plaque breaks open", "ar": "انفجار لويحة دهنية" },
+      "text": {
+        "en": "Over years, fatty plaque builds up inside the artery. Suddenly its surface cracks and a blood clot forms on it within minutes.",
+        "ar": "على مدى سنوات تتراكم لويحة دهنية داخل الشريان، ثم يتشقق سطحها فجأة وتتكون عليها جلطة دموية خلال دقائق."
+      },
+      "stage": 0.05,
+      "camera": { "structure": "^Anterior interventricular artery", "angle": "front", "zoom": 1.2 },
+      "highlight": "^Anterior interventricular artery",
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "blood",
+          "count": 8,
+          "duration": 2.2,
+          "path": [
+            { "along": "^Ascending aorta$", "end": 0.15 },
+            { "along": "^Left coronary artery$" },
+            { "along": "^Anterior interventricular artery", "end": 0.35 }
+          ],
+          "size": 0.0018
+        },
+        {
+          "type": "pulse",
+          "at": { "structure": "^Anterior interventricular artery", "rel": [0.5, 0.75, 0.5] },
+          "kind": "plaque",
+          "radius": 0.012,
+          "period": 1.2
+        },
+        {
+          "type": "flow",
+          "kind": "clot",
+          "count": 1,
+          "duration": 2.5,
+          "path": [{"along": "^Left coronary artery$"}, {"along": "^Anterior interventricular artery", "end": 0.3}],
+          "size": 0.0035,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "title": { "en": "The artery is blocked", "ar": "انسداد الشريان" },
+      "text": {
+        "en": "The clot closes the front artery of the heart completely. Blood can no longer reach the front wall and tip of the left ventricle.",
+        "ar": "تسد الجلطة الشريان الأمامي للقلب تمامًا، فلا يصل الدم إلى الجدار الأمامي وقمة البطين الأيسر."
+      },
+      "stage": 0.4,
+      "camera": { "structure": "^Left ventricle$", "angle": "front" },
+      "labels": [{"structure": "^Anterior interventricular artery", "text": {"en": "Blocked artery", "ar": "الشريان المسدود"}}],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "blood",
+          "count": 10,
+          "duration": 1.6,
+          "path": [
+            { "along": "^Ascending aorta$", "end": 0.15 },
+            { "along": "^Left coronary artery$" },
+            { "along": "^Anterior interventricular artery", "end": 0.3 }
+          ],
+          "size": 0.0018
+        },
+        { "type": "grow", "from": 0.25, "to": 0.5, "duration": 4 }
+      ]
+    },
+    {
+      "title": { "en": "Heart muscle is damaged", "ar": "تلف عضلة القلب" },
+      "text": {
+        "en": "Without oxygen the muscle starts to die within minutes, so every minute counts. The damaged wall pumps weakly and the heart beats faster.",
+        "ar": "بدون أكسجين تبدأ العضلة في التلف خلال دقائق، لذلك كل دقيقة مهمة. الجزء المتضرر ينقبض بضعف ويزيد القلب من سرعة نبضه."
+      },
+      "stage": 0.6,
+      "camera": { "structure": "^Left ventricle$", "angle": "left", "zoom": 1.1 },
+      "highlight": "^Left ventricle$",
+      "motions": [
+        { "type": "grow", "from": 0.4, "to": 0.8, "duration": 5 },
+        { "type": "pulse", "at": {"structure": "^Left ventricle$", "rel": [0.6, 0.3, 0.7]}, "kind": "fluid", "radius": 0.04, "period": 1.6 }
+      ]
+    },
+    {
+      "title": { "en": "Possible complications", "ar": "المضاعفات المحتملة" },
+      "text": {
+        "en": "A large attack can weaken the pump so fluid backs up into the lungs, and can trigger dangerous heart rhythms. Fast treatment lowers these risks.",
+        "ar": "الجلطة الكبيرة قد تُضعف المضخة فتتجمع سوائل في الرئتين، وقد تسبب اضطرابات خطيرة في نبض القلب. العلاج السريع يقلل هذه المخاطر."
+      },
+      "stage": 1,
+      "camera": { "focus": "chest" },
+      "labels": [{"structure": "^Inferior lobe of right lung$", "text": {"en": "Fluid in the lungs", "ar": "سوائل بالرئة"}}],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "fluid",
+          "count": 10,
+          "duration": 3,
+          "path": [
+            { "structure": "^Left atrium$" },
+            { "structure": "^Left superior pulmonary vein$" },
+            { "structure": "^Inferior lobe of left lung$", "rel": [0.5, 0.2, 0.5] }
+          ],
+          "size": 0.002
+        }
+      ]
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "Call an ambulance at once. Doctors open the artery with a balloon and stent (or a clot-dissolving drug), then give medicines and cardiac rehab to protect the heart.",
+        "ar": "اطلب الإسعاف فورًا. يفتح الأطباء الشريان بالبالون والدعامة (أو بدواء مذيب للجلطة)، ثم تُعطى أدوية وبرنامج تأهيل قلبي لحماية القلب."
+      },
+      "stage": 0.3,
+      "camera": { "structure": "^Anterior interventricular artery", "angle": "front" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "blood",
+          "count": 12,
+          "duration": 2.2,
+          "path": [
+            { "along": "^Ascending aorta$", "end": 0.15 },
+            { "along": "^Left coronary artery$" },
+            { "along": "^Anterior interventricular artery", "end": 1.0 }
+          ],
+          "size": 0.0018
+        },
+        {
+          "type": "flow",
+          "kind": "medicine",
+          "count": 3,
+          "duration": 5,
+          "path": [
+            { "along": "^Femoral artery \\(right\\)$", "reverse": true },
+            { "along": "^Abdominal aorta$" },
+            { "along": "^Thoracic aorta$" },
+            { "along": "^Aortic arch$" },
+            { "along": "^Ascending aorta$", "end": 0.15 },
+            { "along": "^Left coronary artery$" },
+            { "along": "^Anterior interventricular artery", "end": 0.3 }
+          ],
+          "size": 0.0025
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Heavy, crushing or tight chest pain lasting more than 15 minutes", "Pain spreading to the left arm, neck, jaw or back", "Cold sweat",
+        "Shortness of breath", "Nausea or vomiting", "In women, diabetics and the elderly: tiredness or breathlessness without clear pain"
+      ],
+      "ar": [
+        "ألم ثقيل أو ضاغط في الصدر يستمر أكثر من ١٥ دقيقة", "ألم يمتد للذراع الشمال أو الرقبة أو الفك أو الظهر", "عرق بارد", "ضيق في التنفس",
+        "غثيان أو قيء", "عند السيدات ومرضى السكر وكبار السن: إرهاق أو نهجان دون ألم واضح"
+      ]
+    },
+    "causes": {
+      "en": [
+        "Atherosclerosis of the coronary arteries", "Smoking", "Diabetes", "High blood pressure", "High LDL cholesterol",
+        "Family history, obesity and lack of exercise"
+      ],
+      "ar": ["تصلب الشرايين التاجية", "التدخين", "مرض السكر", "ارتفاع ضغط الدم", "ارتفاع الكوليسترول الضار", "التاريخ العائلي والسمنة وقلة الحركة"]
+    },
+    "tests": {
+      "en": ["ECG (ST elevation in the front leads)", "Troponin blood test", "Echocardiogram", "Coronary angiography"],
+      "ar": ["رسم قلب (ارتفاع مقطع ST في الأقطاب الأمامية)", "تحليل التروبونين", "إيكو على القلب", "قسطرة تشخيصية على الشرايين التاجية"]
+    },
+    "treatment": {
+      "en": [
+        "Emergency angioplasty with a stent (primary PCI)", "Clot-dissolving drug if PCI is not quickly available",
+        "Aspirin plus a second antiplatelet drug", "High-dose statin, beta-blocker and ACE inhibitor", "Cardiac rehabilitation"
+      ],
+      "ar": [
+        "قسطرة عاجلة وتركيب دعامة", "دواء مذيب للجلطة إذا لم تتوفر القسطرة سريعًا", "الأسبرين مع دواء آخر مضاد للصفائح",
+        "ستاتين بجرعة عالية وحاصر بيتا ومثبط الإنزيم المحول", "برنامج التأهيل القلبي"
+      ]
+    },
+    "prevention": {
+      "en": ["Stop smoking", "Control blood pressure, sugar and cholesterol", "Regular exercise and a healthy diet", "Take prescribed medicines every day"],
+      "ar": ["الإقلاع عن التدخين", "ضبط الضغط والسكر والكوليسترول", "رياضة منتظمة وغذاء صحي", "الالتزام بالأدوية الموصوفة يوميًا"]
+    },
+    "redFlags": {
+      "en": ["Chest pain lasting over 15 minutes: call an ambulance", "Fainting or very fast/irregular heartbeat", "Severe breathlessness"],
+      "ar": ["ألم في الصدر أكثر من ١٥ دقيقة: اطلب الإسعاف فورًا", "إغماء أو نبض سريع جدًا أو غير منتظم", "ضيق تنفس شديد"]
+    }
+  },
+  "clinical": {
+    "summary": "Acute anterior ST-elevation myocardial infarction due to thrombotic occlusion of the proximal left anterior descending artery. The infarct involves the anterior wall, anterior septum and apex of the left ventricle; reperfusion by primary PCI within 120 minutes of diagnosis (or fibrinolysis if PCI is unavailable) is the priority.",
+    "mechanism": [
+      "A lipid-rich, thin-cap plaque in the proximal LAD ruptures or erodes.",
+      "Platelet activation and the coagulation cascade form an occlusive thrombus.",
+      "Transmural ischaemia spreads from subendocardium to epicardium as a wavefront over hours.",
+      "Necrosis of the anterior wall and apex causes regional akinesia and reduced ejection fraction.",
+      "Complications: acute heart failure/pulmonary oedema, cardiogenic shock, ventricular arrhythmias, LV thrombus and mechanical rupture."
+    ]
+  }
+}

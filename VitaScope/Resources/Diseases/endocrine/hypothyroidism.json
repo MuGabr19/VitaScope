@@ -1,0 +1,212 @@
+{
+  "id": "hypothyroidism",
+  "system": "endocrine",
+  "name": { "en": "Hypothyroidism (Underactive Thyroid)", "ar": "خمول الغدة الدرقية (قصور الغدة الدرقية)" },
+  "synonyms": [
+    "hypothyroidism", "underactive thyroid", "hashimoto's thyroiditis", "hashimoto thyroiditis", "hashimoto", "autoimmune thyroiditis", "myxoedema",
+    "myxedema", "low thyroid", "خمول الغدة الدرقية", "قصور الغدة الدرقية", "كسل الغدة الدرقية", "نقص هرمون الغدة الدرقية", "هاشيموتو",
+    "التهاب الغدة الدرقية المناعي"
+  ],
+  "complaints": [
+    "tiredness", "fatigue", "weight gain", "feeling cold", "constipation", "dry skin", "hair loss", "slow heartbeat", "low mood", "إرهاق", "تعب",
+    "زيادة الوزن", "الإحساس بالبرد", "إمساك", "جفاف الجلد", "تساقط الشعر", "اكتئاب"
+  ],
+  "focus": "head",
+  "sex": null,
+  "involves": "^Thyroid gland$",
+  "reveal": ["organs"],
+  "scale": {
+    "kind": "severity",
+    "levels": [
+      { "at": 0.0, "en": "Subclinical", "ar": "تحت إكلينيكي" },
+      { "at": 0.35, "en": "Overt", "ar": "صريح" },
+      { "at": 0.75, "en": "Severe (myxoedema)", "ar": "شديد (الوذمة المخاطية)" }
+    ]
+  },
+  "default": 0.45,
+  "effects": [
+    {
+      "type": "lesion",
+      "targets": "^Thyroid gland$",
+      "at": { "structure": "^Thyroid gland$", "rel": [0.5, 0.5, 0.5] },
+      "kind": "inflammation",
+      "radius": 0.03
+    },
+    { "type": "shrink", "structures": "^Thyroid gland$", "factor": 0.65, "toward": [0.5, 0.5, 0.5], "from": 0.3 },
+    { "type": "heartRate", "value": 0.78 },
+    { "type": "respRate", "value": 0.9, "from": 0.6 },
+    { "type": "pallor", "value": 0.35, "from": 0.4 },
+    { "type": "legEdema", "left": 0.3, "right": 0.3, "from": 0.6 }
+  ],
+  "story": [
+    {
+      "title": { "en": "Your thyroid gland", "ar": "الغدة الدرقية" },
+      "text": {
+        "en": "The thyroid in the front of the neck makes hormones (T4 and T3) that set how fast every cell works, like the accelerator of the body.",
+        "ar": "تصنع الغدة الدرقية في مقدمة الرقبة هرمونات (T4 وT3) تحدد سرعة عمل كل خلية، مثل دواسة البنزين في الجسم."
+      },
+      "stage": 0,
+      "camera": { "structure": "^Thyroid gland$", "angle": "front", "zoom": 1.3 },
+      "labels": [
+        { "structure": "^Thyroid gland$", "text": {"en": "Thyroid gland", "ar": "الغدة الدرقية"} },
+        { "structure": "^Hyposphysis$", "text": {"en": "Pituitary (control)", "ar": "الغدة النخامية (التحكم)"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "hormone",
+          "count": 10,
+          "duration": 3,
+          "path": [{"structure": "^Thyroid gland$"}, {"structure": "^Superior vena cava$"}, {"structure": "^Right atrium$"}],
+          "size": 0.0018
+        }
+      ]
+    },
+    {
+      "title": { "en": "The immune system attacks", "ar": "المناعة تهاجم" },
+      "text": {
+        "en": "The most common cause is Hashimoto's thyroiditis: the immune system slowly inflames and damages the gland. Other causes include previous thyroid surgery or radioactive iodine.",
+        "ar": "السبب الأكثر شيوعًا هو التهاب الغدة الدرقية المناعي (هاشيموتو)، إذ يهاجم جهاز المناعة الغدة ببطء ويتلفها. ومن الأسباب الأخرى جراحة سابقة بالغدة أو العلاج باليود المشع."
+      },
+      "stage": 0.2,
+      "camera": { "structure": "^Thyroid gland$", "angle": "front", "zoom": 1.4 },
+      "highlight": "^Thyroid gland$",
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "immune",
+          "count": 10,
+          "duration": 3,
+          "path": [{"structure": "^Aortic arch$"}, {"along": "^Right common carotid artery$"}, {"structure": "^Thyroid gland$"}],
+          "size": 0.002
+        },
+        { "type": "pulse", "at": {"structure": "^Thyroid gland$"}, "kind": "immune", "radius": 0.03, "period": 1.5 }
+      ]
+    },
+    {
+      "title": { "en": "Less hormone", "ar": "هرمون أقل" },
+      "text": {
+        "en": "Over years the damaged gland becomes smaller and makes less hormone. The pituitary tries to push it with more TSH, which is why TSH rises in blood tests.",
+        "ar": "على مدى سنوات تصغر الغدة التالفة وتقل كمية الهرمون، فتحاول الغدة النخامية تنشيطها بإفراز المزيد من TSH، ولهذا يرتفع TSH في التحاليل."
+      },
+      "stage": 0.6,
+      "camera": { "structure": "^Thyroid gland$", "angle": "front", "zoom": 1.3 },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "hormone",
+          "count": 2,
+          "duration": 4,
+          "path": [{"structure": "^Thyroid gland$"}, {"structure": "^Superior vena cava$"}, {"structure": "^Right atrium$"}],
+          "size": 0.0018
+        }
+      ]
+    },
+    {
+      "title": { "en": "The body slows down", "ar": "الجسم يتباطأ" },
+      "text": {
+        "en": "You feel tired, cold and low, gain weight, get constipated and have dry skin and hair. The heart beats more slowly and the face and legs can look puffy.",
+        "ar": "تشعر بالتعب والبرد والإحباط، ويزيد الوزن، ويحدث إمساك وجفاف في الجلد والشعر، ويبطؤ القلب، وقد يظهر انتفاخ في الوجه والساقين."
+      },
+      "stage": 0.9,
+      "camera": { "focus": "body" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "deoxygenated",
+          "count": 6,
+          "duration": 4.5,
+          "path": [
+            { "along": "^Superior vena cava$" },
+            { "structure": "^Right atrium$" },
+            { "structure": "^Right ventricle$" },
+            { "along": "^Pulmonary trunk$" },
+            { "along": "^Right pulmonary artery$" }
+          ],
+          "size": 0.0028
+        },
+        {
+          "type": "flow",
+          "kind": "oxygen",
+          "count": 6,
+          "duration": 4.5,
+          "path": [
+            { "structure": "^Left superior pulmonary vein$" },
+            { "structure": "^Left atrium$" },
+            { "structure": "^Left ventricle$", "rel": [0.4, 0.55, 0.5] },
+            { "along": "^Ascending aorta$" },
+            { "along": "^Aortic arch$" },
+            { "along": "^Thoracic aorta$", "end": 0.4 }
+          ],
+          "size": 0.0028
+        }
+      ]
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "One levothyroxine tablet each morning on an empty stomach replaces the missing hormone. The dose is adjusted with TSH blood tests, and most people feel normal again.",
+        "ar": "قرص ليفوثيروكسين واحد كل صباح على معدة فارغة يعوّض الهرمون الناقص، ويُضبط الجرعة بتحليل TSH، ويعود معظم المرضى لحالتهم الطبيعية."
+      },
+      "stage": 0.3,
+      "camera": { "structure": "^Thyroid gland$", "angle": "front" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "hormone",
+          "count": 10,
+          "duration": 4,
+          "path": [{"structure": "^Stomach$"}, {"along": "^Duodenum$"}, {"structure": "^Superior mesenteric vein$"}, {"structure": "^Right atrium$"}],
+          "size": 0.0018
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": ["Tiredness and sleepiness", "Weight gain", "Feeling cold", "Constipation", "Dry skin, hair loss", "Low mood, slow thinking", "Heavy periods"],
+      "ar": ["تعب ونعاس", "زيادة الوزن", "الإحساس بالبرد", "إمساك", "جفاف الجلد وتساقط الشعر", "اكتئاب وبطء التفكير", "غزارة الدورة الشهرية"]
+    },
+    "causes": {
+      "en": [
+        "Hashimoto's (autoimmune) thyroiditis", "After thyroid surgery or radioactive iodine", "Iodine deficiency",
+        "Some medicines (amiodarone, lithium)", "More common in women and after pregnancy"
+      ],
+      "ar": [
+        "التهاب الغدة الدرقية المناعي (هاشيموتو)", "بعد جراحة الغدة أو العلاج باليود المشع", "نقص اليود", "بعض الأدوية (أميودارون، ليثيوم)",
+        "أكثر شيوعًا في النساء وبعد الولادة"
+      ]
+    },
+    "tests": {
+      "en": ["TSH (high)", "Free T4 (low)", "Anti-TPO antibodies", "Cholesterol and blood count"],
+      "ar": ["تحليل TSH (مرتفع)", "تحليل T4 الحر (منخفض)", "الأجسام المضادة لإنزيم TPO", "الكوليسترول وصورة الدم"]
+    },
+    "treatment": {
+      "en": [
+        "Levothyroxine once daily on an empty stomach", "TSH check 6–8 weeks after each dose change",
+        "Higher dose needs in pregnancy (tell your doctor early)", "Separate from iron or calcium tablets by 4 hours"
+      ],
+      "ar": [
+        "ليفوثيروكسين مرة يوميًا على معدة فارغة", "تحليل TSH بعد ٦ إلى ٨ أسابيع من أي تغيير في الجرعة",
+        "تزيد الجرعة المطلوبة أثناء الحمل (أبلغي الطبيب مبكرًا)", "افصل بينه وبين أقراص الحديد أو الكالسيوم بأربع ساعات"
+      ]
+    },
+    "prevention": {
+      "en": ["Use iodised salt", "Screening in pregnancy or if symptoms appear"],
+      "ar": ["استخدام الملح المعالج باليود", "الفحص أثناء الحمل أو عند ظهور أعراض"]
+    },
+    "redFlags": {
+      "en": ["Extreme drowsiness, confusion or very low temperature (myxoedema coma)", "Very slow pulse or fainting", "Chest pain when starting treatment"],
+      "ar": ["نعاس شديد أو تشوش أو انخفاض شديد في الحرارة (غيبوبة الوذمة المخاطية)", "نبض بطيء جدًا أو إغماء", "ألم في الصدر عند بدء العلاج"]
+    }
+  },
+  "clinical": {
+    "summary": "Primary hypothyroidism, most commonly from chronic autoimmune (Hashimoto's) thyroiditis with anti-TPO antibodies, lymphocytic infiltration and eventual atrophy; biochemically raised TSH with low free T4 (subclinical: raised TSH, normal FT4). Causes bradycardia, hypercholesterolaemia, non-pitting myxoedema and, rarely, myxoedema coma. Treatment is levothyroxine titrated to TSH (≈1.6 µg/kg/day, lower start in elderly or cardiac patients).",
+    "mechanism": [
+      "Autoimmune lymphocytic infiltration with anti-TPO and anti-thyroglobulin antibodies destroys follicles.",
+      "Fibrosis and atrophy reduce T4/T3 synthesis (some patients have an early goitre).", "Loss of negative feedback raises pituitary TSH.",
+      "Reduced thyroid hormone lowers metabolic rate, cardiac output and heart rate.",
+      "Glycosaminoglycan accumulation in tissues causes non-pitting oedema (myxoedema)."
+    ]
+  }
+}

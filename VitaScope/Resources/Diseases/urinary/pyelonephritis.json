@@ -1,0 +1,234 @@
+{
+  "id": "pyelonephritis",
+  "system": "urinary",
+  "name": { "en": "Pyelonephritis (Kidney Infection)", "ar": "التهاب الحويضة والكلية (عدوى الكلى)" },
+  "synonyms": [
+    "pyelonephritis", "acute pyelonephritis", "kidney infection", "upper urinary tract infection", "upper uti", "renal infection", "التهاب الكلى",
+    "عدوى الكلى", "التهاب حوض الكلى", "التهاب الحويضة والكلية", "صديد على الكلى", "التهاب كلوي"
+  ],
+  "complaints": [
+    "fever with flank pain", "loin pain", "rigors", "burning urine", "vomiting", "cloudy urine", "حرارة مع ألم في الجنب", "رعشة", "حرقان في البول",
+    "قيء", "بول عكر"
+  ],
+  "focus": "abdomen",
+  "sex": null,
+  "involves": "^Kidney \\(right\\)$|^Renal pelvis \\(right\\)$|^Ureter \\(right\\)$|^Urinary bladder$",
+  "reveal": ["organs"],
+  "scale": {
+    "kind": "severity",
+    "levels": [
+      { "at": 0.0, "en": "Mild", "ar": "بسيط" },
+      { "at": 0.4, "en": "Moderate", "ar": "متوسط" },
+      { "at": 0.7, "en": "Severe / sepsis", "ar": "شديد / تسمم بالدم" }
+    ]
+  },
+  "default": 0.45,
+  "effects": [
+    {
+      "type": "lesion",
+      "targets": "^Urinary bladder$",
+      "at": { "structure": "^Urinary bladder$", "rel": [0.5, 0.4, 0.5] },
+      "kind": "inflammation",
+      "radius": 0.04
+    },
+    {
+      "type": "lesion",
+      "targets": "^Kidney \\(right\\)$|^Renal pelvis \\(right\\)$",
+      "at": { "structure": "^Kidney \\(right\\)$", "rel": [0.4, 0.5, 0.5] },
+      "kind": "infection",
+      "radius": 0.06
+    },
+    { "type": "enlarge", "structures": "^Kidney \\(right\\)$", "factor": 1.15 },
+    { "type": "highlight", "structures": "^Ureter \\(right\\)$" },
+    { "type": "mass", "in": "^Kidney \\(right\\)$", "rel": [0.35, 0.7, 0.5], "radius": 0.012, "kind": "abscess", "from": 0.8 },
+    { "type": "heartRate", "value": 1.4 },
+    { "type": "respRate", "value": 1.3 },
+    { "type": "circulation", "value": 0.75, "from": 0.75 }
+  ],
+  "story": [
+    {
+      "title": { "en": "Your kidneys", "ar": "الكليتان" },
+      "text": {
+        "en": "Two bean-shaped kidneys lie at the back of the abdomen under the ribs. Urine leaves each one through a ureter to the bladder, flowing one way only.",
+        "ar": "تقع الكليتان على شكل حبة الفول في الجزء الخلفي من البطن أسفل الضلوع، ويخرج البول من كل منهما عبر الحالب إلى المثانة في اتجاه واحد فقط."
+      },
+      "stage": 0,
+      "camera": { "focus": "abdomen" },
+      "labels": [
+        { "structure": "^Kidney \\(right\\)$", "text": {"en": "Right kidney", "ar": "الكلية اليمنى"} },
+        { "structure": "^Ureter \\(right\\)$", "text": {"en": "Ureter", "ar": "الحالب"} },
+        { "structure": "^Urinary bladder$", "text": {"en": "Bladder", "ar": "المثانة"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "urine",
+          "count": 8,
+          "duration": 3.5,
+          "path": [{"structure": "^Renal pelvis \\(left\\)$"}, {"along": "^Ureter \\(left\\)$"}, {"structure": "^Urinary bladder$"}],
+          "size": 0.0018
+        },
+        {
+          "type": "flow",
+          "kind": "urine",
+          "count": 8,
+          "duration": 3.5,
+          "path": [{"structure": "^Renal pelvis \\(right\\)$"}, {"along": "^Ureter \\(right\\)$"}, {"structure": "^Urinary bladder$"}],
+          "size": 0.0018
+        }
+      ]
+    },
+    {
+      "title": { "en": "Germs travel upward", "ar": "صعود الميكروبات" },
+      "text": {
+        "en": "Bacteria from the bowel, usually E. coli, enter the bladder and climb up the ureter into the kidney. A blockage or stone makes this more likely.",
+        "ar": "تدخل بكتيريا من الأمعاء، غالبًا إي كولاي، إلى المثانة ثم تصعد عبر الحالب إلى الكلية، ويزيد وجود انسداد أو حصوة من احتمال ذلك."
+      },
+      "stage": 0.15,
+      "camera": { "structure": "^Ureter \\(right\\)$", "angle": "front" },
+      "highlight": "^Ureter \\(right\\)$",
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "bacteria",
+          "count": 12,
+          "duration": 4.5,
+          "path": [
+            { "structure": "^Urinary bladder$", "rel": [0.5, 0.0, 0.6] },
+            { "structure": "^Urinary bladder$" },
+            { "along": "^Ureter \\(right\\)$" },
+            { "structure": "^Renal pelvis \\(right\\)$" },
+            { "structure": "^Kidney \\(right\\)$" }
+          ],
+          "size": 0.0016
+        }
+      ]
+    },
+    {
+      "title": { "en": "The infected kidney", "ar": "الكلية الملتهبة" },
+      "text": {
+        "en": "The kidney becomes inflamed and swollen, with pus in its tissue. This causes high fever and pain in the side or back.",
+        "ar": "تلتهب الكلية وتتورم ويتكون صديد في أنسجتها، مما يسبب حرارة عالية وألمًا في الجنب أو الظهر."
+      },
+      "stage": 0.5,
+      "camera": { "structure": "^Kidney \\(right\\)$", "angle": "back", "zoom": 1.2 },
+      "highlight": "^Kidney \\(right\\)$",
+      "labels": [{"structure": "^Kidney \\(right\\)$", "text": {"en": "Inflamed kidney", "ar": "كلية ملتهبة"}}],
+      "motions": [
+        { "type": "pulse", "at": {"structure": "^Kidney \\(right\\)$"}, "kind": "immune", "radius": 0.045, "period": 1.5 },
+        { "type": "grow", "from": 0.3, "to": 0.65, "duration": 5 }
+      ]
+    },
+    {
+      "title": { "en": "When it is severe", "ar": "عندما يشتد" },
+      "text": {
+        "en": "Germs can enter the blood (sepsis), and rarely a pocket of pus (abscess) forms. This needs urgent hospital treatment with drip antibiotics.",
+        "ar": "قد تدخل الميكروبات إلى الدم (تسمم دموي)، ونادرًا يتكون تجمع صديدي (خراج)، وهذا يحتاج علاجًا عاجلًا بالمستشفى بمضادات حيوية بالوريد."
+      },
+      "stage": 1,
+      "camera": { "structure": "^Kidney \\(right\\)$", "angle": "back", "zoom": 1.2 },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "bacteria",
+          "count": 10,
+          "duration": 3.5,
+          "path": [
+            { "structure": "^Kidney \\(right\\)$" },
+            { "along": "^Right renal vein$" },
+            { "along": "^Inferior vena cava-ab$" },
+            { "along": "^Inferior vena cava-th$" }
+          ],
+          "size": 0.0016
+        },
+        { "type": "grow", "from": 0.7, "to": 1.0, "duration": 4 }
+      ]
+    },
+    {
+      "title": { "en": "What you feel", "ar": "ما تشعر به" },
+      "text": {
+        "en": "High fever with shivering, pain in the side or back, nausea or vomiting, and often burning and frequent urination.",
+        "ar": "حرارة عالية مع رعشة، وألم في الجنب أو الظهر، وغثيان أو قيء، وكثيرًا حرقان وكثرة في التبول."
+      },
+      "stage": 0.5,
+      "camera": { "focus": "abdomen" }
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "A urine culture guides antibiotics, usually for 7–14 days. Drink plenty of fluids. Most people feel better within 2–3 days of starting treatment.",
+        "ar": "تحدد مزرعة البول المضاد الحيوي المناسب، ويُؤخذ عادةً من ٧ إلى ١٤ يومًا مع شرب سوائل كثيرة، ويتحسن معظم المرضى خلال يومين إلى ثلاثة من بدء العلاج."
+      },
+      "stage": 0.2,
+      "camera": { "focus": "abdomen" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "medicine",
+          "count": 10,
+          "duration": 2.8,
+          "path": [{"along": "^Abdominal aorta$", "end": 0.3}, {"structure": "^Kidney \\(right\\)$"}],
+          "size": 0.0022
+        },
+        { "type": "grow", "from": 0.6, "to": 0.1, "duration": 5 }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "High fever and shivering", "Pain in the side or back", "Nausea and vomiting", "Burning, frequent or urgent urination",
+        "Cloudy or bloody urine"
+      ],
+      "ar": ["حرارة عالية ورعشة", "ألم في الجنب أو الظهر", "غثيان وقيء", "حرقان أو كثرة أو إلحاح في التبول", "بول عكر أو به دم"]
+    },
+    "causes": {
+      "en": [
+        "Bacteria climbing from the bladder (E. coli most often)", "Female sex and pregnancy", "Kidney stones or blockage",
+        "Diabetes or weak immunity", "Urinary catheter or enlarged prostate"
+      ],
+      "ar": [
+        "بكتيريا صاعدة من المثانة (غالبًا إي كولاي)", "الإناث والحمل", "حصوات الكلى أو الانسداد", "السكر أو ضعف المناعة",
+        "القسطرة البولية أو تضخم البروستاتا"
+      ]
+    },
+    "tests": {
+      "en": [
+        "Urine dipstick and culture", "Blood tests (blood count, CRP, kidney function)", "Blood cultures if very unwell",
+        "Ultrasound or CT to look for blockage or abscess"
+      ],
+      "ar": ["تحليل بول ومزرعة", "تحاليل دم (صورة دم، CRP، وظائف كلى)", "مزرعة دم إذا كانت الحالة شديدة", "سونار أو أشعة مقطعية للبحث عن انسداد أو خراج"]
+    },
+    "treatment": {
+      "en": [
+        "Antibiotics guided by culture (7–14 days)", "Fluids, fever and pain medicine", "Hospital and drip antibiotics if vomiting or severe",
+        "Drainage if there is a blockage or abscess"
+      ],
+      "ar": [
+        "مضادات حيوية حسب المزرعة (٧–١٤ يومًا)", "سوائل وخافض حرارة ومسكن", "دخول المستشفى ومضاد حيوي بالوريد عند القيء أو الحالات الشديدة",
+        "تصريف عند وجود انسداد أو خراج"
+      ]
+    },
+    "prevention": {
+      "en": ["Drink enough water", "Do not hold urine for long", "Wipe front to back and pass urine after intercourse", "Treat bladder infections early"],
+      "ar": ["شرب كمية كافية من الماء", "عدم حبس البول لفترات طويلة", "النظافة من الأمام للخلف والتبول بعد الجماع", "علاج التهاب المثانة مبكرًا"]
+    },
+    "redFlags": {
+      "en": [
+        "Confusion, very fast heartbeat or low blood pressure", "Persistent vomiting – cannot keep medicines down",
+        "Pregnancy with fever and back pain", "Little or no urine"
+      ],
+      "ar": ["تشوش أو ضربات قلب سريعة جدًا أو هبوط في الضغط", "قيء مستمر يمنع أخذ الدواء", "حمل مع حرارة وألم بالظهر", "قلة البول الشديدة أو انقطاعه"]
+    }
+  },
+  "clinical": {
+    "summary": "Acute pyelonephritis of the right kidney, usually ascending infection with uropathogenic E. coli. Presents with fever, flank pain and costovertebral angle tenderness; imaging is indicated for sepsis, poor response at 48–72 h or suspected obstruction or abscess.",
+    "mechanism": [
+      "Uropathogens colonise the periurethral area and ascend into the bladder.",
+      "P-fimbriae and vesicoureteric reflux or obstruction allow ascent through the ureter to the renal pelvis.",
+      "Bacteria invade the tubulointerstitium, causing neutrophilic infiltration and patchy wedge-shaped inflammation.",
+      "Renal swelling stretches the capsule, causing flank pain; cytokine release causes fever and rigors.",
+      "Bacteraemia can cause urosepsis; necrosis can coalesce into a renal or perinephric abscess."
+    ]
+  }
+}

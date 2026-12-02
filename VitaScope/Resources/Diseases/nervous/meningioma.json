@@ -1,0 +1,135 @@
+{
+  "id": "meningioma",
+  "system": "nervous",
+  "name": { "en": "Meningioma", "ar": "ورم السحايا (المينينجيوما)" },
+  "synonyms": [
+    "meningioma", "meningeal tumour", "meningeal tumor", "benign brain tumour", "benign brain tumor", "convexity meningioma", "ورم السحايا",
+    "ورم بالسحايا", "مينينجيوما", "ورم حميد بالمخ", "ورم حميد في المخ"
+  ],
+  "complaints": ["headache", "seizure", "gradual weakness", "vision problems", "personality change", "صداع", "تشنجات", "ضعف تدريجي", "مشاكل في النظر"],
+  "focus": "head",
+  "sex": null,
+  "involves": "^Parietal lobe$|^Frontal lobe$",
+  "reveal": ["nerves"],
+  "scale": {
+    "kind": "severity",
+    "levels": [
+      { "at": 0.0, "en": "Small, no symptoms", "ar": "صغير بلا أعراض" },
+      { "at": 0.4, "en": "Medium", "ar": "متوسط" },
+      { "at": 0.7, "en": "Large, pressing on brain", "ar": "كبير يضغط على المخ" }
+    ]
+  },
+  "default": 0.45,
+  "effects": [
+    { "type": "tumor", "in": "^Parietal lobe$", "rel": [0.78, 0.92, 0.6], "radius": 0.02, "style": "smooth" },
+    {
+      "type": "lesion",
+      "targets": "^Parietal lobe$|^Frontal lobe$|^White matter of telencephalon \\(left\\)$",
+      "at": { "structure": "^Parietal lobe$", "rel": [0.75, 0.85, 0.6] },
+      "kind": "fluid",
+      "radius": 0.03,
+      "from": 0.6
+    }
+  ],
+  "story": [
+    {
+      "title": { "en": "The brain's coverings", "ar": "أغشية المخ" },
+      "text": {
+        "en": "The brain is wrapped in thin protective layers called the meninges, lying just under the skull.",
+        "ar": "المخ مغلف بطبقات رقيقة واقية تسمى السحايا، تقع تحت عظام الجمجمة مباشرة."
+      },
+      "stage": 0,
+      "camera": { "structure": "^Parietal lobe$", "angle": "top" },
+      "labels": [
+        { "structure": "^Parietal lobe$", "text": {"en": "Parietal lobe", "ar": "الفص الجداري"} },
+        { "structure": "^Frontal lobe$", "text": {"en": "Frontal lobe", "ar": "الفص الجبهي"} }
+      ],
+      "motions": [{"type": "pulse", "at": {"structure": "^Parietal lobe$", "rel": [0.78, 0.97, 0.6]}, "kind": "immune", "radius": 0.03, "period": 2.5}]
+    },
+    {
+      "title": { "en": "A slow-growing lump", "ar": "كتلة بطيئة النمو" },
+      "text": {
+        "en": "A meningioma grows from cells of these coverings, not from the brain itself. Most are benign (not cancer) and grow very slowly over years.",
+        "ar": "تنمو المينينجيوما من خلايا هذه الأغشية وليس من المخ نفسه. معظمها حميد (ليس سرطانًا) وينمو ببطء شديد على مدى سنوات."
+      },
+      "stage": 0.2,
+      "camera": { "structure": "^Parietal lobe$", "angle": "left", "zoom": 1.2 },
+      "labels": [{"structure": "^Parietal lobe$", "text": {"en": "Meningioma", "ar": "المينينجيوما"}}],
+      "motions": [{"type": "grow", "from": 0.05, "to": 0.5, "duration": 5}]
+    },
+    {
+      "title": { "en": "Pressing on the brain", "ar": "الضغط على المخ" },
+      "text": {
+        "en": "It pushes the brain aside rather than growing into it. When large, it can press on areas for movement or sensation and cause swelling nearby.",
+        "ar": "يدفع المخ جانبًا بدل أن يخترقه، وعندما يكبر قد يضغط على مناطق الحركة أو الإحساس ويسبب تورمًا حوله."
+      },
+      "stage": 0.9,
+      "camera": { "structure": "^Parietal lobe$", "angle": "left" },
+      "highlight": "^Parietal lobe$",
+      "motions": [
+        { "type": "pulse", "at": {"structure": "^Parietal lobe$", "rel": [0.78, 0.92, 0.6]}, "kind": "fluid", "radius": 0.045, "period": 2.0 },
+        { "type": "grow", "from": 0.5, "to": 0.9, "duration": 4 }
+      ]
+    },
+    {
+      "title": { "en": "What you notice", "ar": "ماذا تلاحظ" },
+      "text": {
+        "en": "Many are found by chance on a scan. Larger ones can cause headaches, seizures or slowly increasing weakness or numbness on the opposite side.",
+        "ar": "كثير منها يُكتشف بالصدفة في الأشعة، أما الكبيرة فقد تسبب صداعًا أو تشنجات أو ضعفًا أو تنميلًا يزداد ببطء في الجانب المقابل."
+      },
+      "stage": 0.6,
+      "camera": { "focus": "head" }
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "Small meningiomas without symptoms are often just watched with regular MRI scans. Growing or symptomatic ones are removed by surgery or treated with focused radiation.",
+        "ar": "الأورام الصغيرة بلا أعراض تُتابع غالبًا برنين مغناطيسي دوري، أما التي تكبر أو تسبب أعراضًا فتُستأصل جراحيًا أو تُعالج بإشعاع مركّز."
+      },
+      "stage": 0.4,
+      "camera": { "structure": "^Parietal lobe$", "angle": "top" }
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Often none (found by chance)", "Headache", "Seizures", "Slowly increasing weakness or numbness",
+        "Vision or smell changes (depending on location)", "Personality change"
+      ],
+      "ar": ["غالبًا بلا أعراض (يُكتشف بالصدفة)", "صداع", "تشنجات", "ضعف أو تنميل يزداد ببطء", "تغير في النظر أو الشم (حسب المكان)", "تغير في الشخصية"]
+    },
+    "causes": {
+      "en": [
+        "Usually no clear cause", "More common in women and with age", "Previous radiation to the head", "Neurofibromatosis type 2",
+        "Long-term use of some progestogen medicines"
+      ],
+      "ar": [
+        "غالبًا لا يوجد سبب واضح", "أكثر شيوعًا في النساء ومع التقدم في السن", "التعرض السابق لإشعاع على الرأس",
+        "الورم الليفي العصبي من النوع الثاني", "الاستخدام الطويل لبعض أدوية البروجستيرون"
+      ]
+    },
+    "tests": {
+      "en": ["MRI of the brain with contrast", "CT scan", "Tissue diagnosis after surgery (WHO grade)"],
+      "ar": ["رنين مغناطيسي على المخ بالصبغة", "أشعة مقطعية", "فحص الورم بعد الجراحة لتحديد الدرجة"]
+    },
+    "treatment": {
+      "en": ["Watchful waiting with regular MRI", "Surgical removal", "Stereotactic radiosurgery or radiotherapy", "Anti-seizure medicines if needed"],
+      "ar": ["المتابعة برنين مغناطيسي دوري", "الاستئصال الجراحي", "الجراحة الإشعاعية الموجهة أو العلاج الإشعاعي", "أدوية منع التشنجات عند الحاجة"]
+    },
+    "prevention": { "en": [], "ar": [] },
+    "redFlags": {
+      "en": ["A first seizure", "New weakness, speech or vision problem", "Severe headache with vomiting"],
+      "ar": ["أول نوبة تشنج", "ضعف جديد أو مشكلة جديدة في الكلام أو النظر", "صداع شديد مع قيء"]
+    }
+  },
+  "clinical": {
+    "summary": "Meningioma arising from arachnoid cap cells, here a left parietal convexity lesion: the commonest primary intracranial tumour, extra-axial, dural-based and usually WHO grade 1. MRI shows a homogeneously enhancing mass with a dural tail; management ranges from surveillance of small asymptomatic lesions to Simpson-graded resection and stereotactic radiosurgery or radiotherapy for residual, recurrent or higher-grade tumours.",
+    "mechanism": [
+      "Arachnoid cap cells acquire mutations (commonly NF2; also TRAF7, AKT1, KLF4, SMO).",
+      "A well-circumscribed dural-based mass grows slowly, often with calcification.",
+      "It compresses rather than invades adjacent cortex; cortical irritation can cause seizures.",
+      "Larger tumours produce peritumoral oedema and mass effect with focal deficits.",
+      "Grade 2–3 tumours show brain invasion, higher mitotic activity and higher recurrence risk."
+    ]
+  }
+}

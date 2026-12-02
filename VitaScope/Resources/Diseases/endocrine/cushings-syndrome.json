@@ -1,0 +1,182 @@
+{
+  "id": "cushings-syndrome",
+  "system": "endocrine",
+  "name": { "en": "Cushing's Syndrome (Adrenal Adenoma)", "ar": "متلازمة كوشينج (ورم حميد بالغدة الكظرية)" },
+  "synonyms": [
+    "cushing's syndrome", "cushings syndrome", "cushing syndrome", "hypercortisolism", "adrenal adenoma", "cortisol-secreting adenoma",
+    "adrenal tumour", "adrenal tumor", "adrenal incidentaloma", "متلازمة كوشينج", "كوشينج", "زيادة الكورتيزول", "ورم بالغدة الكظرية",
+    "ورم الغدة فوق الكلوية", "ورم حميد بالغدة الكظرية"
+  ],
+  "complaints": [
+    "weight gain", "round face", "moon face", "purple stretch marks", "easy bruising", "muscle weakness", "high blood pressure", "high blood sugar",
+    "زيادة الوزن", "وش مدور", "تشققات بنفسجية", "كدمات بسهولة", "ضعف العضلات", "ضغط عالي", "سكر عالي"
+  ],
+  "focus": "upperAbdomen",
+  "sex": null,
+  "involves": "^Suprarenal gland \\((left|right)\\)$|^Kidney \\((left|right)\\)$|^Hyposphysis$",
+  "reveal": ["organs"],
+  "scale": {
+    "kind": "severity",
+    "levels": [
+      { "at": 0.0, "en": "Mild (subclinical)", "ar": "بسيطة (تحت إكلينيكية)" },
+      { "at": 0.4, "en": "Overt", "ar": "صريحة" },
+      { "at": 0.75, "en": "Severe", "ar": "شديدة" }
+    ]
+  },
+  "default": 0.5,
+  "effects": [
+    { "type": "tumor", "in": "^Suprarenal gland \\(left\\)$", "rel": [0.5, 0.45, 0.5], "radius": 0.016, "style": "smooth" },
+    { "type": "shrink", "structures": "^Suprarenal gland \\(right\\)$", "factor": 0.8, "toward": [0.5, 0.5, 0.5], "from": 0.4 },
+    { "type": "heartRate", "value": 1.1, "from": 0.4 },
+    { "type": "legEdema", "left": 0.25, "right": 0.25, "from": 0.7 }
+  ],
+  "story": [
+    {
+      "title": { "en": "The adrenal glands", "ar": "الغدد الكظرية" },
+      "text": {
+        "en": "Two small adrenal glands sit on top of the kidneys. They make cortisol, a stress hormone controlled by the pituitary gland in the head.",
+        "ar": "تجلس غدتان كظريتان صغيرتان فوق الكليتين، وتصنعان الكورتيزول، وهو هرمون الإجهاد الذي تتحكم فيه الغدة النخامية في الرأس."
+      },
+      "stage": 0,
+      "camera": { "structure": "^Suprarenal gland \\(left\\)$", "angle": "back", "zoom": 1.2 },
+      "labels": [
+        { "structure": "^Suprarenal gland \\(left\\)$", "text": {"en": "Left adrenal gland", "ar": "الغدة الكظرية اليسرى"} },
+        { "structure": "^Kidney \\(left\\)$", "text": {"en": "Left kidney", "ar": "الكلية اليسرى"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "hormone",
+          "count": 8,
+          "duration": 3,
+          "path": [
+            { "structure": "^Suprarenal gland \\(left\\)$", "rel": [0.5, 0.45, 0.5] },
+            { "along": "^Left renal vein$" },
+            { "along": "^Inferior vena cava-ab$" }
+          ],
+          "size": 0.0018
+        }
+      ]
+    },
+    {
+      "title": { "en": "A hormone-making lump", "ar": "كتلة تفرز الهرمون" },
+      "text": {
+        "en": "A benign growth (adenoma) forms in one adrenal gland and makes cortisol on its own, ignoring the body's controls.",
+        "ar": "يتكوّن ورم حميد في إحدى الغدتين الكظريتين ويفرز الكورتيزول من تلقاء نفسه متجاهلًا أنظمة التحكم في الجسم."
+      },
+      "stage": 0.4,
+      "camera": { "structure": "^Suprarenal gland \\(left\\)$", "angle": "back", "zoom": 1.4 },
+      "labels": [{"structure": "^Suprarenal gland \\(left\\)$", "text": {"en": "Adenoma", "ar": "الورم الحميد"}}],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "hormone",
+          "count": 24,
+          "duration": 2.4,
+          "path": [
+            { "structure": "^Suprarenal gland \\(left\\)$", "rel": [0.5, 0.45, 0.5] },
+            { "along": "^Left renal vein$" },
+            { "along": "^Inferior vena cava-ab$" },
+            { "along": "^Inferior vena cava-th$" }
+          ],
+          "size": 0.0018
+        },
+        { "type": "grow", "from": 0.1, "to": 0.45, "duration": 5 }
+      ]
+    },
+    {
+      "title": { "en": "The other gland goes quiet", "ar": "الغدة الأخرى تخمل" },
+      "text": {
+        "en": "High cortisol tells the pituitary to stop sending its signal (ACTH), so the healthy adrenal gland shrinks. This is why steroid support is needed after the tumour is removed.",
+        "ar": "يجعل الكورتيزول المرتفع الغدة النخامية توقف إشارتها (ACTH)، فتضمر الغدة الكظرية السليمة، ولهذا يُحتاج إلى تعويض بالكورتيزون بعد استئصال الورم."
+      },
+      "stage": 0.7,
+      "camera": { "structure": "^Suprarenal gland \\(right\\)$", "angle": "back", "zoom": 1.3 },
+      "labels": [
+        { "structure": "^Suprarenal gland \\(right\\)$", "text": {"en": "Shrunken gland", "ar": "الغدة الضامرة"} },
+        { "structure": "^Hyposphysis$", "text": {"en": "Pituitary", "ar": "الغدة النخامية"} }
+      ]
+    },
+    {
+      "title": { "en": "Effects on the body", "ar": "التأثير على الجسم" },
+      "text": {
+        "en": "Too much cortisol puts fat on the face, belly and upper back, thins skin and muscles, and causes purple stretch marks, bruising, high blood pressure, high sugar and weak bones.",
+        "ar": "يؤدي زيادة الكورتيزول إلى تراكم الدهون في الوجه والبطن وأعلى الظهر، وترقق الجلد والعضلات، وظهور تشققات بنفسجية وكدمات، وارتفاع الضغط والسكر، وهشاشة العظام."
+      },
+      "stage": 0.9,
+      "camera": { "focus": "body" }
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "The adenoma is removed by keyhole surgery (laparoscopic adrenalectomy). Steroid tablets are given for some months while the other gland recovers. Medicines can lower cortisol if surgery is delayed.",
+        "ar": "يُستأصل الورم بجراحة المنظار، ثم تُعطى أقراص الكورتيزون لعدة أشهر حتى تستعيد الغدة الأخرى نشاطها. ويمكن لبعض الأدوية خفض الكورتيزول إذا تأخرت الجراحة."
+      },
+      "stage": 0.4,
+      "camera": { "structure": "^Suprarenal gland \\(left\\)$", "angle": "back" }
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Weight gain on the belly, round face and fat pad on the upper back", "Wide purple stretch marks", "Easy bruising and thin skin",
+        "Weak thigh and shoulder muscles", "High blood pressure and high sugar", "Mood changes, irregular periods"
+      ],
+      "ar": [
+        "زيادة الوزن في البطن واستدارة الوجه وتراكم الدهون أعلى الظهر", "تشققات بنفسجية عريضة", "كدمات بسهولة وترقق الجلد", "ضعف عضلات الفخذ والكتف",
+        "ارتفاع الضغط والسكر", "تقلبات المزاج واضطراب الدورة"
+      ]
+    },
+    "causes": {
+      "en": [
+        "Long-term steroid medicines (most common overall)", "Pituitary tumour making ACTH (Cushing's disease)", "Cortisol-making adrenal adenoma",
+        "Rarely adrenal cancer or ACTH from other tumours"
+      ],
+      "ar": [
+        "تناول الكورتيزون لفترات طويلة (الأكثر شيوعًا عمومًا)", "ورم بالغدة النخامية يفرز ACTH (مرض كوشينج)",
+        "ورم حميد بالغدة الكظرية يفرز الكورتيزول", "نادرًا سرطان الغدة الكظرية أو أورام أخرى تفرز ACTH"
+      ]
+    },
+    "tests": {
+      "en": [
+        "Overnight 1 mg dexamethasone suppression test", "Late-night salivary cortisol", "24-hour urine free cortisol",
+        "ACTH level (low in adrenal cause)", "CT scan of the adrenal glands"
+      ],
+      "ar": [
+        "اختبار تثبيط الديكساميثازون ١ مجم ليلًا", "قياس الكورتيزول في اللعاب في وقت متأخر من الليل", "الكورتيزول الحر في بول ٢٤ ساعة",
+        "مستوى ACTH (منخفض في السبب الكظري)", "أشعة مقطعية على الغدد الكظرية"
+      ]
+    },
+    "treatment": {
+      "en": [
+        "Laparoscopic adrenalectomy", "Temporary steroid replacement after surgery", "Cortisol-lowering medicines (e.g. metyrapone, osilodrostat)",
+        "Treat blood pressure, diabetes and bone loss"
+      ],
+      "ar": [
+        "استئصال الغدة الكظرية بالمنظار", "تعويض مؤقت بالكورتيزون بعد الجراحة", "أدوية لخفض الكورتيزول (مثل ميتيرابون وأوسيلودروستات)",
+        "علاج الضغط والسكر وهشاشة العظام"
+      ]
+    },
+    "prevention": {
+      "en": ["Use steroid medicines only as prescribed, at the lowest effective dose", "Never stop long-term steroids suddenly"],
+      "ar": ["استخدام الكورتيزون فقط حسب وصف الطبيب وبأقل جرعة فعالة", "عدم إيقاف الكورتيزون طويل المدى فجأة"]
+    },
+    "redFlags": {
+      "en": [
+        "After surgery: vomiting, dizziness or collapse (low cortisol)", "Very high blood sugar or blood pressure",
+        "Severe infection or sudden back pain (fracture)"
+      ],
+      "ar": ["بعد الجراحة: قيء أو دوخة أو إغماء (نقص الكورتيزول)", "ارتفاع شديد في السكر أو الضغط", "عدوى شديدة أو ألم مفاجئ بالظهر (كسر)"]
+    }
+  },
+  "clinical": {
+    "summary": "ACTH-independent Cushing's syndrome from a cortisol-secreting left adrenal adenoma (typically <4 cm, low attenuation <10 HU on non-contrast CT). Biochemistry: failure of 1 mg dexamethasone suppression, raised late-night salivary/24-h urinary cortisol, suppressed ACTH; contralateral adrenal atrophy explains postoperative adrenal insufficiency. Treatment: laparoscopic adrenalectomy with perioperative glucocorticoid cover and gradual taper.",
+    "mechanism": [
+      "Autonomous cortisol secretion by a zona fasciculata adenoma (often PRKACA mutations).",
+      "Negative feedback suppresses CRH and pituitary ACTH.",
+      "Lack of ACTH causes atrophy of the contralateral adrenal and normal ipsilateral cortex.",
+      "Hypercortisolism drives central adiposity, protein catabolism (proximal myopathy, thin skin, striae), insulin resistance and hypertension.",
+      "Bone formation is suppressed, causing osteoporosis and vertebral fractures; immunosuppression increases infection risk."
+    ]
+  }
+}

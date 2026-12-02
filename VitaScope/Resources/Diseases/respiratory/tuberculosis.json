@@ -1,0 +1,279 @@
+{
+  "id": "tuberculosis",
+  "system": "respiratory",
+  "name": { "en": "Pulmonary Tuberculosis", "ar": "الدرن الرئوي (السل)" },
+  "synonyms": [
+    "tuberculosis", "tb", "pulmonary tuberculosis", "ptb", "pulmonary tb", "koch's disease", "cavitary tuberculosis", "miliary tuberculosis", "درن",
+    "الدرن", "سل", "السل", "السل الرئوي", "الدرن الرئوي", "تدرن"
+  ],
+  "complaints": [
+    "cough more than 2 weeks", "night sweats", "weight loss", "haemoptysis", "hemoptysis", "evening fever", "كحة أكثر من أسبوعين", "عرق بالليل",
+    "نقص الوزن", "كحة بدم", "سخونية بالليل"
+  ],
+  "focus": "lungs",
+  "sex": null,
+  "involves": "^Superior lobe of right lung$|^Right superior lobar bronchus$|^Apical segmental bronchus of right lung",
+  "reveal": ["organs"],
+  "scale": {
+    "kind": "stage",
+    "levels": [
+      { "at": 0.0, "en": "Early infection", "ar": "عدوى مبكرة" },
+      { "at": 0.35, "en": "Active disease", "ar": "مرض نشط" },
+      { "at": 0.6, "en": "Cavitary", "ar": "مع تجويف" },
+      { "at": 0.85, "en": "Disseminated (miliary)", "ar": "منتشر (دخني)" }
+    ]
+  },
+  "default": 0.55,
+  "effects": [
+    {
+      "type": "lesion",
+      "targets": "^Superior lobe of right lung$",
+      "at": { "structure": "^Superior lobe of right lung$", "rel": [0.45, 0.85, 0.35] },
+      "kind": "infection",
+      "radius": 0.06
+    },
+    { "type": "lymphNodes", "stations": ["hilar-right"], "size": 0.009 },
+    { "type": "lymphNodes", "stations": ["paratracheal"], "size": 0.008, "from": 0.35 },
+    { "type": "mass", "in": "^Superior lobe of right lung$", "rel": [0.45, 0.85, 0.35], "radius": 0.014, "kind": "abscess", "from": 0.6 },
+    {
+      "type": "lesion",
+      "targets": "^Superior lobe of left lung$",
+      "at": { "structure": "^Superior lobe of left lung$", "rel": [0.5, 0.88, 0.35] },
+      "kind": "infection",
+      "radius": 0.035,
+      "from": 0.7
+    },
+    {
+      "type": "mass",
+      "in": "^Inferior lobe of right lung$",
+      "rel": [0.5, 0.5, 0.5],
+      "radius": 0.0025,
+      "kind": "nodule",
+      "count": 14,
+      "spread": 0.35,
+      "from": 0.85
+    },
+    {
+      "type": "mass",
+      "in": "^Inferior lobe of left lung$",
+      "rel": [0.5, 0.5, 0.5],
+      "radius": 0.0025,
+      "kind": "nodule",
+      "count": 14,
+      "spread": 0.35,
+      "from": 0.85
+    },
+    { "type": "respRate", "value": 1.3 },
+    { "type": "heartRate", "value": 1.2 },
+    { "type": "pallor", "value": 0.3, "from": 0.5 }
+  ],
+  "story": [
+    {
+      "title": { "en": "Your lungs", "ar": "الرئتان" },
+      "text": {
+        "en": "The upper parts of the lungs receive a lot of air. Lymph nodes at the root of each lung act as filters that trap germs.",
+        "ar": "تستقبل الأجزاء العلوية من الرئتين كمية كبيرة من الهواء، وتعمل الغدد الليمفاوية عند جذر كل رئة كمصفاة تحجز الميكروبات."
+      },
+      "stage": 0,
+      "camera": { "focus": "lungs" },
+      "labels": [
+        { "structure": "^Superior lobe of right lung$", "text": {"en": "Right upper lobe", "ar": "الفص العلوي الأيمن"} },
+        { "structure": "^Right main bronchus$", "text": {"en": "Lung root", "ar": "جذر الرئة"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "air",
+          "count": 10,
+          "duration": 2.2,
+          "path": [
+            { "along": "^Trachea$" },
+            { "along": "^Right main bronchus$" },
+            { "along": "^Right inferior lobar bronchus$" },
+            { "structure": "^Inferior lobe of right lung$", "rel": [0.4, 0.3, 0.5] }
+          ],
+          "size": 0.0025
+        },
+        {
+          "type": "flow",
+          "kind": "air",
+          "count": 10,
+          "duration": 2.2,
+          "path": [
+            { "along": "^Trachea$" },
+            { "along": "^Left main bronchus$" },
+            { "along": "^Left inferior lobar bronchus$" },
+            { "structure": "^Inferior lobe of left lung$", "rel": [0.6, 0.3, 0.5] }
+          ],
+          "size": 0.0025
+        }
+      ]
+    },
+    {
+      "title": { "en": "How TB spreads", "ar": "كيف ينتقل الدرن" },
+      "text": {
+        "en": "TB germs float in the air when a person with active lung TB coughs. Breathing them in, the body usually walls them off; the germs may sleep for years.",
+        "ar": "تنتشر ميكروبات الدرن في الهواء عندما يكح مريض بدرن رئوي نشط. وعند استنشاقها يحاصرها الجسم غالبًا، وقد تبقى كامنة لسنوات."
+      },
+      "stage": 0.1,
+      "camera": { "structure": "^Superior lobe of right lung$", "angle": "front" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "bacteria",
+          "count": 12,
+          "duration": 2.6,
+          "path": [
+            { "along": "^Trachea$" },
+            { "along": "^Right main bronchus$" },
+            { "along": "^Right superior lobar bronchus$" },
+            { "structure": "^Superior lobe of right lung$", "rel": [0.45, 0.7, 0.45] }
+          ],
+          "size": 0.0018
+        }
+      ]
+    },
+    {
+      "title": { "en": "Active TB", "ar": "الدرن النشط" },
+      "text": {
+        "en": "When immunity falls, the germs wake up, usually in the top of the lung. They inflame the tissue and the lymph nodes at the lung root swell.",
+        "ar": "عندما تضعف المناعة تنشط الميكروبات، غالبًا في قمة الرئة، فتلتهب الأنسجة وتتضخم الغدد الليمفاوية عند جذر الرئة."
+      },
+      "stage": 0.4,
+      "camera": { "structure": "^Superior lobe of right lung$", "angle": "front", "zoom": 1.1 },
+      "highlight": "^Superior lobe of right lung$",
+      "labels": [{"structure": "^Superior lobe of right lung$", "text": {"en": "Infected apex", "ar": "قمة الرئة المصابة"}}],
+      "motions": [
+        {
+          "type": "pulse",
+          "at": { "structure": "^Superior lobe of right lung$", "rel": [0.45, 0.85, 0.35] },
+          "kind": "immune",
+          "radius": 0.04,
+          "period": 1.6
+        },
+        {
+          "type": "flow",
+          "kind": "bacteria",
+          "count": 6,
+          "duration": 3.5,
+          "path": [{"structure": "^Superior lobe of right lung$", "rel": [0.45, 0.85, 0.35]}, {"station": "hilar-right"}, {"station": "paratracheal"}],
+          "size": 0.0018
+        }
+      ]
+    },
+    {
+      "title": { "en": "A cavity forms", "ar": "تكوّن تجويف" },
+      "text": {
+        "en": "The infected tissue breaks down and leaves a hole (cavity) full of germs. Coughing spreads them to others and to other parts of the lungs.",
+        "ar": "تتحلل الأنسجة المصابة وتترك تجويفًا مليئًا بالميكروبات، ومع الكحة تنتقل إلى الآخرين وإلى أجزاء أخرى من الرئتين."
+      },
+      "stage": 0.7,
+      "camera": { "structure": "^Superior lobe of right lung$", "angle": "right", "zoom": 1.2 },
+      "labels": [{"structure": "^Superior lobe of right lung$", "text": {"en": "Cavity", "ar": "تجويف"}}],
+      "motions": [
+        { "type": "grow", "from": 0.5, "to": 0.85, "duration": 5 },
+        {
+          "type": "flow",
+          "kind": "pus",
+          "count": 8,
+          "duration": 3.5,
+          "path": [
+            { "structure": "^Superior lobe of right lung$", "rel": [0.45, 0.85, 0.35] },
+            { "along": "^Right main bronchus$", "reverse": true },
+            { "along": "^Trachea$", "reverse": true }
+          ],
+          "size": 0.0025
+        }
+      ]
+    },
+    {
+      "title": { "en": "What you feel", "ar": "ما تشعر به" },
+      "text": {
+        "en": "A cough lasting more than two weeks, evening fever, night sweats, poor appetite and weight loss. Sometimes there is blood in the phlegm.",
+        "ar": "كحة تستمر أكثر من أسبوعين، وحرارة بالمساء، وعرق ليلي، وفقدان شهية ونقص في الوزن، وأحيانًا دم مع البلغم."
+      },
+      "stage": 0.6,
+      "camera": { "focus": "lungs" }
+    },
+    {
+      "title": { "en": "TB is curable", "ar": "الدرن قابل للشفاء" },
+      "text": {
+        "en": "Several antibiotics taken together every day for at least six months cure TB. Never stop early. After two weeks of treatment you are usually much less infectious.",
+        "ar": "يُشفى الدرن بعدة مضادات حيوية تؤخذ معًا يوميًا لمدة ستة أشهر على الأقل، ولا يجوز التوقف مبكرًا. وبعد أسبوعين من العلاج تقل العدوى كثيرًا عادةً."
+      },
+      "stage": 0.3,
+      "camera": { "focus": "lungs" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "medicine",
+          "count": 10,
+          "duration": 2.5,
+          "path": [{"along": "^Pulmonary trunk$"}, {"along": "^Right pulmonary artery$"}, {"structure": "^Superior lobe of right lung$"}],
+          "size": 0.002
+        },
+        { "type": "grow", "from": 0.7, "to": 0.1, "duration": 6 }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Cough for more than 2 weeks", "Evening fever and night sweats", "Weight loss and poor appetite", "Blood in the phlegm",
+        "Chest pain and tiredness"
+      ],
+      "ar": ["كحة لأكثر من أسبوعين", "حرارة بالمساء وعرق ليلي", "نقص في الوزن وفقدان الشهية", "دم مع البلغم", "ألم بالصدر وإرهاق"]
+    },
+    "causes": {
+      "en": [
+        "Mycobacterium tuberculosis spread through the air", "Close contact with an untreated patient", "HIV or other weak immunity",
+        "Diabetes, malnutrition, smoking", "Crowded, poorly ventilated housing"
+      ],
+      "ar": [
+        "ميكروب الدرن ينتقل عبر الهواء", "المخالطة القريبة لمريض غير معالج", "فيروس نقص المناعة أو ضعف المناعة لأي سبب",
+        "السكر وسوء التغذية والتدخين", "السكن المزدحم سيئ التهوية"
+      ]
+    },
+    "tests": {
+      "en": [
+        "Sputum test (GeneXpert / smear)", "Sputum culture and drug-sensitivity tests", "Chest X-ray", "Tuberculin skin test or IGRA for latent TB",
+        "HIV test"
+      ],
+      "ar": [
+        "تحليل بلغم (جين إكسبرت / مسحة)", "مزرعة بلغم واختبار حساسية للأدوية", "أشعة عادية على الصدر",
+        "اختبار التيوبركلين أو تحليل الدم للدرن الكامن", "تحليل فيروس نقص المناعة"
+      ]
+    },
+    "treatment": {
+      "en": [
+        "Four drugs for 2 months (isoniazid, rifampicin, pyrazinamide, ethambutol)", "Then two drugs for 4 more months",
+        "Directly observed treatment to ensure every dose", "Longer special regimens for drug-resistant TB"
+      ],
+      "ar": [
+        "أربعة أدوية لمدة شهرين (أيزونيازيد، ريفامبيسين، بيرازيناميد، إيثامبيوتول)", "ثم دواءان لمدة ٤ أشهر أخرى",
+        "علاج تحت الملاحظة المباشرة لضمان كل جرعة", "أنظمة خاصة أطول للدرن المقاوم للأدوية"
+      ]
+    },
+    "prevention": {
+      "en": ["BCG vaccine in infancy", "Cover coughs and ventilate rooms", "Test and treat contacts and latent TB", "Complete the full course of treatment"],
+      "ar": ["تطعيم الدرن (BCG) للرضع", "تغطية الفم عند الكحة وتهوية الغرف", "فحص المخالطين وعلاج الدرن الكامن", "إكمال العلاج كاملًا"]
+    },
+    "redFlags": {
+      "en": [
+        "Coughing up a large amount of blood", "Severe breathlessness", "Yellow eyes or vomiting on treatment (drug side effects)",
+        "Severe headache or confusion"
+      ],
+      "ar": ["كحة بكمية كبيرة من الدم", "ضيق تنفس شديد", "اصفرار العين أو قيء أثناء العلاج (آثار جانبية للأدوية)", "صداع شديد أو تشوش"]
+    }
+  },
+  "clinical": {
+    "summary": "Post-primary (reactivation) pulmonary tuberculosis with apical/posterior right upper lobe consolidation, cavitation and hilar lymphadenopathy, progressing to endobronchial spread and miliary dissemination. Diagnosis by sputum NAAT (Xpert MTB/RIF) and culture; drug-susceptible TB is treated with 2HRZE/4HR per WHO.",
+    "mechanism": [
+      "Inhaled M. tuberculosis is phagocytosed by alveolar macrophages and drains to hilar nodes (Ghon complex).",
+      "Cell-mediated immunity forms caseating granulomas that contain bacilli in a latent state.",
+      "Reduced immunity allows reactivation in the well-oxygenated apical segments.",
+      "Caseous necrosis liquefies and discharges into a bronchus, forming a cavity with high bacillary load.",
+      "Endobronchial spread seeds other lobes; haematogenous spread causes miliary TB."
+    ]
+  }
+}

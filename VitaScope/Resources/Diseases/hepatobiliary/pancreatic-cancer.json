@@ -1,0 +1,224 @@
+{
+  "id": "pancreatic-cancer",
+  "system": "hepatobiliary",
+  "name": { "en": "Pancreatic Cancer", "ar": "سرطان البنكرياس" },
+  "synonyms": [
+    "pancreatic cancer", "pancreatic adenocarcinoma", "pancreatic ductal adenocarcinoma", "pdac", "cancer head of pancreas", "pancreatic head mass",
+    "pancreatic tumor", "pancreatic tumour", "periampullary tumour", "سرطان البنكرياس", "ورم بالبنكرياس", "ورم في البنكرياس", "ورم رأس البنكرياس",
+    "كانسر البنكرياس"
+  ],
+  "complaints": [
+    "painless jaundice", "yellow eyes", "itching", "dark urine", "pale stools", "weight loss", "upper abdominal pain radiating to back",
+    "new diabetes", "صفار بدون ألم", "اصفرار العين", "حكة", "بول غامق", "براز فاتح", "نقص الوزن", "سكر جديد"
+  ],
+  "focus": "upperAbdomen",
+  "sex": null,
+  "involves": "^Pancreas$|^Pancreatic duct$|^Extrahepatic bile ducts$|^Gallbladder$|^Duodenum$|^Superior mesenteric vein$",
+  "reveal": ["organs"],
+  "scale": {
+    "kind": "stage",
+    "levels": [
+      { "at": 0.0, "en": "Resectable", "ar": "قابل للاستئصال" },
+      { "at": 0.35, "en": "Borderline resectable", "ar": "حدّي" },
+      { "at": 0.6, "en": "Locally advanced", "ar": "متقدم موضعيًا" },
+      { "at": 0.85, "en": "Metastatic", "ar": "منتشر" }
+    ]
+  },
+  "default": 0.4,
+  "effects": [
+    { "type": "tumor", "in": "^Pancreas$", "rel": [0.12, 0.4, 0.55], "radius": 0.017, "style": "infiltrative" },
+    { "type": "enlarge", "structures": "^Extrahepatic bile ducts$", "factor": 1.7, "from": 0.1 },
+    { "type": "enlarge", "structures": "^Pancreatic duct$", "factor": 1.6, "from": 0.1 },
+    { "type": "enlarge", "structures": "^Gallbladder$", "factor": 1.35, "from": 0.15 },
+    { "type": "jaundice", "value": 0.8, "from": 0.1 },
+    { "type": "lymphNodes", "stations": ["porta-hepatis"], "size": 0.008, "from": 0.35 },
+    { "type": "lymphNodes", "stations": ["para-aortic", "mesenteric"], "size": 0.009, "from": 0.6 },
+    { "type": "metastases", "to": ["liver", "peritoneum", "lung"], "count": 3, "from": 0.85 },
+    { "type": "ascites", "value": 0.4, "from": 0.9 }
+  ],
+  "story": [
+    {
+      "title": { "en": "Your pancreas", "ar": "البنكرياس" },
+      "text": {
+        "en": "The pancreas lies behind the stomach. Its head sits in the curve of the duodenum, right next to the bile duct that drains bile from the liver.",
+        "ar": "يقع البنكرياس خلف المعدة، ويستقر رأسه داخل انحناءة الاثنى عشر بجوار القناة المرارية التي تنقل العصارة من الكبد."
+      },
+      "stage": 0,
+      "camera": { "structure": "^Pancreas$", "angle": "front", "zoom": 0.8 },
+      "labels": [
+        { "structure": "^Pancreas$", "text": {"en": "Pancreas", "ar": "البنكرياس"} },
+        { "structure": "^Extrahepatic bile ducts$", "text": {"en": "Bile duct", "ar": "القناة المرارية"} },
+        { "structure": "^Duodenum$", "text": {"en": "Duodenum", "ar": "الاثنى عشر"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "fluid",
+          "count": 10,
+          "duration": 3,
+          "path": [
+            { "structure": "^Pancreas$", "rel": [0.8, 0.5, 0.5] },
+            { "structure": "^Pancreas$", "rel": [0.3, 0.45, 0.5] },
+            { "structure": "^Duodenum$", "rel": [0.7, 0.5, 0.6] }
+          ],
+          "size": 0.0018
+        },
+        {
+          "type": "flow",
+          "kind": "bile",
+          "count": 10,
+          "duration": 3,
+          "path": [{"structure": "^Gallbladder$"}, {"along": "^Extrahepatic bile ducts$"}, {"structure": "^Duodenum$", "rel": [0.7, 0.5, 0.6]}],
+          "size": 0.0018
+        }
+      ]
+    },
+    {
+      "title": { "en": "A tumour in the head", "ar": "ورم في رأس البنكرياس" },
+      "text": {
+        "en": "Cells lining the small ducts of the pancreas change and grow into a hard tumour, most often in the head of the gland. Smoking, diabetes and obesity raise the risk.",
+        "ar": "تتغير الخلايا المبطنة لقنوات البنكرياس الدقيقة وتنمو مكونة ورمًا صلبًا، غالبًا في رأس البنكرياس. ويزيد التدخين والسكري والسمنة من خطر الإصابة."
+      },
+      "stage": 0.2,
+      "camera": { "structure": "^Pancreas$", "angle": "front", "zoom": 0.7 },
+      "highlight": "^Pancreas$",
+      "motions": [{"type": "grow", "from": 0.02, "to": 0.3, "duration": 5}]
+    },
+    {
+      "title": { "en": "Yellow skin", "ar": "اصفرار الجلد" },
+      "text": {
+        "en": "The tumour squeezes the bile duct. Bile backs up: the skin and eyes turn yellow, urine darkens, stools pale and the skin itches, often without pain.",
+        "ar": "يضغط الورم على القناة المرارية فترتد العصارة، فيصفرّ الجلد والعينان ويغمق البول ويفتح لون البراز ويحدث حكة، وغالبًا بدون ألم."
+      },
+      "stage": 0.35,
+      "camera": { "structure": "^Extrahepatic bile ducts$", "angle": "front", "zoom": 0.8 },
+      "labels": [
+        { "structure": "^Extrahepatic bile ducts$", "text": {"en": "Widened bile duct", "ar": "قناة مرارية متسعة"} },
+        { "structure": "^Gallbladder$", "text": {"en": "Swollen gallbladder", "ar": "مرارة متضخمة"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "bile",
+          "count": 10,
+          "duration": 2.5,
+          "path": [{"structure": "^Gallbladder$"}, {"along": "^Extrahepatic bile ducts$", "end": 0.75}],
+          "size": 0.002
+        },
+        { "type": "pulse", "at": {"structure": "^Extrahepatic bile ducts$", "rel": [0.5, 0.25, 0.5]}, "kind": "bile", "radius": 0.025, "period": 1.5 }
+      ]
+    },
+    {
+      "title": { "en": "Spread", "ar": "الانتشار" },
+      "text": {
+        "en": "The cancer can wrap around nearby blood vessels, reach lymph nodes, and spread to the liver and the lining of the belly.",
+        "ar": "قد يلتف الورم حول الأوعية الدموية القريبة ويصل إلى الغدد الليمفاوية، وينتشر إلى الكبد والغشاء المبطن للبطن."
+      },
+      "stage": 1,
+      "camera": { "focus": "upperAbdomen" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "cells",
+          "count": 6,
+          "duration": 4,
+          "path": [{"structure": "^Pancreas$", "rel": [0.12, 0.4, 0.55]}, {"station": "porta-hepatis"}, {"station": "para-aortic"}, {"station": "mesenteric"}],
+          "size": 0.0026
+        },
+        {
+          "type": "flow",
+          "kind": "cells",
+          "count": 5,
+          "duration": 4,
+          "path": [{"structure": "^Pancreas$", "rel": [0.12, 0.4, 0.55]}, {"along": "^Superior mesenteric vein$"}, {"structure": "segment of liver"}],
+          "size": 0.0028
+        }
+      ]
+    },
+    {
+      "title": { "en": "What you may feel", "ar": "ما قد تشعر به" },
+      "text": {
+        "en": "Besides jaundice: weight loss, poor appetite, pain in the upper belly or back, greasy stools, or diabetes that appears suddenly.",
+        "ar": "إلى جانب الصفار: نقص الوزن، وضعف الشهية، وألم أعلى البطن أو في الظهر، وبراز دهني، أو ظهور السكري فجأة."
+      },
+      "stage": 0.6,
+      "camera": { "focus": "abdomen" }
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "If it has not spread, surgery (Whipple operation) with chemotherapy offers the best chance. A stent can relieve jaundice. Chemotherapy and good symptom care help at every stage.",
+        "ar": "إذا لم ينتشر الورم فالجراحة (عملية ويبل) مع العلاج الكيماوي تعطي أفضل فرصة. ويمكن تركيب دعامة لتخفيف الصفار، والكيماوي والرعاية الجيدة للأعراض مفيدة في كل مرحلة."
+      },
+      "stage": 0.2,
+      "camera": { "structure": "^Pancreas$", "angle": "front" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "medicine",
+          "count": 8,
+          "duration": 2.5,
+          "path": [{"along": "^Abdominal aorta$", "end": 0.25}, {"structure": "^Pancreas$", "rel": [0.12, 0.4, 0.55]}],
+          "size": 0.0022
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Yellow skin and eyes, often painless", "Dark urine, pale stools, itching", "Weight loss and poor appetite",
+        "Upper belly pain spreading to the back", "New-onset diabetes"
+      ],
+      "ar": [
+        "اصفرار الجلد والعينين وغالبًا بدون ألم", "بول غامق وبراز فاتح وحكة", "نقص الوزن وضعف الشهية", "ألم أعلى البطن يمتد إلى الظهر",
+        "ظهور السكري حديثًا"
+      ]
+    },
+    "causes": {
+      "en": ["Smoking", "Long-standing diabetes and obesity", "Chronic pancreatitis", "Age over 60", "Family history or inherited genes (e.g. BRCA2)"],
+      "ar": ["التدخين", "السكري المزمن والسمنة", "التهاب البنكرياس المزمن", "السن فوق ٦٠", "تاريخ عائلي أو جينات وراثية (مثل BRCA2)"]
+    },
+    "tests": {
+      "en": [
+        "Pancreas-protocol CT scan", "Endoscopic ultrasound with biopsy", "CA 19-9 blood test", "MRCP or ERCP for the bile duct",
+        "Liver tests and bilirubin"
+      ],
+      "ar": [
+        "أشعة مقطعية مخصصة للبنكرياس", "سونار بالمنظار مع أخذ عينة", "تحليل دلالة الأورام CA 19-9", "رنين أو منظار على القنوات المرارية",
+        "وظائف الكبد والصفراء"
+      ]
+    },
+    "treatment": {
+      "en": [
+        "Whipple operation (pancreaticoduodenectomy)", "Chemotherapy (e.g. FOLFIRINOX) before and/or after surgery", "Bile duct stent for jaundice",
+        "Pain control and enzyme capsules", "Palliative and nutritional support"
+      ],
+      "ar": [
+        "عملية ويبل (استئصال رأس البنكرياس والاثنى عشر)", "علاج كيماوي (مثل FOLFIRINOX) قبل الجراحة و/أو بعدها",
+        "دعامة للقناة المرارية لعلاج الصفار", "علاج الألم وكبسولات الإنزيمات الهاضمة", "رعاية تلطيفية ودعم غذائي"
+      ]
+    },
+    "prevention": {
+      "en": ["Do not smoke", "Keep a healthy weight", "Genetic counselling if several relatives are affected"],
+      "ar": ["عدم التدخين", "الحفاظ على وزن صحي", "استشارة وراثية إذا أصيب عدة أقارب"]
+    },
+    "redFlags": {
+      "en": [
+        "Yellowing with fever and shivering", "Vomiting after every meal", "Vomiting blood or black stools",
+        "Sudden calf swelling or breathlessness (clot)"
+      ],
+      "ar": ["صفار مع حرارة ورعشة", "ترجيع بعد كل وجبة", "ترجيع دم أو براز أسود", "تورم مفاجئ في الساق أو ضيق تنفس (جلطة)"]
+    }
+  },
+  "clinical": {
+    "summary": "Pancreatic ductal adenocarcinoma of the head of the pancreas presenting with painless obstructive jaundice and a palpable gallbladder (Courvoisier sign), with 'double duct' dilatation of the CBD and main pancreatic duct. Resectability is judged on pancreas-protocol CT by tumour contact with the SMA, coeliac axis, common hepatic artery and SMV/portal vein (NCCN). Only 15–20% are resectable at diagnosis; Whipple resection with adjuvant mFOLFIRINOX gives the best outcome.",
+    "mechanism": [
+      "Precursor lesions (PanIN, IPMN) accumulate KRAS, CDKN2A, TP53 and SMAD4 alterations.",
+      "Invasive carcinoma provokes a dense desmoplastic stroma that encases nearby vessels and nerves.",
+      "Growth in the head compresses the intrapancreatic CBD and main pancreatic duct (double duct sign).",
+      "Early perineural and lymphatic invasion spreads to peripancreatic, porta hepatis and para-aortic nodes.",
+      "Portal venous drainage seeds the liver; transcoelomic spread causes peritoneal carcinomatosis and ascites."
+    ]
+  }
+}

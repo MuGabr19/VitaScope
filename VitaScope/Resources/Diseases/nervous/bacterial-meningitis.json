@@ -1,0 +1,215 @@
+{
+  "id": "bacterial-meningitis",
+  "system": "nervous",
+  "name": { "en": "Bacterial Meningitis", "ar": "الالتهاب السحائي البكتيري" },
+  "synonyms": [
+    "meningitis", "bacterial meningitis", "meningococcal", "pneumococcal meningitis", "brain fever", "التهاب سحائي", "الحمى الشوكية",
+    "التهاب الأغشية السحائية", "سحائي"
+  ],
+  "complaints": [
+    "fever and headache", "stiff neck", "neck stiffness", "photophobia", "confusion", "rash", "صداع شديد مع سخونية", "تيبس الرقبة", "زغللة من النور",
+    "طفح جلدي"
+  ],
+  "focus": "head",
+  "sex": null,
+  "involves": "^Frontal lobe$|^Parietal lobe$|^Temporal lobe$|^Occipital lobe$|^Spinal dura$",
+  "reveal": ["nerves"],
+  "scale": {
+    "kind": "severity",
+    "levels": [
+      { "at": 0.0, "en": "Early", "ar": "مبكر" },
+      { "at": 0.4, "en": "Established", "ar": "واضح" },
+      { "at": 0.7, "en": "Severe", "ar": "شديد" },
+      { "at": 0.9, "en": "Life-threatening", "ar": "مهدد للحياة" }
+    ]
+  },
+  "default": 0.55,
+  "effects": [
+    {
+      "type": "lesion",
+      "targets": "^Frontal lobe$|^Parietal lobe$",
+      "at": { "structure": "^Parietal lobe$", "rel": [0.5, 0.95, 0.6] },
+      "kind": "inflammation",
+      "radius": 0.09
+    },
+    {
+      "type": "lesion",
+      "targets": "^Temporal lobe$|^Occipital lobe$|^Cerebellum \\((left|right)\\)$",
+      "at": { "structure": "^Occipital lobe$", "rel": [0.5, 0.2, 0.3] },
+      "kind": "inflammation",
+      "radius": 0.07,
+      "from": 0.3
+    },
+    { "type": "highlight", "structures": "^Spinal dura$", "from": 0.25 },
+    { "type": "enlarge", "structures": "^Walls of lateral ventricle$|^Third ventricle$", "factor": 1.3, "from": 0.7 },
+    { "type": "heartRate", "value": 1.4 },
+    { "type": "respRate", "value": 1.3 }
+  ],
+  "story": [
+    {
+      "title": { "en": "The brain's protective layers", "ar": "أغشية حماية المخ" },
+      "text": {
+        "en": "The brain and spinal cord are wrapped in thin layers called the meninges, bathed in clear fluid that cushions them.",
+        "ar": "المخ والنخاع الشوكي مغلفان بأغشية رقيقة تسمى الأغشية السحائية، ويحيط بهما سائل شفاف يحميهما من الصدمات."
+      },
+      "stage": 0,
+      "camera": { "focus": "head" },
+      "highlight": "^Spinal dura$",
+      "labels": [{"structure": "^Spinal dura$", "text": {"en": "Meninges around the cord", "ar": "الأغشية حول النخاع"}}],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "fluid",
+          "count": 10,
+          "duration": 3,
+          "path": [{"structure": "^Walls of lateral ventricle$"}, {"structure": "^Fourth ventricle$"}, {"along": "^Spinal dura$"}],
+          "size": 0.0018
+        }
+      ]
+    },
+    {
+      "title": { "en": "Germs reach the brain", "ar": "الميكروب يصل للمخ" },
+      "text": {
+        "en": "Bacteria living in the nose or throat get into the blood and cross into the fluid around the brain.",
+        "ar": "بكتيريا تعيش في الأنف أو الحلق تدخل الدم، ثم تعبر إلى السائل المحيط بالمخ."
+      },
+      "stage": 0.2,
+      "camera": { "focus": "head", "angle": "left" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "bacteria",
+          "count": 12,
+          "duration": 3.2,
+          "path": [
+            { "along": "^Left common carotid artery$" },
+            { "along": "^Internal carotid artery \\(left\\)$" },
+            { "structure": "^Parietal lobe$", "rel": [0.6, 0.9, 0.6] },
+            { "structure": "^Frontal lobe$", "rel": [0.5, 0.95, 0.7] }
+          ],
+          "size": 0.002
+        }
+      ]
+    },
+    {
+      "title": { "en": "Inflammation spreads", "ar": "الالتهاب ينتشر" },
+      "text": {
+        "en": "The immune system fights back and the meninges swell with pus. The pressure inside the skull rises and blood flow to the brain suffers.",
+        "ar": "يهاجم جهاز المناعة الميكروب فتتورم الأغشية ويتجمع فيها الصديد، ويرتفع الضغط داخل الجمجمة ويتأثر وصول الدم للمخ."
+      },
+      "stage": 0.6,
+      "camera": { "focus": "head", "angle": "top" },
+      "motions": [
+        {
+          "type": "wave",
+          "sequence": ["^Parietal lobe$", "^Frontal lobe$", "^Temporal lobe$", "^Occipital lobe$", "^Spinal dura$"],
+          "period": 0.6,
+          "cumulative": true
+        },
+        { "type": "grow", "from": 0.35, "to": 0.75, "duration": 4 }
+      ]
+    },
+    {
+      "title": { "en": "What you feel", "ar": "ماذا تشعر" },
+      "text": {
+        "en": "Severe headache, high fever, stiff neck, dislike of light, vomiting and drowsiness. Some types cause a rash that does not fade when pressed with a glass.",
+        "ar": "صداع شديد وسخونية عالية وتيبس في الرقبة وانزعاج من الضوء وقيء ونعاس. بعض الأنواع تسبب طفحًا لا يختفي عند الضغط عليه بكوب زجاجي."
+      },
+      "stage": 0.7,
+      "camera": { "focus": "head" },
+      "highlight": "^Spinal dura$",
+      "labels": [{"structure": "^Spinal dura$", "text": {"en": "Stiff neck", "ar": "تيبس الرقبة"}}]
+    },
+    {
+      "title": { "en": "An emergency", "ar": "حالة طوارئ" },
+      "text": {
+        "en": "Bacterial meningitis can become life-threatening within hours. Doctors take fluid from the lower back (lumbar puncture) and start antibiotics immediately.",
+        "ar": "الالتهاب السحائي البكتيري قد يصبح خطيرًا على الحياة خلال ساعات. يأخذ الطبيب عينة من سائل الظهر (بزل قطني) ويبدأ المضاد الحيوي فورًا."
+      },
+      "stage": 0.8,
+      "camera": { "structure": "^Spinal dura$", "angle": "back" }
+    },
+    {
+      "title": { "en": "Treatment and vaccines", "ar": "العلاج والتطعيمات" },
+      "text": {
+        "en": "Strong antibiotics through a drip and steroids reduce damage. Vaccines against meningococcus, pneumococcus and Hib protect children and adults.",
+        "ar": "المضادات الحيوية القوية بالوريد والكورتيزون تقلل الضرر. وتطعيمات المكورات السحائية والرئوية والهيموفيلس تحمي الأطفال والكبار."
+      },
+      "stage": 0.3,
+      "camera": { "focus": "head" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "medicine",
+          "count": 10,
+          "duration": 2.6,
+          "path": [
+            { "along": "^Left common carotid artery$" },
+            { "along": "^Internal carotid artery \\(left\\)$" },
+            { "structure": "^Parietal lobe$", "rel": [0.6, 0.9, 0.6] }
+          ],
+          "size": 0.0022
+        },
+        {
+          "type": "flow",
+          "kind": "immune",
+          "count": 6,
+          "duration": 3,
+          "path": [{"along": "^Basilar artery$"}, {"structure": "^Occipital lobe$", "rel": [0.5, 0.3, 0.3]}],
+          "size": 0.0022
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Severe headache", "High fever", "Stiff neck", "Sensitivity to light", "Vomiting", "Confusion or drowsiness",
+        "A rash that doesn't fade under a glass"
+      ],
+      "ar": ["صداع شديد", "سخونية عالية", "تيبس الرقبة", "حساسية من الضوء", "قيء", "تشوش أو نعاس", "طفح جلدي لا يختفي تحت الكوب"]
+    },
+    "causes": {
+      "en": [
+        "Meningococcus", "Pneumococcus", "Haemophilus influenzae type b", "Listeria in the elderly, newborns and pregnancy",
+        "Crowded living, weak immunity, skull fractures"
+      ],
+      "ar": [
+        "المكورات السحائية", "المكورات الرئوية", "الهيموفيلس إنفلونزا (ب)", "الليستيريا عند كبار السن والرضع والحوامل",
+        "الزحام وضعف المناعة وكسور الجمجمة"
+      ]
+    },
+    "tests": {
+      "en": ["Lumbar puncture (spinal fluid test)", "Blood cultures", "CT scan of the brain when needed", "Blood count and inflammation markers"],
+      "ar": ["بزل قطني وتحليل السائل النخاعي", "مزرعة دم", "أشعة مقطعية على المخ عند الحاجة", "صورة دم ودلالات الالتهاب"]
+    },
+    "treatment": {
+      "en": [
+        "Intravenous antibiotics started immediately", "Dexamethasone (steroid)", "Fluids, oxygen and intensive care when needed",
+        "Preventive antibiotics for close contacts"
+      ],
+      "ar": ["مضادات حيوية بالوريد فورًا", "ديكساميثازون (كورتيزون)", "محاليل وأكسجين ورعاية مركزة عند الحاجة", "مضاد حيوي وقائي للمخالطين"]
+    },
+    "prevention": {
+      "en": ["Meningococcal, pneumococcal and Hib vaccines", "Hand hygiene; don't share cups"],
+      "ar": ["تطعيمات المكورات السحائية والرئوية والهيموفيلس", "غسل اليدين وعدم مشاركة الأكواب"]
+    },
+    "redFlags": {
+      "en": [
+        "Fever with stiff neck or rash: go to emergency now", "Seizure, drowsiness or confusion",
+        "A baby with fever, bulging soft spot or floppy body"
+      ],
+      "ar": ["سخونية مع تيبس رقبة أو طفح: توجه للطوارئ فورًا", "تشنج أو نعاس أو تشوش", "رضيع بسخونية أو يافوخ بارز أو ارتخاء في الجسم"]
+    }
+  },
+  "clinical": {
+    "summary": "Acute bacterial meningitis (S. pneumoniae, N. meningitidis, Hib; Listeria at extremes of age) is purulent leptomeningeal inflammation presenting with fever, headache, neck stiffness and altered mental status. Management is immediate empirical IV ceftriaxone ± vancomycin (± ampicillin) with adjunctive dexamethasone; LP after excluding raised ICP where indicated.",
+    "mechanism": [
+      "Nasopharyngeal colonisation is followed by bacteraemia and invasion of the subarachnoid space across the blood–brain barrier.",
+      "Bacterial lysis releases cell-wall components that trigger cytokine release (IL-1, TNF-α) and neutrophil influx.",
+      "Purulent exudate and vasogenic/cytotoxic oedema raise intracranial pressure; CSF outflow can be obstructed (hydrocephalus).",
+      "Vasculitis and thrombosis of cortical vessels cause infarcts; cranial nerve involvement causes deafness.",
+      "Meningococcaemia can progress to septic shock and purpura fulminans."
+    ]
+  }
+}

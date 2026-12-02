@@ -1,0 +1,167 @@
+{
+  "id": "carpal-tunnel-syndrome",
+  "system": "nervous",
+  "name": { "en": "Carpal Tunnel Syndrome", "ar": "متلازمة النفق الرسغي" },
+  "synonyms": [
+    "carpal tunnel syndrome", "carpal tunnel", "cts", "median nerve compression", "median neuropathy at the wrist", "متلازمة النفق الرسغي",
+    "النفق الرسغي", "النفق الرسغى", "انضغاط العصب الأوسط", "تنميل اليد"
+  ],
+  "complaints": [
+    "hand numbness", "tingling fingers", "numb fingers at night", "hand weakness", "dropping things", "wrist pain", "تنميل في الإيد",
+    "تنميل الصوابع", "شكشكة في الأصابع", "تنميل بالليل", "ضعف في اليد", "وقوع الحاجات من الإيد"
+  ],
+  "focus": "body",
+  "sex": null,
+  "involves": "^Median nerve \\(right\\)$|^Carpal bones$|^Common palmar digital branches of median nerve \\(right\\)$|^Proper palmar digital branches of median nerve \\(right\\)$",
+  "reveal": ["skeleton", "nerves"],
+  "scale": {
+    "kind": "severity",
+    "levels": [
+      { "at": 0.0, "en": "Mild", "ar": "بسيطة" },
+      { "at": 0.4, "en": "Moderate", "ar": "متوسطة" },
+      { "at": 0.75, "en": "Severe (muscle wasting)", "ar": "شديدة (ضمور العضلات)" }
+    ]
+  },
+  "default": 0.4,
+  "effects": [
+    {
+      "type": "lesion",
+      "targets": "^Median nerve \\(right\\)$|^Carpal bones$|^Palmar branch of median nerve \\(right\\)$",
+      "at": { "structure": "^Carpal bones$", "rel": [0.5, 0.6, 0.85] },
+      "kind": "inflammation",
+      "radius": 0.018
+    },
+    {
+      "type": "highlight",
+      "structures": "^Common palmar digital branches of median nerve \\(right\\)$|^Proper palmar digital branches of median nerve \\(right\\)$",
+      "from": 0.2
+    },
+    { "type": "highlight", "structures": "^Median nerve \\(right\\)$", "from": 0.5 }
+  ],
+  "story": [
+    {
+      "title": { "en": "The tunnel in your wrist", "ar": "النفق في الرسغ" },
+      "text": {
+        "en": "At the wrist, the median nerve passes with nine finger tendons through a narrow tunnel formed by the small wrist bones and a tough ligament on top.",
+        "ar": "عند الرسغ يمر العصب الأوسط مع تسعة أوتار للأصابع عبر نفق ضيق تكوّنه عظام الرسغ الصغيرة ورباط قوي فوقها."
+      },
+      "stage": 0,
+      "camera": { "structure": "^Carpal bones$", "angle": "front", "zoom": 1.4 },
+      "labels": [
+        { "structure": "^Carpal bones$", "text": {"en": "Wrist bones", "ar": "عظام الرسغ"} },
+        { "structure": "^Median nerve \\(right\\)$", "text": {"en": "Median nerve", "ar": "العصب الأوسط"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "impulse",
+          "count": 6,
+          "duration": 1.8,
+          "path": [{"along": "^Proper palmar digital branches of median nerve \\(right\\)$"}, {"along": "^Median nerve \\(right\\)$"}]
+        }
+      ]
+    },
+    {
+      "title": { "en": "The nerve is squeezed", "ar": "انضغاط العصب" },
+      "text": {
+        "en": "When the tissues in the tunnel swell, as with repetitive hand use, pregnancy, diabetes or an underactive thyroid, the nerve is squeezed and its blood supply drops.",
+        "ar": "عندما تتورم الأنسجة داخل النفق، كما في الاستخدام المتكرر لليد أو الحمل أو السكري أو خمول الغدة الدرقية، ينضغط العصب ويقل وصول الدم إليه."
+      },
+      "stage": 0.4,
+      "camera": { "structure": "^Carpal bones$", "angle": "front", "zoom": 1.5 },
+      "highlight": "^Median nerve \\(right\\)$",
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "impulse",
+          "count": 6,
+          "duration": 1.4,
+          "path": [{"along": "^Proper palmar digital branches of median nerve \\(right\\)$"}, {"structure": "^Carpal bones$", "rel": [0.6, 0.5, 0.7]}]
+        },
+        { "type": "pulse", "at": {"structure": "^Carpal bones$", "rel": [0.6, 0.5, 0.7]}, "kind": "impulse", "radius": 0.02, "period": 1.0 }
+      ]
+    },
+    {
+      "title": { "en": "Where you feel it", "ar": "أين تشعر به" },
+      "text": {
+        "en": "The median nerve gives feeling to the thumb, index, middle and half of the ring finger. These fingers tingle or go numb, typically at night or when holding a phone.",
+        "ar": "يعطي العصب الأوسط الإحساس للإبهام والسبابة والوسطى ونصف البنصر، فتتنمل هذه الأصابع خاصة بالليل أو عند الإمساك بالهاتف."
+      },
+      "stage": 0.5,
+      "camera": { "structure": "^Proper palmar digital branches of median nerve \\(right\\)$", "angle": "front", "zoom": 1.3 },
+      "labels": [{"structure": "^Proper palmar digital branches of median nerve \\(right\\)$", "text": {"en": "Tingling fingers", "ar": "الأصابع المتنملة"}}],
+      "motions": [
+        {
+          "type": "pulse",
+          "at": { "structure": "^Proper palmar digital branches of median nerve \\(right\\)$" },
+          "kind": "impulse",
+          "radius": 0.03,
+          "period": 1.2
+        }
+      ]
+    },
+    {
+      "title": { "en": "If it gets worse", "ar": "إذا ازدادت الحالة" },
+      "text": {
+        "en": "With long-standing pressure, numbness becomes constant, grip weakens and the muscle at the base of the thumb can waste away.",
+        "ar": "مع استمرار الضغط لفترة طويلة يصبح التنميل مستمرًا وتضعف قبضة اليد، وقد تضمر العضلة عند قاعدة الإبهام."
+      },
+      "stage": 1,
+      "camera": { "structure": "^Carpal bones$", "angle": "front", "zoom": 1.2 },
+      "motions": [{"type": "grow", "from": 0.5, "to": 1.0, "duration": 4}]
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "A wrist splint at night and changing hand activities help mild cases. A steroid injection can relieve symptoms. If severe, a short operation cuts the ligament to free the nerve.",
+        "ar": "تفيد جبيرة الرسغ ليلًا وتعديل استخدام اليد في الحالات البسيطة، وقد تخفف حقنة الكورتيزون الأعراض. وفي الحالات الشديدة تقطع عملية صغيرة الرباط لتحرير العصب."
+      },
+      "stage": 0.3,
+      "camera": { "structure": "^Carpal bones$", "angle": "front", "zoom": 1.3 }
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Tingling or numbness of thumb, index and middle fingers", "Symptoms waking you at night", "Shaking the hand relieves it",
+        "Weak grip, dropping objects", "Wasting at the base of the thumb (late)"
+      ],
+      "ar": [
+        "تنميل أو شكشكة في الإبهام والسبابة والوسطى", "أعراض توقظك من النوم", "هز اليد يخفف التنميل", "ضعف القبضة ووقوع الأشياء",
+        "ضمور قاعدة الإبهام (متأخرًا)"
+      ]
+    },
+    "causes": {
+      "en": ["Repetitive wrist and hand use", "Pregnancy", "Diabetes", "Underactive thyroid", "Rheumatoid arthritis", "Overweight; more common in women"],
+      "ar": ["الاستخدام المتكرر للرسغ واليد", "الحمل", "السكري", "خمول الغدة الدرقية", "الروماتويد", "زيادة الوزن؛ وهي أكثر شيوعًا في النساء"]
+    },
+    "tests": {
+      "en": ["Clinical tests (Tinel's and Phalen's signs)", "Nerve conduction studies", "Ultrasound of the wrist", "Blood sugar and thyroid tests"],
+      "ar": ["اختبارات سريرية (علامة تينيل وفالين)", "رسم أعصاب", "موجات صوتية على الرسغ", "تحليل السكر والغدة الدرقية"]
+    },
+    "treatment": {
+      "en": [
+        "Night wrist splint in a neutral position", "Modify repetitive activities", "Steroid injection",
+        "Carpal tunnel release surgery for severe or persistent cases"
+      ],
+      "ar": ["جبيرة للرسغ ليلًا في وضع مستقيم", "تعديل الأنشطة المتكررة", "حقنة كورتيزون", "جراحة تحرير النفق الرسغي للحالات الشديدة أو المستمرة"]
+    },
+    "prevention": {
+      "en": ["Take breaks from repetitive hand work", "Keep wrists straight when typing", "Control diabetes and thyroid disease"],
+      "ar": ["خذ فترات راحة من الأعمال اليدوية المتكررة", "حافظ على استقامة الرسغ أثناء الكتابة", "ضبط السكري وأمراض الغدة الدرقية"]
+    },
+    "redFlags": {
+      "en": ["Constant numbness or visible thumb muscle wasting", "Sudden severe symptoms after a wrist injury"],
+      "ar": ["تنميل مستمر أو ضمور واضح في عضلة الإبهام", "أعراض شديدة مفاجئة بعد إصابة بالرسغ"]
+    }
+  },
+  "clinical": {
+    "summary": "Entrapment neuropathy of the right median nerve beneath the flexor retinaculum, the commonest compressive neuropathy. Presents with nocturnal paraesthesia in the lateral three and a half digits, positive Phalen/Tinel signs and, when severe, thenar (APB) wasting. The flexor retinaculum is not a separate mesh in this model; the carpal tunnel is shown by inflammation around the carpal bones and median nerve.",
+    "mechanism": [
+      "Raised carpal tunnel pressure from tenosynovial thickening, fluid retention or space-occupying lesions.",
+      "Venous congestion and epineurial ischaemia impair median nerve microcirculation.",
+      "Focal demyelination slows sensory then motor conduction across the wrist.",
+      "Persistent compression leads to axonal loss with thenar muscle denervation and atrophy."
+    ]
+  }
+}

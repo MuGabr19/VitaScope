@@ -1,0 +1,162 @@
+{
+  "id": "brain-metastases",
+  "system": "nervous",
+  "name": { "en": "Brain Metastases (Secondary Brain Cancer)", "ar": "انتشار الورم في المخ (ثانويات المخ)" },
+  "synonyms": [
+    "brain metastases", "brain mets", "secondary brain tumour", "metastatic brain cancer", "cancer spread to brain", "ثانويات في المخ",
+    "انتشار الورم للمخ", "سرطان منتشر في المخ", "بؤر ثانوية بالمخ"
+  ],
+  "complaints": ["headache with cancer", "seizure in cancer patient", "new weakness", "confusion", "صداع عند مريض أورام", "تشنج عند مريض أورام", "ضعف جديد", "تشوش"],
+  "focus": "head",
+  "sex": null,
+  "involves": "^Frontal lobe$|^Parietal lobe$|^Cerebellum \\((left|right)\\)$|^Superior lobe of right lung$",
+  "reveal": ["nerves", "organs"],
+  "scale": {
+    "kind": "stage",
+    "levels": [
+      { "at": 0.0, "en": "Single small deposit", "ar": "بؤرة صغيرة واحدة" },
+      { "at": 0.4, "en": "Few deposits", "ar": "عدة بؤر" },
+      { "at": 0.75, "en": "Multiple with swelling", "ar": "بؤر متعددة مع تورم" }
+    ]
+  },
+  "default": 0.5,
+  "effects": [
+    { "type": "tumor", "in": "^Superior lobe of right lung$", "rel": [0.45, 0.7, 0.6], "radius": 0.016, "style": "spiculated" },
+    { "type": "metastases", "to": ["brain"], "count": 4, "size": 0.008 },
+    {
+      "type": "lesion",
+      "targets": "^Frontal lobe$|^Parietal lobe$|^White matter of telencephalon \\((left|right)\\)$",
+      "at": { "structure": "^Parietal lobe$", "rel": [0.7, 0.7, 0.6] },
+      "kind": "fluid",
+      "radius": 0.035,
+      "from": 0.4
+    },
+    { "type": "shrink", "structures": "^Walls of lateral ventricle$", "factor": 0.85, "toward": [0.3, 0.5, 0.5], "from": 0.7 }
+  ],
+  "story": [
+    {
+      "title": { "en": "Cancer elsewhere in the body", "ar": "ورم في مكان آخر بالجسم" },
+      "text": {
+        "en": "Cancers of the lung, breast, skin (melanoma), kidney and bowel can shed cells into the blood.",
+        "ar": "أورام الرئة والثدي والجلد (الميلانوما) والكلى والقولون قد تُطلق خلايا في الدم."
+      },
+      "stage": 0,
+      "camera": { "structure": "^Superior lobe of right lung$", "angle": "front" },
+      "highlight": "^Superior lobe of right lung$",
+      "labels": [{"structure": "^Superior lobe of right lung$", "text": {"en": "Original cancer (lung)", "ar": "الورم الأصلي (الرئة)"}}]
+    },
+    {
+      "title": { "en": "Cells travel to the brain", "ar": "الخلايا تسافر للمخ" },
+      "text": {
+        "en": "The cells ride the bloodstream from the lung to the heart, then up the neck arteries, and lodge where small brain vessels narrow.",
+        "ar": "تنتقل الخلايا مع الدم من الرئة إلى القلب، ثم تصعد في شرايين الرقبة وتستقر حيث تضيق الأوعية الصغيرة في المخ."
+      },
+      "stage": 0.2,
+      "camera": { "structure": "^Superior lobe of right lung$|^Frontal lobe$", "angle": "front" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "cells",
+          "count": 5,
+          "duration": 5,
+          "path": [
+            { "structure": "^Superior lobe of right lung$", "rel": [0.45, 0.7, 0.6] },
+            { "structure": "^Left atrium$" },
+            { "structure": "^Left ventricle$", "rel": [0.4, 0.6, 0.5] },
+            { "along": "^Ascending aorta$" },
+            { "along": "^Aortic arch$", "end": 0.5 },
+            { "along": "^Left common carotid artery$" },
+            { "along": "^Internal carotid artery \\(left\\)$" },
+            { "along": "^Middle cerebral artery \\(M1-segment\\) \\(left\\)$" },
+            { "along": "^Middle cerebral artery \\(M3 segment\\) \\(left\\)$", "end": 0.6 }
+          ],
+          "size": 0.003
+        }
+      ]
+    },
+    {
+      "title": { "en": "New deposits grow", "ar": "بؤر جديدة تكبر" },
+      "text": {
+        "en": "Each settled cell can grow into a small ball. Often there are several, at the border between grey and white matter, surrounded by swelling.",
+        "ar": "كل خلية مستقرة قد تنمو لتصبح كرة صغيرة، وغالبًا تكون أكثر من بؤرة عند الحد بين المادة الرمادية والبيضاء، ويحيط بها تورم."
+      },
+      "stage": 0.6,
+      "camera": { "focus": "head", "angle": "left" },
+      "motions": [{"type": "grow", "from": 0.1, "to": 0.8, "duration": 5}]
+    },
+    {
+      "title": { "en": "What you notice", "ar": "ماذا تلاحظ" },
+      "text": {
+        "en": "Headache, sickness, a seizure, weakness, unsteadiness or changes in thinking or personality, depending on where the deposits are.",
+        "ar": "صداع وغثيان أو تشنج أو ضعف أو عدم اتزان أو تغير في التفكير أو الشخصية، حسب أماكن البؤر."
+      },
+      "stage": 0.7,
+      "camera": { "focus": "head" }
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "Steroids reduce swelling fast. Focused radiosurgery, surgery for a single large deposit, whole-brain radiotherapy and modern targeted or immune drugs can control the disease.",
+        "ar": "الكورتيزون يقلل التورم بسرعة. والجراحة الإشعاعية المركزة، والجراحة للبؤرة الكبيرة الواحدة، والإشعاع على المخ كله، والأدوية الموجهة والمناعية الحديثة يمكنها السيطرة على المرض."
+      },
+      "stage": 0.4,
+      "camera": { "focus": "head", "angle": "left" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "medicine",
+          "count": 10,
+          "duration": 2.5,
+          "path": [
+            { "along": "^Left common carotid artery$" },
+            { "along": "^Internal carotid artery \\(left\\)$" },
+            { "along": "^Middle cerebral artery \\(M1-segment\\) \\(left\\)$" },
+            { "along": "^Middle cerebral artery \\(M3 segment\\) \\(left\\)$" }
+          ],
+          "size": 0.0022
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Headache, often worse in the morning", "Nausea and vomiting", "Seizures", "Weakness or numbness", "Unsteadiness",
+        "Confusion, memory or personality changes"
+      ],
+      "ar": ["صداع يزداد صباحًا غالبًا", "غثيان وقيء", "تشنجات", "ضعف أو تنميل", "عدم اتزان", "تشوش أو تغير في الذاكرة أو الشخصية"]
+    },
+    "causes": {
+      "en": ["Lung cancer (most common)", "Breast cancer", "Melanoma", "Kidney cancer", "Bowel cancer"],
+      "ar": ["سرطان الرئة (الأكثر شيوعًا)", "سرطان الثدي", "الميلانوما", "سرطان الكلى", "سرطان القولون"]
+    },
+    "tests": {
+      "en": ["MRI of the brain with contrast", "CT of chest, abdomen and pelvis", "Biopsy if the source is unknown"],
+      "ar": ["رنين مغناطيسي بالصبغة على المخ", "أشعة مقطعية على الصدر والبطن والحوض", "عينة إذا كان مصدر الورم غير معروف"]
+    },
+    "treatment": {
+      "en": [
+        "Dexamethasone for swelling", "Stereotactic radiosurgery", "Surgery for a single accessible deposit", "Whole-brain radiotherapy",
+        "Targeted and immunotherapy drugs", "Anti-seizure medicines if needed"
+      ],
+      "ar": [
+        "ديكساميثازون لتقليل التورم", "الجراحة الإشعاعية المركزة", "جراحة للبؤرة الواحدة التي يمكن الوصول إليها", "الإشعاع على المخ كله",
+        "علاج موجه وعلاج مناعي", "أدوية التشنجات عند الحاجة"
+      ]
+    },
+    "prevention": { "en": ["Stop smoking", "Follow-up scans for high-risk cancers"], "ar": ["الإقلاع عن التدخين", "متابعة بالأشعة للأورام عالية الخطورة"] },
+    "redFlags": {
+      "en": ["Sudden severe headache or drowsiness", "A seizure", "New weakness or speech trouble"],
+      "ar": ["صداع شديد مفاجئ أو نعاس", "تشنج", "ضعف جديد أو صعوبة في الكلام"]
+    }
+  },
+  "clinical": {
+    "summary": "Brain metastases are the commonest intracranial tumours in adults, arising by haematogenous spread most often from lung, breast, melanoma, renal and colorectal primaries. They lodge at the grey–white junction in arterial border zones, with marked vasogenic oedema. Management: dexamethasone, stereotactic radiosurgery or resection for limited disease, WBRT (hippocampal-sparing) for diffuse disease, and CNS-penetrant targeted/immunotherapy.",
+    "mechanism": [
+      "Tumour cells intravasate from the primary into the circulation (lung primaries drain directly to the systemic arterial side).",
+      "Cells arrest in small calibre vessels at the grey–white matter junction and arterial watershed zones.",
+      "Extravasation across the blood–brain barrier and angiogenesis (VEGF) allow growth.",
+      "Leaky tumour vessels cause vasogenic oedema, mass effect and raised intracranial pressure."
+    ]
+  }
+}

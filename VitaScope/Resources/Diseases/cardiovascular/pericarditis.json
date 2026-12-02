@@ -1,0 +1,196 @@
+{
+  "id": "pericarditis",
+  "system": "cardiovascular",
+  "name": { "en": "Pericarditis", "ar": "التهاب غشاء التامور" },
+  "synonyms": [
+    "pericarditis", "acute pericarditis", "pericardial effusion", "cardiac tamponade", "tamponade", "viral pericarditis", "التهاب التامور",
+    "التهاب غشاء التامور", "التهاب الغشاء المحيط بالقلب", "مياه على القلب", "انصباب التامور"
+  ],
+  "complaints": [
+    "sharp chest pain", "chest pain worse lying down", "chest pain better leaning forward", "pleuritic chest pain", "fever", "ألم حاد في الصدر",
+    "ألم في الصدر يزيد مع النوم", "ألم يقل مع الميل للأمام", "سخونية"
+  ],
+  "focus": "heart",
+  "sex": null,
+  "involves": "^(Left|Right) (ventricle|atrium)$",
+  "reveal": ["organs"],
+  "scale": {
+    "kind": "stage",
+    "levels": [
+      { "at": 0.0, "en": "Acute pericarditis", "ar": "التهاب حاد" },
+      { "at": 0.45, "en": "With effusion", "ar": "مع انصباب" },
+      { "at": 0.85, "en": "Tamponade", "ar": "انضغاط القلب" }
+    ]
+  },
+  "default": 0.35,
+  "effects": [
+    {
+      "type": "lesion",
+      "targets": "^(Left|Right) (ventricle|atrium)$",
+      "at": { "structure": "^Right ventricle$", "rel": [0.5, 0.5, 0.95] },
+      "kind": "inflammation",
+      "radius": 0.07
+    },
+    { "type": "heartRate", "value": 1.45 },
+    {
+      "type": "lesion",
+      "targets": "^(Left|Right) ventricle$",
+      "at": { "structure": "^Left ventricle$", "rel": [0.4, 0.0, 0.45] },
+      "kind": "effusion",
+      "radius": 0.05,
+      "from": 0.45
+    },
+    { "type": "enlarge", "structures": "^Internal jugular vein \\((left|right)\\)$", "factor": 1.5, "from": 0.85 },
+    { "type": "contractility", "value": 0.7, "from": 0.85 },
+    { "type": "circulation", "value": 0.7, "from": 0.85 },
+    { "type": "pallor", "value": 0.4, "from": 0.88 }
+  ],
+  "story": [
+    {
+      "title": { "en": "The sac around the heart", "ar": "الكيس المحيط بالقلب" },
+      "text": {
+        "en": "The heart sits in a thin two-layer sac, the pericardium, with a few drops of fluid that let it beat smoothly. (The model shows the heart surface where this sac lies.)",
+        "ar": "يوجد القلب داخل كيس رقيق من طبقتين يسمى التامور، وبينهما قطرات من السائل تسمح له بالنبض بسلاسة. (يُظهر النموذج سطح القلب حيث يوجد هذا الكيس.)"
+      },
+      "stage": 0,
+      "camera": { "focus": "heart" },
+      "labels": [{"structure": "^Right ventricle$", "text": {"en": "Heart surface", "ar": "سطح القلب"}}],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "deoxygenated",
+          "count": 8,
+          "duration": 3.2,
+          "path": [
+            { "along": "^Superior vena cava$" },
+            { "structure": "^Right atrium$" },
+            { "structure": "^Right ventricle$" },
+            { "along": "^Pulmonary trunk$" },
+            { "along": "^Right pulmonary artery$" }
+          ],
+          "size": 0.0028
+        },
+        {
+          "type": "flow",
+          "kind": "oxygen",
+          "count": 8,
+          "duration": 3.2,
+          "path": [
+            { "structure": "^Left superior pulmonary vein$" },
+            { "structure": "^Left atrium$" },
+            { "structure": "^Left ventricle$", "rel": [0.4, 0.55, 0.5] },
+            { "along": "^Ascending aorta$" },
+            { "along": "^Aortic arch$" },
+            { "along": "^Thoracic aorta$", "end": 0.4 }
+          ],
+          "size": 0.0028
+        }
+      ]
+    },
+    {
+      "title": { "en": "The sac is inflamed", "ar": "التهاب الكيس" },
+      "text": {
+        "en": "Usually after a virus, the sac becomes inflamed and rough. Its layers rub with each beat, causing sharp chest pain that eases when you lean forward.",
+        "ar": "غالبًا بعد عدوى فيروسية يلتهب الكيس ويصبح خشنًا، فتحتك طبقتاه مع كل نبضة مسببة ألمًا حادًا في الصدر يقل عند الميل للأمام."
+      },
+      "stage": 0.3,
+      "camera": { "structure": "^Right ventricle$", "angle": "front" },
+      "highlight": "^(Left|Right) (ventricle|atrium)$",
+      "motions": [{"type": "pulse", "at": {"structure": "^Right ventricle$", "rel": [0.5, 0.5, 0.95]}, "kind": "immune", "radius": 0.05, "period": 1.6}]
+    },
+    {
+      "title": { "en": "Fluid can collect", "ar": "تجمع السوائل" },
+      "text": {
+        "en": "The inflamed sac may produce extra fluid around the heart (effusion). A small amount is common and harmless.",
+        "ar": "قد يفرز الكيس الملتهب سائلًا زائدًا حول القلب (انصباب)، والكمية البسيطة شائعة وغير ضارة."
+      },
+      "stage": 0.6,
+      "camera": { "structure": "^Left ventricle$", "angle": "front" },
+      "labels": [{"structure": "^Left ventricle$", "text": {"en": "Fluid around the heart", "ar": "سائل حول القلب"}}],
+      "motions": [
+        { "type": "pulse", "at": {"structure": "^Left ventricle$", "rel": [0.4, 0.0, 0.45]}, "kind": "fluid", "radius": 0.05, "period": 2.0 },
+        { "type": "grow", "from": 0.4, "to": 0.75, "duration": 5 }
+      ]
+    },
+    {
+      "title": { "en": "Tamponade", "ar": "انضغاط القلب" },
+      "text": {
+        "en": "Rarely, fluid builds up fast and squeezes the heart so it cannot fill. Blood pressure falls and neck veins swell. This needs urgent drainage.",
+        "ar": "نادرًا ما يتجمع السائل بسرعة ويضغط على القلب فلا يمتلئ، فينخفض الضغط وتنتفخ أوردة الرقبة، وهذا يحتاج تصريفًا عاجلًا."
+      },
+      "stage": 1,
+      "camera": { "focus": "chest" },
+      "labels": [{"structure": "^Internal jugular vein \\(right\\)$", "text": {"en": "Swollen neck vein", "ar": "انتفاخ وريد الرقبة"}}],
+      "motions": [
+        { "type": "pulse", "at": {"structure": "^Left ventricle$", "rel": [0.5, 0.5, 0.5]}, "kind": "fluid", "radius": 0.08, "period": 1.4 },
+        {
+          "type": "flow",
+          "kind": "deoxygenated",
+          "count": 4,
+          "duration": 4.5,
+          "path": [
+            { "along": "^Superior vena cava$" },
+            { "structure": "^Right atrium$" },
+            { "structure": "^Right ventricle$" },
+            { "along": "^Pulmonary trunk$" },
+            { "along": "^Right pulmonary artery$" }
+          ],
+          "size": 0.0026
+        }
+      ]
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "High-dose anti-inflammatory tablets (ibuprofen or aspirin) plus colchicine for 3 months and rest from sport. Most people recover fully.",
+        "ar": "مضادات التهاب بجرعات عالية (إيبوبروفين أو أسبرين) مع الكولشيسين لمدة ٣ أشهر والتوقف عن الرياضة. ويشفى معظم المرضى تمامًا."
+      },
+      "stage": 0.2,
+      "camera": { "focus": "heart" }
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Sharp chest pain, worse lying flat or breathing in", "Pain eases when sitting up and leaning forward", "Fever", "Breathlessness",
+        "Fast heartbeat"
+      ],
+      "ar": ["ألم حاد في الصدر يزيد عند النوم أو أخذ نفس عميق", "الألم يقل عند الجلوس والميل للأمام", "سخونية", "نهجان", "سرعة ضربات القلب"]
+    },
+    "causes": {
+      "en": [
+        "Viral infection (most common)", "After a heart attack or heart surgery", "Tuberculosis (important in Egypt)", "Kidney failure",
+        "Autoimmune disease or cancer"
+      ],
+      "ar": ["عدوى فيروسية (الأكثر شيوعًا)", "بعد جلطة قلبية أو جراحة قلب", "الدرن (مهم في مصر)", "الفشل الكلوي", "أمراض المناعة أو الأورام"]
+    },
+    "tests": {
+      "en": ["ECG (widespread ST elevation)", "Echocardiogram for fluid", "CRP and troponin", "Chest X-ray"],
+      "ar": ["رسم قلب (ارتفاع ST في معظم الأقطاب)", "إيكو للكشف عن السوائل", "تحليل CRP والتروبونين", "أشعة على الصدر"]
+    },
+    "treatment": {
+      "en": [
+        "Ibuprofen or aspirin at high dose for 1–2 weeks then tapered", "Colchicine for 3 months (reduces recurrence)",
+        "Avoid strenuous exercise until recovered", "Drainage (pericardiocentesis) for tamponade", "Treat the cause, e.g. TB"
+      ],
+      "ar": [
+        "إيبوبروفين أو أسبرين بجرعة عالية لمدة ١-٢ أسبوع ثم تقليلها", "كولشيسين لمدة ٣ أشهر (يقلل التكرار)", "تجنب المجهود العنيف حتى الشفاء",
+        "سحب السائل بالإبرة عند انضغاط القلب", "علاج السبب مثل الدرن"
+      ]
+    },
+    "prevention": { "en": [], "ar": [] },
+    "redFlags": {
+      "en": ["Dizziness, fainting or low blood pressure", "Increasing breathlessness", "High fever or no improvement after a week of treatment"],
+      "ar": ["دوخة أو إغماء أو انخفاض الضغط", "زيادة النهجان", "سخونية عالية أو عدم التحسن بعد أسبوع من العلاج"]
+    }
+  },
+  "clinical": {
+    "summary": "Acute pericarditis, most often idiopathic/viral, diagnosed by ≥2 of: pleuritic chest pain, pericardial rub, widespread ST elevation/PR depression, new or worsening effusion. First-line therapy is NSAID/aspirin plus colchicine (ESC 2015). The 3D model has no separate pericardium, so inflammation is drawn on the epicardial surface and effusion as fluid layering below the ventricles.",
+    "mechanism": [
+      "Viral or other injury triggers inflammation of the visceral and parietal pericardium.",
+      "Fibrinous exudate roughens the layers, producing a friction rub and positional pain.", "Exudation produces a pericardial effusion.",
+      "Rapid accumulation raises intrapericardial pressure above diastolic filling pressures (tamponade).",
+      "Reduced filling lowers stroke volume: tachycardia, hypotension, raised JVP and pulsus paradoxus."
+    ]
+  }
+}

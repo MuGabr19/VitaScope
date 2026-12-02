@@ -1,0 +1,190 @@
+{
+  "id": "subarachnoid-haemorrhage",
+  "system": "nervous",
+  "name": { "en": "Subarachnoid Haemorrhage (Ruptured Aneurysm)", "ar": "نزيف تحت العنكبوتية (تمدد شرياني منفجر)" },
+  "synonyms": [
+    "subarachnoid hemorrhage", "subarachnoid haemorrhage", "sah", "ruptured aneurysm", "brain aneurysm", "cerebral aneurysm", "berry aneurysm",
+    "intracranial aneurysm", "aneurysmal sah", "نزيف تحت العنكبوتية", "نزيف تحت الأم العنكبوتية", "تمدد شرياني بالمخ", "تمدد شريان المخ",
+    "انفجار شريان بالمخ", "أنيورزم المخ"
+  ],
+  "complaints": [
+    "thunderclap headache", "worst headache of life", "sudden severe headache", "neck stiffness", "photophobia", "collapse", "أسوأ صداع في حياتي",
+    "صداع مفاجئ شديد", "تيبس الرقبة", "حساسية من الضوء", "إغماء مفاجئ"
+  ],
+  "focus": "head",
+  "sex": null,
+  "involves": "^Cerebral arterial circle$|^Anterior cerebral artery \\((left|right)\\)$|^Internal carotid artery|^Basilar artery$",
+  "reveal": ["nerves", "arteries"],
+  "scale": {
+    "kind": "severity",
+    "levels": [
+      { "at": 0.0, "en": "Unruptured aneurysm", "ar": "تمدد غير منفجر" },
+      { "at": 0.3, "en": "Small bleed", "ar": "نزيف بسيط" },
+      { "at": 0.6, "en": "Large bleed", "ar": "نزيف كبير" },
+      { "at": 0.85, "en": "Complications", "ar": "مضاعفات" }
+    ]
+  },
+  "default": 0.55,
+  "effects": [
+    { "type": "mass", "in": "^Cerebral arterial circle$", "rel": [0.5, 0.5, 0.95], "radius": 0.0035, "kind": "varix", "onSurface": true },
+    { "type": "highlight", "structures": "^Cerebral arterial circle$" },
+    {
+      "type": "lesion",
+      "targets": "lobe$|^Insula$|^Basal forebrain$|^Brainstem$|^Pons \\((left|right)\\)$",
+      "at": { "structure": "^Cerebral arterial circle$", "rel": [0.5, 0.3, 0.6] },
+      "kind": "hemorrhage",
+      "radius": 0.05,
+      "from": 0.3
+    },
+    { "type": "enlarge", "structures": "^Walls of lateral ventricle$|^Third ventricle$|^Fourth ventricle$", "factor": 1.35, "from": 0.85 },
+    { "type": "heartRate", "value": 1.15, "from": 0.3 }
+  ],
+  "story": [
+    {
+      "title": { "en": "The ring of arteries", "ar": "حلقة الشرايين" },
+      "text": {
+        "en": "At the base of the brain, the main arteries join in a ring called the circle of Willis. The brain floats in clear fluid in the space around it.",
+        "ar": "عند قاعدة المخ تتصل الشرايين الرئيسية في حلقة تسمى دائرة ويليس، ويسبح المخ في سائل شفاف في المسافة المحيطة به."
+      },
+      "stage": 0,
+      "camera": { "structure": "^Cerebral arterial circle$", "angle": "front", "zoom": 0.8 },
+      "labels": [
+        { "structure": "^Cerebral arterial circle$", "text": {"en": "Circle of Willis", "ar": "دائرة ويليس"} },
+        { "structure": "^Basilar artery$", "text": {"en": "Basilar artery", "ar": "الشريان القاعدي"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "blood",
+          "count": 12,
+          "duration": 2,
+          "path": [{"along": "^Basilar artery$"}, {"structure": "^Cerebral arterial circle$"}, {"structure": "^Anterior cerebral artery \\(left\\)$"}],
+          "size": 0.0018
+        }
+      ]
+    },
+    {
+      "title": { "en": "A weak spot bulges", "ar": "نقطة ضعيفة تنتفخ" },
+      "text": {
+        "en": "Where arteries branch, the wall can be weak. Over years it bulges into a small berry-shaped sac (aneurysm). Most never burst and cause no symptoms.",
+        "ar": "عند تفرع الشرايين قد يكون الجدار ضعيفًا، فينتفخ على مدى سنوات مكوّنًا كيسًا صغيرًا يشبه حبة التوت (تمدد شرياني). معظمها لا ينفجر ولا يسبب أعراضًا."
+      },
+      "stage": 0.1,
+      "camera": { "structure": "^Cerebral arterial circle$", "angle": "top", "zoom": 1.4 },
+      "labels": [{"structure": "^Anterior cerebral artery \\(left\\)$", "text": {"en": "Aneurysm near here", "ar": "التمدد هنا تقريبًا"}}],
+      "motions": [{"type": "pulse", "at": {"structure": "^Cerebral arterial circle$", "rel": [0.5, 0.5, 0.95]}, "kind": "blood", "radius": 0.012, "period": 0.8}]
+    },
+    {
+      "title": { "en": "The aneurysm bursts", "ar": "انفجار التمدد" },
+      "text": {
+        "en": "If it bursts, blood under high pressure spreads into the fluid space around the brain. This causes a sudden, extremely severe headache, like being hit on the head.",
+        "ar": "إذا انفجر ينتشر الدم تحت ضغط عالٍ في السائل المحيط بالمخ، فيسبب صداعًا مفاجئًا شديدًا جدًا كأنه ضربة على الرأس."
+      },
+      "stage": 0.6,
+      "camera": { "structure": "^Cerebral arterial circle$", "angle": "front", "zoom": 0.7 },
+      "motions": [
+        {
+          "type": "pulse",
+          "at": { "structure": "^Cerebral arterial circle$", "rel": [0.5, 0.5, 0.95] },
+          "kind": "blood",
+          "radius": 0.08,
+          "period": 1.6
+        },
+        {
+          "type": "flow",
+          "kind": "blood",
+          "count": 12,
+          "duration": 2.5,
+          "path": [
+            { "structure": "^Cerebral arterial circle$", "rel": [0.5, 0.5, 0.95] },
+            { "structure": "^Frontal lobe$", "rel": [0.5, 0.05, 0.85] },
+            { "structure": "^Frontal lobe$", "rel": [0.6, 0.55, 1.0] },
+            { "structure": "^Frontal lobe$", "rel": [0.7, 0.95, 0.7] }
+          ],
+          "size": 0.0025
+        },
+        { "type": "grow", "from": 0.3, "to": 0.7, "duration": 3 }
+      ]
+    },
+    {
+      "title": { "en": "Complications", "ar": "المضاعفات" },
+      "text": {
+        "en": "Blood can block the drainage of brain fluid so the fluid spaces swell (hydrocephalus). Days later, arteries may spasm and reduce blood flow. Doctors watch closely for both.",
+        "ar": "قد يسد الدم تصريف سائل المخ فتتسع تجاويفه (استسقاء دماغي)، وبعد أيام قد تنقبض الشرايين فيقل وصول الدم. يراقب الأطباء ذلك بدقة."
+      },
+      "stage": 1,
+      "camera": { "structure": "^Walls of lateral ventricle$", "angle": "front", "zoom": 0.8 },
+      "labels": [{"structure": "^Walls of lateral ventricle$", "text": {"en": "Fluid spaces", "ar": "تجاويف المخ"}}],
+      "motions": [
+        { "type": "pulse", "at": {"structure": "^Walls of lateral ventricle$"}, "kind": "fluid", "radius": 0.05, "period": 2.0 },
+        { "type": "grow", "from": 0.7, "to": 1.0, "duration": 4 }
+      ]
+    },
+    {
+      "title": { "en": "What you feel", "ar": "ماذا تشعر" },
+      "text": {
+        "en": "The worst headache of your life within seconds, often with vomiting, a stiff neck, dislike of light, confusion or collapse. This is an emergency.",
+        "ar": "أسوأ صداع في حياتك خلال ثوانٍ، غالبًا مع قيء وتيبس في الرقبة وانزعاج من الضوء أو تشوش أو إغماء. هذه حالة طارئة."
+      },
+      "stage": 0.6,
+      "camera": { "focus": "head" }
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "The aneurysm is sealed early, either from inside with tiny coils passed through a catheter or by surgery with a clip. Nimodipine tablets and intensive care help prevent complications.",
+        "ar": "يُغلق التمدد مبكرًا إما من الداخل بلفائف دقيقة عبر قسطرة أو جراحيًا بمشبك. وتساعد أقراص نيموديبين والعناية المركزة على منع المضاعفات."
+      },
+      "stage": 0.3,
+      "camera": { "structure": "^Cerebral arterial circle$", "angle": "top", "zoom": 1.3 }
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": ["Sudden 'thunderclap' headache, the worst ever", "Vomiting", "Stiff neck", "Discomfort with bright light", "Confusion, seizure or collapse"],
+      "ar": ["صداع مفاجئ كالرعد هو الأشد على الإطلاق", "قيء", "تيبس الرقبة", "انزعاج من الضوء", "تشوش أو تشنجات أو إغماء"]
+    },
+    "causes": {
+      "en": [
+        "Rupture of a brain aneurysm (most cases)", "High blood pressure", "Smoking", "Family history of aneurysms", "Polycystic kidney disease",
+        "Heavy alcohol or cocaine use"
+      ],
+      "ar": [
+        "انفجار تمدد شرياني بالمخ (معظم الحالات)", "ارتفاع ضغط الدم", "التدخين", "تاريخ عائلي لتمدد شرايين المخ", "مرض تكيس الكلى",
+        "الإفراط في الكحول أو الكوكايين"
+      ]
+    },
+    "tests": {
+      "en": ["Urgent CT scan of the brain", "Lumbar puncture if the CT is normal", "CT angiography", "Catheter angiography (DSA)"],
+      "ar": ["أشعة مقطعية عاجلة على المخ", "بزل قطني إذا كانت الأشعة طبيعية", "أشعة مقطعية بالصبغة على الشرايين", "قسطرة تشخيصية على شرايين المخ"]
+    },
+    "treatment": {
+      "en": [
+        "Endovascular coiling or surgical clipping", "Nimodipine to reduce vasospasm damage", "Blood-pressure and pain control",
+        "Drain for hydrocephalus if needed", "Neuro-intensive care"
+      ],
+      "ar": [
+        "غلق التمدد باللفائف عبر القسطرة أو بالمشبك جراحيًا", "دواء نيموديبين لتقليل ضرر تقلص الشرايين", "ضبط الضغط وتسكين الألم",
+        "تركيب أنبوب تصريف عند حدوث استسقاء", "رعاية مركزة عصبية"
+      ]
+    },
+    "prevention": {
+      "en": ["Stop smoking", "Control blood pressure", "Screening only for people with strong family history (discuss with your doctor)"],
+      "ar": ["الإقلاع عن التدخين", "ضبط ضغط الدم", "الفحص المبكر فقط لمن لديهم تاريخ عائلي قوي (بعد مناقشة الطبيب)"]
+    },
+    "redFlags": {
+      "en": ["A sudden, explosive headache: call an ambulance", "Headache with stiff neck, fainting or seizure", "New double vision or drooping eyelid"],
+      "ar": ["صداع مفاجئ كالانفجار: اطلب الإسعاف", "صداع مع تيبس الرقبة أو إغماء أو تشنجات", "زغللة أو ازدواج رؤية جديد أو ارتخاء الجفن"]
+    }
+  },
+  "clinical": {
+    "summary": "Aneurysmal subarachnoid haemorrhage from rupture of a saccular (berry) aneurysm of the circle of Willis, most commonly at the anterior communicating artery complex. Severity is graded by WFNS/Hunt–Hess and bleed burden by the modified Fisher scale. Early aneurysm securing (coiling or clipping), oral nimodipine and neurocritical care address rebleeding, hydrocephalus and delayed cerebral ischaemia.",
+    "mechanism": [
+      "Haemodynamic stress at arterial bifurcations and media defects allow a saccular aneurysm to form.",
+      "Rupture releases arterial blood into the basal cisterns of the subarachnoid space; ICP transiently approaches arterial pressure.",
+      "Rebleeding risk is highest in the first 24 hours until the aneurysm is secured.",
+      "Blood obstructs CSF flow and absorption, causing acute hydrocephalus.",
+      "Between days 3 and 14, vasospasm and microcirculatory dysfunction can cause delayed cerebral ischaemia."
+    ]
+  }
+}

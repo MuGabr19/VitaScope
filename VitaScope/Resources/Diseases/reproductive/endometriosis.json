@@ -1,0 +1,216 @@
+{
+  "id": "endometriosis",
+  "system": "reproductive",
+  "name": { "en": "Endometriosis", "ar": "بطانة الرحم المهاجرة" },
+  "synonyms": [
+    "endometriosis", "endometrioma", "chocolate cyst", "deep endometriosis", "pelvic endometriosis", "بطانة الرحم المهاجرة",
+    "الانتباذ البطاني الرحمي", "بطانة رحم مهاجرة", "كيس شيكولاتة", "كيس شيكولاتي", "الكيس الشوكولاتي"
+  ],
+  "complaints": [
+    "painful periods", "dysmenorrhoea", "dysmenorrhea", "pelvic pain", "pain during sex", "infertility", "painful bowel movements during periods",
+    "ألم شديد مع الدورة", "ألم في الحوض", "ألم مع العلاقة", "تأخر الحمل", "ألم مع التبرز وقت الدورة"
+  ],
+  "focus": "pelvis",
+  "sex": "female",
+  "involves": "^Uterus$|^Ovary|^Uterine tube|^Ligaments of uterus and ovaries$|^Colon$|^Urinary bladder$",
+  "reveal": ["organs"],
+  "scale": {
+    "kind": "stage",
+    "levels": [
+      { "at": 0.0, "en": "Stage I (minimal)", "ar": "المرحلة الأولى (طفيفة)" },
+      { "at": 0.3, "en": "Stage II (mild)", "ar": "المرحلة الثانية (بسيطة)" },
+      { "at": 0.55, "en": "Stage III (moderate)", "ar": "المرحلة الثالثة (متوسطة)" },
+      { "at": 0.8, "en": "Stage IV (severe)", "ar": "المرحلة الرابعة (شديدة)" }
+    ]
+  },
+  "default": 0.45,
+  "effects": [
+    {
+      "type": "mass",
+      "in": "^Ligaments of uterus and ovaries$",
+      "rel": [0.53, 0.33, 0.45],
+      "radius": 0.003,
+      "kind": "nodule",
+      "count": 7,
+      "spread": 0.25,
+      "onSurface": true
+    },
+    {
+      "type": "mass",
+      "in": "^Uterus$",
+      "rel": [0.5, 0.4, 0.05],
+      "radius": 0.003,
+      "kind": "nodule",
+      "count": 4,
+      "spread": 0.35,
+      "onSurface": true,
+      "from": 0.2
+    },
+    {
+      "type": "lesion",
+      "targets": "^Uterus$|^Ligaments of uterus and ovaries$|^Ovary|^Uterine tube",
+      "at": { "structure": "^Uterus$", "rel": [0.5, 0.4, 0.0] },
+      "kind": "inflammation",
+      "radius": 0.045,
+      "from": 0.2
+    },
+    {
+      "type": "mass",
+      "in": "^Ovary \\(left\\)$",
+      "rel": [0.5, 0.5, 0.5],
+      "radius": 0.016,
+      "kind": "cyst",
+      "count": 1,
+      "spread": 0,
+      "onSurface": true,
+      "from": 0.5
+    },
+    {
+      "type": "lesion",
+      "targets": "^Uterus$|^Colon$|^Ligaments of uterus and ovaries$",
+      "at": { "structure": "^Uterus$", "rel": [0.5, 0.3, 0.0] },
+      "kind": "fibrosis",
+      "radius": 0.035,
+      "from": 0.75
+    },
+    {
+      "type": "mass",
+      "in": "^Colon$",
+      "rel": [0.5, 0.65, 0.9],
+      "radius": 0.006,
+      "kind": "nodule",
+      "count": 1,
+      "spread": 0,
+      "onSurface": true,
+      "from": 0.8
+    }
+  ],
+  "story": [
+    {
+      "title": { "en": "Your womb and ovaries", "ar": "الرحم والمبيضان" },
+      "text": {
+        "en": "The womb is lined by tissue called the endometrium, which thickens each month and is shed as a period. The ovaries and tubes lie beside it.",
+        "ar": "يُبطَّن الرحم بنسيج يسمى بطانة الرحم، يزداد سمكه كل شهر ثم ينزل مع الدورة الشهرية، ويقع المبيضان وقناتا فالوب بجواره."
+      },
+      "stage": 0,
+      "camera": { "structure": "^Uterus$", "angle": "front", "zoom": 0.6 },
+      "labels": [
+        { "structure": "^Uterus$", "text": {"en": "Uterus", "ar": "الرحم"} },
+        { "structure": "^Ovary \\(left\\)$", "text": {"en": "Ovary", "ar": "المبيض"} },
+        { "structure": "^Uterine tube \\(right\\)$", "text": {"en": "Fallopian tube", "ar": "قناة فالوب"} }
+      ]
+    },
+    {
+      "title": { "en": "Tissue in the wrong place", "ar": "نسيج في غير مكانه" },
+      "text": {
+        "en": "In endometriosis, tissue similar to the womb lining grows outside the womb: on the ovaries, the ligaments behind the womb and the lining of the pelvis.",
+        "ar": "في هذا المرض ينمو نسيج يشبه بطانة الرحم خارج الرحم: على المبيضين، وعلى الأربطة خلف الرحم، وعلى الغشاء المبطن للحوض."
+      },
+      "stage": 0.25,
+      "camera": { "structure": "^Uterus$", "angle": "back", "zoom": 0.6 },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "blood",
+          "count": 10,
+          "duration": 4,
+          "path": [{"structure": "^Uterus$"}, {"along": "^Uterine tube \\(right\\)$"}, {"structure": "^Ovary \\(right\\)$"}, {"structure": "^Colon$"}],
+          "size": 0.002
+        }
+      ]
+    },
+    {
+      "title": { "en": "It bleeds each month", "ar": "ينزف كل شهر" },
+      "text": {
+        "en": "These patches react to monthly hormones and bleed, but the blood cannot escape. This causes inflammation and pain, especially around periods.",
+        "ar": "تستجيب هذه البقع للهرمونات الشهرية وتنزف، لكن الدم لا يجد مخرجًا، فيحدث التهاب وألم خاصة وقت الدورة."
+      },
+      "stage": 0.45,
+      "camera": { "structure": "^Uterus$", "angle": "back", "zoom": 0.6 },
+      "highlight": "^Ligaments of uterus and ovaries$",
+      "motions": [
+        { "type": "pulse", "at": {"structure": "^Ovary \\(right\\)$"}, "kind": "blood", "radius": 0.02, "period": 1.4 },
+        { "type": "pulse", "at": {"structure": "^Colon$", "rel": [0.5, 0.2, 0.8]}, "kind": "blood", "radius": 0.02, "period": 1.4 }
+      ]
+    },
+    {
+      "title": { "en": "Cysts and adhesions", "ar": "أكياس والتصاقات" },
+      "text": {
+        "en": "Old blood can form 'chocolate cysts' in an ovary. Scar tissue may stick organs together and reach the bowel or bladder, and it can make pregnancy harder.",
+        "ar": "قد يكوّن الدم القديم أكياسًا شيكولاتية في المبيض، وقد يلصق النسيج الليفي الأعضاء ببعضها ويصل إلى الأمعاء أو المثانة، وقد يصعّب الحمل."
+      },
+      "stage": 1,
+      "camera": { "focus": "pelvis" },
+      "labels": [
+        { "structure": "^Ovary \\(left\\)$", "text": {"en": "Chocolate cyst", "ar": "كيس شيكولاتي"} },
+        { "structure": "^Colon$", "text": {"en": "Bowel", "ar": "الأمعاء"} }
+      ],
+      "motions": [{"type": "grow", "from": 0.5, "to": 1.0, "duration": 5}]
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "Pain relievers and hormonal treatments (pills, progestogens, a hormonal coil) calm the disease. Keyhole surgery removes patches and cysts and can help fertility.",
+        "ar": "المسكنات والعلاجات الهرمونية (الحبوب، البروجستين، اللولب الهرموني) تهدئ المرض، وتستأصل الجراحة بالمنظار البقع والأكياس وقد تساعد على الحمل."
+      },
+      "stage": 0.3,
+      "camera": { "structure": "^Uterus$", "angle": "front", "zoom": 0.6 },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "hormone",
+          "count": 8,
+          "duration": 3,
+          "path": [{"along": "^Abdominal aorta$"}, {"structure": "^Uterus$"}],
+          "size": 0.0018
+        },
+        { "type": "grow", "from": 0.7, "to": 0.2, "duration": 5 }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Very painful periods", "Long-term pelvic pain", "Deep pain during sex", "Pain on opening bowels or passing urine during periods",
+        "Difficulty getting pregnant", "Tiredness"
+      ],
+      "ar": [
+        "دورة شهرية مؤلمة جدًا", "ألم مزمن في الحوض", "ألم عميق أثناء العلاقة الزوجية", "ألم مع التبرز أو التبول وقت الدورة", "صعوبة في الحمل",
+        "إرهاق"
+      ]
+    },
+    "causes": {
+      "en": ["Period blood flowing backward through the tubes", "Immune and genetic factors", "Family history", "Early first period, short cycles"],
+      "ar": ["ارتداد دم الدورة عبر قناتي فالوب", "عوامل مناعية ووراثية", "تاريخ عائلي", "بداية مبكرة للدورة ودورات قصيرة"]
+    },
+    "tests": {
+      "en": ["Pelvic examination", "Transvaginal ultrasound", "Pelvic MRI for deep disease", "Laparoscopy (confirms and treats)"],
+      "ar": ["فحص الحوض", "سونار مهبلي", "رنين على الحوض للحالات العميقة", "منظار البطن (للتشخيص والعلاج)"]
+    },
+    "treatment": {
+      "en": [
+        "Anti-inflammatory painkillers", "Combined pills or progestogens (e.g. dienogest)", "Hormonal IUD", "GnRH-based medicines",
+        "Laparoscopic excision of lesions and cysts", "Fertility treatment (IVF) if needed"
+      ],
+      "ar": [
+        "مسكنات مضادة للالتهاب", "حبوب منع الحمل المركبة أو البروجستين (مثل ديينوجيست)", "اللولب الهرموني", "أدوية تؤثر على هرمونات الغدة النخامية",
+        "استئصال البقع والأكياس بالمنظار", "علاج الخصوبة (أطفال الأنابيب) عند الحاجة"
+      ]
+    },
+    "prevention": { "en": [], "ar": [] },
+    "redFlags": {
+      "en": ["Sudden severe pelvic pain", "Blood in urine or stool with periods", "Pain with fever", "Pain that stops daily activities"],
+      "ar": ["ألم مفاجئ شديد في الحوض", "دم في البول أو البراز مع الدورة", "ألم مع حرارة", "ألم يمنع الأنشطة اليومية"]
+    }
+  },
+  "clinical": {
+    "summary": "Oestrogen-dependent chronic inflammatory disease with endometrial-like tissue outside the uterus: superficial peritoneal implants, ovarian endometriomas and deep endometriosis (uterosacral ligaments, rectovaginal septum, bowel, bladder). Affects ~10% of reproductive-age women, with a typical diagnostic delay of 7–10 years. ESHRE 2022 supports diagnosis by imaging (TVUS/MRI) without mandatory laparoscopy and empirical hormonal therapy; surgery for refractory pain, endometriomas or fertility. Staged by rASRM (I–IV).",
+    "mechanism": [
+      "Retrograde menstruation seeds endometrial cells onto the pelvic peritoneum; altered immunity lets them implant.",
+      "Implants respond to cyclical hormones, bleed and provoke local inflammation and prostaglandin release.",
+      "Neoangiogenesis and nerve fibre ingrowth cause cyclical, then chronic, pelvic pain.",
+      "Repeated bleeding within the ovary forms endometriomas ('chocolate cysts').",
+      "Fibrosis and adhesions distort pelvic anatomy, invade the bowel or bladder and impair fertility."
+    ]
+  }
+}

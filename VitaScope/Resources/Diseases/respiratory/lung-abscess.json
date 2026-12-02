@@ -1,0 +1,189 @@
+{
+  "id": "lung-abscess",
+  "system": "respiratory",
+  "name": { "en": "Lung Abscess", "ar": "خراج الرئة" },
+  "synonyms": [
+    "lung abscess", "pulmonary abscess", "aspiration abscess", "cavitating pneumonia", "necrotising pneumonia", "خراج الرئة", "خراج بالرئة",
+    "خراج في الرئة", "صديد في الرئة", "خراج رئوي"
+  ],
+  "complaints": [
+    "foul-smelling sputum", "putrid phlegm", "fever for weeks", "night sweats", "weight loss", "bad breath", "بلغم ريحته وحشة", "حرارة مستمرة",
+    "عرق بالليل", "رائحة فم كريهة"
+  ],
+  "focus": "lungs",
+  "sex": null,
+  "involves": "^Inferior lobe of right lung$|^Superior segmental bronchus of right lung$",
+  "reveal": ["organs"],
+  "scale": {
+    "kind": "severity",
+    "levels": [
+      { "at": 0.0, "en": "Early (pneumonia)", "ar": "مبكر (التهاب رئوي)" },
+      { "at": 0.4, "en": "Abscess", "ar": "خراج" },
+      { "at": 0.75, "en": "Large / complicated", "ar": "كبير / بمضاعفات" }
+    ]
+  },
+  "default": 0.55,
+  "effects": [
+    {
+      "type": "lesion",
+      "targets": "^Inferior lobe of right lung$",
+      "at": { "structure": "^Inferior lobe of right lung$", "rel": [0.45, 0.75, 0.2] },
+      "kind": "infection",
+      "radius": 0.06
+    },
+    { "type": "mass", "in": "^Inferior lobe of right lung$", "rel": [0.45, 0.75, 0.2], "radius": 0.025, "kind": "abscess", "from": 0.35 },
+    { "type": "lymphNodes", "stations": ["hilar-right"], "size": 0.007, "from": 0.5 },
+    { "type": "respRate", "value": 1.4 },
+    { "type": "heartRate", "value": 1.3 },
+    { "type": "breathingDepth", "value": 0.8 },
+    { "type": "pallor", "value": 0.3, "from": 0.5 }
+  ],
+  "story": [
+    {
+      "title": { "en": "Your lungs", "ar": "الرئتان" },
+      "text": {
+        "en": "When you lie on your back, anything accidentally breathed in tends to run into the back of the lower lobe, especially on the right.",
+        "ar": "عند الاستلقاء على الظهر، يتجه أي شيء يُستنشق بالخطأ إلى الجزء الخلفي من الفص السفلي، خاصة في الرئة اليمنى."
+      },
+      "stage": 0,
+      "camera": { "focus": "lungs" },
+      "labels": [
+        { "structure": "^Inferior lobe of right lung$", "text": {"en": "Right lower lobe", "ar": "الفص السفلي الأيمن"} },
+        { "structure": "^Right main bronchus$", "text": {"en": "Right bronchus", "ar": "الشعبة اليمنى"} }
+      ]
+    },
+    {
+      "title": { "en": "How it starts", "ar": "كيف يبدأ" },
+      "text": {
+        "en": "Mouth germs are inhaled with saliva or vomit, often during heavy drinking, a seizure, a stroke or with bad teeth. They cause an infection deep in the lung.",
+        "ar": "تُستنشق ميكروبات الفم مع اللعاب أو القيء، غالبًا مع الإفراط في الكحول أو نوبة صرع أو جلطة بالمخ أو تسوس الأسنان، فتسبب عدوى في عمق الرئة."
+      },
+      "stage": 0.15,
+      "camera": { "structure": "^Inferior lobe of right lung$", "angle": "back" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "bacteria",
+          "count": 12,
+          "duration": 2.6,
+          "path": [
+            { "along": "^Trachea$" },
+            { "along": "^Right main bronchus$" },
+            { "along": "^Right inferior lobar bronchus$" },
+            { "structure": "^Inferior lobe of right lung$", "rel": [0.4, 0.3, 0.5] }
+          ],
+          "size": 0.0018
+        }
+      ]
+    },
+    {
+      "title": { "en": "The abscess", "ar": "الخراج" },
+      "text": {
+        "en": "The infected tissue dies and turns into a pocket of pus with a thick wall. When it drains into an airway, foul-smelling phlegm is coughed up.",
+        "ar": "يموت النسيج المصاب ويتحول إلى تجويف مليء بالصديد له جدار سميك، وعندما يُفرغ في إحدى الشعب يكح المريض بلغمًا كريه الرائحة."
+      },
+      "stage": 0.6,
+      "camera": { "structure": "^Inferior lobe of right lung$", "angle": "back", "zoom": 1.2 },
+      "highlight": "^Inferior lobe of right lung$",
+      "labels": [{"structure": "^Inferior lobe of right lung$", "text": {"en": "Pus pocket", "ar": "تجويف الصديد"}}],
+      "motions": [
+        {
+          "type": "pulse",
+          "at": { "structure": "^Inferior lobe of right lung$", "rel": [0.45, 0.75, 0.2] },
+          "kind": "pus",
+          "radius": 0.03,
+          "period": 1.6
+        },
+        { "type": "grow", "from": 0.35, "to": 0.75, "duration": 5 }
+      ]
+    },
+    {
+      "title": { "en": "What you feel", "ar": "ما تشعر به" },
+      "text": {
+        "en": "Fever and sweats for weeks, cough with smelly phlegm, sometimes blood, chest pain, tiredness and weight loss.",
+        "ar": "حرارة وعرق لأسابيع، وكحة ببلغم كريه الرائحة وأحيانًا دم، وألم بالصدر وإرهاق ونقص في الوزن."
+      },
+      "stage": 0.6,
+      "camera": { "focus": "chest" }
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "Most abscesses heal with several weeks of antibiotics. Large ones may need drainage, and dental treatment helps prevent a return.",
+        "ar": "يشفى معظم الخراجات بالمضادات الحيوية لعدة أسابيع، وقد تحتاج الخراجات الكبيرة إلى تصريف، ويساعد علاج الأسنان على منع تكرارها."
+      },
+      "stage": 0.3,
+      "camera": { "structure": "^Inferior lobe of right lung$", "angle": "back" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "medicine",
+          "count": 10,
+          "duration": 2.5,
+          "path": [{"along": "^Pulmonary trunk$"}, {"along": "^Right pulmonary artery$"}, {"along": "^Inferior lobar artery of right lung$"}],
+          "size": 0.002
+        },
+        {
+          "type": "flow",
+          "kind": "pus",
+          "count": 8,
+          "duration": 3.5,
+          "path": [
+            { "structure": "^Inferior lobe of right lung$", "rel": [0.45, 0.75, 0.2] },
+            { "along": "^Right main bronchus$", "reverse": true },
+            { "along": "^Trachea$", "reverse": true }
+          ],
+          "size": 0.0025
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": ["Fever and night sweats for weeks", "Cough with foul-smelling phlegm", "Coughing up blood", "Chest pain", "Weight loss and tiredness"],
+      "ar": ["حرارة وعرق ليلي لأسابيع", "كحة ببلغم كريه الرائحة", "كحة بدم", "ألم بالصدر", "نقص في الوزن وإرهاق"]
+    },
+    "causes": {
+      "en": [
+        "Aspiration of mouth contents (alcohol, seizures, stroke, sedation)", "Poor dental hygiene and gum disease", "Swallowing problems",
+        "Severe pneumonia (e.g. Staphylococcus, Klebsiella)", "Blocked airway by a tumour or foreign body"
+      ],
+      "ar": [
+        "استنشاق محتويات الفم (كحول، صرع، جلطة بالمخ، تخدير)", "سوء نظافة الأسنان والتهاب اللثة", "مشاكل في البلع",
+        "التهاب رئوي شديد (مثل الستاف أو الكلبسيلا)", "انسداد شعبة بورم أو جسم غريب"
+      ]
+    },
+    "tests": {
+      "en": ["Chest X-ray (cavity with fluid level)", "Chest CT scan", "Sputum and blood cultures", "Bronchoscopy if a blockage is suspected"],
+      "ar": ["أشعة عادية على الصدر (تجويف به مستوى سائل)", "أشعة مقطعية على الصدر", "مزرعة بلغم ودم", "منظار شعبي عند الشك في وجود انسداد"]
+    },
+    "treatment": {
+      "en": [
+        "Antibiotics covering mouth anaerobes (e.g. amoxicillin–clavulanate) for 3–6 weeks or more", "Postural drainage and physiotherapy",
+        "Image-guided drainage for large abscesses", "Surgery rarely", "Treat teeth and swallowing problems"
+      ],
+      "ar": [
+        "مضادات حيوية تغطي بكتيريا الفم اللاهوائية (مثل أموكسيسيلين-كلافيولانيك) من ٣ إلى ٦ أسابيع أو أكثر", "تصريف بالوضعيات وعلاج طبيعي",
+        "تصريف موجّه بالأشعة للخراجات الكبيرة", "جراحة نادرًا", "علاج الأسنان ومشاكل البلع"
+      ]
+    },
+    "prevention": {
+      "en": ["Good dental care", "Avoid heavy alcohol use", "Swallowing assessment after a stroke"],
+      "ar": ["العناية الجيدة بالأسنان", "تجنب الإفراط في الكحول", "تقييم البلع بعد الجلطة الدماغية"]
+    },
+    "redFlags": {
+      "en": ["Coughing up a lot of blood", "Sudden severe breathlessness or chest pain", "Confusion or very high fever"],
+      "ar": ["كحة بكمية كبيرة من الدم", "ضيق تنفس أو ألم بالصدر شديد ومفاجئ", "تشوش أو حرارة عالية جدًا"]
+    }
+  },
+  "clinical": {
+    "summary": "Lung abscess in the superior segment of the right lower lobe, typically after aspiration of oropharyngeal anaerobes (Peptostreptococcus, Prevotella, Fusobacterium). Imaging shows a thick-walled cavity with an air–fluid level; most respond to prolonged antibiotics, with percutaneous drainage for non-responders.",
+    "mechanism": [
+      "Aspiration of oropharyngeal secretions in the supine position favours the posterior segments, more often on the right.",
+      "Polymicrobial anaerobic infection produces aspiration pneumonitis/pneumonia.",
+      "Tissue necrosis over 1–2 weeks liquefies into pus, forming a cavity > 2 cm.",
+      "Communication with a bronchus produces an air–fluid level and putrid sputum.",
+      "Complications include empyema, bronchopleural fistula and haemoptysis."
+    ]
+  }
+}

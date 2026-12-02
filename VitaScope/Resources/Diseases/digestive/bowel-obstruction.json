@@ -1,0 +1,227 @@
+{
+  "id": "bowel-obstruction",
+  "system": "digestive",
+  "name": { "en": "Small Bowel Obstruction", "ar": "انسداد الأمعاء الدقيقة" },
+  "synonyms": [
+    "bowel obstruction", "small bowel obstruction", "sbo", "intestinal obstruction", "adhesive obstruction", "adhesions", "strangulated bowel",
+    "ileus", "انسداد الأمعاء", "انسداد معوي", "انسداد بالأمعاء", "التصاقات البطن", "انسداد الأمعاء الدقيقة"
+  ],
+  "complaints": [
+    "colicky abdominal pain", "abdominal distension", "vomiting", "no stool or wind", "constipation", "bilious vomiting", "مغص في البطن",
+    "انتفاخ البطن", "ترجيع", "عدم خروج براز أو غازات", "ترجيع أخضر"
+  ],
+  "focus": "abdomen",
+  "sex": null,
+  "involves": "^Jejunum$|^Ascending colon$|^Transverse colon$|^Descending colon$",
+  "reveal": ["organs"],
+  "scale": {
+    "kind": "severity",
+    "levels": [{"at": 0.0, "en": "Partial", "ar": "جزئي"}, {"at": 0.45, "en": "Complete", "ar": "كامل"}, {"at": 0.8, "en": "Strangulated", "ar": "مختنق"}]
+  },
+  "default": 0.5,
+  "effects": [
+    { "type": "enlarge", "structures": "^Jejunum$", "factor": 1.35 },
+    { "type": "highlight", "structures": "^Jejunum$" },
+    {
+      "type": "shrink",
+      "structures": "^Ascending colon$|^Transverse colon$|^Descending colon$",
+      "factor": 0.85,
+      "toward": [0.5, 0.5, 0.5],
+      "from": 0.4
+    },
+    {
+      "type": "lesion",
+      "targets": "^Jejunum$",
+      "at": { "structure": "^Jejunum$", "rel": [0.3, 0.3, 0.6] },
+      "kind": "ischemia",
+      "radius": 0.05,
+      "from": 0.7
+    },
+    {
+      "type": "lesion",
+      "targets": "^Jejunum$",
+      "at": { "structure": "^Jejunum$", "rel": [0.3, 0.3, 0.6] },
+      "kind": "infarct",
+      "radius": 0.025,
+      "from": 0.88
+    },
+    { "type": "heartRate", "value": 1.3, "from": 0.3 },
+    { "type": "respRate", "value": 1.2, "from": 0.5 }
+  ],
+  "story": [
+    {
+      "title": { "en": "Your bowel", "ar": "الأمعاء" },
+      "text": {
+        "en": "Several metres of small bowel lie folded in the belly. Waves of muscle movement push food and fluid along into the large bowel.",
+        "ar": "تلتف عدة أمتار من الأمعاء الدقيقة داخل البطن، وتدفع موجات من حركة العضلات الطعام والسوائل نحو الأمعاء الغليظة."
+      },
+      "stage": 0,
+      "camera": { "focus": "abdomen" },
+      "labels": [
+        { "structure": "^Jejunum$", "text": {"en": "Small bowel", "ar": "الأمعاء الدقيقة"} },
+        { "structure": "^Transverse colon$", "text": {"en": "Large bowel", "ar": "الأمعاء الغليظة"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "food",
+          "count": 8,
+          "duration": 6,
+          "path": [
+            { "structure": "^Duodenum$", "rel": [0.3, 0.2, 0.5] },
+            { "structure": "^Jejunum$", "rel": [0.75, 0.85, 0.5] },
+            { "structure": "^Jejunum$", "rel": [0.3, 0.7, 0.6] },
+            { "structure": "^Jejunum$", "rel": [0.7, 0.45, 0.6] },
+            { "structure": "^Jejunum$", "rel": [0.2, 0.25, 0.55] },
+            { "structure": "^Ascending colon$", "rel": [0.5, 0.05, 0.5] }
+          ],
+          "size": 0.0045
+        }
+      ]
+    },
+    {
+      "title": { "en": "Something blocks the way", "ar": "شيء يسد الطريق" },
+      "text": {
+        "en": "Bands of scar tissue (adhesions) from earlier surgery are the commonest cause. A hernia, a tumour or Crohn's disease can also block the bowel.",
+        "ar": "أشهر الأسباب أشرطة من النسيج الليفي (التصاقات) بعد عمليات سابقة، وقد يسد الأمعاءَ أيضًا فتقٌ أو ورم أو مرض كرون."
+      },
+      "stage": 0.15,
+      "camera": { "structure": "^Jejunum$", "angle": "front", "zoom": 0.9 },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "food",
+          "count": 6,
+          "duration": 4,
+          "path": [
+            { "structure": "^Duodenum$", "rel": [0.3, 0.2, 0.5] },
+            { "structure": "^Jejunum$", "rel": [0.75, 0.85, 0.5] },
+            { "structure": "^Jejunum$", "rel": [0.3, 0.7, 0.6] },
+            { "structure": "^Jejunum$", "rel": [0.7, 0.45, 0.6] },
+            { "structure": "^Jejunum$", "rel": [0.2, 0.25, 0.55] }
+          ],
+          "size": 0.0045,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "title": { "en": "The bowel swells", "ar": "تنتفخ الأمعاء" },
+      "text": {
+        "en": "Gas and fluid build up above the blockage, so the loops swell and squeeze hard. You get cramping pain, a swollen belly and vomiting, and cannot pass wind.",
+        "ar": "تتجمع الغازات والسوائل فوق مكان الانسداد فتنتفخ العُرى المعوية وتنقبض بقوة، فيحدث مغص وانتفاخ في البطن وترجيع وعدم خروج الغازات."
+      },
+      "stage": 0.5,
+      "camera": { "structure": "^Jejunum$", "angle": "front", "zoom": 0.85 },
+      "highlight": "^Jejunum$",
+      "labels": [
+        { "structure": "^Jejunum$", "text": {"en": "Swollen loops", "ar": "أمعاء منتفخة"} },
+        { "structure": "^Descending colon$", "text": {"en": "Empty colon", "ar": "قولون فارغ"} }
+      ],
+      "motions": [
+        { "type": "pulse", "at": {"structure": "^Jejunum$", "rel": [0.5, 0.55, 0.6]}, "kind": "fluid", "radius": 0.06, "period": 2.0 },
+        { "type": "grow", "from": 0.3, "to": 0.7, "duration": 5 }
+      ]
+    },
+    {
+      "title": { "en": "Strangulation", "ar": "اختناق الأمعاء" },
+      "text": {
+        "en": "If a loop is twisted or trapped, its blood supply is cut off and it can die. Pain becomes constant and severe. This is an emergency needing surgery.",
+        "ar": "إذا التوت إحدى العُرى أو انحشرت ينقطع عنها الدم وقد تموت، فيصبح الألم شديدًا ومستمرًا، وهذه حالة طارئة تحتاج جراحة."
+      },
+      "stage": 1,
+      "camera": { "structure": "^Jejunum$", "angle": "front", "zoom": 0.8 },
+      "motions": [
+        { "type": "grow", "from": 0.7, "to": 1.0, "duration": 4 },
+        {
+          "type": "flow",
+          "kind": "blood",
+          "count": 3,
+          "duration": 4,
+          "path": [{"along": "^Superior mesenteric artery$"}, {"structure": "^Jejunum$", "rel": [0.3, 0.3, 0.6]}],
+          "size": 0.002
+        }
+      ]
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "In hospital the bowel is rested: nothing by mouth, a tube through the nose to empty the stomach and fluids into a vein. Many adhesion blockages settle; others need an operation.",
+        "ar": "في المستشفى تُريَّح الأمعاء: لا أكل ولا شرب، وأنبوب عبر الأنف لتفريغ المعدة، ومحاليل وريدية. كثير من حالات الالتصاقات تتحسن هكذا، وبعضها يحتاج جراحة."
+      },
+      "stage": 0.3,
+      "camera": { "focus": "abdomen" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "food",
+          "count": 8,
+          "duration": 6,
+          "path": [
+            { "structure": "^Duodenum$", "rel": [0.3, 0.2, 0.5] },
+            { "structure": "^Jejunum$", "rel": [0.75, 0.85, 0.5] },
+            { "structure": "^Jejunum$", "rel": [0.3, 0.7, 0.6] },
+            { "structure": "^Jejunum$", "rel": [0.7, 0.45, 0.6] },
+            { "structure": "^Jejunum$", "rel": [0.2, 0.25, 0.55] },
+            { "structure": "^Ascending colon$", "rel": [0.5, 0.05, 0.5] }
+          ],
+          "size": 0.0045
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Cramping belly pain in waves", "Swollen, bloated belly", "Vomiting, sometimes green", "Unable to pass stool or wind",
+        "Constant severe pain suggests strangulation"
+      ],
+      "ar": [
+        "مغص في البطن على شكل موجات", "انتفاخ البطن", "ترجيع وأحيانًا أخضر", "عدم القدرة على إخراج البراز أو الغازات",
+        "الألم الشديد المستمر قد يعني اختناق الأمعاء"
+      ]
+    },
+    "causes": {
+      "en": [
+        "Adhesions after abdominal or pelvic surgery", "Hernias (groin, umbilical, incisional)", "Tumours", "Crohn's disease strictures",
+        "Volvulus or swallowed objects (less common)"
+      ],
+      "ar": [
+        "التصاقات بعد عمليات البطن أو الحوض", "الفتق (الإربي أو السري أو الجراحي)", "الأورام", "الضيق بسبب مرض كرون",
+        "التواء الأمعاء أو أجسام مبتلعة (أقل شيوعًا)"
+      ]
+    },
+    "tests": {
+      "en": ["Examination including hernia sites", "CT scan of the abdomen", "Plain abdominal X-ray", "Blood tests: salts, kidney function, lactate"],
+      "ar": ["الفحص الإكلينيكي مع فحص أماكن الفتق", "أشعة مقطعية على البطن", "أشعة عادية على البطن", "تحاليل الأملاح ووظائف الكلى واللاكتات"]
+    },
+    "treatment": {
+      "en": [
+        "Nothing by mouth and IV fluids", "Nasogastric tube to decompress", "Water-soluble contrast to test and help resolve adhesional obstruction",
+        "Surgery for strangulation, hernia or failure to settle"
+      ],
+      "ar": [
+        "منع الأكل والشرب ومحاليل وريدية", "أنبوب من الأنف للمعدة لتفريغها", "صبغة تُشرب للتشخيص والمساعدة في فك الالتصاقات",
+        "جراحة في حالة الاختناق أو الفتق أو عدم التحسن"
+      ]
+    },
+    "prevention": {
+      "en": ["Have hernias assessed and repaired", "Report recurring cramping pain after previous surgery"],
+      "ar": ["فحص الفتق وإصلاحه", "الإبلاغ عن المغص المتكرر بعد العمليات السابقة"]
+    },
+    "redFlags": {
+      "en": ["Constant severe pain", "Fever or fast heartbeat", "A painful lump that will not go back (hernia)", "Vomiting with no stool or wind"],
+      "ar": ["ألم شديد مستمر", "حرارة أو سرعة ضربات القلب", "كتلة مؤلمة لا ترجع (فتق)", "ترجيع مع عدم خروج براز أو غازات"]
+    }
+  },
+  "clinical": {
+    "summary": "Mechanical small bowel obstruction, most commonly from postoperative adhesions, followed by hernias and malignancy. CT confirms dilated loops (> 2.5–3 cm) with a transition point and collapsed distal bowel, and identifies closed-loop obstruction or ischaemia (reduced wall enhancement, mesenteric oedema, pneumatosis). Uncomplicated adhesional SBO is managed conservatively with gastrografin challenge (Bologna guidelines); strangulation requires urgent laparotomy/laparoscopy.",
+    "mechanism": [
+      "Luminal obstruction causes proximal accumulation of gas and secretions.",
+      "Increased peristalsis against the block produces colicky pain; distal bowel collapses.",
+      "Vomiting and third-space losses cause dehydration, hypokalaemia and metabolic alkalosis.",
+      "Rising wall tension impairs venous then arterial flow (strangulation), especially in closed loops.",
+      "Ischaemia progresses to infarction, bacterial translocation and perforation."
+    ]
+  }
+}

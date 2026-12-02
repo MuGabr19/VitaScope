@@ -1,0 +1,246 @@
+{
+  "id": "liver-cirrhosis",
+  "system": "hepatobiliary",
+  "name": { "en": "Liver Cirrhosis", "ar": "تليف الكبد" },
+  "synonyms": [
+    "cirrhosis", "liver cirrhosis", "hepatic cirrhosis", "chronic liver disease", "cld", "end-stage liver disease", "portal hypertension",
+    "decompensated cirrhosis", "تليف الكبد", "تليف كبدي", "تشمع الكبد", "تليف بالكبد", "مرض الكبد المزمن", "ارتفاع ضغط الوريد البابي"
+  ],
+  "complaints": [
+    "jaundice", "yellow eyes", "ascites", "abdominal swelling", "vomiting blood", "haematemesis", "black stool", "confusion", "easy bruising",
+    "صفار", "اصفرار العين", "استسقاء", "انتفاخ البطن", "ترجيع دم", "براز أسود", "تشوش", "كدمات بسهولة"
+  ],
+  "focus": "upperAbdomen",
+  "sex": null,
+  "involves": "segment of liver|^Spleen$|^Oesophagus$|^Tributaries of hepatic portal vein$|^Splenic vein$|^Extrahepatic bile ducts$",
+  "reveal": ["organs", "veins"],
+  "scale": {
+    "kind": "severity",
+    "levels": [
+      { "at": 0.0, "en": "Compensated (Child-Pugh A)", "ar": "متكافئ (تشايلد A)" },
+      { "at": 0.45, "en": "Child-Pugh B", "ar": "تشايلد B" },
+      { "at": 0.75, "en": "Decompensated (Child-Pugh C)", "ar": "غير متكافئ (تشايلد C)" }
+    ]
+  },
+  "default": 0.6,
+  "effects": [
+    {
+      "type": "lesion",
+      "targets": "segment of liver",
+      "at": { "structure": "^Posterior segment of liver \\(I\\)$", "rel": [0.5, 0.5, 0.5] },
+      "kind": "fibrosis",
+      "radius": 0.3
+    },
+    { "type": "shrink", "structures": "segment of liver", "factor": 0.84, "toward": [0.5, 0.55, 0.45] },
+    { "type": "enlarge", "structures": "^Tributaries of hepatic portal vein$|^Splenic vein$", "factor": 1.25, "from": 0.2 },
+    { "type": "enlarge", "structures": "^Spleen$", "factor": 1.6, "from": 0.25 },
+    {
+      "type": "mass",
+      "in": "^Oesophagus$",
+      "rel": [0.5, 0.05, 0.5],
+      "radius": 0.0032,
+      "kind": "varix",
+      "count": 8,
+      "onSurface": true,
+      "spread": 0.06,
+      "from": 0.45
+    },
+    { "type": "ascites", "value": 0.9, "from": 0.55 },
+    { "type": "jaundice", "value": 0.8, "from": 0.6 },
+    { "type": "heartRate", "value": 1.12, "from": 0.5 }
+  ],
+  "story": [
+    {
+      "title": { "en": "Your liver", "ar": "الكبد" },
+      "text": {
+        "en": "The liver sits under your right ribs. It cleans the blood, makes proteins and clotting factors, stores energy and makes bile to digest fat.",
+        "ar": "يقع الكبد تحت الضلوع اليمنى. ينقّي الدم ويصنع البروتينات وعوامل التجلط ويخزن الطاقة ويفرز العصارة الصفراوية لهضم الدهون."
+      },
+      "stage": 0,
+      "camera": { "focus": "upperAbdomen" },
+      "labels": [
+        { "structure": "^Posterior medial segment of liver \\(VIII\\)$", "text": {"en": "Liver", "ar": "الكبد"} },
+        { "structure": "^Spleen$", "text": {"en": "Spleen", "ar": "الطحال"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "deoxygenated",
+          "count": 12,
+          "duration": 3,
+          "path": [{"along": "^Superior mesenteric vein$"}, {"along": "^Tributaries of hepatic portal vein$"}, {"structure": "segment of liver"}],
+          "size": 0.0022
+        }
+      ]
+    },
+    {
+      "title": { "en": "Years of injury", "ar": "سنوات من الإصابة" },
+      "text": {
+        "en": "Long-term hepatitis C or B, fatty liver, alcohol or past bilharzia keep hurting the liver. Each time it heals, it leaves a little scar tissue.",
+        "ar": "الالتهاب الكبدي الفيروسي سي أو بي لسنوات، أو الكبد الدهني، أو الكحول، أو البلهارسيا القديمة تؤذي الكبد باستمرار، ومع كل التئام يتكون قليل من النسيج الليفي."
+      },
+      "stage": 0.15,
+      "camera": { "structure": "^Anterior medial segment of liver \\(V\\)$", "angle": "front", "zoom": 0.9 },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "virus",
+          "count": 12,
+          "duration": 3.5,
+          "path": [{"along": "^Superior mesenteric vein$"}, {"along": "^Tributaries of hepatic portal vein$"}, {"structure": "segment of liver"}],
+          "size": 0.0018
+        },
+        { "type": "pulse", "at": {"structure": "^Anterior medial segment of liver \\(V\\)$"}, "kind": "immune", "radius": 0.04, "period": 1.6 }
+      ]
+    },
+    {
+      "title": { "en": "A scarred liver", "ar": "كبد متليف" },
+      "text": {
+        "en": "Scar bands and lumps of regrowing cells replace normal tissue. The liver becomes smaller, harder and bumpy, and blood struggles to flow through it.",
+        "ar": "تحل أشرطة من النسيج الليفي وعُقيدات من الخلايا المتجددة محل النسيج الطبيعي، فيصغر الكبد ويتصلب ويصبح سطحه غير مستوٍ، ويصعب مرور الدم خلاله."
+      },
+      "stage": 0.4,
+      "camera": { "structure": "^Posterior medial segment of liver \\(VIII\\)$", "angle": "front", "zoom": 0.8 },
+      "highlight": "segment of liver",
+      "motions": [{"type": "grow", "from": 0.15, "to": 0.5, "duration": 5}]
+    },
+    {
+      "title": { "en": "Pressure backs up", "ar": "ارتفاع ضغط الوريد البابي" },
+      "text": {
+        "en": "Blood from the gut backs up in the portal vein. The spleen swells, and fragile swollen veins (varices) form at the lower end of the food pipe.",
+        "ar": "يرتد الدم القادم من الأمعاء في الوريد البابي، فيتضخم الطحال وتظهر أوردة منتفخة هشة (دوالي) في الجزء السفلي من المريء."
+      },
+      "stage": 0.7,
+      "camera": { "focus": "upperAbdomen" },
+      "labels": [
+        { "structure": "^Tributaries of hepatic portal vein$", "text": {"en": "Portal vein", "ar": "الوريد البابي"} },
+        { "structure": "^Spleen$", "text": {"en": "Enlarged spleen", "ar": "طحال متضخم"} },
+        { "structure": "^Oesophagus$", "text": {"en": "Varices", "ar": "دوالي المريء"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "deoxygenated",
+          "count": 10,
+          "duration": 3,
+          "path": [{"structure": "^Tributaries of hepatic portal vein$"}, {"along": "^Splenic vein$"}, {"structure": "^Spleen$"}],
+          "size": 0.0024
+        },
+        {
+          "type": "flow",
+          "kind": "deoxygenated",
+          "count": 8,
+          "duration": 3,
+          "path": [
+            { "structure": "^Tributaries of hepatic portal vein$" },
+            { "structure": "^Stomach$", "rel": [0.7, 0.85, 0.5] },
+            { "along": "^Oesophagus$", "reverse": true, "end": 0.3 }
+          ],
+          "size": 0.0022
+        }
+      ]
+    },
+    {
+      "title": { "en": "When the liver can't cope", "ar": "عندما يعجز الكبد" },
+      "text": {
+        "en": "Fluid can fill the belly (ascites), the skin and eyes turn yellow, and toxins may cause confusion. Varices can bleed, which is an emergency.",
+        "ar": "قد تتجمع سوائل في البطن (استسقاء)، ويصفرّ الجلد والعينان، وقد تسبب السموم تشوشًا في الوعي. وقد تنزف الدوالي، وهذه حالة طارئة."
+      },
+      "stage": 1,
+      "camera": { "focus": "abdomen" },
+      "motions": [
+        { "type": "pulse", "at": {"structure": "^Jejunum$", "rel": [0.5, 0.3, 0.6]}, "kind": "fluid", "radius": 0.09, "period": 2.5 },
+        { "type": "grow", "from": 0.7, "to": 1.0, "duration": 5 }
+      ]
+    },
+    {
+      "title": { "en": "Treatment and care", "ar": "العلاج والرعاية" },
+      "text": {
+        "en": "Treating the cause (such as curing hepatitis C) can halt the damage. Medicines and banding protect against bleeding, diuretics and low salt control fluid, and a transplant is an option for advanced disease.",
+        "ar": "علاج السبب (مثل الشفاء من فيروس سي) قد يوقف التلف. الأدوية وربط الدوالي تقي من النزيف، ومدرات البول وتقليل الملح تتحكم في السوائل، وزراعة الكبد خيار للحالات المتقدمة."
+      },
+      "stage": 0.4,
+      "camera": { "structure": "^Posterior medial segment of liver \\(VIII\\)$", "angle": "right" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "medicine",
+          "count": 8,
+          "duration": 3,
+          "path": [{"along": "^Superior mesenteric vein$"}, {"along": "^Tributaries of hepatic portal vein$"}, {"structure": "segment of liver"}],
+          "size": 0.0022
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Tiredness and weakness", "Swollen belly and legs", "Yellow skin and eyes", "Easy bruising or bleeding", "Vomiting blood or black stools",
+        "Confusion or sleepiness"
+      ],
+      "ar": [
+        "إرهاق وضعف عام", "انتفاخ البطن وتورم الساقين", "اصفرار الجلد والعينين", "سهولة حدوث كدمات أو نزيف", "ترجيع دم أو براز أسود",
+        "تشوش أو نعاس زائد"
+      ]
+    },
+    "causes": {
+      "en": [
+        "Chronic hepatitis C or B (very common in Egypt)", "Fatty liver disease (MASLD) with obesity and diabetes", "Alcohol",
+        "Past schistosomiasis (bilharzia) with hepatitis", "Autoimmune and inherited liver diseases"
+      ],
+      "ar": [
+        "الالتهاب الكبدي المزمن سي أو بي (شائع جدًا في مصر)", "الكبد الدهني مع السمنة والسكري", "الكحول", "البلهارسيا القديمة مع الالتهاب الكبدي",
+        "أمراض الكبد المناعية والوراثية"
+      ]
+    },
+    "tests": {
+      "en": [
+        "Liver blood tests, albumin and INR", "Abdominal ultrasound", "FibroScan (liver stiffness)", "Upper endoscopy to look for varices",
+        "Ultrasound ± AFP every 6 months for liver cancer"
+      ],
+      "ar": [
+        "تحاليل وظائف الكبد والألبومين وسيولة الدم", "سونار على البطن", "فايبروسكان لقياس تليف الكبد", "منظار علوي للكشف عن الدوالي",
+        "سونار ± دلالات الأورام كل ٦ شهور للكشف المبكر عن سرطان الكبد"
+      ]
+    },
+    "treatment": {
+      "en": [
+        "Treat the cause (antivirals for hepatitis C/B, stop alcohol, weight loss)", "Beta-blockers or banding for varices",
+        "Low-salt diet and diuretics for ascites", "Lactulose for confusion", "Liver transplant in advanced cases"
+      ],
+      "ar": [
+        "علاج السبب (مضادات الفيروسات لفيروس سي أو بي، الامتناع عن الكحول، إنقاص الوزن)", "حاصرات بيتا أو ربط الدوالي",
+        "تقليل الملح ومدرات البول للاستسقاء", "اللاكتيولوز لعلاج التشوش", "زراعة الكبد في الحالات المتقدمة"
+      ]
+    },
+    "prevention": {
+      "en": [
+        "Get tested and treated for hepatitis C", "Hepatitis B vaccination", "Avoid alcohol", "Keep a healthy weight and control diabetes",
+        "Never share needles, razors or toothbrushes"
+      ],
+      "ar": [
+        "عمل تحليل فيروس سي والعلاج إن وُجد", "التطعيم ضد فيروس بي", "تجنب الكحول", "الحفاظ على وزن صحي وضبط السكر",
+        "عدم مشاركة الإبر أو أمواس الحلاقة أو فرش الأسنان"
+      ]
+    },
+    "redFlags": {
+      "en": [
+        "Vomiting blood or passing black stools", "New confusion or extreme sleepiness", "Fever with a painful swollen belly",
+        "Rapidly worsening yellowing"
+      ],
+      "ar": ["ترجيع دم أو براز أسود", "تشوش جديد أو نعاس شديد", "حرارة مع ألم وانتفاخ في البطن", "زيادة سريعة في الصفار"]
+    }
+  },
+  "clinical": {
+    "summary": "Diffuse hepatic fibrosis with regenerative nodules following chronic injury (HCV, HBV, MASLD/MASH, alcohol, autoimmune). In Egypt, HCV acquired partly through past parenteral antischistosomal therapy has been the leading cause. Portal hypertension produces splenomegaly, porto-systemic varices and ascites; decompensation (ascites, variceal bleeding, encephalopathy, jaundice) markedly worsens prognosis. Severity by Child-Pugh and MELD; HCC surveillance with 6-monthly ultrasound is indicated.",
+    "mechanism": [
+      "Repeated hepatocyte injury activates hepatic stellate cells, which deposit collagen.",
+      "Fibrous septa bridge portal tracts; surviving hepatocytes form regenerative nodules.",
+      "Distorted architecture raises intrahepatic resistance (HVPG > 10 mmHg = clinically significant portal hypertension).",
+      "Splenic congestion causes splenomegaly and hypersplenism (thrombocytopenia).",
+      "Porto-systemic collaterals such as oesophageal varices form and may rupture (HVPG > 12 mmHg).",
+      "Splanchnic vasodilation, sodium retention and hypoalbuminaemia cause ascites; impaired clearance causes jaundice and encephalopathy."
+    ]
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "id": "trigeminal-neuralgia",
+  "system": "nervous",
+  "name": { "en": "Trigeminal Neuralgia", "ar": "التهاب العصب الخامس (ألم العصب ثلاثي التوائم)" },
+  "synonyms": [
+    "trigeminal neuralgia", "tic douloureux", "facial nerve pain", "fifth nerve pain", "التهاب العصب الخامس", "ألم العصب الخامس",
+    "العصب الثلاثي التوائم", "كهربا في الوش"
+  ],
+  "complaints": [
+    "electric shock face pain", "face pain when chewing", "stabbing face pain", "ألم زي الكهربا في الوش", "ألم في الفك والخد",
+    "ألم مع الأكل أو غسيل الوش"
+  ],
+  "focus": "head",
+  "sex": null,
+  "involves": "^Trigeminal nerve \\(V\\) \\(right\\)$|^Superior cerebellar artery \\(right\\)$|^Pons \\(right\\)$",
+  "reveal": ["nerves", "arteries"],
+  "scale": {
+    "kind": "severity",
+    "levels": [
+      { "at": 0.0, "en": "Occasional attacks", "ar": "نوبات متباعدة" },
+      { "at": 0.4, "en": "Frequent attacks", "ar": "نوبات متكررة" },
+      { "at": 0.75, "en": "Constant, disabling", "ar": "مستمرة ومُعيقة" }
+    ]
+  },
+  "default": 0.5,
+  "effects": [
+    { "type": "highlight", "structures": "^Trigeminal nerve \\(V\\) \\(right\\)$" },
+    {
+      "type": "lesion",
+      "targets": "^Trigeminal nerve \\(V\\) \\(right\\)$|^Pons \\(right\\)$",
+      "at": { "structure": "^Trigeminal nerve \\(V\\) \\(right\\)$", "rel": [0.85, 0.75, 0.2] },
+      "kind": "inflammation",
+      "radius": 0.012
+    },
+    { "type": "aneurysm", "vessel": "^Superior cerebellar artery \\(right\\)$", "factor": 1.2, "from": 0.3 }
+  ],
+  "story": [
+    {
+      "title": { "en": "The face's sensation nerve", "ar": "عصب الإحساس في الوجه" },
+      "text": {
+        "en": "The trigeminal nerve carries touch, temperature and pain from the face, teeth and jaw to the brainstem through three branches.",
+        "ar": "العصب الخامس ينقل إحساس اللمس والحرارة والألم من الوجه والأسنان والفك إلى جذع المخ عبر ثلاثة فروع."
+      },
+      "stage": 0,
+      "camera": { "structure": "^Trigeminal nerve \\(V\\) \\(right\\)$", "angle": "right" },
+      "highlight": "^Trigeminal nerve \\(V\\) \\(right\\)$",
+      "labels": [{"structure": "^Trigeminal nerve \\(V\\) \\(right\\)$", "text": {"en": "Trigeminal nerve", "ar": "العصب الخامس"}}],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "impulse",
+          "count": 8,
+          "duration": 1.6,
+          "path": [{"along": "^Trigeminal nerve \\(V\\) \\(right\\)$"}, {"structure": "^Pons \\(right\\)$"}]
+        }
+      ]
+    },
+    {
+      "title": { "en": "A pulsing artery presses on it", "ar": "شريان نابض يضغط عليه" },
+      "text": {
+        "en": "Most often a small artery loops against the nerve root where it enters the brainstem. With every heartbeat it rubs the nerve and wears its insulation away.",
+        "ar": "في أغلب الحالات يلتف شريان صغير ويلامس جذر العصب عند دخوله جذع المخ، ومع كل نبضة يحتك به ويُتلف غلافه العازل."
+      },
+      "stage": 0.35,
+      "camera": { "structure": "^Superior cerebellar artery \\(right\\)$|^Trigeminal nerve \\(V\\) \\(right\\)$", "angle": "right", "zoom": 1.6 },
+      "highlight": "^Superior cerebellar artery \\(right\\)$",
+      "labels": [{"structure": "^Superior cerebellar artery \\(right\\)$", "text": {"en": "Artery touching the nerve", "ar": "شريان ملامس للعصب"}}],
+      "motions": [
+        {
+          "type": "pulse",
+          "at": { "structure": "^Trigeminal nerve \\(V\\) \\(right\\)$", "rel": [0.85, 0.75, 0.2] },
+          "kind": "blood",
+          "radius": 0.012,
+          "period": 0.85
+        }
+      ]
+    },
+    {
+      "title": { "en": "Short circuits", "ar": "ماس كهربائي" },
+      "text": {
+        "en": "Without insulation, a light touch signal jumps across to pain fibres. A breeze, chewing or brushing your teeth can fire a burst of severe pain.",
+        "ar": "بدون العازل تقفز إشارة اللمس الخفيف إلى ألياف الألم، فيكفي نسيم هواء أو مضغ أو غسيل الأسنان لإطلاق ألم شديد مفاجئ."
+      },
+      "stage": 0.7,
+      "camera": { "structure": "^Trigeminal nerve \\(V\\) \\(right\\)$", "angle": "right" },
+      "highlight": "^Trigeminal nerve \\(V\\) \\(right\\)$",
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "impulse",
+          "count": 18,
+          "duration": 0.7,
+          "path": [{"along": "^Trigeminal nerve \\(V\\) \\(right\\)$"}, {"structure": "^Pons \\(right\\)$"}]
+        },
+        {
+          "type": "pulse",
+          "at": { "structure": "^Trigeminal nerve \\(V\\) \\(right\\)$", "rel": [0.85, 0.75, 0.2] },
+          "kind": "impulse",
+          "radius": 0.03,
+          "period": 0.5
+        }
+      ]
+    },
+    {
+      "title": { "en": "What you feel", "ar": "ماذا تشعر" },
+      "text": {
+        "en": "Seconds-long electric-shock pains in the cheek, jaw or teeth on one side, coming in volleys. Between attacks you may feel normal.",
+        "ar": "نوبات ألم كالصعقة الكهربائية لثوانٍ في الخد أو الفك أو الأسنان في جانب واحد، تأتي متتالية، وبينها قد تشعر بأنك طبيعي."
+      },
+      "stage": 0.6,
+      "camera": { "focus": "head", "angle": "right" }
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "Carbamazepine calms the misfiring nerve in most people. If tablets fail, surgery can move the artery away from the nerve (microvascular decompression) or treat the nerve directly.",
+        "ar": "دواء الكاربامازيبين يهدئ العصب عند معظم المرضى. وإذا لم تنجح الأدوية يمكن بالجراحة إبعاد الشريان عن العصب أو علاج العصب نفسه."
+      },
+      "stage": 0.2,
+      "camera": { "structure": "^Trigeminal nerve \\(V\\) \\(right\\)$", "angle": "right" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "medicine",
+          "count": 8,
+          "duration": 2.4,
+          "path": [
+            { "along": "^Basilar artery$" },
+            { "structure": "^Pons \\(right\\)$" },
+            { "structure": "^Trigeminal nerve \\(V\\) \\(right\\)$", "rel": [0.85, 0.75, 0.2] }
+          ],
+          "size": 0.002
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Sudden electric-shock face pain lasting seconds", "Triggered by touch, chewing, talking, brushing teeth or wind",
+        "Usually one side, cheek or jaw", "Pain-free gaps between attacks"
+      ],
+      "ar": [
+        "ألم مفاجئ كالصعقة في الوجه لثوانٍ", "يثيره اللمس أو المضغ أو الكلام أو غسيل الأسنان أو الهواء", "غالبًا في جانب واحد في الخد أو الفك",
+        "فترات بدون ألم بين النوبات"
+      ]
+    },
+    "causes": {
+      "en": ["An artery pressing on the nerve root", "Multiple sclerosis (younger patients)", "Rarely a tumour"],
+      "ar": ["شريان يضغط على جذر العصب", "التصلب المتعدد (عند صغار السن)", "نادرًا ورم"]
+    },
+    "tests": {
+      "en": ["Clinical diagnosis", "MRI to look for a compressing vessel or MS"],
+      "ar": ["التشخيص إكلينيكي", "رنين مغناطيسي للبحث عن شريان ضاغط أو تصلب متعدد"]
+    },
+    "treatment": {
+      "en": [
+        "Carbamazepine or oxcarbazepine", "Other add-on medicines (baclofen, lamotrigine)", "Microvascular decompression surgery",
+        "Radiosurgery or needle procedures on the nerve"
+      ],
+      "ar": [
+        "كاربامازيبين أو أوكسكاربازيبين", "أدوية مساعدة (باكلوفين ولاموتريجين)", "جراحة إبعاد الشريان عن العصب",
+        "جراحة إشعاعية أو إجراءات بالإبرة على العصب"
+      ]
+    },
+    "prevention": { "en": [], "ar": [] },
+    "redFlags": {
+      "en": ["Numbness of the face, double vision or weakness", "Constant pain with fever or swelling", "Pain under 40 with other nerve symptoms"],
+      "ar": ["تنميل في الوجه أو زغللة مزدوجة أو ضعف", "ألم مستمر مع سخونية أو تورم", "ألم تحت سن ٤٠ مع أعراض عصبية أخرى"]
+    }
+  },
+  "clinical": {
+    "summary": "Classical trigeminal neuralgia is paroxysmal, unilateral, electric-shock pain in one or more divisions of CN V, triggered by innocuous stimuli, usually due to neurovascular compression of the root entry zone (most often by the superior cerebellar artery). First-line treatment is carbamazepine/oxcarbazepine; microvascular decompression offers durable relief in refractory cases.",
+    "mechanism": [
+      "Pulsatile vascular contact at the root entry zone causes focal demyelination of trigeminal afferents.",
+      "Demyelinated axons generate ectopic impulses and ephaptic cross-talk between touch (Aβ) and nociceptive fibres.",
+      "Light touch in trigger zones thus evokes high-frequency discharges perceived as paroxysmal pain.",
+      "Sodium-channel blockers (carbamazepine) suppress the ectopic firing; decompression removes the cause."
+    ]
+  }
+}

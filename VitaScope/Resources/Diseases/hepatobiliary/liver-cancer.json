@@ -1,0 +1,246 @@
+{
+  "id": "liver-cancer",
+  "system": "hepatobiliary",
+  "name": { "en": "Liver Cancer (Hepatocellular Carcinoma)", "ar": "سرطان الكبد" },
+  "synonyms": [
+    "liver cancer", "hepatocellular carcinoma", "hcc", "hepatoma", "primary liver cancer", "liver tumor", "liver tumour", "liver mass",
+    "focal lesion liver", "سرطان الكبد", "ورم بالكبد", "ورم في الكبد", "ورم كبدي", "بؤرة في الكبد", "كانسر الكبد"
+  ],
+  "complaints": [
+    "right upper abdominal pain", "weight loss", "abdominal swelling", "raised afp", "jaundice", "lump under ribs", "ألم في الجنب الأيمن",
+    "نقص الوزن", "انتفاخ البطن", "ارتفاع دلالات الأورام", "صفار"
+  ],
+  "focus": "upperAbdomen",
+  "sex": null,
+  "involves": "segment of liver|^Tributaries of hepatic portal vein$|^Spleen$",
+  "reveal": ["organs", "veins"],
+  "scale": {
+    "kind": "stage",
+    "levels": [
+      { "at": 0.0, "en": "Early (BCLC 0–A)", "ar": "مبكرة (BCLC 0–A)" },
+      { "at": 0.4, "en": "Intermediate (BCLC B)", "ar": "متوسطة (BCLC B)" },
+      { "at": 0.65, "en": "Advanced (BCLC C)", "ar": "متقدمة (BCLC C)" },
+      { "at": 0.88, "en": "End stage (BCLC D)", "ar": "نهائية (BCLC D)" }
+    ]
+  },
+  "default": 0.35,
+  "effects": [
+    {
+      "type": "lesion",
+      "targets": "segment of liver",
+      "at": { "structure": "^Posterior segment of liver \\(I\\)$", "rel": [0.5, 0.5, 0.5] },
+      "kind": "fibrosis",
+      "radius": 0.3
+    },
+    { "type": "tumor", "in": "^Posterior medial segment of liver \\(VIII\\)$", "rel": [0.4, 0.45, 0.55], "radius": 0.028, "style": "lobulated" },
+    {
+      "type": "mass",
+      "in": "^Anterior medial segment of liver \\(V\\)$",
+      "rel": [0.5, 0.5, 0.5],
+      "radius": 0.009,
+      "kind": "nodule",
+      "count": 3,
+      "spread": 0.3,
+      "from": 0.4
+    },
+    { "type": "enlarge", "structures": "^Spleen$", "factor": 1.4, "from": 0.2 },
+    { "type": "lymphNodes", "stations": ["porta-hepatis"], "size": 0.009, "from": 0.65 },
+    { "type": "metastases", "to": ["lung", "bone", "adrenal"], "count": 2, "from": 0.7 },
+    { "type": "ascites", "value": 0.7, "from": 0.85 },
+    { "type": "jaundice", "value": 0.6, "from": 0.88 }
+  ],
+  "story": [
+    {
+      "title": { "en": "Your liver", "ar": "الكبد" },
+      "text": {
+        "en": "The liver is the largest organ inside the belly, under the right ribs. It has eight segments with their own blood supply, which helps surgeons plan treatment.",
+        "ar": "الكبد أكبر عضو داخل البطن ويقع تحت الضلوع اليمنى، ويتكون من ثمانية أجزاء لكل منها إمداد دموي خاص، وهذا يساعد الجراح على تخطيط العلاج."
+      },
+      "stage": 0,
+      "camera": { "focus": "upperAbdomen" },
+      "labels": [
+        { "structure": "^Posterior medial segment of liver \\(VIII\\)$", "text": {"en": "Right liver", "ar": "الفص الأيمن"} },
+        { "structure": "^Left posterior lateral segment of liver \\(II\\)$", "text": {"en": "Left liver", "ar": "الفص الأيسر"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "deoxygenated",
+          "count": 14,
+          "duration": 3,
+          "path": [{"along": "^Superior mesenteric vein$"}, {"along": "^Tributaries of hepatic portal vein$"}, {"structure": "segment of liver"}],
+          "size": 0.0022
+        }
+      ]
+    },
+    {
+      "title": { "en": "A scarred liver at risk", "ar": "كبد متليف معرض للخطر" },
+      "text": {
+        "en": "Most liver cancers grow in a liver scarred by hepatitis C or B or fatty liver. Constant repair of damaged cells makes genetic mistakes more likely.",
+        "ar": "معظم أورام الكبد تنشأ في كبد متليف بسبب فيروس سي أو بي أو الكبد الدهني، فالإصلاح المستمر للخلايا التالفة يزيد فرصة حدوث أخطاء في الجينات."
+      },
+      "stage": 0.05,
+      "camera": { "structure": "^Posterior medial segment of liver \\(VIII\\)$", "angle": "front", "zoom": 0.9 },
+      "highlight": "segment of liver",
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "virus",
+          "count": 12,
+          "duration": 3.5,
+          "path": [
+            { "along": "^Superior mesenteric vein$" },
+            { "structure": "segment of liver" },
+            { "structure": "^Posterior medial segment of liver \\(VIII\\)$", "rel": [0.4, 0.45, 0.55] }
+          ],
+          "size": 0.0018
+        },
+        {
+          "type": "pulse",
+          "at": { "structure": "^Posterior medial segment of liver \\(VIII\\)$", "rel": [0.4, 0.45, 0.55] },
+          "kind": "immune",
+          "radius": 0.04,
+          "period": 1.8
+        }
+      ]
+    },
+    {
+      "title": { "en": "The tumour", "ar": "الورم" },
+      "text": {
+        "en": "A lump of abnormal liver cells grows inside one segment. Found early on a routine ultrasound, it is often small and can be treated with the aim of cure.",
+        "ar": "تنمو كتلة من خلايا كبدية غير طبيعية داخل أحد أجزاء الكبد، وعند اكتشافها مبكرًا بالسونار الدوري تكون صغيرة غالبًا ويمكن علاجها بهدف الشفاء."
+      },
+      "stage": 0.3,
+      "camera": { "structure": "^Posterior medial segment of liver \\(VIII\\)$", "angle": "front", "zoom": 0.75 },
+      "labels": [{"structure": "^Posterior medial segment of liver \\(VIII\\)$", "text": {"en": "Tumour", "ar": "الورم"}}],
+      "motions": [{"type": "grow", "from": 0.05, "to": 0.45, "duration": 5}]
+    },
+    {
+      "title": { "en": "More tumours", "ar": "أورام متعددة" },
+      "text": {
+        "en": "Later, more nodules appear in the liver. The cancer can grow into the portal vein, reach lymph nodes or spread to the lungs and bones.",
+        "ar": "لاحقًا تظهر عُقيدات أخرى في الكبد، وقد يمتد الورم إلى الوريد البابي أو يصل إلى الغدد الليمفاوية أو ينتشر إلى الرئة والعظام."
+      },
+      "stage": 0.75,
+      "camera": { "focus": "upperAbdomen" },
+      "labels": [
+        { "structure": "^Anterior medial segment of liver \\(V\\)$", "text": {"en": "New nodules", "ar": "عُقيدات جديدة"} },
+        { "structure": "^Tributaries of hepatic portal vein$", "text": {"en": "Portal vein", "ar": "الوريد البابي"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "cells",
+          "count": 5,
+          "duration": 3.5,
+          "path": [
+            { "structure": "^Posterior medial segment of liver \\(VIII\\)$", "rel": [0.4, 0.45, 0.55] },
+            { "structure": "^Left anterior lateral segment of liver \\(III\\)$" }
+          ],
+          "size": 0.0028
+        },
+        { "type": "grow", "from": 0.4, "to": 0.85, "duration": 5 }
+      ]
+    },
+    {
+      "title": { "en": "What you may feel", "ar": "ما قد تشعر به" },
+      "text": {
+        "en": "Early cancer is usually silent. Later there may be pain under the right ribs, weight loss, a swollen belly or yellow eyes.",
+        "ar": "السرطان المبكر غالبًا بلا أعراض، وفي مراحل لاحقة قد يحدث ألم تحت الضلوع اليمنى ونقص في الوزن وانتفاخ في البطن أو اصفرار في العين."
+      },
+      "stage": 1,
+      "camera": { "focus": "abdomen" }
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "Small tumours can be removed, burned with a needle (ablation) or cured by transplant. Larger ones are treated through the liver artery (TACE) or with immunotherapy and targeted drugs.",
+        "ar": "الأورام الصغيرة يمكن استئصالها أو كيّها بالإبرة الحرارية أو علاجها بزراعة الكبد، والأكبر تُعالج بالحقن الكيميائي عبر شريان الكبد أو بالعلاج المناعي والأدوية الموجهة."
+      },
+      "stage": 0.3,
+      "camera": { "structure": "^Posterior medial segment of liver \\(VIII\\)$", "angle": "right" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "medicine",
+          "count": 10,
+          "duration": 2.5,
+          "path": [
+            { "along": "^Abdominal aorta$", "end": 0.15 },
+            { "along": "^Coeliac trunk$" },
+            { "along": "^Common hepatic artery$" },
+            { "structure": "^Posterior medial segment of liver \\(VIII\\)$", "rel": [0.4, 0.45, 0.55] }
+          ],
+          "size": 0.0022
+        },
+        { "type": "grow", "from": 0.6, "to": 0.15, "duration": 5 }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Often none in early stages", "Pain or fullness under the right ribs", "Weight loss and poor appetite", "Swollen belly",
+        "Yellow skin and eyes"
+      ],
+      "ar": ["غالبًا لا أعراض في البداية", "ألم أو امتلاء تحت الضلوع اليمنى", "نقص الوزن وضعف الشهية", "انتفاخ البطن", "اصفرار الجلد والعينين"]
+    },
+    "causes": {
+      "en": [
+        "Cirrhosis from any cause", "Chronic hepatitis C (the main cause in Egypt) or hepatitis B", "Fatty liver disease with diabetes and obesity",
+        "Alcohol", "Aflatoxin from mouldy grains and nuts"
+      ],
+      "ar": [
+        "تليف الكبد لأي سبب", "فيروس سي المزمن (السبب الرئيسي في مصر) أو فيروس بي", "الكبد الدهني مع السكري والسمنة", "الكحول",
+        "سموم الأفلاتوكسين في الحبوب والمكسرات المتعفنة"
+      ]
+    },
+    "tests": {
+      "en": [
+        "Ultrasound every 6 months if you have cirrhosis", "Alpha-fetoprotein (AFP) blood test", "Triphasic CT or MRI of the liver",
+        "Biopsy only if the scan is not typical", "Chest CT and bone scan for spread"
+      ],
+      "ar": [
+        "سونار كل ٦ شهور لمرضى التليف", "تحليل ألفا فيتو بروتين", "أشعة مقطعية ثلاثية المراحل أو رنين على الكبد",
+        "عينة فقط إذا لم تكن الأشعة نموذجية", "أشعة مقطعية على الصدر ومسح للعظام لمعرفة الانتشار"
+      ]
+    },
+    "treatment": {
+      "en": [
+        "Surgical removal (resection)", "Radiofrequency or microwave ablation", "Liver transplant",
+        "Chemoembolisation (TACE) through the liver artery", "Immunotherapy (e.g. atezolizumab + bevacizumab) or targeted tablets"
+      ],
+      "ar": [
+        "الاستئصال الجراحي", "الكي بالتردد الحراري أو الميكروويف", "زراعة الكبد", "الحقن الكيميائي عبر شريان الكبد (TACE)",
+        "العلاج المناعي (مثل أتيزوليزوماب مع بيفاسيزوماب) أو أقراص موجهة"
+      ]
+    },
+    "prevention": {
+      "en": [
+        "Treat hepatitis C and B", "Hepatitis B vaccination", "Six-monthly ultrasound if you have cirrhosis", "Healthy weight, no alcohol",
+        "Store grains and nuts dry to avoid mould"
+      ],
+      "ar": [
+        "علاج فيروس سي وبي", "التطعيم ضد فيروس بي", "سونار كل ٦ شهور لمرضى التليف", "وزن صحي وعدم تناول الكحول",
+        "تخزين الحبوب والمكسرات في مكان جاف لتجنب العفن"
+      ]
+    },
+    "redFlags": {
+      "en": [
+        "Sudden severe belly pain with dizziness (tumour bleeding)", "Vomiting blood or black stools", "Rapid swelling of the belly",
+        "Confusion or deep jaundice"
+      ],
+      "ar": ["ألم مفاجئ شديد في البطن مع دوخة (نزيف من الورم)", "ترجيع دم أو براز أسود", "انتفاخ سريع في البطن", "تشوش أو صفار شديد"]
+    }
+  },
+  "clinical": {
+    "summary": "Hepatocellular carcinoma arising in a cirrhotic liver in most cases; in Egypt predominantly HCV-related, with MASLD rising. Diagnosis is often non-invasive (LI-RADS 5: arterial-phase hyperenhancement with washout and capsule on multiphasic CT/MRI). Management follows BCLC staging, integrating tumour burden, performance status and liver function: resection, ablation or transplant (Milan criteria) for early disease, TACE for intermediate, systemic therapy (atezolizumab-bevacizumab, durvalumab-tremelimumab, lenvatinib) for advanced disease and best supportive care for BCLC D.",
+    "mechanism": [
+      "Chronic necro-inflammation and regeneration in cirrhosis accumulate mutations (TERT promoter, CTNNB1, TP53).",
+      "Dysplastic nodules progress to early HCC and acquire arterial neovascularisation.",
+      "The tumour grows expansively, often with a capsule, and spreads within the liver as satellite nodules.",
+      "Vascular invasion (portal vein tumour thrombus) and lymph node spread define advanced disease.",
+      "Extrahepatic metastases favour lung, bone and adrenal; liver failure from underlying cirrhosis often limits survival."
+    ]
+  }
+}

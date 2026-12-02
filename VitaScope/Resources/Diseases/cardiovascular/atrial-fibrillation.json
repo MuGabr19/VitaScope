@@ -1,0 +1,278 @@
+{
+  "id": "atrial-fibrillation",
+  "system": "cardiovascular",
+  "name": { "en": "Atrial Fibrillation", "ar": "الرجفان الأذيني" },
+  "synonyms": [
+    "atrial fibrillation", "af", "afib", "a-fib", "af with rapid ventricular response", "paroxysmal af", "persistent af", "permanent af",
+    "irregular heartbeat", "رجفان أذيني", "الرجفان الأذيني", "رجفة أذينية", "عدم انتظام ضربات القلب", "اضطراب نبض القلب"
+  ],
+  "complaints": [
+    "palpitations", "irregular pulse", "fast heartbeat", "heart racing", "fluttering", "dizziness", "خفقان", "دقات قلب سريعة", "نبض غير منتظم",
+    "رفرفة في القلب", "دوخة"
+  ],
+  "focus": "heart",
+  "sex": null,
+  "involves": "atrium$|ventricle$|leaflet|papillary muscle",
+  "reveal": ["organs"],
+  "scale": {
+    "kind": "stage",
+    "levels": [
+      { "at": 0.0, "en": "Paroxysmal", "ar": "نوبات متقطعة" },
+      { "at": 0.35, "en": "Persistent", "ar": "مستمر" },
+      { "at": 0.65, "en": "Long-standing", "ar": "مستمر لفترة طويلة" },
+      { "at": 0.85, "en": "Permanent", "ar": "دائم" }
+    ]
+  },
+  "default": 0.5,
+  "effects": [
+    { "type": "irregularRhythm" },
+    { "type": "heartRate", "value": 1.6 },
+    { "type": "contractility", "value": 0.85 },
+    { "type": "highlight", "structures": "^Left atrium$|^Right atrium$" },
+    { "type": "enlarge", "structures": "^Left atrium$", "factor": 1.3, "from": 0.3 },
+    { "type": "mass", "in": "^Left atrium$", "rel": [0.85, 0.7, 0.8], "radius": 0.005, "kind": "clot", "from": 0.6 },
+    {
+      "type": "lesion",
+      "targets": "lobe$|^Telencephalon|White matter of telencephalon|^Insula|^Limbic",
+      "at": { "structure": "^Middle cerebral artery \\(M3 segment\\) \\(left\\)$", "rel": [0.8, 0.55, 0.6] },
+      "kind": "ischemia",
+      "radius": 0.025,
+      "from": 0.92
+    }
+  ],
+  "story": [
+    {
+      "title": { "en": "The heart's rhythm", "ar": "إيقاع القلب" },
+      "text": {
+        "en": "A natural pacemaker in the right atrium sends a regular signal. The upper chambers (atria) squeeze first, then the ventricles, 60–100 times a minute.",
+        "ar": "يرسل منظم طبيعي في الأذين الأيمن إشارة منتظمة، فتنقبض الغرفتان العلويتان (الأذينان) أولًا ثم البطينان، من ٦٠ إلى ١٠٠ مرة في الدقيقة."
+      },
+      "stage": 0,
+      "camera": { "focus": "heart" },
+      "labels": [
+        { "structure": "^Right atrium$", "text": {"en": "Right atrium", "ar": "الأذين الأيمن"} },
+        { "structure": "^Left atrium$", "text": {"en": "Left atrium", "ar": "الأذين الأيسر"} }
+      ],
+      "motions": [
+        { "type": "pulse", "at": {"structure": "^Right atrium$", "rel": [0.6, 0.9, 0.6]}, "kind": "impulse", "radius": 0.03, "period": 0.85 },
+        { "type": "wave", "sequence": ["^Right atrium$|^Left atrium$", "^Right ventricle$|^Left ventricle$"], "period": 0.42 },
+        {
+          "type": "flow",
+          "kind": "deoxygenated",
+          "count": 8,
+          "duration": 3.2,
+          "path": [
+            { "along": "^Superior vena cava$" },
+            { "structure": "^Right atrium$" },
+            { "structure": "^Right ventricle$" },
+            { "along": "^Pulmonary trunk$" },
+            { "along": "^Right pulmonary artery$" }
+          ],
+          "size": 0.0028
+        },
+        {
+          "type": "flow",
+          "kind": "oxygen",
+          "count": 8,
+          "duration": 3.2,
+          "path": [
+            { "structure": "^Left superior pulmonary vein$" },
+            { "structure": "^Left atrium$" },
+            { "structure": "^Left ventricle$", "rel": [0.4, 0.55, 0.5] },
+            { "along": "^Ascending aorta$" },
+            { "along": "^Aortic arch$" },
+            { "along": "^Thoracic aorta$", "end": 0.4 }
+          ],
+          "size": 0.0028
+        }
+      ]
+    },
+    {
+      "title": { "en": "Chaotic signals", "ar": "إشارات عشوائية" },
+      "text": {
+        "en": "In AF, hundreds of chaotic signals fire in the atria, often from around the lung veins. The atria quiver instead of squeezing.",
+        "ar": "في الرجفان الأذيني تنطلق مئات الإشارات العشوائية في الأذينين، غالبًا من حول أوردة الرئة، فيرتعش الأذينان بدلًا من الانقباض."
+      },
+      "stage": 0.15,
+      "camera": { "focus": "heart", "angle": "back" },
+      "highlight": "^Left atrium$|^Right atrium$",
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "impulse",
+          "count": 9,
+          "duration": 0.9,
+          "path": [
+            { "structure": "^Left atrium$", "rel": [0.2, 0.8, 0.5] },
+            { "structure": "^Left atrium$", "rel": [0.8, 0.6, 0.7] },
+            { "structure": "^Left atrium$", "rel": [0.4, 0.2, 0.4] },
+            { "structure": "^Left atrium$", "rel": [0.7, 0.9, 0.3] },
+            { "structure": "^Left atrium$", "rel": [0.2, 0.4, 0.8] }
+          ],
+          "size": 0.0022
+        },
+        {
+          "type": "flow",
+          "kind": "impulse",
+          "count": 7,
+          "duration": 0.8,
+          "path": [
+            { "structure": "^Right atrium$", "rel": [0.6, 0.9, 0.6] },
+            { "structure": "^Right atrium$", "rel": [0.3, 0.4, 0.7] },
+            { "structure": "^Right atrium$", "rel": [0.8, 0.2, 0.4] },
+            { "structure": "^Right atrium$", "rel": [0.2, 0.7, 0.3] }
+          ],
+          "size": 0.0022
+        }
+      ]
+    },
+    {
+      "title": { "en": "An irregular pulse", "ar": "نبض غير منتظم" },
+      "text": {
+        "en": "Only some signals reach the ventricles, so the pulse becomes irregular and often fast. The heart pumps a little less efficiently.",
+        "ar": "تصل بعض الإشارات فقط إلى البطينين، فيصبح النبض غير منتظم وسريعًا في الغالب، وتقل كفاءة الضخ قليلًا."
+      },
+      "stage": 0.4,
+      "camera": { "focus": "heart" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "impulse",
+          "count": 8,
+          "duration": 0.7,
+          "path": [
+            { "structure": "^Left atrium$", "rel": [0.2, 0.8, 0.5] },
+            { "structure": "^Left atrium$", "rel": [0.8, 0.6, 0.7] },
+            { "structure": "^Left atrium$", "rel": [0.4, 0.2, 0.4] }
+          ],
+          "size": 0.0022
+        },
+        {
+          "type": "wave",
+          "sequence": ["^Right ventricle$|^Left ventricle$", "^Right atrium$", "^Right ventricle$|^Left ventricle$", "^Left atrium$", "^Right atrium$"],
+          "period": 0.27
+        }
+      ]
+    },
+    {
+      "title": { "en": "Risk of a clot", "ar": "خطر تكوّن جلطة" },
+      "text": {
+        "en": "Blood moves slowly in a quivering left atrium, especially in its small pouch. A clot can form there and travel to the brain, causing a stroke.",
+        "ar": "يتحرك الدم ببطء في الأذين الأيسر المرتعش، خاصة في الزائدة الصغيرة به، فقد تتكون جلطة تنتقل إلى المخ وتسبب سكتة دماغية."
+      },
+      "stage": 0.8,
+      "camera": { "focus": "heart", "angle": "left" },
+      "labels": [{"structure": "^Left atrium$", "text": {"en": "Clot in left atrium", "ar": "جلطة في الأذين الأيسر"}}],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "blood",
+          "count": 6,
+          "duration": 3,
+          "path": [{"structure": "^Left atrium$", "rel": [0.5, 0.5, 0.5]}, {"structure": "^Left atrium$", "rel": [0.85, 0.7, 0.8]}],
+          "size": 0.0022
+        },
+        { "type": "grow", "from": 0.55, "to": 0.85, "duration": 4 }
+      ]
+    },
+    {
+      "title": { "en": "Stroke", "ar": "السكتة الدماغية" },
+      "text": {
+        "en": "If a clot reaches the brain it blocks an artery. Blood thinners lower this risk by about two thirds.",
+        "ar": "إذا وصلت الجلطة إلى المخ فإنها تسد أحد الشرايين، والأدوية المسيّلة للدم تقلل هذا الخطر بنحو الثلثين."
+      },
+      "stage": 1,
+      "camera": { "focus": "head", "angle": "left" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "clot",
+          "count": 1,
+          "duration": 5,
+          "path": [
+            { "structure": "^Left atrium$", "rel": [0.85, 0.7, 0.8] },
+            { "structure": "^Left ventricle$", "rel": [0.4, 0.55, 0.5] },
+            { "along": "^Ascending aorta$" },
+            { "along": "^Aortic arch$", "end": 0.5 },
+            { "along": "^Left common carotid artery$" },
+            { "along": "^Internal carotid artery \\(left\\)$" },
+            { "along": "^Middle cerebral artery \\(M1-segment\\) \\(left\\)$" },
+            { "along": "^Middle cerebral artery \\(M3 segment\\) \\(left\\)$", "end": 0.4 }
+          ],
+          "size": 0.004,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "Treatment has three parts: a blood thinner to prevent stroke, medicines to slow the heart, and sometimes restoring normal rhythm by shock, drugs or ablation.",
+        "ar": "العلاج له ثلاثة أجزاء: دواء مسيّل للدم لمنع السكتة، وأدوية لإبطاء القلب، وأحيانًا إعادة النبض الطبيعي بالصدمة أو الأدوية أو الكي بالقسطرة."
+      },
+      "stage": 0.4,
+      "camera": { "focus": "heart" },
+      "motions": [
+        { "type": "pulse", "at": {"structure": "^Right atrium$", "rel": [0.6, 0.9, 0.6]}, "kind": "impulse", "radius": 0.03, "period": 0.85 },
+        { "type": "wave", "sequence": ["^Right atrium$|^Left atrium$", "^Right ventricle$|^Left ventricle$"], "period": 0.42 },
+        {
+          "type": "flow",
+          "kind": "medicine",
+          "count": 8,
+          "duration": 3,
+          "path": [{"along": "^Superior vena cava$"}, {"structure": "^Right atrium$"}, {"structure": "^Left atrium$"}],
+          "size": 0.002
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": ["Palpitations or a fluttering heartbeat", "Irregular pulse", "Breathlessness and tiredness", "Dizziness", "Sometimes no symptoms at all"],
+      "ar": ["خفقان أو رفرفة في القلب", "نبض غير منتظم", "نهجان وإرهاق", "دوخة", "أحيانًا بدون أي أعراض"]
+    },
+    "causes": {
+      "en": [
+        "Older age", "High blood pressure", "Heart valve disease (e.g. rheumatic mitral disease)", "Heart failure or coronary disease",
+        "Overactive thyroid", "Obesity, sleep apnoea and alcohol"
+      ],
+      "ar": [
+        "التقدم في السن", "ارتفاع ضغط الدم", "أمراض الصمامات (مثل الحمى الروماتيزمية للصمام الميترالي)", "هبوط القلب أو ضيق الشرايين",
+        "زيادة نشاط الغدة الدرقية", "السمنة وانقطاع النفس أثناء النوم والكحول"
+      ]
+    },
+    "tests": {
+      "en": ["ECG", "Holter monitor for episodes", "Echocardiogram", "Thyroid blood test"],
+      "ar": ["رسم قلب", "هولتر لتسجيل النوبات", "إيكو على القلب", "تحليل الغدة الدرقية"]
+    },
+    "treatment": {
+      "en": [
+        "Anticoagulant (apixaban, rivaroxaban, dabigatran; warfarin with mechanical valves or moderate–severe mitral stenosis)",
+        "Rate control: beta-blocker, diltiazem or digoxin", "Rhythm control: cardioversion or antiarrhythmic drugs",
+        "Catheter ablation (pulmonary vein isolation)"
+      ],
+      "ar": [
+        "مسيّل للدم (أبيكسابان أو ريفاروكسابان أو دابيجاتران، أو الوارفارين مع الصمامات الميكانيكية أو ضيق الميترالي المتوسط والشديد)",
+        "التحكم في السرعة: حاصر بيتا أو ديلتيازيم أو ديجوكسين", "التحكم في الإيقاع: صدمة كهربائية أو أدوية منظمة", "الكي بالقسطرة (عزل أوردة الرئة)"
+      ]
+    },
+    "prevention": {
+      "en": ["Control blood pressure and weight", "Limit alcohol", "Treat sleep apnoea", "Regular moderate exercise"],
+      "ar": ["ضبط الضغط والوزن", "تقليل الكحول", "علاج انقطاع النفس أثناء النوم", "رياضة معتدلة منتظمة"]
+    },
+    "redFlags": {
+      "en": ["Sudden weakness, facial droop or speech difficulty (stroke)", "Chest pain or fainting", "Very fast heartbeat with breathlessness"],
+      "ar": ["ضعف مفاجئ أو ميل في الوجه أو صعوبة في الكلام (سكتة)", "ألم في الصدر أو إغماء", "نبض سريع جدًا مع نهجان"]
+    }
+  },
+  "clinical": {
+    "summary": "Atrial fibrillation with disorganised atrial activity and an irregularly irregular ventricular response. Management follows the AF-CARE/ABC approach: stroke prevention with a DOAC guided by CHA2DS2-VA(Sc), rate or rhythm control (early rhythm control and ablation increasingly favoured), and treatment of comorbidities and risk factors.",
+    "mechanism": [
+      "Triggers, mostly ectopic foci in the pulmonary vein sleeves, initiate fibrillation.",
+      "Atrial stretch, fibrosis and electrical remodelling sustain multiple re-entrant wavelets ('AF begets AF').",
+      "The AV node filters impulses irregularly, producing an irregular, often rapid ventricular rate.",
+      "Loss of atrial kick and tachycardia reduce cardiac output; tachycardiomyopathy may follow.",
+      "Stasis in the left atrial appendage promotes thrombus and cardioembolic stroke."
+    ]
+  }
+}

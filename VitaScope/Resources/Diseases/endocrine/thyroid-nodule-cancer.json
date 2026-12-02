@@ -1,0 +1,194 @@
+{
+  "id": "thyroid-nodule-cancer",
+  "system": "endocrine",
+  "name": { "en": "Thyroid Nodule and Thyroid Cancer", "ar": "عقدة الغدة الدرقية وسرطان الغدة الدرقية" },
+  "synonyms": [
+    "thyroid nodule", "thyroid cancer", "thyroid carcinoma", "papillary thyroid cancer", "papillary thyroid carcinoma", "follicular thyroid cancer",
+    "thyroid lump", "thyroid mass", "عقدة بالغدة الدرقية", "عقدة في الغدة الدرقية", "سرطان الغدة الدرقية", "ورم بالغدة الدرقية",
+    "كتلة في الغدة الدرقية", "ورم في الرقبة"
+  ],
+  "complaints": [
+    "neck lump", "lump in the neck", "hoarseness", "difficulty swallowing", "swollen neck glands", "كتلة في الرقبة", "ورم في الرقبة", "بحة في الصوت",
+    "صعوبة في البلع", "غدد منتفخة في الرقبة"
+  ],
+  "focus": "head",
+  "sex": null,
+  "involves": "^Thyroid gland$|^Thyroid cartilage$",
+  "reveal": ["organs"],
+  "scale": {
+    "kind": "stage",
+    "levels": [
+      { "at": 0.0, "en": "Small nodule", "ar": "عقدة صغيرة" },
+      { "at": 0.3, "en": "Cancer in the gland", "ar": "سرطان داخل الغدة" },
+      { "at": 0.6, "en": "Neck lymph nodes", "ar": "الغدد الليمفاوية بالرقبة" },
+      { "at": 0.9, "en": "Distant spread", "ar": "انتشار بعيد" }
+    ]
+  },
+  "default": 0.4,
+  "effects": [
+    { "type": "tumor", "in": "^Thyroid gland$", "rel": [0.25, 0.45, 0.65], "radius": 0.011, "style": "infiltrative" },
+    { "type": "lymphNodes", "stations": ["neck-right"], "size": 0.007, "from": 0.6 },
+    { "type": "lymphNodes", "stations": ["paratracheal"], "size": 0.006, "from": 0.7 },
+    { "type": "metastases", "to": ["lung", "bone"], "count": 3, "size": 0.005, "from": 0.9 }
+  ],
+  "story": [
+    {
+      "title": { "en": "Your thyroid gland", "ar": "الغدة الدرقية" },
+      "text": {
+        "en": "The thyroid sits at the front of the neck below the Adam's apple. It has a right and a left lobe joined by a thin bridge.",
+        "ar": "تقع الغدة الدرقية في مقدمة الرقبة أسفل تفاحة آدم، ولها فص أيمن وفص أيسر يربطهما جسر رفيع."
+      },
+      "stage": 0,
+      "camera": { "structure": "^Thyroid gland$", "angle": "front", "zoom": 1.3 },
+      "labels": [
+        { "structure": "^Thyroid gland$", "text": {"en": "Thyroid gland", "ar": "الغدة الدرقية"} },
+        { "structure": "^Thyroid cartilage$", "text": {"en": "Adam's apple", "ar": "تفاحة آدم"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "hormone",
+          "count": 10,
+          "duration": 3,
+          "path": [{"structure": "^Thyroid gland$", "rel": [0.25, 0.45, 0.65]}, {"structure": "^Superior vena cava$"}, {"structure": "^Right atrium$"}],
+          "size": 0.0018
+        }
+      ]
+    },
+    {
+      "title": { "en": "A nodule", "ar": "العقدة" },
+      "text": {
+        "en": "Lumps (nodules) in the thyroid are very common, especially with age, and more than 9 out of 10 are not cancer. An ultrasound decides which ones need a needle test.",
+        "ar": "العقد في الغدة الدرقية شائعة جدًا خاصة مع التقدم في السن، وأكثر من ٩ من كل ١٠ منها ليست سرطانًا. وتحدد الموجات الصوتية أيها يحتاج عينة بالإبرة."
+      },
+      "stage": 0.05,
+      "camera": { "structure": "^Thyroid gland$", "angle": "front", "zoom": 1.5 },
+      "labels": [{"structure": "^Thyroid gland$", "text": {"en": "Nodule in right lobe", "ar": "عقدة بالفص الأيمن"}}],
+      "motions": [{"type": "grow", "from": 0.0, "to": 0.2, "duration": 4}]
+    },
+    {
+      "title": { "en": "When it is cancer", "ar": "عندما تكون سرطانًا" },
+      "text": {
+        "en": "The most common type, papillary cancer, usually grows slowly. It has an irregular edge and tiny calcium specks on ultrasound.",
+        "ar": "أكثر الأنواع شيوعًا هو السرطان الحليمي، وينمو عادة ببطء، ويظهر في الموجات الصوتية بحواف غير منتظمة ونقاط كالسيوم دقيقة."
+      },
+      "stage": 0.4,
+      "camera": { "structure": "^Thyroid gland$", "angle": "right", "zoom": 1.4 },
+      "highlight": "^Thyroid gland$",
+      "motions": [{"type": "grow", "from": 0.2, "to": 0.5, "duration": 5}]
+    },
+    {
+      "title": { "en": "Spread to neck glands", "ar": "الانتشار لغدد الرقبة" },
+      "text": {
+        "en": "Cancer cells may reach lymph nodes in the neck. Rarely, in advanced cases, they spread to the lungs or bones. Even then, treatment often works well.",
+        "ar": "قد تصل الخلايا السرطانية إلى الغدد الليمفاوية في الرقبة، ونادرًا في الحالات المتقدمة تنتشر إلى الرئتين أو العظام. وحتى في هذه الحالة يكون العلاج غالبًا فعالًا."
+      },
+      "stage": 0.95,
+      "camera": { "focus": "chest" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "cells",
+          "count": 6,
+          "duration": 4,
+          "path": [
+            { "structure": "^Thyroid gland$", "rel": [0.25, 0.45, 0.65] },
+            { "station": "neck-right" },
+            { "station": "supraclavicular-right" },
+            { "station": "paratracheal" }
+          ],
+          "size": 0.0026
+        },
+        { "type": "grow", "from": 0.6, "to": 0.95, "duration": 5 }
+      ]
+    },
+    {
+      "title": { "en": "What you notice", "ar": "ماذا تلاحظ" },
+      "text": {
+        "en": "Usually a painless lump in the neck that moves when you swallow, or nothing at all (found on a scan). Hoarseness or difficulty swallowing are less common.",
+        "ar": "غالبًا كتلة غير مؤلمة في الرقبة تتحرك مع البلع، أو لا شيء على الإطلاق (تُكتشف في أشعة). والبحة وصعوبة البلع أقل شيوعًا."
+      },
+      "stage": 0.4,
+      "camera": { "structure": "^Thyroid gland$", "angle": "front" }
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "Benign nodules are usually just watched. Thyroid cancer is treated with surgery to remove half or all of the gland, sometimes followed by radioactive iodine. Most people do very well.",
+        "ar": "العقد الحميدة تُتابع عادة فقط، أما سرطان الغدة فيُعالج جراحيًا باستئصال نصف الغدة أو كلها، وأحيانًا يتبعه اليود المشع. ومعظم المرضى يتعافون بشكل ممتاز."
+      },
+      "stage": 0.3,
+      "camera": { "structure": "^Thyroid gland$", "angle": "front" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "medicine",
+          "count": 10,
+          "duration": 2.4,
+          "path": [{"structure": "^Aortic arch$"}, {"along": "^Right common carotid artery$"}, {"structure": "^Thyroid gland$", "rel": [0.25, 0.45, 0.65]}],
+          "size": 0.002
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Often none", "Painless lump at the front of the neck", "Swollen lymph glands in the neck", "Hoarse voice",
+        "Difficulty swallowing or breathing (large lumps)"
+      ],
+      "ar": [
+        "غالبًا بلا أعراض", "كتلة غير مؤلمة في مقدمة الرقبة", "تضخم الغدد الليمفاوية بالرقبة", "بحة في الصوت",
+        "صعوبة في البلع أو التنفس (الكتل الكبيرة)"
+      ]
+    },
+    "causes": {
+      "en": [
+        "Nodules: very common, iodine deficiency, age", "Radiation to the neck in childhood", "Family history of thyroid cancer",
+        "Some inherited syndromes (e.g. MEN2)", "More common in women"
+      ],
+      "ar": [
+        "العقد: شائعة جدًا، ونقص اليود، والتقدم في السن", "التعرض للإشعاع على الرقبة في الطفولة", "تاريخ عائلي لسرطان الغدة الدرقية",
+        "بعض المتلازمات الوراثية (مثل MEN2)", "أكثر شيوعًا في النساء"
+      ]
+    },
+    "tests": {
+      "en": [
+        "TSH blood test", "Neck ultrasound (TI-RADS score)", "Fine-needle aspiration biopsy (Bethesda category)",
+        "Molecular tests in unclear results", "Neck CT or scans for staging if cancer"
+      ],
+      "ar": [
+        "تحليل TSH", "موجات صوتية على الرقبة (تصنيف TI-RADS)", "عينة بالإبرة الدقيقة (تصنيف بيثيسدا)", "تحاليل جزيئية عند النتائج غير الواضحة",
+        "أشعة مقطعية على الرقبة أو مسح لتحديد المرحلة عند وجود سرطان"
+      ]
+    },
+    "treatment": {
+      "en": [
+        "Ultrasound follow-up for benign nodules", "Lobectomy or total thyroidectomy", "Neck lymph-node removal if involved",
+        "Radioactive iodine for selected cancers", "Thyroid hormone tablets after surgery"
+      ],
+      "ar": [
+        "متابعة بالموجات الصوتية للعقد الحميدة", "استئصال فص من الغدة أو الغدة كلها", "استئصال غدد الرقبة الليمفاوية المصابة",
+        "اليود المشع لبعض أنواع السرطان", "أقراص هرمون الغدة الدرقية بعد الجراحة"
+      ]
+    },
+    "prevention": {
+      "en": ["Use iodised salt", "Avoid unnecessary neck radiation in children"],
+      "ar": ["استخدام الملح المعالج باليود", "تجنب الإشعاع غير الضروري على رقبة الأطفال"]
+    },
+    "redFlags": {
+      "en": ["A rapidly growing neck lump", "New hoarseness lasting more than 3 weeks", "Difficulty breathing or swallowing"],
+      "ar": ["كتلة في الرقبة تكبر بسرعة", "بحة جديدة تستمر أكثر من ٣ أسابيع", "صعوبة في التنفس أو البلع"]
+    }
+  },
+  "clinical": {
+    "summary": "Thyroid nodule in the right lobe evaluated by TSH, ultrasound risk stratification (ACR TI-RADS) and FNA (Bethesda). Here depicted as a differentiated (papillary) thyroid carcinoma: staging per AJCC 8th edition with central (level VI) and lateral neck nodal spread and rare distant metastases to lung and bone. Treatment: lobectomy or total thyroidectomy ± neck dissection, risk-adapted radioactive iodine and TSH suppression.",
+    "mechanism": [
+      "Follicular cells acquire MAPK-pathway driver alterations (BRAF V600E, RAS, RET/PTC rearrangements).",
+      "Clonal growth forms a solid hypoechoic nodule with irregular margins and microcalcifications (psammoma bodies).",
+      "Papillary carcinoma spreads preferentially via lymphatics to central then lateral neck nodes.",
+      "Follicular carcinoma tends to spread haematogenously to lung and bone.",
+      "Most differentiated cancers retain iodine uptake and TSH dependence, enabling RAI and TSH suppression."
+    ]
+  }
+}

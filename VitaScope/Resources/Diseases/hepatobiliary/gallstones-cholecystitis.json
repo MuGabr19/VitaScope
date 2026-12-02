@@ -1,0 +1,259 @@
+{
+  "id": "gallstones-cholecystitis",
+  "system": "hepatobiliary",
+  "name": { "en": "Gallstones and Cholecystitis", "ar": "حصوات المرارة والتهاب المرارة" },
+  "synonyms": [
+    "gallstones", "gall stones", "cholelithiasis", "cholecystitis", "acute cholecystitis", "biliary colic", "gallbladder stones",
+    "choledocholithiasis", "cbd stone", "حصوات المرارة", "حصوة المرارة", "حصى المرارة", "التهاب المرارة", "مغص المرارة", "مغص مراري",
+    "حصوة في القناة المرارية"
+  ],
+  "complaints": [
+    "right upper abdominal pain", "pain after fatty meal", "pain radiating to right shoulder", "fever", "nausea", "vomiting", "jaundice",
+    "ألم في الجنب الأيمن", "ألم بعد الأكل الدسم", "ألم في الكتف الأيمن", "حرارة", "غثيان", "ترجيع", "صفار"
+  ],
+  "focus": "upperAbdomen",
+  "sex": null,
+  "involves": "^Gallbladder$|^Extrahepatic bile ducts$|^Duodenum$|^Anterior medial segment of liver \\(V\\)$|^Left medial segment of liver$",
+  "reveal": ["organs"],
+  "scale": {
+    "kind": "severity",
+    "levels": [
+      { "at": 0.0, "en": "Silent stones", "ar": "حصوات صامتة" },
+      { "at": 0.3, "en": "Biliary colic", "ar": "مغص مراري" },
+      { "at": 0.55, "en": "Acute cholecystitis", "ar": "التهاب المرارة الحاد" },
+      { "at": 0.85, "en": "Duct stone (jaundice)", "ar": "حصوة بالقناة (صفار)" }
+    ]
+  },
+  "default": 0.6,
+  "effects": [
+    { "type": "mass", "in": "^Gallbladder$", "rel": [0.5, 0.35, 0.5], "radius": 0.005, "kind": "stone", "count": 4, "spread": 0.25 },
+    { "type": "mass", "in": "^Gallbladder$", "rel": [0.7, 0.75, 0.35], "radius": 0.006, "kind": "stone", "count": 1, "spread": 0, "from": 0.3 },
+    { "type": "highlight", "structures": "^Gallbladder$", "from": 0.3 },
+    {
+      "type": "lesion",
+      "targets": "^Gallbladder$",
+      "at": { "structure": "^Gallbladder$", "rel": [0.5, 0.5, 0.5] },
+      "kind": "inflammation",
+      "radius": 0.045,
+      "from": 0.55
+    },
+    { "type": "enlarge", "structures": "^Gallbladder$", "factor": 1.35, "from": 0.55 },
+    {
+      "type": "mass",
+      "in": "^Extrahepatic bile ducts$",
+      "rel": [0.75, 0.15, 0.5],
+      "radius": 0.004,
+      "kind": "stone",
+      "count": 1,
+      "spread": 0,
+      "from": 0.85
+    },
+    { "type": "enlarge", "structures": "^Extrahepatic bile ducts$", "factor": 1.5, "from": 0.85 },
+    { "type": "jaundice", "value": 0.45, "from": 0.85 },
+    { "type": "heartRate", "value": 1.15, "from": 0.55 }
+  ],
+  "story": [
+    {
+      "title": { "en": "Your gallbladder", "ar": "المرارة" },
+      "text": {
+        "en": "The gallbladder is a small pouch under the liver. It stores bile and squeezes it into the bowel through the bile duct when you eat, to help digest fat.",
+        "ar": "المرارة كيس صغير تحت الكبد يخزن العصارة الصفراوية، ويعصرها في الأمعاء عبر القناة المرارية عند الأكل للمساعدة على هضم الدهون."
+      },
+      "stage": 0,
+      "camera": { "structure": "^Gallbladder$", "angle": "front", "zoom": 0.8 },
+      "labels": [
+        { "structure": "^Gallbladder$", "text": {"en": "Gallbladder", "ar": "المرارة"} },
+        { "structure": "^Extrahepatic bile ducts$", "text": {"en": "Bile duct", "ar": "القناة المرارية"} },
+        { "structure": "^Duodenum$", "text": {"en": "Duodenum", "ar": "الاثنى عشر"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "bile",
+          "count": 8,
+          "duration": 3.5,
+          "path": [
+            { "structure": "segment of liver" },
+            { "along": "^Extrahepatic bile ducts$", "end": 0.4 },
+            { "structure": "^Gallbladder$", "rel": [0.7, 0.75, 0.35] },
+            { "structure": "^Gallbladder$", "rel": [0.5, 0.35, 0.5] }
+          ],
+          "size": 0.0018
+        },
+        {
+          "type": "flow",
+          "kind": "bile",
+          "count": 8,
+          "duration": 3,
+          "path": [
+            { "structure": "^Gallbladder$", "rel": [0.7, 0.75, 0.35] },
+            { "along": "^Extrahepatic bile ducts$" },
+            { "structure": "^Duodenum$", "rel": [0.7, 0.5, 0.6] }
+          ],
+          "size": 0.0018
+        }
+      ]
+    },
+    {
+      "title": { "en": "Stones form", "ar": "تكوّن الحصوات" },
+      "text": {
+        "en": "When bile has too much cholesterol or does not empty well, crystals clump into stones. Many people have stones that never cause trouble.",
+        "ar": "عندما تحتوي العصارة الصفراوية على كوليسترول زائد أو لا تُفرغ جيدًا، تتجمع البلورات وتكوّن حصوات. وكثيرون لديهم حصوات لا تسبب أي مشكلة."
+      },
+      "stage": 0.2,
+      "camera": { "structure": "^Gallbladder$", "angle": "front", "zoom": 0.7 },
+      "motions": [
+        { "type": "pulse", "at": {"structure": "^Gallbladder$", "rel": [0.5, 0.35, 0.5]}, "kind": "stone", "radius": 0.015, "period": 2.0 },
+        { "type": "grow", "from": 0.0, "to": 0.3, "duration": 5 }
+      ]
+    },
+    {
+      "title": { "en": "Biliary colic", "ar": "المغص المراري" },
+      "text": {
+        "en": "After a fatty meal the gallbladder squeezes and a stone can block its outlet. This causes strong pain under the right ribs that may spread to the back or right shoulder.",
+        "ar": "بعد وجبة دسمة تنقبض المرارة وقد تسد حصوة مخرجها، فيحدث ألم شديد تحت الضلوع اليمنى قد يمتد إلى الظهر أو الكتف الأيمن."
+      },
+      "stage": 0.4,
+      "camera": { "structure": "^Gallbladder$", "angle": "front", "zoom": 0.7 },
+      "highlight": "^Gallbladder$",
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "stone",
+          "count": 1,
+          "duration": 2.5,
+          "path": [{"structure": "^Gallbladder$", "rel": [0.5, 0.35, 0.5]}, {"structure": "^Gallbladder$", "rel": [0.7, 0.75, 0.35]}],
+          "size": 0.005,
+          "loop": false
+        },
+        { "type": "pulse", "at": {"structure": "^Gallbladder$", "rel": [0.7, 0.75, 0.35]}, "kind": "impulse", "radius": 0.03, "period": 0.8 }
+      ]
+    },
+    {
+      "title": { "en": "Inflamed gallbladder", "ar": "التهاب المرارة" },
+      "text": {
+        "en": "If the blockage lasts, the gallbladder wall swells and becomes inflamed. Pain becomes constant, with fever and vomiting.",
+        "ar": "إذا استمر الانسداد يتورم جدار المرارة ويلتهب، فيصبح الألم مستمرًا مع حرارة وترجيع."
+      },
+      "stage": 0.7,
+      "camera": { "structure": "^Gallbladder$", "angle": "right", "zoom": 0.7 },
+      "labels": [{"structure": "^Gallbladder$", "text": {"en": "Swollen gallbladder", "ar": "مرارة متورمة"}}],
+      "motions": [
+        { "type": "pulse", "at": {"structure": "^Gallbladder$"}, "kind": "immune", "radius": 0.04, "period": 1.5 },
+        { "type": "pulse", "at": {"structure": "^Gallbladder$", "rel": [0.5, 0.5, 0.6]}, "kind": "bacteria", "radius": 0.02, "period": 1.2 },
+        { "type": "grow", "from": 0.45, "to": 0.8, "duration": 5 }
+      ]
+    },
+    {
+      "title": { "en": "A stone in the duct", "ar": "حصوة في القناة" },
+      "text": {
+        "en": "A stone can slip into the main bile duct. Bile backs up and the skin and eyes turn yellow. It can also trigger pancreatitis or a duct infection.",
+        "ar": "قد تنزلق حصوة إلى القناة المرارية الرئيسية فترتد العصارة ويصفرّ الجلد والعينان، وقد تسبب التهاب البنكرياس أو التهاب القنوات المرارية."
+      },
+      "stage": 1,
+      "camera": { "structure": "^Extrahepatic bile ducts$", "angle": "front", "zoom": 0.8 },
+      "labels": [{"structure": "^Extrahepatic bile ducts$", "text": {"en": "Blocked duct", "ar": "قناة مسدودة"}}],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "stone",
+          "count": 1,
+          "duration": 3.5,
+          "path": [{"structure": "^Gallbladder$", "rel": [0.7, 0.75, 0.35]}, {"along": "^Extrahepatic bile ducts$", "end": 0.85}],
+          "size": 0.004,
+          "loop": false
+        },
+        {
+          "type": "flow",
+          "kind": "bile",
+          "count": 8,
+          "duration": 2.5,
+          "path": [{"structure": "segment of liver"}, {"along": "^Extrahepatic bile ducts$", "end": 0.8}],
+          "size": 0.0018
+        }
+      ]
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "Painful gallstones are treated by removing the gallbladder through keyhole surgery. You can live normally without it. Duct stones are removed by an endoscope (ERCP).",
+        "ar": "تُعالج الحصوات المؤلمة باستئصال المرارة بالمنظار الجراحي، ويمكن العيش بشكل طبيعي بدونها. أما حصوات القناة فتُستخرج بالمنظار (ERCP)."
+      },
+      "stage": 0.2,
+      "camera": { "focus": "upperAbdomen" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "bile",
+          "count": 8,
+          "duration": 3,
+          "path": [{"structure": "segment of liver"}, {"along": "^Extrahepatic bile ducts$"}, {"structure": "^Duodenum$", "rel": [0.7, 0.5, 0.6]}],
+          "size": 0.0018
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Pain under the right ribs or upper belly after meals", "Pain spreading to the back or right shoulder", "Nausea and vomiting",
+        "Fever (cholecystitis)", "Yellow eyes and dark urine (duct stone)"
+      ],
+      "ar": [
+        "ألم تحت الضلوع اليمنى أو أعلى البطن بعد الأكل", "ألم يمتد إلى الظهر أو الكتف الأيمن", "غثيان وترجيع", "حرارة (التهاب المرارة)",
+        "اصفرار العين وبول غامق (حصوة بالقناة)"
+      ]
+    },
+    "causes": {
+      "en": [
+        "Female sex, age over 40", "Overweight or rapid weight loss", "Pregnancy and hormone use", "Family history",
+        "Blood disorders such as sickle cell disease or thalassaemia (pigment stones)"
+      ],
+      "ar": [
+        "الإناث وسن فوق ٤٠", "الوزن الزائد أو فقدان الوزن السريع", "الحمل والعلاج الهرموني", "وجود تاريخ عائلي",
+        "أمراض الدم مثل الأنيميا المنجلية أو الثلاسيميا (حصوات صبغية)"
+      ]
+    },
+    "tests": {
+      "en": [
+        "Abdominal ultrasound (main test)", "Blood count and inflammation markers", "Liver tests and bilirubin", "Amylase or lipase",
+        "MRCP if a duct stone is suspected"
+      ],
+      "ar": [
+        "سونار على البطن (الفحص الأساسي)", "صورة دم ودلالات الالتهاب", "وظائف الكبد والصفراء", "إنزيم الأميليز أو الليباز",
+        "رنين على القنوات المرارية عند الاشتباه في حصوة بالقناة"
+      ]
+    },
+    "treatment": {
+      "en": [
+        "Pain relief", "Laparoscopic cholecystectomy (ideally early in acute cholecystitis)", "Antibiotics for infection",
+        "ERCP to remove duct stones", "No treatment needed for silent stones"
+      ],
+      "ar": [
+        "مسكنات الألم", "استئصال المرارة بالمنظار (ويفضل مبكرًا في الالتهاب الحاد)", "مضادات حيوية للعدوى", "منظار ERCP لإخراج حصوات القناة",
+        "الحصوات الصامتة لا تحتاج علاجًا غالبًا"
+      ]
+    },
+    "prevention": {
+      "en": ["Keep a healthy weight", "Avoid crash diets", "Regular meals with fibre"],
+      "ar": ["الحفاظ على وزن صحي", "تجنب الرجيم القاسي السريع", "وجبات منتظمة غنية بالألياف"]
+    },
+    "redFlags": {
+      "en": [
+        "Pain lasting more than a few hours", "High fever with shivering", "Yellow skin or eyes",
+        "Severe pain going through to the back (pancreatitis)"
+      ],
+      "ar": ["ألم يستمر أكثر من بضع ساعات", "حرارة عالية مع رعشة", "اصفرار الجلد أو العينين", "ألم شديد ينفذ إلى الظهر (التهاب البنكرياس)"]
+    }
+  },
+  "clinical": {
+    "summary": "Cholelithiasis (mostly cholesterol stones; pigment stones in haemolytic disease) presenting as biliary colic when a stone transiently obstructs the cystic duct, and acute calculous cholecystitis when obstruction persists. Diagnosis by ultrasound (stones, wall thickening > 4 mm, pericholecystic fluid, sonographic Murphy sign) graded by Tokyo Guidelines 2018. Choledocholithiasis causes obstructive jaundice, cholangitis or gallstone pancreatitis and is managed by ERCP; early laparoscopic cholecystectomy is preferred.",
+    "mechanism": [
+      "Bile supersaturated with cholesterol, gallbladder hypomotility and nucleation factors form stones.",
+      "A stone impacted in Hartmann's pouch or the cystic duct causes colic against a contracting gallbladder.",
+      "Persistent obstruction raises intraluminal pressure; chemical then bacterial inflammation thickens the wall.",
+      "Untreated, the gallbladder may become gangrenous, form an empyema or perforate.",
+      "A stone migrating into the common bile duct obstructs bile flow (jaundice, cholangitis) or the ampulla (pancreatitis)."
+    ]
+  }
+}

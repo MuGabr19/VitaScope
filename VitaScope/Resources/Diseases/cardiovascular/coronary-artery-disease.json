@@ -1,0 +1,289 @@
+{
+  "id": "coronary-artery-disease",
+  "system": "cardiovascular",
+  "name": { "en": "Coronary Artery Disease (Stable Angina)", "ar": "مرض الشرايين التاجية (الذبحة الصدرية المستقرة)" },
+  "synonyms": [
+    "coronary artery disease", "cad", "ischemic heart disease", "ischaemic heart disease", "ihd", "stable angina", "angina pectoris", "angina",
+    "coronary atherosclerosis", "chronic coronary syndrome", "ذبحة صدرية", "ذبحه صدريه", "الذبحة الصدرية", "قصور الشريان التاجي",
+    "ضيق الشرايين التاجية", "تصلب الشرايين التاجية"
+  ],
+  "complaints": [
+    "exertional chest pain", "chest pain on exertion", "chest pain when walking", "chest pressure", "breathless on effort",
+    "ألم في الصدر مع المجهود", "ضيق في الصدر مع المشي", "نهجان مع المجهود"
+  ],
+  "focus": "heart",
+  "sex": null,
+  "involves": "^Left ventricle$|^Right ventricle$",
+  "reveal": ["organs", "arteries"],
+  "scale": {
+    "kind": "severity",
+    "levels": [
+      { "at": 0.0, "en": "Mild narrowing", "ar": "ضيق بسيط" },
+      { "at": 0.4, "en": "Moderate", "ar": "ضيق متوسط" },
+      { "at": 0.7, "en": "Severe (angina)", "ar": "ضيق شديد (ذبحة)" }
+    ]
+  },
+  "default": 0.6,
+  "effects": [
+    {
+      "type": "stenosis",
+      "vessels": "^Anterior interventricular artery|^Circumflex artery of heart$|^Right coronary artery$|^Left coronary artery$",
+      "plaques": 14
+    },
+    {
+      "type": "lesion",
+      "targets": "^Left ventricle$",
+      "territory": { "vessel": "^Anterior interventricular artery", "fraction": 0.5 },
+      "kind": "ischemia",
+      "radius": 0.025,
+      "from": 0.65
+    },
+    { "type": "heartRate", "value": 1.15, "from": 0.65 }
+  ],
+  "story": [
+    {
+      "title": { "en": "The heart's own arteries", "ar": "شرايين القلب" },
+      "text": {
+        "en": "Three main coronary arteries wrap around your heart and feed its muscle with oxygen-rich blood.",
+        "ar": "تلتف ثلاثة شرايين تاجية رئيسية حول القلب وتغذي عضلته بالدم الغني بالأكسجين."
+      },
+      "stage": 0,
+      "camera": { "focus": "heart" },
+      "labels": [
+        { "structure": "^Anterior interventricular artery", "text": {"en": "Front artery (LAD)", "ar": "الشريان الأمامي"} },
+        { "structure": "^Right coronary artery$", "text": {"en": "Right coronary artery", "ar": "الشريان التاجي الأيمن"} },
+        { "structure": "^Circumflex artery of heart$", "text": {"en": "Circumflex artery", "ar": "الشريان المنعطف"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "blood",
+          "count": 10,
+          "duration": 2.2,
+          "path": [
+            { "along": "^Ascending aorta$", "end": 0.15 },
+            { "along": "^Left coronary artery$" },
+            { "along": "^Anterior interventricular artery", "end": 1.0 }
+          ],
+          "size": 0.0018
+        },
+        {
+          "type": "flow",
+          "kind": "blood",
+          "count": 8,
+          "duration": 2.2,
+          "path": [{"along": "^Ascending aorta$", "end": 0.15}, {"along": "^Right coronary artery$"}],
+          "size": 0.0018
+        }
+      ]
+    },
+    {
+      "title": { "en": "Plaque builds up", "ar": "تراكم اللويحات" },
+      "text": {
+        "en": "Cholesterol slowly collects inside the artery wall and forms hard plaques (atherosclerosis). Smoking, diabetes and high blood pressure speed this up.",
+        "ar": "يتجمع الكوليسترول ببطء داخل جدار الشريان مكوّنًا لويحات صلبة (تصلب الشرايين)، ويسرّع التدخين والسكر وارتفاع الضغط من ذلك."
+      },
+      "stage": 0.3,
+      "camera": { "structure": "^Anterior interventricular artery", "angle": "front", "zoom": 1.2 },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "plaque",
+          "count": 10,
+          "duration": 3,
+          "path": [
+            { "along": "^Ascending aorta$", "end": 0.15 },
+            { "along": "^Left coronary artery$" },
+            { "along": "^Anterior interventricular artery", "end": 0.4 }
+          ],
+          "size": 0.0016
+        },
+        { "type": "grow", "from": 0.1, "to": 0.4, "duration": 5 }
+      ]
+    },
+    {
+      "title": { "en": "Narrowed arteries", "ar": "شرايين ضيقة" },
+      "text": {
+        "en": "As plaques grow, the arteries narrow and blood flows more slowly. At rest this is usually still enough for the heart.",
+        "ar": "مع كبر اللويحات تضيق الشرايين ويبطؤ سريان الدم، لكنه غالبًا يظل كافيًا للقلب في وقت الراحة."
+      },
+      "stage": 0.55,
+      "camera": { "focus": "heart" },
+      "highlight": "^Anterior interventricular artery|^Circumflex artery of heart$|^Right coronary artery$",
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "blood",
+          "count": 4,
+          "duration": 3.5,
+          "path": [
+            { "along": "^Ascending aorta$", "end": 0.15 },
+            { "along": "^Left coronary artery$" },
+            { "along": "^Anterior interventricular artery", "end": 1.0 }
+          ],
+          "size": 0.0018
+        }
+      ]
+    },
+    {
+      "title": { "en": "Angina on effort", "ar": "الذبحة مع المجهود" },
+      "text": {
+        "en": "When you walk fast or climb stairs the heart needs more oxygen than the narrow arteries can bring. You feel chest pressure that eases with rest.",
+        "ar": "عند المشي السريع أو صعود السلم يحتاج القلب أكسجينًا أكثر مما تستطيع الشرايين الضيقة توصيله، فتشعر بضغط في الصدر يهدأ مع الراحة."
+      },
+      "stage": 0.85,
+      "camera": { "structure": "^Left ventricle$", "angle": "front" },
+      "labels": [{"structure": "^Left ventricle$", "text": {"en": "Muscle short of oxygen", "ar": "عضلة ينقصها الأكسجين"}}],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "deoxygenated",
+          "count": 10,
+          "duration": 2,
+          "path": [
+            { "along": "^Superior vena cava$" },
+            { "structure": "^Right atrium$" },
+            { "structure": "^Right ventricle$" },
+            { "along": "^Pulmonary trunk$" },
+            { "along": "^Right pulmonary artery$" }
+          ],
+          "size": 0.0028
+        },
+        {
+          "type": "flow",
+          "kind": "oxygen",
+          "count": 10,
+          "duration": 2,
+          "path": [
+            { "structure": "^Left superior pulmonary vein$" },
+            { "structure": "^Left atrium$" },
+            { "structure": "^Left ventricle$", "rel": [0.4, 0.55, 0.5] },
+            { "along": "^Ascending aorta$" },
+            { "along": "^Aortic arch$" },
+            { "along": "^Thoracic aorta$", "end": 0.4 }
+          ],
+          "size": 0.0028
+        },
+        {
+          "type": "flow",
+          "kind": "blood",
+          "count": 3,
+          "duration": 3.5,
+          "path": [
+            { "along": "^Ascending aorta$", "end": 0.15 },
+            { "along": "^Left coronary artery$" },
+            { "along": "^Anterior interventricular artery", "end": 1.0 }
+          ],
+          "size": 0.0018
+        },
+        { "type": "pulse", "at": {"structure": "^Left ventricle$", "rel": [0.6, 0.3, 0.7]}, "kind": "impulse", "radius": 0.035, "period": 0.9 }
+      ]
+    },
+    {
+      "title": { "en": "If a plaque ruptures", "ar": "إذا انفجرت لويحة" },
+      "text": {
+        "en": "Pain that comes at rest, lasts longer or keeps getting worse may mean a plaque has cracked. This is an emergency: it can become a heart attack.",
+        "ar": "الألم الذي يأتي أثناء الراحة أو يستمر أطول أو يزداد سوءًا قد يعني تشقق لويحة، وهذه حالة طارئة قد تتحول إلى جلطة قلبية."
+      },
+      "stage": 1,
+      "camera": { "structure": "^Anterior interventricular artery", "angle": "front" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "clot",
+          "count": 1,
+          "duration": 2.5,
+          "path": [{"along": "^Left coronary artery$"}, {"along": "^Anterior interventricular artery", "end": 0.4}],
+          "size": 0.0035,
+          "loop": false
+        },
+        { "type": "grow", "from": 0.7, "to": 1.0, "duration": 4 }
+      ]
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "Medicines relieve angina and slow plaque growth: aspirin, a statin, beta-blockers and nitrate spray. If pain persists, a stent or bypass surgery can restore flow.",
+        "ar": "الأدوية تخفف الذبحة وتبطئ نمو اللويحات: الأسبرين والستاتين وحاصرات بيتا وبخاخ النترات. وإذا استمر الألم يمكن تركيب دعامة أو عمل جراحة تحويل مسار."
+      },
+      "stage": 0.5,
+      "camera": { "focus": "heart" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "blood",
+          "count": 12,
+          "duration": 2.2,
+          "path": [
+            { "along": "^Ascending aorta$", "end": 0.15 },
+            { "along": "^Left coronary artery$" },
+            { "along": "^Anterior interventricular artery", "end": 1.0 }
+          ],
+          "size": 0.0018
+        },
+        {
+          "type": "flow",
+          "kind": "medicine",
+          "count": 8,
+          "duration": 2.5,
+          "path": [
+            { "along": "^Ascending aorta$", "end": 0.15 },
+            { "along": "^Left coronary artery$" },
+            { "along": "^Anterior interventricular artery", "end": 0.5 }
+          ],
+          "size": 0.002
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Chest pressure or tightness on exertion", "Pain that eases within minutes of rest or nitrate", "Pain may spread to the arm, neck or jaw",
+        "Breathlessness on effort"
+      ],
+      "ar": [
+        "ضغط أو ضيق في الصدر مع المجهود", "ألم يهدأ خلال دقائق من الراحة أو بخاخ النترات", "قد يمتد الألم للذراع أو الرقبة أو الفك",
+        "نهجان مع المجهود"
+      ]
+    },
+    "causes": {
+      "en": ["Smoking", "High LDL cholesterol", "Diabetes", "High blood pressure", "Obesity and inactivity", "Older age, male sex and family history"],
+      "ar": ["التدخين", "ارتفاع الكوليسترول الضار", "مرض السكر", "ارتفاع ضغط الدم", "السمنة وقلة الحركة", "التقدم في السن والذكور والتاريخ العائلي"]
+    },
+    "tests": {
+      "en": ["Resting ECG", "Exercise stress test or stress echo", "CT coronary angiography", "Invasive coronary angiography", "Blood lipids and HbA1c"],
+      "ar": ["رسم قلب أثناء الراحة", "اختبار المجهود أو إيكو المجهود", "أشعة مقطعية على الشرايين التاجية", "قسطرة تشخيصية", "تحليل الدهون والسكر التراكمي"]
+    },
+    "treatment": {
+      "en": [
+        "Aspirin and a statin", "Beta-blocker or calcium-channel blocker for angina", "Nitrate spray under the tongue for attacks",
+        "Stent (PCI) or bypass surgery for persistent symptoms or high-risk anatomy"
+      ],
+      "ar": [
+        "الأسبرين والستاتين", "حاصر بيتا أو حاصر قنوات الكالسيوم للذبحة", "بخاخ نترات تحت اللسان وقت النوبة",
+        "دعامة أو جراحة تحويل مسار عند استمرار الأعراض أو الضيق الشديد"
+      ]
+    },
+    "prevention": {
+      "en": [
+        "Stop smoking", "Healthy diet low in saturated fat", "At least 150 minutes of exercise a week",
+        "Control weight, blood pressure, sugar and cholesterol"
+      ],
+      "ar": ["الإقلاع عن التدخين", "غذاء صحي قليل الدهون المشبعة", "رياضة ١٥٠ دقيقة أسبوعيًا على الأقل", "ضبط الوزن والضغط والسكر والكوليسترول"]
+    },
+    "redFlags": {
+      "en": ["Chest pain at rest or lasting more than 15 minutes", "Pain not relieved by nitrate", "Angina becoming more frequent or severe"],
+      "ar": ["ألم في الصدر أثناء الراحة أو يستمر أكثر من ١٥ دقيقة", "ألم لا يتحسن مع النترات", "نوبات ذبحة أكثر تكرارًا أو شدة"]
+    }
+  },
+  "clinical": {
+    "summary": "Chronic coronary syndrome due to atherosclerotic stenosis of the epicardial coronary arteries. Flow-limiting lesions (typically ≥70%) cause demand ischaemia and reproducible exertional angina relieved by rest or nitrates. Management combines antiplatelet and statin therapy, anti-anginal drugs and risk-factor control, with revascularisation for refractory symptoms or prognostic anatomy.",
+    "mechanism": [
+      "Endothelial dysfunction allows LDL to enter and oxidise in the intima.",
+      "Macrophages become foam cells; smooth muscle and a fibrous cap form a plaque.", "Progressive luminal narrowing limits coronary flow reserve.",
+      "During exertion oxygen demand exceeds supply, causing subendocardial ischaemia and angina.",
+      "Rupture or erosion of a vulnerable plaque converts stable disease into an acute coronary syndrome."
+    ]
+  }
+}

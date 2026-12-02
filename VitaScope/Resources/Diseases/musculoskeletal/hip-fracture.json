@@ -1,0 +1,177 @@
+{
+  "id": "hip-fracture",
+  "system": "musculoskeletal",
+  "name": { "en": "Hip Fracture (Femoral Neck)", "ar": "كسر عنق عظمة الفخذ" },
+  "synonyms": [
+    "hip fracture", "fractured hip", "broken hip", "femoral neck fracture", "fracture neck of femur", "fnof", "neck of femur fracture",
+    "intracapsular hip fracture", "proximal femur fracture", "كسر الحوض", "كسر عنق الفخذ", "كسر عنق عظمة الفخذ", "كسر مفصل الفخذ", "كسر رأس الفخذ",
+    "كسر الورك"
+  ],
+  "complaints": [
+    "hip pain after fall", "groin pain", "cannot walk", "cannot bear weight", "shortened leg", "leg turned outwards", "ألم في الفخذ بعد وقعة",
+    "ألم في أعلى الفخذ", "مش قادر يمشي", "مش قادر يقف على رجله", "رجل أقصر", "الرجل لافة للخارج"
+  ],
+  "focus": "pelvis",
+  "sex": null,
+  "involves": "^Femur \\(right\\)$|^Hip bone \\(right\\)$|^Ilium \\(right\\) \\(female pelvis\\)$",
+  "reveal": ["skeleton"],
+  "scale": {
+    "kind": "severity",
+    "levels": [
+      { "at": 0.0, "en": "Undisplaced", "ar": "غير متزحزح" },
+      { "at": 0.5, "en": "Displaced", "ar": "متزحزح" },
+      { "at": 0.8, "en": "Displaced with bleeding", "ar": "متزحزح مع نزيف" }
+    ]
+  },
+  "default": 0.6,
+  "effects": [
+    { "type": "highlight", "structures": "^Femur \\(right\\)$" },
+    {
+      "type": "lesion",
+      "targets": "^Femur \\(right\\)$|^Hip bone \\(right\\)$|^Ilium \\(right\\) \\(female pelvis\\)$|^Iliopsoas muscle$|^Gluteus (medius|minimus) muscle \\(right\\)$",
+      "at": { "structure": "^Femur \\(right\\)$", "rel": [0.68, 0.93, 0.6] },
+      "kind": "hemorrhage",
+      "radius": 0.03
+    },
+    { "type": "mass", "in": "^Femur \\(right\\)$", "rel": [0.68, 0.93, 0.6], "radius": 0.012, "kind": "hematoma", "onSurface": true, "from": 0.7 },
+    { "type": "heartRate", "value": 1.2, "from": 0.5 },
+    { "type": "pallor", "value": 0.3, "from": 0.8 }
+  ],
+  "story": [
+    {
+      "title": { "en": "Your hip joint", "ar": "مفصل الفخذ" },
+      "text": {
+        "en": "The ball at the top of the thigh bone sits in a socket in the pelvis. A short neck of bone joins the ball to the shaft and carries the whole body's weight.",
+        "ar": "الرأس الكروي أعلى عظمة الفخذ يستقر في تجويف بعظمة الحوض، ويصل بينه وبين جسم العظمة عنق قصير يحمل وزن الجسم كله."
+      },
+      "stage": 0,
+      "camera": { "structure": "^Femur \\(right\\)$", "angle": "front", "zoom": 1.6 },
+      "labels": [{"structure": "^Femur \\(right\\)$", "text": {"en": "Thigh bone (femur)", "ar": "عظمة الفخذ"}}]
+    },
+    {
+      "title": { "en": "Weak bone and a fall", "ar": "عظم ضعيف ووقعة" },
+      "text": {
+        "en": "In older people, especially with osteoporosis, a simple fall onto the side can break the femoral neck. The bone may have been weakened for years without symptoms.",
+        "ar": "عند كبار السن خاصة مع هشاشة العظام قد تكسر وقعة بسيطة على الجنب عنق عظمة الفخذ، وقد يكون العظم ضعيفًا لسنوات دون أعراض."
+      },
+      "stage": 0.2,
+      "camera": { "structure": "^Femur \\(right\\)$", "angle": "front", "zoom": 1.8 },
+      "motions": [
+        { "type": "grow", "from": 0.1, "to": 0.5, "duration": 4 },
+        { "type": "pulse", "at": {"structure": "^Femur \\(right\\)$", "rel": [0.7, 0.92, 0.5]}, "kind": "impulse", "radius": 0.03, "period": 1.2 }
+      ]
+    },
+    {
+      "title": { "en": "The break", "ar": "الكسر" },
+      "text": {
+        "en": "The neck cracks just below the ball. If the pieces shift, the blood supply to the ball can be torn, and there is bleeding into the surrounding tissues.",
+        "ar": "يحدث شرخ في العنق أسفل الرأس مباشرة، وإذا تزحزحت الأجزاء قد يتمزق الإمداد الدموي للرأس، ويحدث نزيف في الأنسجة المحيطة."
+      },
+      "stage": 0.8,
+      "camera": { "structure": "^Femur \\(right\\)$", "angle": "front", "zoom": 1.9 },
+      "labels": [{"structure": "^Femur \\(right\\)$", "text": {"en": "Fracture of the neck", "ar": "كسر العنق"}}],
+      "motions": [
+        { "type": "pulse", "at": {"structure": "^Femur \\(right\\)$", "rel": [0.7, 0.92, 0.5]}, "kind": "impulse", "radius": 0.04, "period": 0.8 },
+        { "type": "pulse", "at": {"structure": "^Femur \\(right\\)$", "rel": [0.7, 0.92, 0.5]}, "kind": "blood", "radius": 0.03, "period": 1.6 }
+      ]
+    },
+    {
+      "title": { "en": "What you notice", "ar": "ماذا تلاحظ" },
+      "text": {
+        "en": "Pain in the hip or groin and being unable to stand or walk. The leg often looks shorter and turned outwards.",
+        "ar": "ألم في مفصل الفخذ أو أعلى الفخذ وعدم القدرة على الوقوف أو المشي، وغالبًا تبدو الساق أقصر ومائلة للخارج."
+      },
+      "stage": 0.7,
+      "camera": { "focus": "legs" }
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "Surgery within 36 hours gives the best recovery: the break is fixed with screws, or the ball is replaced (partial or total hip replacement). Walking with a physiotherapist starts the next day.",
+        "ar": "الجراحة خلال ٣٦ ساعة تعطي أفضل تعافٍ: يُثبّت الكسر بمسامير أو يُستبدل الرأس (تغيير مفصل جزئي أو كلي)، ويبدأ المشي مع أخصائي العلاج الطبيعي من اليوم التالي."
+      },
+      "stage": 0.5,
+      "camera": { "structure": "^Femur \\(right\\)$", "angle": "front", "zoom": 1.6 },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "medicine",
+          "count": 8,
+          "duration": 3,
+          "path": [
+            { "along": "^External iliac artery \\(right\\)$" },
+            { "along": "^Femoral artery \\(right\\)$", "end": 0.2 },
+            { "structure": "^Femur \\(right\\)$", "rel": [0.7, 0.92, 0.5] }
+          ],
+          "size": 0.002
+        }
+      ]
+    },
+    {
+      "title": { "en": "Preventing the next one", "ar": "منع الكسر القادم" },
+      "text": {
+        "en": "After a hip fracture, bone-strengthening treatment for osteoporosis, vitamin D, balance exercises and a safer home greatly reduce the risk of another fracture.",
+        "ar": "بعد كسر الفخذ يقلل علاج هشاشة العظام وفيتامين د وتمارين الاتزان وتأمين المنزل كثيرًا من خطر حدوث كسر آخر."
+      },
+      "stage": 0.1,
+      "camera": { "focus": "pelvis" }
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": ["Hip or groin pain after a fall", "Unable to stand or walk", "Leg shortened and turned outwards", "Bruising and swelling around the hip"],
+      "ar": ["ألم في مفصل الفخذ أو أعلى الفخذ بعد وقعة", "عدم القدرة على الوقوف أو المشي", "قِصر الساق مع ميلها للخارج", "كدمات وتورم حول مفصل الفخذ"]
+    },
+    "causes": {
+      "en": [
+        "Osteoporosis", "Falls (poor balance, poor vision, medicines causing dizziness)", "Older age, especially women", "Low body weight",
+        "Long-term steroid use"
+      ],
+      "ar": ["هشاشة العظام", "السقوط (ضعف الاتزان أو النظر أو أدوية تسبب الدوخة)", "التقدم في السن خاصة النساء", "النحافة", "تناول الكورتيزون لفترات طويلة"]
+    },
+    "tests": {
+      "en": [
+        "Hip and pelvis X-ray", "MRI or CT if the X-ray is normal but pain persists", "Blood tests and ECG before surgery",
+        "Bone density scan afterwards"
+      ],
+      "ar": [
+        "أشعة عادية على الفخذ والحوض", "رنين أو أشعة مقطعية إذا كانت الأشعة طبيعية مع استمرار الألم", "تحاليل دم ورسم قلب قبل الجراحة",
+        "قياس كثافة العظام بعد ذلك"
+      ]
+    },
+    "treatment": {
+      "en": [
+        "Pain relief (including a nerve block)", "Surgery within 36 hours: screws or hip replacement", "Early mobilisation and physiotherapy",
+        "Clot prevention", "Osteoporosis treatment and falls assessment"
+      ],
+      "ar": [
+        "تسكين الألم (ومنه حقن تخدير العصب)", "جراحة خلال ٣٦ ساعة: تثبيت بمسامير أو تغيير المفصل", "الحركة المبكرة والعلاج الطبيعي",
+        "الوقاية من الجلطات", "علاج هشاشة العظام وتقييم أسباب السقوط"
+      ]
+    },
+    "prevention": {
+      "en": [
+        "Treat osteoporosis", "Balance and strength exercise", "Remove trip hazards and add good lighting at home",
+        "Review medicines that cause dizziness", "Check eyesight"
+      ],
+      "ar": ["علاج هشاشة العظام", "تمارين الاتزان والقوة", "إزالة ما يسبب التعثر وتحسين الإضاءة في المنزل", "مراجعة الأدوية التي تسبب الدوخة", "فحص النظر"]
+    },
+    "redFlags": {
+      "en": [
+        "Any older person who cannot walk after a fall needs urgent assessment", "Calf swelling or chest pain/breathlessness after surgery",
+        "Confusion after the fracture"
+      ],
+      "ar": ["أي مسن لا يستطيع المشي بعد وقعة يحتاج تقييمًا عاجلًا", "تورم سمانة الرجل أو ألم بالصدر وضيق تنفس بعد الجراحة", "تشوش أو هذيان بعد الكسر"]
+    }
+  },
+  "clinical": {
+    "summary": "Intracapsular fracture of the right femoral neck, classified by Garden (I–II undisplaced, III–IV displaced). Displaced fractures disrupt retinacular branches of the medial circumflex femoral artery, risking avascular necrosis and non-union, so they are usually treated with hemiarthroplasty or total hip arthroplasty; undisplaced fractures with internal fixation. The model has no fracture-line deformation; the site is shown by glow, haemorrhage and haematoma at the femoral neck. Guidelines advise surgery within 36 h, orthogeriatric care and secondary fracture prevention.",
+    "mechanism": [
+      "Osteoporotic loss of trabecular and cortical bone weakens the femoral neck.",
+      "A sideways fall loads the greater trochanter and fractures the neck.",
+      "Displacement tears the retinacular vessels supplying the femoral head.",
+      "Bleeding and pain cause tachycardia; immobility predisposes to VTE, pneumonia, pressure sores and delirium.",
+      "Loss of head perfusion leads to avascular necrosis or non-union if fixed rather than replaced."
+    ]
+  }
+}

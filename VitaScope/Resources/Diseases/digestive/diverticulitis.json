@@ -1,0 +1,205 @@
+{
+  "id": "diverticulitis",
+  "system": "digestive",
+  "name": { "en": "Diverticulitis", "ar": "التهاب الرتوج القولونية" },
+  "synonyms": [
+    "diverticulitis", "diverticular disease", "diverticulosis", "sigmoid diverticulitis", "diverticular abscess", "colonic diverticula",
+    "التهاب الرتوج", "رتوج القولون", "التهاب رتوج القولون", "الرتوج القولونية", "جيوب القولون"
+  ],
+  "complaints": [
+    "left lower abdominal pain", "fever", "change in bowel habit", "constipation", "nausea", "tenderness left iliac fossa", "ألم أسفل البطن يسار",
+    "حرارة", "إمساك", "تغير في الإخراج", "غثيان"
+  ],
+  "focus": "abdomen",
+  "sex": null,
+  "involves": "^Descending colon$|^Colon$",
+  "reveal": ["organs"],
+  "scale": {
+    "kind": "severity",
+    "levels": [
+      { "at": 0.0, "en": "Diverticulosis", "ar": "رتوج بدون التهاب" },
+      { "at": 0.3, "en": "Uncomplicated diverticulitis", "ar": "التهاب بسيط" },
+      { "at": 0.6, "en": "Abscess", "ar": "خراج" },
+      { "at": 0.85, "en": "Perforation / peritonitis", "ar": "انثقاب / التهاب بريتوني" }
+    ]
+  },
+  "default": 0.4,
+  "effects": [
+    {
+      "type": "mass",
+      "in": "^Descending colon$",
+      "rel": [0.45, 0.12, 0.55],
+      "radius": 0.004,
+      "kind": "cyst",
+      "count": 9,
+      "spread": 0.12,
+      "onSurface": true
+    },
+    {
+      "type": "lesion",
+      "targets": "^Descending colon$",
+      "at": { "structure": "^Descending colon$", "rel": [0.45, 0.1, 0.55] },
+      "kind": "inflammation",
+      "radius": 0.04,
+      "from": 0.3
+    },
+    {
+      "type": "mass",
+      "in": "^Descending colon$",
+      "rel": [0.4, 0.08, 0.65],
+      "radius": 0.016,
+      "kind": "abscess",
+      "count": 1,
+      "spread": 0,
+      "onSurface": true,
+      "from": 0.6
+    },
+    {
+      "type": "lesion",
+      "targets": "^Descending colon$|^Colon$|^Jejunum$",
+      "at": { "structure": "^Descending colon$", "rel": [0.45, 0.1, 0.6] },
+      "kind": "infection",
+      "radius": 0.09,
+      "from": 0.85
+    },
+    { "type": "heartRate", "value": 1.25, "from": 0.3 }
+  ],
+  "story": [
+    {
+      "title": { "en": "Your large bowel", "ar": "الأمعاء الغليظة" },
+      "text": {
+        "en": "The large bowel ends with an S-shaped loop on the lower left side, the sigmoid colon, before the rectum. Its muscle pushes stool along.",
+        "ar": "تنتهي الأمعاء الغليظة بعروة على شكل حرف S في الجانب الأيسر السفلي تسمى القولون السيني، قبل المستقيم، وعضلاتها تدفع البراز للأمام."
+      },
+      "stage": 0,
+      "camera": { "structure": "^Descending colon$", "angle": "front", "zoom": 0.9 },
+      "labels": [
+        { "structure": "^Descending colon$", "text": {"en": "Sigmoid colon", "ar": "القولون السيني"} },
+        { "structure": "^Colon$", "text": {"en": "Rectum", "ar": "المستقيم"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "food",
+          "count": 10,
+          "duration": 7,
+          "path": [{"along": "^Ascending colon$"}, {"along": "^Transverse colon$"}, {"along": "^Descending colon$"}, {"along": "^Colon$"}],
+          "size": 0.004
+        }
+      ]
+    },
+    {
+      "title": { "en": "Small pouches", "ar": "جيوب صغيرة" },
+      "text": {
+        "en": "With age and a low-fibre diet, pressure inside the bowel pushes the lining out through weak spots in the wall, forming small pouches (diverticula). Most cause no trouble.",
+        "ar": "مع التقدم في السن وقلة الألياف يدفع الضغط داخل الأمعاء البطانة للخارج عبر نقاط ضعيفة في الجدار، فتتكون جيوب صغيرة (رتوج)، ومعظمها لا يسبب مشكلة."
+      },
+      "stage": 0.15,
+      "camera": { "structure": "^Descending colon$", "angle": "front", "zoom": 0.6 },
+      "motions": [{"type": "grow", "from": 0.02, "to": 0.3, "duration": 5}]
+    },
+    {
+      "title": { "en": "Inflammation", "ar": "الالتهاب" },
+      "text": {
+        "en": "If a pouch becomes inflamed, you get pain and tenderness in the lower left belly, fever and sometimes constipation or diarrhoea.",
+        "ar": "إذا التهب أحد الجيوب يحدث ألم في الجانب الأيسر السفلي من البطن مع حرارة، وأحيانًا إمساك أو إسهال."
+      },
+      "stage": 0.4,
+      "camera": { "structure": "^Descending colon$", "angle": "front", "zoom": 0.6 },
+      "highlight": "^Descending colon$",
+      "motions": [
+        { "type": "pulse", "at": {"structure": "^Descending colon$", "rel": [0.45, 0.1, 0.55]}, "kind": "bacteria", "radius": 0.02, "period": 1.2 },
+        { "type": "grow", "from": 0.25, "to": 0.55, "duration": 5 }
+      ]
+    },
+    {
+      "title": { "en": "Complications", "ar": "المضاعفات" },
+      "text": {
+        "en": "Sometimes a pus pocket (abscess) forms next to the bowel, or the pouch bursts and infection spreads across the belly (peritonitis), which needs urgent surgery.",
+        "ar": "أحيانًا يتكون تجمع صديدي (خراج) بجوار الأمعاء، أو ينفجر الجيب فتنتشر العدوى في البطن (التهاب بريتوني)، وهذا يحتاج جراحة عاجلة."
+      },
+      "stage": 1,
+      "camera": { "structure": "^Descending colon$", "angle": "front", "zoom": 0.7 },
+      "labels": [{"structure": "^Descending colon$", "text": {"en": "Abscess", "ar": "خراج"}}],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "pus",
+          "count": 10,
+          "duration": 3.5,
+          "path": [
+            { "structure": "^Descending colon$", "rel": [0.4, 0.08, 0.65] },
+            { "structure": "^Jejunum$", "rel": [0.8, 0.2, 0.7] },
+            { "structure": "^Jejunum$", "rel": [0.6, 0.4, 0.7] }
+          ],
+          "size": 0.0025
+        },
+        { "type": "grow", "from": 0.7, "to": 1.0, "duration": 4 }
+      ]
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "Mild attacks often settle at home with rest, fluids and pain relief; antibiotics are used when needed. Abscesses are drained, and some people need part of the colon removed.",
+        "ar": "النوبات البسيطة غالبًا تتحسن بالمنزل بالراحة والسوائل والمسكنات، وتُستخدم المضادات الحيوية عند الحاجة، ويُصرَّف الخراج، وقد يحتاج بعض المرضى استئصال جزء من القولون."
+      },
+      "stage": 0.3,
+      "camera": { "focus": "abdomen" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "medicine",
+          "count": 8,
+          "duration": 2.8,
+          "path": [{"along": "^Abdominal aorta$", "end": 0.3}, {"structure": "^Descending colon$", "rel": [0.45, 0.1, 0.55]}],
+          "size": 0.0022
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": ["Constant pain in the lower left belly", "Fever", "Nausea", "Constipation or diarrhoea", "Tender belly"],
+      "ar": ["ألم مستمر في الجانب الأيسر السفلي من البطن", "حرارة", "غثيان", "إمساك أو إسهال", "ألم عند الضغط على البطن"]
+    },
+    "causes": {
+      "en": ["Age over 50", "Low-fibre diet", "Obesity and inactivity", "Smoking", "Regular NSAID use"],
+      "ar": ["السن فوق ٥٠", "قلة الألياف في الطعام", "السمنة وقلة الحركة", "التدخين", "الاستخدام المنتظم للمسكنات"]
+    },
+    "tests": {
+      "en": ["CT scan of the abdomen (best test)", "Blood count and CRP", "Colonoscopy 6–8 weeks after recovery if not done recently, to exclude cancer"],
+      "ar": ["أشعة مقطعية على البطن (أفضل فحص)", "صورة دم ودلالة الالتهاب", "منظار قولون بعد ٦–٨ أسابيع من الشفاء لاستبعاد الأورام إذا لم يُجرَ حديثًا"]
+    },
+    "treatment": {
+      "en": [
+        "Clear fluids then gradual diet, pain relief", "Antibiotics selectively (not always needed in mild cases)",
+        "Hospital care and IV antibiotics for complicated cases", "Drainage of an abscess through the skin",
+        "Surgery for perforation or repeated complications"
+      ],
+      "ar": [
+        "سوائل صافية ثم أكل تدريجي ومسكنات", "مضادات حيوية عند الحاجة (ليست ضرورية دائمًا في الحالات البسيطة)",
+        "الحجز بالمستشفى ومضادات حيوية وريدية للحالات المعقدة", "تصريف الخراج عبر الجلد", "جراحة للانثقاب أو المضاعفات المتكررة"
+      ]
+    },
+    "prevention": {
+      "en": ["High-fibre diet with fruit, vegetables and whole grains", "Drink enough water", "Regular exercise and healthy weight", "Stop smoking"],
+      "ar": ["أكل غني بالألياف من الفاكهة والخضروات والحبوب الكاملة", "شرب كمية كافية من الماء", "رياضة منتظمة ووزن صحي", "الإقلاع عن التدخين"]
+    },
+    "redFlags": {
+      "en": [
+        "Severe pain spreading across the belly", "High fever or shivering", "Vomiting and unable to keep fluids down",
+        "Heavy bleeding from the back passage"
+      ],
+      "ar": ["ألم شديد ينتشر في البطن كله", "حرارة عالية أو رعشة", "ترجيع وعدم القدرة على الاحتفاظ بالسوائل", "نزيف شديد من الشرج"]
+    }
+  },
+  "clinical": {
+    "summary": "Inflammation of colonic diverticula, typically sigmoid in Western-pattern disease. CT confirms diagnosis and grades complications (modified Hinchey: Ia phlegmon, Ib/II abscess, III purulent, IV faecal peritonitis). Uncomplicated diverticulitis in immunocompetent patients can be managed without antibiotics; abscesses > 3–4 cm are drained percutaneously; perforation with peritonitis requires surgery. Colonoscopy after complicated episodes excludes malignancy.",
+    "mechanism": [
+      "Low fibre and altered motility raise segmental intraluminal pressure.",
+      "Mucosa and submucosa herniate through the muscle wall where vasa recta penetrate (pseudodiverticula).",
+      "Micro-perforation of a diverticulum causes pericolic inflammation (phlegmon).", "Contained perforation forms a pericolic or pelvic abscess.",
+      "Free perforation causes purulent or faecal peritonitis; chronic inflammation can cause stricture or colovesical fistula."
+    ]
+  }
+}

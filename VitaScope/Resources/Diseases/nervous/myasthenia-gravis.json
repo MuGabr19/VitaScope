@@ -1,0 +1,194 @@
+{
+  "id": "myasthenia-gravis",
+  "system": "nervous",
+  "name": { "en": "Myasthenia Gravis", "ar": "الوهن العضلي الوبيل" },
+  "synonyms": ["myasthenia gravis", "myasthenia", "mg", "ocular myasthenia", "thymoma", "الوهن العضلي", "الوهن العضلي الوبيل", "ضعف العضلات مع التعب"],
+  "complaints": [
+    "drooping eyelid", "double vision", "fatigable weakness", "weakness worse in evening", "difficulty chewing", "ارتخاء الجفن",
+    "زغللة ورؤية مزدوجة", "ضعف بيزيد مع التعب", "تعب في المضغ"
+  ],
+  "focus": "head",
+  "sex": null,
+  "involves": "^Extra-ocular muscles$|^Thymus$|^Facial muscles$|^Masticatory muscles$",
+  "reveal": ["muscles", "nerves"],
+  "scale": {
+    "kind": "severity",
+    "levels": [
+      { "at": 0.0, "en": "Eye only", "ar": "العين فقط" },
+      { "at": 0.35, "en": "Mild generalised", "ar": "عام بسيط" },
+      { "at": 0.65, "en": "Moderate–severe", "ar": "متوسط إلى شديد" },
+      { "at": 0.9, "en": "Myasthenic crisis", "ar": "أزمة وهن" }
+    ]
+  },
+  "default": 0.45,
+  "effects": [
+    { "type": "enlarge", "structures": "^Thymus$", "factor": 1.4 },
+    { "type": "highlight", "structures": "^Extra-ocular muscles$" },
+    {
+      "type": "lesion",
+      "targets": "^Facial muscles$|^Masticatory muscles$",
+      "at": { "structure": "^Facial muscles$", "rel": [0.5, 0.75, 0.8] },
+      "kind": "ischemia",
+      "radius": 0.05,
+      "from": 0.35
+    },
+    { "type": "highlight", "structures": "^Muscles of neck$|^Long head of biceps brachii \\((left|right)\\)$", "from": 0.55 },
+    { "type": "breathingDepth", "value": 0.6, "from": 0.85 },
+    { "type": "respRate", "value": 1.35, "from": 0.85 }
+  ],
+  "story": [
+    {
+      "title": { "en": "Nerve meets muscle", "ar": "التقاء العصب بالعضلة" },
+      "text": {
+        "en": "At the end of each nerve a chemical messenger, acetylcholine, jumps to the muscle and locks onto receptors to make it contract.",
+        "ar": "عند نهاية كل عصب تقفز مادة كيميائية اسمها الأسيتيل كولين إلى العضلة وترتبط بمستقبلات عليها فتنقبض العضلة."
+      },
+      "stage": 0,
+      "camera": { "structure": "^Extra-ocular muscles$", "angle": "front", "zoom": 1.4 },
+      "highlight": "^Extra-ocular muscles$",
+      "labels": [{"structure": "^Extra-ocular muscles$", "text": {"en": "Eye muscles", "ar": "عضلات العين"}}],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "impulse",
+          "count": 8,
+          "duration": 1.4,
+          "path": [
+            { "structure": "^Midbrain \\(left\\)$" },
+            { "structure": "^Oculomotor complex$" },
+            { "structure": "^Extra-ocular muscles$", "rel": [0.8, 0.5, 0.8] }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "Antibodies block the signal", "ar": "أجسام مضادة تعطل الإشارة" },
+      "text": {
+        "en": "In myasthenia the immune system makes antibodies that block and destroy these receptors. The thymus gland in the chest often plays a part.",
+        "ar": "في هذا المرض يصنع الجهاز المناعي أجسامًا مضادة تسد هذه المستقبلات وتدمرها، وغالبًا يكون للغدة الزعترية في الصدر دور في ذلك."
+      },
+      "stage": 0.3,
+      "camera": { "structure": "^Thymus$", "angle": "front", "zoom": 1.2 },
+      "highlight": "^Thymus$",
+      "labels": [{"structure": "^Thymus$", "text": {"en": "Thymus gland", "ar": "الغدة الزعترية"}}],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "immune",
+          "count": 10,
+          "duration": 3,
+          "path": [{"structure": "^Thymus$"}, {"along": "^Left common carotid artery$"}, {"structure": "^Extra-ocular muscles$", "rel": [0.8, 0.5, 0.8]}],
+          "size": 0.002
+        }
+      ]
+    },
+    {
+      "title": { "en": "Muscles tire quickly", "ar": "العضلات تتعب بسرعة" },
+      "text": {
+        "en": "Muscles work at first but weaken with use and recover with rest. Eye and eyelid muscles are affected first: drooping lids and double vision.",
+        "ar": "تعمل العضلات في البداية ثم تضعف مع الاستخدام وتتحسن مع الراحة. عضلات العين والجفن تتأثر أولًا فيرتخي الجفن وتحدث رؤية مزدوجة."
+      },
+      "stage": 0.5,
+      "camera": { "focus": "head" },
+      "highlight": "^Extra-ocular muscles$",
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "impulse",
+          "count": 3,
+          "duration": 2.5,
+          "path": [
+            { "structure": "^Midbrain \\(left\\)$" },
+            { "structure": "^Oculomotor complex$" },
+            { "structure": "^Extra-ocular muscles$", "rel": [0.8, 0.5, 0.8] }
+          ]
+        },
+        {
+          "type": "wave",
+          "sequence": ["^Extra-ocular muscles$", "^Facial muscles$", "^Masticatory muscles$", "^Muscles of neck$"],
+          "period": 0.8,
+          "cumulative": true
+        }
+      ]
+    },
+    {
+      "title": { "en": "When it spreads", "ar": "عندما ينتشر" },
+      "text": {
+        "en": "Chewing, swallowing, speech, neck, arm and leg muscles can weaken, usually worse in the evening. Rarely the breathing muscles fail (a crisis).",
+        "ar": "قد تضعف عضلات المضغ والبلع والكلام والرقبة والذراعين والساقين، وغالبًا تزداد مساءً. ونادرًا تضعف عضلات التنفس (أزمة)."
+      },
+      "stage": 0.85,
+      "camera": { "focus": "chest" },
+      "highlight": "^Diaphragm$"
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "Pyridostigmine boosts the messenger; steroids and other immune treatments calm the attack. Removing the thymus helps many patients.",
+        "ar": "دواء البيريدوستيجمين يقوي تأثير المادة الناقلة، والكورتيزون وأدوية المناعة الأخرى تهدئ الهجوم المناعي، واستئصال الغدة الزعترية يفيد كثيرًا من المرضى."
+      },
+      "stage": 0.2,
+      "camera": { "structure": "^Thymus$", "angle": "front" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "medicine",
+          "count": 8,
+          "duration": 2.5,
+          "path": [{"along": "^Left common carotid artery$"}, {"structure": "^Extra-ocular muscles$", "rel": [0.8, 0.5, 0.8]}],
+          "size": 0.002
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Drooping eyelids", "Double vision", "Weakness that worsens with use and improves with rest", "Difficulty chewing, swallowing or speaking",
+        "Weak neck, arms or legs"
+      ],
+      "ar": ["ارتخاء الجفون", "رؤية مزدوجة", "ضعف يزيد مع المجهود ويتحسن بالراحة", "صعوبة المضغ أو البلع أو الكلام", "ضعف الرقبة أو الذراعين أو الساقين"]
+    },
+    "causes": {
+      "en": ["Autoimmune antibodies (AChR, MuSK)", "Thymus enlargement or thymoma", "Triggers: infection, surgery, some antibiotics and other medicines"],
+      "ar": ["أجسام مضادة مناعية ذاتية", "تضخم الغدة الزعترية أو ورمها", "محفزات: العدوى والجراحة وبعض المضادات الحيوية والأدوية"]
+    },
+    "tests": {
+      "en": [
+        "Acetylcholine-receptor antibody test", "Repetitive nerve stimulation and single-fibre EMG", "CT of the chest (thymus)",
+        "Ice-pack test for droopy eyelid"
+      ],
+      "ar": [
+        "تحليل الأجسام المضادة لمستقبلات الأسيتيل كولين", "رسم أعصاب بالتنبيه المتكرر", "أشعة مقطعية على الصدر (الغدة الزعترية)",
+        "اختبار كيس الثلج على الجفن"
+      ]
+    },
+    "treatment": {
+      "en": [
+        "Pyridostigmine", "Steroids and immunosuppressants (azathioprine)", "Thymectomy", "IVIG or plasma exchange in a crisis",
+        "Newer targeted biologic drugs"
+      ],
+      "ar": [
+        "بيريدوستيجمين", "كورتيزون وأدوية مثبطة للمناعة", "استئصال الغدة الزعترية", "جلوبيولين مناعي أو تغيير بلازما في الأزمات",
+        "أدوية بيولوجية حديثة موجهة"
+      ]
+    },
+    "prevention": {
+      "en": ["Check with your doctor before any new medicine", "Treat infections early"],
+      "ar": ["استشر طبيبك قبل أي دواء جديد", "عالج العدوى مبكرًا"]
+    },
+    "redFlags": {
+      "en": ["Shortness of breath", "Choking or unable to swallow", "Rapidly worsening weakness"],
+      "ar": ["ضيق التنفس", "شرقة أو عدم القدرة على البلع", "ضعف يزداد بسرعة"]
+    }
+  },
+  "clinical": {
+    "summary": "Myasthenia gravis is an autoimmune disorder of the neuromuscular junction, usually due to antibodies against the nicotinic acetylcholine receptor (or MuSK/LRP4), causing fatigable weakness of ocular, bulbar, limb and respiratory muscles. Thymic hyperplasia or thymoma is common in AChR-positive disease. Treatment: acetylcholinesterase inhibitors, corticosteroids/steroid-sparing agents, thymectomy, complement/FcRn inhibitors; IVIG/PLEX for crisis.",
+    "mechanism": [
+      "The thymus promotes production of autoantibodies against postsynaptic AChRs.",
+      "Antibodies block receptors, accelerate their internalisation and activate complement, simplifying the postsynaptic membrane.",
+      "The end-plate potential falls with repetitive firing as ACh release declines, so transmission fails with sustained use (fatigability).",
+      "Extraocular muscles (high firing rates, less safety factor) are affected first; respiratory muscle failure causes myasthenic crisis."
+    ]
+  }
+}

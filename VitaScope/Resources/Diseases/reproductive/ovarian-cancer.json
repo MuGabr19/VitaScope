@@ -1,0 +1,187 @@
+{
+  "id": "ovarian-cancer",
+  "system": "reproductive",
+  "name": { "en": "Ovarian Cancer", "ar": "سرطان المبيض" },
+  "synonyms": [
+    "ovarian cancer", "ovarian carcinoma", "epithelial ovarian cancer", "high-grade serous carcinoma", "ovarian tumor", "ovarian tumour",
+    "ovarian mass", "adnexal mass", "سرطان المبيض", "ورم بالمبيض", "ورم في المبيض", "ورم خبيث بالمبيض", "كانسر المبيض"
+  ],
+  "complaints": [
+    "bloating", "abdominal swelling", "pelvic pain", "early satiety", "frequent urination", "weight loss", "raised ca-125", "انتفاخ مستمر",
+    "انتفاخ البطن", "ألم في الحوض", "شبع سريع", "كثرة التبول", "نقص الوزن"
+  ],
+  "focus": "pelvis",
+  "sex": "female",
+  "involves": "^Ovary|^Uterine tube|^Uterus$|^Ligaments of uterus and ovaries$",
+  "reveal": ["organs"],
+  "scale": {
+    "kind": "stage",
+    "levels": [
+      { "at": 0.0, "en": "Stage I", "ar": "المرحلة الأولى" },
+      { "at": 0.3, "en": "Stage II", "ar": "المرحلة الثانية" },
+      { "at": 0.55, "en": "Stage III", "ar": "المرحلة الثالثة" },
+      { "at": 0.85, "en": "Stage IV", "ar": "المرحلة الرابعة" }
+    ]
+  },
+  "default": 0.6,
+  "effects": [
+    { "type": "tumor", "in": "^Ovary \\(right\\)$", "rel": [0.5, 0.5, 0.5], "radius": 0.032, "style": "lobulated" },
+    { "type": "tumor", "in": "^Ovary \\(left\\)$", "rel": [0.5, 0.5, 0.5], "radius": 0.015, "style": "lobulated", "from": 0.3 },
+    {
+      "type": "mass",
+      "in": "^Uterus$",
+      "rel": [0.5, 0.6, 0.1],
+      "radius": 0.004,
+      "kind": "nodule",
+      "count": 4,
+      "spread": 0.4,
+      "onSurface": true,
+      "from": 0.3
+    },
+    { "type": "metastases", "to": ["peritoneum"], "count": 6, "size": 0.007, "from": 0.55 },
+    { "type": "lymphNodes", "stations": ["iliac-right", "iliac-left", "para-aortic"], "size": 0.009, "from": 0.55 },
+    { "type": "ascites", "value": 0.75, "from": 0.55 },
+    {
+      "type": "lesion",
+      "targets": "^Inferior lobe of right lung$",
+      "at": { "structure": "^Inferior lobe of right lung$", "rel": [0.5, 0.0, 0.4] },
+      "kind": "effusion",
+      "radius": 0.06,
+      "from": 0.85
+    },
+    { "type": "metastases", "to": ["liver", "lung"], "count": 2, "from": 0.85 }
+  ],
+  "story": [
+    {
+      "title": { "en": "Your ovaries", "ar": "المبيضان" },
+      "text": {
+        "en": "The ovaries are two small organs beside the womb, at the ends of the fallopian tubes. They release eggs and make female hormones.",
+        "ar": "المبيضان عضوان صغيران بجوار الرحم عند نهايتي قناتي فالوب، يطلقان البويضات ويفرزان الهرمونات الأنثوية."
+      },
+      "stage": 0,
+      "camera": { "structure": "^Uterus$", "angle": "front", "zoom": 0.6 },
+      "labels": [
+        { "structure": "^Ovary \\(right\\)$", "text": {"en": "Ovary", "ar": "المبيض"} },
+        { "structure": "^Uterine tube \\(right\\)$", "text": {"en": "Fallopian tube", "ar": "قناة فالوب"} },
+        { "structure": "^Uterus$", "text": {"en": "Uterus", "ar": "الرحم"} }
+      ]
+    },
+    {
+      "title": { "en": "How it starts", "ar": "كيف يبدأ" },
+      "text": {
+        "en": "Most ovarian cancers start in cells at the end of the fallopian tube or the ovary surface. Inherited BRCA genes and a family history raise the risk.",
+        "ar": "يبدأ معظم سرطان المبيض في خلايا نهاية قناة فالوب أو سطح المبيض، وتزيد جينات BRCA الوراثية والتاريخ العائلي من خطر الإصابة."
+      },
+      "stage": 0.1,
+      "camera": { "structure": "^Ovary \\(right\\)$", "angle": "front", "zoom": 0.5 },
+      "motions": [{"type": "grow", "from": 0.05, "to": 0.3, "duration": 5}]
+    },
+    {
+      "title": { "en": "The tumour grows", "ar": "نمو الورم" },
+      "text": {
+        "en": "The tumour can grow large inside the pelvis before it causes clear symptoms. Persistent bloating, feeling full quickly and pelvic pain are important early clues.",
+        "ar": "قد يكبر الورم داخل الحوض قبل أن يسبب أعراضًا واضحة، والانتفاخ المستمر والشبع السريع وألم الحوض علامات مبكرة مهمة."
+      },
+      "stage": 0.35,
+      "camera": { "structure": "^Ovary \\(right\\)$", "angle": "front", "zoom": 0.6 },
+      "highlight": "^Ovary \\(right\\)$",
+      "motions": [{"type": "grow", "from": 0.3, "to": 0.6, "duration": 5}]
+    },
+    {
+      "title": { "en": "Spread in the belly", "ar": "الانتشار في البطن" },
+      "text": {
+        "en": "Cancer cells shed into the belly and seed its lining. Fluid builds up (ascites), swelling the belly. Lymph nodes and, later, the lungs or liver may be affected.",
+        "ar": "تتساقط الخلايا السرطانية داخل البطن وتنتشر على غشائه المبطن، فتتجمع السوائل (استسقاء) وينتفخ البطن، وقد تصاب الغدد الليمفاوية ولاحقًا الرئتان أو الكبد."
+      },
+      "stage": 0.8,
+      "camera": { "focus": "abdomen" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "cells",
+          "count": 8,
+          "duration": 5,
+          "path": [{"structure": "^Ovary \\(right\\)$"}, {"structure": "^Mesocolon$"}, {"structure": "^Transverse colon$"}, {"structure": "segment of liver"}],
+          "size": 0.0028
+        },
+        { "type": "pulse", "at": {"structure": "^Jejunum$"}, "kind": "fluid", "radius": 0.08, "period": 2.5 }
+      ]
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "Treatment combines surgery to remove all visible cancer with chemotherapy. Maintenance tablets (PARP inhibitors) help many women, especially with BRCA changes.",
+        "ar": "يجمع العلاج بين الجراحة لاستئصال كل الورم الظاهر والعلاج الكيماوي، وتفيد أقراص العلاج الوقائي (مثبطات PARP) كثيرًا من السيدات خاصة مع وجود تغيرات BRCA."
+      },
+      "stage": 0.35,
+      "camera": { "focus": "pelvis" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "medicine",
+          "count": 8,
+          "duration": 3,
+          "path": [{"along": "^Abdominal aorta$"}, {"structure": "^Ovary \\(right\\)$"}],
+          "size": 0.0022
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Bloating most days", "Swollen belly", "Feeling full quickly or loss of appetite", "Pelvic or belly pain", "Needing to pass urine often",
+        "Tiredness and weight loss"
+      ],
+      "ar": ["انتفاخ معظم الأيام", "تضخم البطن", "شبع سريع أو فقدان الشهية", "ألم في الحوض أو البطن", "كثرة التبول", "إرهاق ونقص الوزن"]
+    },
+    "causes": {
+      "en": [
+        "Age over 50", "BRCA1/BRCA2 or Lynch syndrome genes", "Family history of ovarian or breast cancer", "Endometriosis",
+        "Never having been pregnant"
+      ],
+      "ar": ["السن فوق ٥٠", "جينات BRCA1/BRCA2 أو متلازمة لينش", "تاريخ عائلي لسرطان المبيض أو الثدي", "بطانة الرحم المهاجرة", "عدم الحمل من قبل"]
+    },
+    "tests": {
+      "en": [
+        "Transvaginal ultrasound", "CA-125 blood test", "CT scan of chest, abdomen and pelvis", "Biopsy or surgery to confirm",
+        "Genetic testing for BRCA"
+      ],
+      "ar": ["سونار مهبلي", "تحليل CA-125", "أشعة مقطعية على الصدر والبطن والحوض", "عينة أو جراحة لتأكيد التشخيص", "اختبار جيني لـ BRCA"]
+    },
+    "treatment": {
+      "en": [
+        "Cytoreductive surgery (remove womb, ovaries, omentum and all visible disease)", "Carboplatin and paclitaxel chemotherapy",
+        "Chemotherapy before surgery in some cases", "PARP inhibitors (e.g. olaparib) and bevacizumab as maintenance"
+      ],
+      "ar": [
+        "جراحة لاستئصال الرحم والمبيضين والثرب وكل الورم الظاهر", "علاج كيماوي (كاربوبلاتين وباكليتاكسيل)", "كيماوي قبل الجراحة في بعض الحالات",
+        "مثبطات PARP (مثل أولاباريب) وبيفاسيزوماب كعلاج وقائي"
+      ]
+    },
+    "prevention": {
+      "en": [
+        "Genetic counselling if close relatives had ovarian or breast cancer", "Risk-reducing removal of tubes and ovaries for BRCA carriers",
+        "Combined pills lower the risk long-term"
+      ],
+      "ar": [
+        "استشارة وراثية إذا أصيبت قريبات بسرطان المبيض أو الثدي", "استئصال وقائي للقناتين والمبيضين لحاملات جين BRCA",
+        "حبوب منع الحمل المركبة تقلل الخطر على المدى الطويل"
+      ]
+    },
+    "redFlags": {
+      "en": ["Rapidly swelling belly", "Shortness of breath", "Vomiting and unable to pass stool or wind", "Bloating every day for more than 3 weeks"],
+      "ar": ["تضخم سريع في البطن", "ضيق في التنفس", "ترجيع وعدم خروج براز أو غازات", "انتفاخ يومي لأكثر من ٣ أسابيع"]
+    }
+  },
+  "clinical": {
+    "summary": "Epithelial ovarian cancer, predominantly high-grade serous carcinoma originating from the fimbrial tubal epithelium (STIC). Most present at FIGO stage III with peritoneal carcinomatosis and ascites. Workup: TVUS (O-RADS), CA-125 (RMI), CT and germline/somatic BRCA and HRD testing. Treatment is complete cytoreduction (primary or interval after neoadjuvant chemotherapy) with carboplatin-paclitaxel, then maintenance PARP inhibitor ± bevacizumab in BRCA/HRD-positive disease.",
+    "mechanism": [
+      "TP53-mutated serous tubal intraepithelial carcinoma arises in the fallopian tube fimbria, often with BRCA-related homologous recombination deficiency.",
+      "Malignant cells implant on the ovary and form a large complex cystic-solid adnexal mass.",
+      "Exfoliated cells spread transcoelomically across the peritoneum, omentum and diaphragm (FIGO III).",
+      "Peritoneal deposits obstruct lymphatic drainage and secrete fluid, producing malignant ascites.",
+      "Lymphatic spread reaches pelvic and para-aortic nodes; stage IV includes malignant pleural effusion and parenchymal metastases."
+    ]
+  }
+}

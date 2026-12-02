@@ -1,0 +1,237 @@
+{
+  "id": "crohns-disease",
+  "system": "digestive",
+  "name": { "en": "Crohn's Disease", "ar": "مرض كرون" },
+  "synonyms": [
+    "crohn's disease", "crohns disease", "crohn disease", "crohn's", "terminal ileitis", "regional enteritis", "ileocolitis",
+    "inflammatory bowel disease", "ibd", "مرض كرون", "داء كرون", "كرون", "التهاب الأمعاء المزمن", "مرض التهاب الأمعاء"
+  ],
+  "complaints": [
+    "chronic diarrhoea", "chronic diarrhea", "right lower abdominal pain", "weight loss", "fatigue", "anal fistula", "mouth ulcers", "fever",
+    "إسهال مزمن", "ألم أسفل البطن يمين", "نقص الوزن", "إرهاق", "ناسور شرجي", "قرح الفم"
+  ],
+  "focus": "abdomen",
+  "sex": null,
+  "involves": "^Jejunum$|^Ascending colon$|^Descending colon$|^Vermiform appendix$",
+  "reveal": ["organs"],
+  "scale": {
+    "kind": "severity",
+    "levels": [
+      { "at": 0.0, "en": "Mild", "ar": "بسيط" },
+      { "at": 0.4, "en": "Moderate", "ar": "متوسط" },
+      { "at": 0.75, "en": "Severe / complicated", "ar": "شديد / بمضاعفات" }
+    ]
+  },
+  "default": 0.45,
+  "effects": [
+    {
+      "type": "lesion",
+      "targets": "^Jejunum$|^Ascending colon$",
+      "at": { "structure": "^Jejunum$", "rel": [0.13, 0.23, 0.5] },
+      "kind": "inflammation",
+      "radius": 0.05
+    },
+    {
+      "type": "lesion",
+      "targets": "^Descending colon$",
+      "at": { "structure": "^Descending colon$", "rel": [0.8, 0.6, 0.5] },
+      "kind": "inflammation",
+      "radius": 0.03,
+      "from": 0.4
+    },
+    {
+      "type": "lesion",
+      "targets": "^Jejunum$",
+      "at": { "structure": "^Jejunum$", "rel": [0.13, 0.23, 0.5] },
+      "kind": "fibrosis",
+      "radius": 0.025,
+      "from": 0.7
+    },
+    { "type": "lymphNodes", "stations": ["mesenteric"], "size": 0.006, "from": 0.3 },
+    {
+      "type": "mass",
+      "in": "^Jejunum$",
+      "rel": [0.2, 0.18, 0.6],
+      "radius": 0.015,
+      "kind": "abscess",
+      "count": 1,
+      "spread": 0,
+      "onSurface": true,
+      "from": 0.8
+    },
+    { "type": "pallor", "value": 0.35, "from": 0.4 },
+    { "type": "heartRate", "value": 1.12, "from": 0.6 }
+  ],
+  "story": [
+    {
+      "title": { "en": "Your bowel", "ar": "الأمعاء" },
+      "text": {
+        "en": "Food passes from the long small bowel into the large bowel in the lower right belly. The last part of the small bowel, the ileum, absorbs vitamin B12 and bile salts.",
+        "ar": "يمر الطعام من الأمعاء الدقيقة الطويلة إلى الأمعاء الغليظة في الجزء الأيمن السفلي من البطن، والجزء الأخير من الأمعاء الدقيقة (اللفائفي) يمتص فيتامين ب١٢ والأملاح الصفراوية."
+      },
+      "stage": 0,
+      "camera": { "focus": "abdomen" },
+      "labels": [
+        { "structure": "^Jejunum$", "text": {"en": "Small bowel", "ar": "الأمعاء الدقيقة"} },
+        { "structure": "^Ascending colon$", "text": {"en": "Large bowel", "ar": "الأمعاء الغليظة"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "food",
+          "count": 8,
+          "duration": 6,
+          "path": [
+            { "structure": "^Duodenum$", "rel": [0.3, 0.2, 0.5] },
+            { "structure": "^Jejunum$", "rel": [0.75, 0.85, 0.5] },
+            { "structure": "^Jejunum$", "rel": [0.3, 0.7, 0.6] },
+            { "structure": "^Jejunum$", "rel": [0.7, 0.45, 0.6] },
+            { "structure": "^Jejunum$", "rel": [0.2, 0.25, 0.55] },
+            { "structure": "^Ascending colon$", "rel": [0.5, 0.05, 0.5] }
+          ],
+          "size": 0.0045
+        }
+      ]
+    },
+    {
+      "title": { "en": "An overactive immune system", "ar": "مناعة مفرطة النشاط" },
+      "text": {
+        "en": "In Crohn's disease the immune system attacks the bowel wall. Genes, gut bacteria, smoking and environment all play a part. It is not caused by stress or anything you did.",
+        "ar": "في مرض كرون يهاجم جهاز المناعة جدار الأمعاء، وتشارك في ذلك الجينات وبكتيريا الأمعاء والتدخين والبيئة. وهو ليس بسبب التوتر أو خطأ ارتكبته."
+      },
+      "stage": 0.15,
+      "camera": { "structure": "^Ascending colon$", "angle": "front", "zoom": 0.8 },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "immune",
+          "count": 10,
+          "duration": 3,
+          "path": [{"along": "^Superior mesenteric artery$"}, {"structure": "^Jejunum$", "rel": [0.13, 0.23, 0.5]}],
+          "size": 0.002
+        },
+        { "type": "pulse", "at": {"structure": "^Jejunum$", "rel": [0.13, 0.23, 0.5]}, "kind": "immune", "radius": 0.03, "period": 1.5 }
+      ]
+    },
+    {
+      "title": { "en": "Patches of inflammation", "ar": "بقع من الالتهاب" },
+      "text": {
+        "en": "Inflammation affects patches anywhere from mouth to anus, most often the end of the small bowel. It goes through the whole wall, causing pain, diarrhoea and weight loss.",
+        "ar": "يصيب الالتهاب بقعًا متفرقة في أي مكان من الفم إلى الشرج، وأكثرها نهاية الأمعاء الدقيقة، ويمتد عبر كامل الجدار مسببًا ألمًا وإسهالًا ونقصًا في الوزن."
+      },
+      "stage": 0.5,
+      "camera": { "structure": "^Ascending colon$", "angle": "front", "zoom": 0.7 },
+      "highlight": "^Jejunum$|^Ascending colon$",
+      "labels": [{"structure": "^Ascending colon$", "text": {"en": "Inflamed area", "ar": "منطقة ملتهبة"}}],
+      "motions": [{"type": "wave", "sequence": ["^Jejunum$", "^Ascending colon$", "^Descending colon$"], "period": 0.8}]
+    },
+    {
+      "title": { "en": "Complications", "ar": "المضاعفات" },
+      "text": {
+        "en": "Repeated inflammation can scar and narrow the bowel (stricture), or create tunnels (fistulas) and pus pockets (abscesses), including around the anus.",
+        "ar": "قد يؤدي الالتهاب المتكرر إلى تليف وضيق في الأمعاء، أو تكوين أنفاق (نواسير) وتجمعات صديدية (خراريج)، بما في ذلك حول فتحة الشرج."
+      },
+      "stage": 1,
+      "camera": { "structure": "^Ascending colon$", "angle": "front", "zoom": 0.8 },
+      "motions": [
+        { "type": "grow", "from": 0.6, "to": 1.0, "duration": 5 },
+        {
+          "type": "flow",
+          "kind": "food",
+          "count": 3,
+          "duration": 6,
+          "path": [
+            { "structure": "^Duodenum$", "rel": [0.3, 0.2, 0.5] },
+            { "structure": "^Jejunum$", "rel": [0.75, 0.85, 0.5] },
+            { "structure": "^Jejunum$", "rel": [0.3, 0.7, 0.6] },
+            { "structure": "^Jejunum$", "rel": [0.7, 0.45, 0.6] },
+            { "structure": "^Jejunum$", "rel": [0.2, 0.25, 0.55] },
+            { "structure": "^Ascending colon$", "rel": [0.5, 0.05, 0.5] }
+          ],
+          "size": 0.0045,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "title": { "en": "Living with Crohn's", "ar": "التعايش مع كرون" },
+      "text": {
+        "en": "Medicines calm flares and keep the bowel healed: steroids for short periods, then immune-modulating and biological drugs. Stopping smoking helps a lot. Surgery treats some complications.",
+        "ar": "تهدئ الأدوية النوبات وتحافظ على التئام الأمعاء: الكورتيزون لفترات قصيرة ثم أدوية تعدل المناعة وأدوية بيولوجية. والإقلاع عن التدخين يفيد كثيرًا، والجراحة تعالج بعض المضاعفات."
+      },
+      "stage": 0.15,
+      "camera": { "focus": "abdomen" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "medicine",
+          "count": 10,
+          "duration": 3,
+          "path": [{"along": "^Superior mesenteric artery$"}, {"structure": "^Jejunum$", "rel": [0.13, 0.23, 0.5]}],
+          "size": 0.002
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Diarrhoea lasting weeks", "Belly pain, often lower right", "Weight loss and tiredness", "Fever during flares",
+        "Sores or fistulas around the anus", "Mouth ulcers, joint or eye pain"
+      ],
+      "ar": [
+        "إسهال يستمر لأسابيع", "ألم في البطن غالبًا أسفل اليمين", "نقص الوزن وإرهاق", "حرارة أثناء النوبات", "قرح أو نواسير حول الشرج",
+        "قرح الفم وألم المفاصل أو العين"
+      ]
+    },
+    "causes": {
+      "en": [
+        "Immune reaction against gut bacteria in genetically prone people", "Smoking (doubles the risk and worsens disease)", "Family history",
+        "Western-style diet and frequent early antibiotics may contribute"
+      ],
+      "ar": [
+        "رد فعل مناعي ضد بكتيريا الأمعاء عند أشخاص لديهم استعداد وراثي", "التدخين (يضاعف الخطر ويزيد الشدة)", "تاريخ عائلي",
+        "قد يساهم النظام الغذائي الغربي وكثرة المضادات الحيوية في الصغر"
+      ]
+    },
+    "tests": {
+      "en": [
+        "Colonoscopy with biopsies of the ileum", "MR enterography of the small bowel", "Stool calprotectin",
+        "Blood count, CRP, iron, B12 and albumin", "Stool tests to exclude infection (including TB, important in Egypt)"
+      ],
+      "ar": [
+        "منظار قولون مع عينات من اللفائفي", "رنين على الأمعاء الدقيقة", "تحليل الكالبروتكتين في البراز",
+        "صورة دم ودلالة الالتهاب والحديد وفيتامين ب١٢ والألبومين", "تحاليل براز لاستبعاد العدوى (والدرن مهم في مصر)"
+      ]
+    },
+    "treatment": {
+      "en": [
+        "Steroids (e.g. budesonide, prednisolone) for flares", "Azathioprine or methotrexate",
+        "Biologics (infliximab, adalimumab, ustekinumab, vedolizumab) or JAK/IL-23 drugs", "Nutrition therapy, iron and B12",
+        "Surgery for strictures, fistulas or abscesses"
+      ],
+      "ar": [
+        "الكورتيزون للنوبات", "أزاثيوبرين أو ميثوتريكسات", "أدوية بيولوجية (مثل إنفليكسيماب وأداليموماب) أو أدوية حديثة أخرى",
+        "علاج غذائي وتعويض الحديد وفيتامين ب١٢", "جراحة للضيق أو النواسير أو الخراريج"
+      ]
+    },
+    "prevention": {
+      "en": ["Stop smoking", "Keep vaccinations up to date before immune drugs", "Regular colonoscopy if the colon is involved"],
+      "ar": ["الإقلاع عن التدخين", "استكمال التطعيمات قبل أدوية المناعة", "منظار قولون دوري إذا كان القولون مصابًا"]
+    },
+    "redFlags": {
+      "en": ["Severe belly pain with swelling and vomiting (blockage)", "High fever", "Heavy bleeding", "Painful swelling near the anus"],
+      "ar": ["ألم شديد في البطن مع انتفاخ وترجيع (انسداد)", "حرارة عالية", "نزيف شديد", "تورم مؤلم بجوار الشرج"]
+    }
+  },
+  "clinical": {
+    "summary": "Chronic relapsing transmural inflammatory bowel disease affecting any segment of the GI tract with skip lesions, most often the terminal ileum and caecum (ileocolonic). Phenotype per Montreal: inflammatory, stricturing or penetrating, ± perianal disease. In Egypt intestinal tuberculosis must be excluded before immunosuppression. Treat-to-target (STRIDE-II) aims at endoscopic healing; early biologic therapy is favoured for high-risk disease.",
+    "mechanism": [
+      "Genetic susceptibility (e.g. NOD2) impairs innate handling of gut bacteria.",
+      "Dysregulated Th1/Th17 responses produce transmural granulomatous inflammation in skip segments.",
+      "Mucosal ulceration ('cobblestoning') causes diarrhoea, malabsorption and blood loss.",
+      "Chronic inflammation leads to fibrosis and strictures with obstructive symptoms.",
+      "Deep fissuring ulcers penetrate to form fistulas and abscesses; mesenteric nodes enlarge."
+    ]
+  }
+}

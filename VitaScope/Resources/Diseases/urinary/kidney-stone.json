@@ -1,0 +1,252 @@
+{
+  "id": "kidney-stone",
+  "system": "urinary",
+  "name": { "en": "Kidney Stone with Hydronephrosis", "ar": "حصوة الكلى مع استسقاء الكلية" },
+  "synonyms": [
+    "kidney stone", "kidney stones", "renal stone", "ureteric stone", "ureteral stone", "nephrolithiasis", "urolithiasis", "renal colic",
+    "hydronephrosis", "حصوة", "حصوة الكلى", "حصوة في الكلى", "حصوة بالحالب", "حصى الكلى", "مغص كلوي", "استسقاء الكلى", "زلط في الكلى"
+  ],
+  "complaints": [
+    "flank pain", "loin to groin pain", "colicky pain", "blood in urine", "haematuria", "hematuria", "vomiting with pain", "مغص في الجنب",
+    "ألم في الخاصرة", "دم في البول", "حرقان في البول", "ألم ينزل للحوض"
+  ],
+  "focus": "abdomen",
+  "sex": null,
+  "involves": "^Kidney \\(left\\)$|^Renal pelvis \\(left\\)$|^Ureter \\(left\\)$|^Urinary bladder$",
+  "reveal": ["organs"],
+  "scale": {
+    "kind": "grade",
+    "levels": [
+      { "at": 0.0, "en": "Stone, no blockage", "ar": "حصوة بدون انسداد" },
+      { "at": 0.35, "en": "Mild hydronephrosis", "ar": "استسقاء بسيط" },
+      { "at": 0.65, "en": "Moderate", "ar": "استسقاء متوسط" },
+      { "at": 0.85, "en": "Severe", "ar": "استسقاء شديد" }
+    ]
+  },
+  "default": 0.5,
+  "effects": [
+    { "type": "mass", "in": "^Ureter \\(left\\)$", "rel": [0.5, 0.78, 0.5], "radius": 0.0045, "kind": "stone", "onSurface": true },
+    { "type": "mass", "in": "^Kidney \\(left\\)$", "rel": [0.45, 0.2, 0.45], "radius": 0.003, "kind": "stone", "count": 2, "spread": 0.08 },
+    { "type": "enlarge", "structures": "^Renal pelvis \\(left\\)$", "factor": 1.5, "from": 0.3 },
+    {
+      "type": "lesion",
+      "targets": "^Kidney \\(left\\)$",
+      "at": { "structure": "^Kidney \\(left\\)$", "rel": [0.4, 0.5, 0.5] },
+      "kind": "fluid",
+      "radius": 0.05,
+      "from": 0.3
+    },
+    { "type": "enlarge", "structures": "^Kidney \\(left\\)$", "factor": 1.18, "from": 0.5 },
+    { "type": "highlight", "structures": "^Ureter \\(left\\)$" },
+    { "type": "heartRate", "value": 1.25 }
+  ],
+  "story": [
+    {
+      "title": { "en": "Your urinary tract", "ar": "الجهاز البولي" },
+      "text": {
+        "en": "The kidneys filter the blood and make urine. It collects in the funnel of each kidney (renal pelvis) and flows down a thin tube, the ureter, to the bladder.",
+        "ar": "تنقي الكليتان الدم وتكوّنان البول، الذي يتجمع في حوض الكلية ثم ينزل في أنبوب رفيع هو الحالب إلى المثانة."
+      },
+      "stage": 0,
+      "camera": { "focus": "abdomen" },
+      "labels": [
+        { "structure": "^Kidney \\(left\\)$", "text": {"en": "Left kidney", "ar": "الكلية اليسرى"} },
+        { "structure": "^Ureter \\(left\\)$", "text": {"en": "Ureter", "ar": "الحالب"} },
+        { "structure": "^Urinary bladder$", "text": {"en": "Bladder", "ar": "المثانة"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "urine",
+          "count": 8,
+          "duration": 3.5,
+          "path": [{"structure": "^Renal pelvis \\(left\\)$"}, {"along": "^Ureter \\(left\\)$"}, {"structure": "^Urinary bladder$"}],
+          "size": 0.0018
+        },
+        {
+          "type": "flow",
+          "kind": "urine",
+          "count": 8,
+          "duration": 3.5,
+          "path": [{"structure": "^Renal pelvis \\(right\\)$"}, {"along": "^Ureter \\(right\\)$"}, {"structure": "^Urinary bladder$"}],
+          "size": 0.0018
+        }
+      ]
+    },
+    {
+      "title": { "en": "How a stone forms", "ar": "كيف تتكون الحصوة" },
+      "text": {
+        "en": "When urine is concentrated, salts such as calcium oxalate form crystals that stick together into a stone. Hot weather and drinking little water make this more likely.",
+        "ar": "عندما يكون البول مركزًا تتحول أملاح مثل أكسالات الكالسيوم إلى بلورات تلتصق ببعضها مكوّنة حصوة، ويزيد الجو الحار وقلة شرب الماء من احتمال ذلك."
+      },
+      "stage": 0.1,
+      "camera": { "structure": "^Kidney \\(left\\)$", "angle": "front", "zoom": 1.2 },
+      "labels": [{"structure": "^Renal pelvis \\(left\\)$", "text": {"en": "Renal pelvis", "ar": "حوض الكلية"}}],
+      "motions": [
+        { "type": "pulse", "at": {"structure": "^Kidney \\(left\\)$", "rel": [0.45, 0.2, 0.45]}, "kind": "stone", "radius": 0.012, "period": 2.0 },
+        {
+          "type": "flow",
+          "kind": "stone",
+          "count": 8,
+          "duration": 4,
+          "path": [{"structure": "^Kidney \\(left\\)$", "rel": [0.5, 0.5, 0.5]}, {"structure": "^Kidney \\(left\\)$", "rel": [0.45, 0.2, 0.45]}],
+          "size": 0.0012
+        },
+        { "type": "grow", "from": 0.0, "to": 0.2, "duration": 4 }
+      ]
+    },
+    {
+      "title": { "en": "The stone gets stuck", "ar": "انحشار الحصوة" },
+      "text": {
+        "en": "A stone moving down the narrow ureter can get stuck. The ureter squeezes hard to push it, causing waves of severe pain from the side to the groin.",
+        "ar": "قد تنحشر الحصوة أثناء نزولها في الحالب الضيق، فينقبض الحالب بقوة لدفعها، مسببًا موجات من الألم الشديد من الجنب حتى أسفل البطن."
+      },
+      "stage": 0.35,
+      "camera": { "structure": "^Ureter \\(left\\)$", "angle": "front" },
+      "highlight": "^Ureter \\(left\\)$",
+      "labels": [{"structure": "^Ureter \\(left\\)$", "text": {"en": "Stone here", "ar": "مكان الحصوة"}}],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "stone",
+          "count": 1,
+          "duration": 3.5,
+          "path": [{"structure": "^Renal pelvis \\(left\\)$"}, {"along": "^Ureter \\(left\\)$", "end": 0.22}],
+          "size": 0.0045,
+          "loop": false
+        },
+        {
+          "type": "flow",
+          "kind": "urine",
+          "count": 8,
+          "duration": 2.5,
+          "path": [{"structure": "^Renal pelvis \\(left\\)$"}, {"along": "^Ureter \\(left\\)$", "end": 0.2}],
+          "size": 0.0016
+        },
+        { "type": "pulse", "at": {"structure": "^Ureter \\(left\\)$", "rel": [0.5, 0.78, 0.5]}, "kind": "impulse", "radius": 0.03, "period": 0.8 }
+      ]
+    },
+    {
+      "title": { "en": "Swollen kidney", "ar": "تضخم الكلية" },
+      "text": {
+        "en": "Urine backs up behind the stone, so the kidney's collecting system balloons (hydronephrosis). If blocked for long, or infected, the kidney can be damaged.",
+        "ar": "يرتد البول خلف الحصوة فيتمدد حوض الكلية (استسقاء الكلية)، وإذا استمر الانسداد طويلًا أو حدثت عدوى قد تتضرر الكلية."
+      },
+      "stage": 0.9,
+      "camera": { "structure": "^Kidney \\(left\\)$", "angle": "front", "zoom": 1.2 },
+      "labels": [{"structure": "^Renal pelvis \\(left\\)$", "text": {"en": "Swollen pelvis", "ar": "حوض متمدد"}}],
+      "motions": [
+        { "type": "pulse", "at": {"structure": "^Renal pelvis \\(left\\)$"}, "kind": "urine", "radius": 0.035, "period": 1.8 },
+        { "type": "grow", "from": 0.5, "to": 0.9, "duration": 5 }
+      ]
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "Most small stones pass with pain relief, fluids and a tablet that relaxes the ureter. Larger ones are broken by shock waves or removed with a thin scope.",
+        "ar": "تنزل معظم الحصوات الصغيرة مع المسكنات والسوائل ودواء يرخي الحالب، أما الكبيرة فتُفتت بالموجات التصادمية أو تُستخرج بمنظار رفيع."
+      },
+      "stage": 0.3,
+      "camera": { "focus": "abdomen" },
+      "motions": [
+        { "type": "pulse", "at": {"structure": "^Ureter \\(left\\)$", "rel": [0.5, 0.78, 0.5]}, "kind": "impulse", "radius": 0.02, "period": 0.5 },
+        {
+          "type": "flow",
+          "kind": "stone",
+          "count": 6,
+          "duration": 4,
+          "path": [
+            { "structure": "^Ureter \\(left\\)$", "rel": [0.5, 0.78, 0.5] },
+            { "along": "^Ureter \\(left\\)$", "start": 0.25 },
+            { "structure": "^Urinary bladder$" }
+          ],
+          "size": 0.0016
+        }
+      ]
+    },
+    {
+      "title": { "en": "Preventing new stones", "ar": "منع تكوّن حصوات جديدة" },
+      "text": {
+        "en": "Drink enough water to pass about 2.5 litres of pale urine a day, eat less salt and animal protein, and keep normal calcium in your diet.",
+        "ar": "اشرب ماءً كافيًا لتخرج حوالي ٢.٥ لتر من البول الفاتح يوميًا، وقلل الملح والبروتين الحيواني، مع تناول كمية طبيعية من الكالسيوم."
+      },
+      "stage": 0,
+      "camera": { "focus": "abdomen" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "urine",
+          "count": 16,
+          "duration": 2.6,
+          "path": [{"structure": "^Renal pelvis \\(left\\)$"}, {"along": "^Ureter \\(left\\)$"}, {"structure": "^Urinary bladder$"}],
+          "size": 0.0018
+        },
+        {
+          "type": "flow",
+          "kind": "urine",
+          "count": 16,
+          "duration": 2.6,
+          "path": [{"structure": "^Renal pelvis \\(right\\)$"}, {"along": "^Ureter \\(right\\)$"}, {"structure": "^Urinary bladder$"}],
+          "size": 0.0018
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Severe colicky pain in the side or back, spreading to the groin", "Nausea and vomiting", "Blood in the urine",
+        "Burning or frequent urination", "Restlessness – unable to find a comfortable position"
+      ],
+      "ar": ["مغص شديد في الجنب أو الظهر يمتد إلى أسفل البطن", "غثيان وقيء", "دم في البول", "حرقان أو كثرة التبول", "عدم الراحة في أي وضع"]
+    },
+    "causes": {
+      "en": [
+        "Not drinking enough water, especially in hot weather", "Diet high in salt and animal protein", "Family history or previous stones",
+        "Obesity, diabetes and gout", "Recurrent urinary infections"
+      ],
+      "ar": [
+        "قلة شرب الماء خاصة في الجو الحار", "الإكثار من الملح والبروتين الحيواني", "تاريخ عائلي أو حصوات سابقة", "السمنة والسكر والنقرس",
+        "التهابات بولية متكررة"
+      ]
+    },
+    "tests": {
+      "en": [
+        "Non-contrast CT scan (most accurate)", "Ultrasound (in pregnancy and children)", "Urine test for blood and infection",
+        "Kidney function blood test", "Stone analysis after it passes"
+      ],
+      "ar": ["أشعة مقطعية بدون صبغة (الأدق)", "سونار (في الحمل والأطفال)", "تحليل بول للدم والعدوى", "تحليل وظائف الكلى", "تحليل الحصوة بعد نزولها"]
+    },
+    "treatment": {
+      "en": [
+        "Pain relief (anti-inflammatory such as diclofenac)", "Tamsulosin to help stones up to 10 mm pass", "Shock-wave lithotripsy (ESWL)",
+        "Ureteroscopy with laser", "Urgent stent or drainage if infected and blocked"
+      ],
+      "ar": [
+        "مسكنات (مضادات الالتهاب مثل ديكلوفيناك)", "تامسولوسين للمساعدة على نزول الحصوات حتى ١٠ مم", "تفتيت الحصوات بالموجات التصادمية",
+        "منظار الحالب بالليزر", "دعامة أو تصريف عاجل إذا كان هناك عدوى مع انسداد"
+      ]
+    },
+    "prevention": {
+      "en": ["Drink 2.5–3 litres of water a day", "Reduce salt and animal protein", "Do not cut out dietary calcium", "Limit sugary soft drinks"],
+      "ar": ["شرب ٢.٥ إلى ٣ لترات ماء يوميًا", "تقليل الملح والبروتين الحيواني", "عدم الامتناع عن الكالسيوم في الطعام", "تقليل المشروبات الغازية المحلاة"]
+    },
+    "redFlags": {
+      "en": [
+        "Fever or shivering with kidney pain (infected blocked kidney)", "Unable to pass urine", "Pain not controlled by painkillers",
+        "Stone in a single kidney"
+      ],
+      "ar": ["حرارة أو رعشة مع ألم الكلى (عدوى مع انسداد)", "عدم القدرة على التبول", "ألم لا يتحسن بالمسكنات", "حصوة في كلية وحيدة"]
+    }
+  },
+  "clinical": {
+    "summary": "Calcium oxalate urolithiasis with an obstructing stone in the left proximal ureter and secondary hydronephrosis. Stones ≤ 5 mm usually pass spontaneously; medical expulsive therapy with alpha-blockers aids distal stones 5–10 mm (EAU). An obstructed, infected kidney is a urological emergency requiring decompression.",
+    "mechanism": [
+      "Urine supersaturation with calcium oxalate (low volume, hypercalciuria, hyperoxaluria, hypocitraturia) leads to crystal nucleation.",
+      "Crystals aggregate on Randall's plaques at the papillae and grow into a stone.",
+      "The stone migrates and impacts at a ureteric narrowing (PUJ, pelvic brim or VUJ).",
+      "Ureteric spasm and capsular stretch cause renal colic radiating loin to groin.",
+      "Back-pressure dilates the pelvicalyceal system (hydronephrosis) and reduces GFR of that kidney."
+    ]
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "id": "bells-palsy",
+  "system": "nervous",
+  "name": { "en": "Bell's Palsy (Facial Nerve Palsy)", "ar": "شلل العصب الوجهي (شلل بيل)" },
+  "synonyms": [
+    "bell's palsy", "bells palsy", "facial palsy", "facial nerve palsy", "facial paralysis", "شلل الوجه", "شلل العصب السابع", "لقوة", "شلل بيل",
+    "تعويج الوش"
+  ],
+  "complaints": ["facial droop", "can't close eye", "drooping mouth", "face weakness", "ميل في الوش", "العين مش بتقفل", "البق مايل", "ضعف في نص الوش"],
+  "focus": "head",
+  "sex": null,
+  "involves": "^Facial nerve \\(VII\\) \\(left\\)$|^Facial muscles$",
+  "reveal": ["nerves", "muscles"],
+  "scale": {
+    "kind": "severity",
+    "levels": [
+      { "at": 0.0, "en": "Mild weakness", "ar": "ضعف بسيط" },
+      { "at": 0.4, "en": "Moderate", "ar": "متوسط" },
+      { "at": 0.75, "en": "Complete paralysis", "ar": "شلل كامل" }
+    ]
+  },
+  "default": 0.6,
+  "effects": [
+    {
+      "type": "lesion",
+      "targets": "^Facial nerve \\(VII\\) \\(left\\)$",
+      "at": { "structure": "^Facial nerve \\(VII\\) \\(left\\)$", "rel": [0.55, 0.55, 0.25] },
+      "kind": "inflammation",
+      "radius": 0.025
+    },
+    { "type": "enlarge", "structures": "^Facial nerve \\(VII\\) \\(left\\)$", "factor": 1.25, "from": 0.2 },
+    {
+      "type": "lesion",
+      "targets": "^Facial muscles$",
+      "at": { "structure": "^Facial muscles$", "rel": [0.8, 0.5, 0.8] },
+      "kind": "ischemia",
+      "radius": 0.06,
+      "from": 0.35
+    }
+  ],
+  "story": [
+    {
+      "title": { "en": "The face's own nerve", "ar": "عصب الوجه" },
+      "text": {
+        "en": "Each side of the face has a facial nerve. It leaves the brain, passes through a narrow bony canal by the ear and spreads out to the muscles of expression.",
+        "ar": "لكل جانب من الوجه عصب وجهي يخرج من المخ، ويمر في قناة عظمية ضيقة بجوار الأذن، ثم يتفرع لعضلات تعبيرات الوجه."
+      },
+      "stage": 0,
+      "camera": { "structure": "^Facial nerve \\(VII\\) \\(left\\)$", "angle": "left" },
+      "highlight": "^Facial nerve \\(VII\\) \\(left\\)$",
+      "labels": [{"structure": "^Facial nerve \\(VII\\) \\(left\\)$", "text": {"en": "Facial nerve", "ar": "العصب الوجهي"}}],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "impulse",
+          "count": 8,
+          "duration": 1.4,
+          "path": [{"structure": "^Pons \\(left\\)$"}, {"along": "^Facial nerve \\(VII\\) \\(left\\)$"}]
+        }
+      ]
+    },
+    {
+      "title": { "en": "The nerve swells", "ar": "العصب يتورم" },
+      "text": {
+        "en": "Often after a viral infection (such as cold sores), the nerve becomes inflamed and swells inside its tight canal, so it gets squeezed.",
+        "ar": "غالبًا بعد عدوى فيروسية (مثل فيروس الهربس)، يلتهب العصب ويتورم داخل قناته الضيقة فينضغط."
+      },
+      "stage": 0.4,
+      "camera": { "structure": "^Facial nerve \\(VII\\) \\(left\\)$", "angle": "left", "zoom": 1.4 },
+      "highlight": "^Facial nerve \\(VII\\) \\(left\\)$",
+      "motions": [
+        {
+          "type": "pulse",
+          "at": { "structure": "^Facial nerve \\(VII\\) \\(left\\)$", "rel": [0.55, 0.55, 0.25] },
+          "kind": "immune",
+          "radius": 0.025,
+          "period": 1.2
+        },
+        { "type": "grow", "from": 0.1, "to": 0.55, "duration": 4 }
+      ]
+    },
+    {
+      "title": { "en": "Signals can't get through", "ar": "الإشارات لا تصل" },
+      "text": {
+        "en": "Messages from the brain no longer reach the face muscles on that side, so they go slack within a day or two.",
+        "ar": "رسائل المخ لم تعد تصل لعضلات الوجه في هذا الجانب، فترتخي خلال يوم أو يومين."
+      },
+      "stage": 0.75,
+      "camera": { "structure": "^Facial nerve \\(VII\\) \\(left\\)$", "angle": "left" },
+      "highlight": "^Facial muscles$",
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "impulse",
+          "count": 6,
+          "duration": 1.2,
+          "path": [{"structure": "^Pons \\(left\\)$"}, {"along": "^Facial nerve \\(VII\\) \\(left\\)$", "end": 0.45}]
+        }
+      ]
+    },
+    {
+      "title": { "en": "What you notice", "ar": "ماذا تلاحظ" },
+      "text": {
+        "en": "One side of the face droops: the eye won't close fully, the mouth sags and drinks may dribble. Taste may change and sounds can seem loud.",
+        "ar": "يرتخي نصف الوجه: العين لا تُغلق تمامًا، والفم يميل، وقد يسيل الماء عند الشرب. قد يتغير التذوق وتبدو الأصوات أعلى من الطبيعي."
+      },
+      "stage": 0.7,
+      "camera": { "focus": "head" },
+      "highlight": "^Facial muscles$",
+      "labels": [{"structure": "^Facial muscles$", "text": {"en": "Weak face muscles", "ar": "عضلات وجه ضعيفة"}}]
+    },
+    {
+      "title": { "en": "Recovery", "ar": "التعافي" },
+      "text": {
+        "en": "Steroid tablets started within 3 days improve recovery. Protect the eye with drops and a patch at night. Most people recover fully within weeks to months.",
+        "ar": "أقراص الكورتيزون في أول ٣ أيام تحسن فرص الشفاء. احمِ العين بقطرات ولاصق أثناء النوم. معظم المرضى يتعافون تمامًا خلال أسابيع إلى شهور."
+      },
+      "stage": 0.2,
+      "camera": { "structure": "^Facial nerve \\(VII\\) \\(left\\)$", "angle": "left" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "impulse",
+          "count": 8,
+          "duration": 1.4,
+          "path": [{"structure": "^Pons \\(left\\)$"}, {"along": "^Facial nerve \\(VII\\) \\(left\\)$"}]
+        },
+        { "type": "grow", "from": 0.6, "to": 0.05, "duration": 5 }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Sudden weakness of one side of the face", "Eye that won't close, dry or watery eye", "Drooping mouth, dribbling", "Pain behind the ear",
+        "Altered taste, sensitivity to sound"
+      ],
+      "ar": ["ضعف مفاجئ في نصف الوجه", "عين لا تُغلق أو جافة أو تدمع", "ميل الفم وسيلان اللعاب", "ألم خلف الأذن", "تغير التذوق وحساسية للأصوات"]
+    },
+    "causes": {
+      "en": ["Viral inflammation (often herpes simplex)", "More common in pregnancy and diabetes", "Cold exposure is a popular belief but not proven"],
+      "ar": ["التهاب فيروسي (غالبًا الهربس)", "أكثر شيوعًا في الحمل ومرضى السكر", "التعرض للهواء البارد اعتقاد شائع لكنه غير مثبت"]
+    },
+    "tests": {
+      "en": ["Clinical examination (forehead is also weak)", "Ear examination", "Nerve conduction study if slow recovery", "Scan only if atypical"],
+      "ar": ["الفحص الإكلينيكي (الجبهة ضعيفة أيضًا)", "فحص الأذن", "رسم أعصاب إذا تأخر التعافي", "أشعة فقط في الحالات غير المعتادة"]
+    },
+    "treatment": {
+      "en": [
+        "Prednisolone within 72 hours", "Eye protection: lubricating drops, taping at night", "Facial exercises and physiotherapy",
+        "Antivirals in severe cases (with steroids)"
+      ],
+      "ar": [
+        "بريدنيزولون خلال ٧٢ ساعة", "حماية العين بقطرات مرطبة وغلقها بلاصق ليلًا", "تمارين للوجه وعلاج طبيعي",
+        "مضاد للفيروسات في الحالات الشديدة مع الكورتيزون"
+      ]
+    },
+    "prevention": { "en": [], "ar": [] },
+    "redFlags": {
+      "en": ["Arm or leg weakness, or the forehead is spared (could be a stroke)", "Painful red eye", "No improvement after 3 months"],
+      "ar": ["ضعف في الذراع أو الساق، أو الجبهة سليمة (قد تكون جلطة)", "احمرار وألم في العين", "عدم التحسن بعد ٣ شهور"]
+    }
+  },
+  "clinical": {
+    "summary": "Bell's palsy is an acute idiopathic lower motor neuron facial nerve palsy, probably due to HSV-1 reactivation with oedema of the nerve in the narrow labyrinthine segment of the fallopian canal. The whole hemiface including the forehead is weak. Oral prednisolone within 72 h improves outcome; eye protection prevents exposure keratopathy; ~70–85 % recover completely.",
+    "mechanism": [
+      "Viral reactivation in the geniculate ganglion causes inflammation and demyelination of CN VII.",
+      "Oedema within the bony canal compresses the nerve and its blood supply (entrapment).",
+      "Conduction block (neurapraxia) or axonal degeneration produces lower motor neuron weakness of all facial muscles.",
+      "Chorda tympani and nerve-to-stapedius involvement cause taste loss and hyperacusis.",
+      "Remyelination restores function in weeks; axonal loss recovers slowly and may cause synkinesis."
+    ]
+  }
+}

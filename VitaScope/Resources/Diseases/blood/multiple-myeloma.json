@@ -1,0 +1,220 @@
+{
+  "id": "multiple-myeloma",
+  "system": "blood",
+  "name": { "en": "Multiple Myeloma", "ar": "الورم النقوي المتعدد (المايلوما)" },
+  "synonyms": ["multiple myeloma", "myeloma", "plasma cell myeloma", "kahler disease", "المايلوما", "الورم النقوي المتعدد", "سرطان نخاع العظم", "ورم نقوي"],
+  "complaints": [
+    "back pain", "bone pain", "fractures", "tiredness", "kidney problems", "ألم في الظهر", "ألم في العظام", "كسور بسهولة", "تعب وإرهاق",
+    "مشاكل في الكلى"
+  ],
+  "focus": "body",
+  "sex": null,
+  "involves": "^Vertebra (T|L)\\d+$|^Bones of cranium$|^Kidney \\((left|right)\\)$|^Body of sternum$",
+  "reveal": ["skeleton", "organs"],
+  "scale": {
+    "kind": "stage",
+    "levels": [
+      { "at": 0.0, "en": "Smouldering", "ar": "خامل" },
+      { "at": 0.35, "en": "Stage I", "ar": "المرحلة الأولى" },
+      { "at": 0.6, "en": "Stage II", "ar": "المرحلة الثانية" },
+      { "at": 0.85, "en": "Stage III", "ar": "المرحلة الثالثة" }
+    ]
+  },
+  "default": 0.5,
+  "effects": [
+    { "type": "highlight", "structures": "^Vertebra (T|L)\\d+$|^Body of sternum$" },
+    { "type": "metastases", "to": ["bone"], "count": 8, "size": 0.006, "from": 0.2 },
+    {
+      "type": "mass",
+      "in": "^Bones of cranium$",
+      "rel": [0.5, 0.85, 0.5],
+      "radius": 0.005,
+      "kind": "cyst",
+      "count": 6,
+      "onSurface": true,
+      "spread": 0.3,
+      "from": 0.4
+    },
+    {
+      "type": "lesion",
+      "targets": "^Kidney \\((left|right)\\)$",
+      "at": { "structure": "^Kidney \\(left\\)$", "rel": [0.5, 0.5, 0.5] },
+      "kind": "fluid",
+      "radius": 0.06,
+      "from": 0.55
+    },
+    {
+      "type": "lesion",
+      "targets": "^Kidney \\(right\\)$",
+      "at": { "structure": "^Kidney \\(right\\)$", "rel": [0.5, 0.5, 0.5] },
+      "kind": "fluid",
+      "radius": 0.06,
+      "from": 0.55
+    },
+    { "type": "pallor", "value": 0.5, "from": 0.3 },
+    { "type": "heartRate", "value": 1.15, "from": 0.5 }
+  ],
+  "story": [
+    {
+      "title": { "en": "Plasma cells make antibodies", "ar": "خلايا البلازما تصنع الأجسام المضادة" },
+      "text": {
+        "en": "Inside the bone marrow, plasma cells make antibodies that fight infection.",
+        "ar": "داخل نخاع العظم توجد خلايا البلازما التي تصنع الأجسام المضادة لمقاومة العدوى."
+      },
+      "stage": 0,
+      "camera": { "structure": "^Vertebra L2$|^Vertebra T12$", "angle": "back", "zoom": 0.7 },
+      "labels": [{"structure": "^Vertebra L2$", "text": {"en": "Bone marrow", "ar": "نخاع العظم"}}],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "immune",
+          "count": 10,
+          "duration": 4,
+          "path": [{"structure": "^Vertebra L2$", "rel": [0.5, 0.5, 0.4]}, {"along": "^Inferior vena cava-ab$"}, {"structure": "^Right atrium$"}],
+          "size": 0.0022
+        }
+      ]
+    },
+    {
+      "title": { "en": "One plasma cell multiplies", "ar": "خلية بلازما تتكاثر" },
+      "text": {
+        "en": "In myeloma one plasma cell becomes cancerous and fills the marrow with copies of itself, all making the same useless antibody protein.",
+        "ar": "في المايلوما تتحول خلية بلازما واحدة إلى خلية سرطانية تملأ النخاع بنسخ منها، وكلها تصنع نفس البروتين عديم الفائدة."
+      },
+      "stage": 0.3,
+      "camera": { "structure": "^Vertebra L2$|^Vertebra T12$", "angle": "back", "zoom": 0.8 },
+      "motions": [
+        { "type": "pulse", "at": {"structure": "^Vertebra L2$", "rel": [0.5, 0.5, 0.4]}, "kind": "cells", "radius": 0.03, "period": 1.4 },
+        {
+          "type": "flow",
+          "kind": "protein",
+          "count": 16,
+          "duration": 4,
+          "path": [{"structure": "^Vertebra L2$", "rel": [0.5, 0.5, 0.4]}, {"along": "^Inferior vena cava-ab$"}, {"structure": "^Right atrium$"}],
+          "size": 0.0018
+        },
+        { "type": "grow", "from": 0.1, "to": 0.4, "duration": 5 }
+      ]
+    },
+    {
+      "title": { "en": "Bones are weakened", "ar": "العظام تضعف" },
+      "text": {
+        "en": "Myeloma cells switch on bone-dissolving cells. Holes appear in the spine, skull and ribs, causing pain and fractures, and calcium leaks into the blood.",
+        "ar": "تنشط خلايا المايلوما الخلايا التي تذيب العظم، فتظهر ثقوب في الفقرات والجمجمة والضلوع تسبب ألمًا وكسورًا، ويتسرب الكالسيوم إلى الدم."
+      },
+      "stage": 0.6,
+      "camera": { "focus": "body", "angle": "back" },
+      "highlight": "^Vertebra (T|L)\\d+$",
+      "motions": [
+        {
+          "type": "wave",
+          "sequence": ["^Vertebra L(4|5)$", "^Vertebra L(1|2|3)$", "^Vertebra T1[0-2]$", "^Vertebra T[5-9]$", "^Bones of cranium$"],
+          "period": 0.7,
+          "cumulative": true
+        },
+        { "type": "grow", "from": 0.35, "to": 0.7, "duration": 5 }
+      ]
+    },
+    {
+      "title": { "en": "The kidneys suffer", "ar": "الكلى تتأثر" },
+      "text": {
+        "en": "The abnormal protein and high calcium clog the kidney filters, which can lead to kidney failure.",
+        "ar": "البروتين غير الطبيعي وارتفاع الكالسيوم يسدان مرشحات الكلى، وقد يؤدي ذلك إلى فشل كلوي."
+      },
+      "stage": 0.8,
+      "camera": { "structure": "^Kidney \\((left|right)\\)$", "angle": "back" },
+      "highlight": "^Kidney \\((left|right)\\)$",
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "protein",
+          "count": 12,
+          "duration": 3,
+          "path": [{"along": "^Abdominal aorta$", "end": 0.3}, {"along": "^Left renal artery$"}, {"structure": "^Kidney \\(left\\)$"}],
+          "size": 0.0018
+        },
+        {
+          "type": "flow",
+          "kind": "protein",
+          "count": 12,
+          "duration": 3,
+          "path": [{"along": "^Abdominal aorta$", "end": 0.3}, {"along": "^Right renal artery$"}, {"structure": "^Kidney \\(right\\)$"}],
+          "size": 0.0018
+        }
+      ]
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "Combinations of modern medicines (such as bortezomib, lenalidomide, daratumumab), steroids and often a stem-cell transplant control myeloma for years. Bone-strengthening drugs protect the skeleton.",
+        "ar": "تركيبات الأدوية الحديثة (مثل البورتيزوميب والليناليدوميد والداراتوموماب) مع الكورتيزون، وغالبًا زراعة الخلايا الجذعية، تسيطر على المايلوما لسنوات، وأدوية تقوية العظام تحمي الهيكل."
+      },
+      "stage": 0.3,
+      "camera": { "structure": "^Vertebra L2$|^Vertebra T12$", "angle": "back", "zoom": 0.8 },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "medicine",
+          "count": 10,
+          "duration": 3,
+          "path": [{"structure": "^Right atrium$"}, {"along": "^Abdominal aorta$", "end": 0.4}, {"structure": "^Vertebra L2$", "rel": [0.5, 0.5, 0.4]}],
+          "size": 0.0022
+        },
+        { "type": "grow", "from": 0.6, "to": 0.1, "duration": 5 }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Bone pain, especially in the back or ribs", "Fractures after minor injury", "Tiredness and paleness (anaemia)", "Repeated infections",
+        "Thirst, constipation, confusion (high calcium)", "Foamy urine or kidney problems"
+      ],
+      "ar": [
+        "ألم في العظام خاصة الظهر والضلوع", "كسور بعد إصابات بسيطة", "تعب وشحوب (أنيميا)", "عدوى متكررة", "عطش وإمساك وتشوش (ارتفاع الكالسيوم)",
+        "رغوة في البول أو مشاكل في الكلى"
+      ]
+    },
+    "causes": {
+      "en": ["Older age (usually over 60)", "Precursor condition MGUS", "Family history", "Obesity", "Radiation or certain chemical exposures"],
+      "ar": ["التقدم في السن (غالبًا فوق ٦٠)", "حالة سابقة تسمى MGUS", "تاريخ عائلي", "السمنة", "التعرض للإشعاع أو بعض الكيماويات"]
+    },
+    "tests": {
+      "en": [
+        "Serum protein electrophoresis and free light chains", "Blood count, calcium, kidney function", "Bone marrow biopsy",
+        "Whole-body low-dose CT, MRI or PET"
+      ],
+      "ar": [
+        "الفصل الكهربائي لبروتينات الدم والسلاسل الخفيفة الحرة", "صورة دم وكالسيوم ووظائف كلى", "عينة من نخاع العظم",
+        "أشعة مقطعية منخفضة الجرعة للجسم كله أو رنين أو PET"
+      ]
+    },
+    "treatment": {
+      "en": [
+        "Combination drug therapy (proteasome inhibitors, IMiDs, anti-CD38 antibodies)", "Steroids", "Autologous stem-cell transplant",
+        "Bisphosphonates or denosumab for bones", "Radiotherapy for painful bone lesions", "Newer CAR-T and bispecific therapies"
+      ],
+      "ar": [
+        "علاج دوائي مركب", "الكورتيزون", "زراعة الخلايا الجذعية الذاتية", "أدوية تقوية العظام (البايفوسفونات أو الدينوسوماب)",
+        "إشعاع على البؤر العظمية المؤلمة", "علاجات حديثة مثل CAR-T"
+      ]
+    },
+    "prevention": { "en": [], "ar": [] },
+    "redFlags": {
+      "en": [
+        "Sudden back pain with leg weakness or numbness (spinal cord compression)", "Fever with low immunity",
+        "Confusion, severe thirst, little urine"
+      ],
+      "ar": ["ألم مفاجئ في الظهر مع ضعف أو تنميل في الساقين (ضغط على النخاع)", "سخونية مع ضعف المناعة", "تشوش وعطش شديد وقلة البول"]
+    }
+  },
+  "clinical": {
+    "summary": "Multiple myeloma is a clonal plasma-cell malignancy producing a monoclonal immunoglobulin (M-protein) or free light chains, defined by ≥ 10 % clonal marrow plasma cells plus CRAB features (hyperCalcaemia, Renal failure, Anaemia, lytic Bone lesions) or biomarkers of malignancy. Treatment uses triplet/quadruplet regimens (bortezomib, lenalidomide, daratumumab, dexamethasone), autologous stem-cell transplant in fit patients, and bone protection.",
+    "mechanism": [
+      "A post-germinal-centre plasma cell acquires genetic hits (IgH translocations, hyperdiploidy) and expands clonally in the marrow, often from MGUS.",
+      "Myeloma cells secrete RANKL and DKK1, activating osteoclasts and suppressing osteoblasts → lytic lesions and hypercalcaemia.",
+      "Marrow infiltration and cytokines cause anaemia; normal immunoglobulins fall (immunoparesis) → infections.",
+      "Filtered light chains form casts in distal tubules (cast nephropathy) → acute kidney injury."
+    ]
+  }
+}

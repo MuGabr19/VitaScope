@@ -1,0 +1,262 @@
+{
+  "id": "chronic-kidney-disease",
+  "system": "urinary",
+  "name": { "en": "Chronic Kidney Disease", "ar": "مرض الكلى المزمن" },
+  "synonyms": [
+    "chronic kidney disease", "ckd", "chronic renal failure", "chronic renal insufficiency", "end-stage renal disease", "esrd",
+    "end-stage kidney disease", "kidney failure", "renal failure", "فشل كلوي", "الفشل الكلوي", "فشل كلوي مزمن", "قصور كلوي", "مرض الكلى المزمن",
+    "ضعف الكلى", "غسيل كلوي"
+  ],
+  "complaints": [
+    "high creatinine", "tiredness", "swollen legs", "itching", "poor appetite", "frothy urine", "nausea", "كرياتينين عالي", "إرهاق", "تورم الرجلين",
+    "حكة", "فقدان الشهية", "رغوة في البول"
+  ],
+  "focus": "abdomen",
+  "sex": null,
+  "involves": "^Kidney \\((left|right)\\)$|^Renal pelvis \\((left|right)\\)$",
+  "reveal": ["organs"],
+  "scale": {
+    "kind": "stage",
+    "levels": [
+      { "at": 0.0, "en": "G1–G2", "ar": "المرحلة ١–٢" },
+      { "at": 0.3, "en": "G3a", "ar": "المرحلة ٣أ" },
+      { "at": 0.5, "en": "G3b", "ar": "المرحلة ٣ب" },
+      { "at": 0.7, "en": "G4", "ar": "المرحلة ٤" },
+      { "at": 0.88, "en": "G5 – kidney failure", "ar": "المرحلة ٥ – فشل كلوي" }
+    ]
+  },
+  "default": 0.55,
+  "effects": [
+    { "type": "shrink", "structures": "^Kidney \\(left\\)$|^Renal pelvis \\(left\\)$", "factor": 0.68, "toward": [0.5, 0.5, 0.5] },
+    { "type": "shrink", "structures": "^Kidney \\(right\\)$|^Renal pelvis \\(right\\)$", "factor": 0.68, "toward": [0.5, 0.5, 0.5] },
+    {
+      "type": "lesion",
+      "targets": "^Kidney \\(left\\)$",
+      "at": { "structure": "^Kidney \\(left\\)$", "rel": [0.6, 0.5, 0.5] },
+      "kind": "fibrosis",
+      "radius": 0.06
+    },
+    {
+      "type": "lesion",
+      "targets": "^Kidney \\(right\\)$",
+      "at": { "structure": "^Kidney \\(right\\)$", "rel": [0.4, 0.5, 0.5] },
+      "kind": "fibrosis",
+      "radius": 0.06
+    },
+    { "type": "pallor", "value": 0.65, "from": 0.35 },
+    { "type": "legEdema", "left": 0.6, "right": 0.6, "from": 0.6 },
+    { "type": "respRate", "value": 1.25, "from": 0.8 },
+    { "type": "heartRate", "value": 1.15, "from": 0.6 }
+  ],
+  "story": [
+    {
+      "title": { "en": "Your kidneys", "ar": "الكليتان" },
+      "text": {
+        "en": "Each kidney has about a million tiny filters (nephrons). Together they clean waste from the blood, balance salt and water, control blood pressure and help make red blood cells.",
+        "ar": "في كل كلية حوالي مليون مرشح صغير (نفرون)، تنقي الدم من الفضلات وتوازن الأملاح والماء وتنظم ضغط الدم وتساعد في تكوين كرات الدم الحمراء."
+      },
+      "stage": 0,
+      "camera": { "focus": "abdomen" },
+      "labels": [
+        { "structure": "^Kidney \\(right\\)$", "text": {"en": "Right kidney", "ar": "الكلية اليمنى"} },
+        { "structure": "^Kidney \\(left\\)$", "text": {"en": "Left kidney", "ar": "الكلية اليسرى"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "blood",
+          "count": 12,
+          "duration": 2.5,
+          "path": [{"along": "^Abdominal aorta$", "end": 0.3}, {"along": "^Left renal artery$"}, {"structure": "^Kidney \\(left\\)$"}],
+          "size": 0.0022
+        },
+        {
+          "type": "flow",
+          "kind": "urine",
+          "count": 8,
+          "duration": 3.5,
+          "path": [{"structure": "^Renal pelvis \\(left\\)$"}, {"along": "^Ureter \\(left\\)$"}, {"structure": "^Urinary bladder$"}],
+          "size": 0.0018
+        },
+        {
+          "type": "flow",
+          "kind": "urine",
+          "count": 8,
+          "duration": 3.5,
+          "path": [{"structure": "^Renal pelvis \\(right\\)$"}, {"along": "^Ureter \\(right\\)$"}, {"structure": "^Urinary bladder$"}],
+          "size": 0.0018
+        }
+      ]
+    },
+    {
+      "title": { "en": "Slow, silent damage", "ar": "ضرر بطيء وصامت" },
+      "text": {
+        "en": "Diabetes and high blood pressure, the two main causes, slowly damage the filters over years. Early on there are usually no symptoms at all.",
+        "ar": "يسبب السكر وارتفاع ضغط الدم، وهما السببان الرئيسيان، تلفًا بطيئًا للمرشحات على مدى سنوات، وغالبًا لا توجد أي أعراض في البداية."
+      },
+      "stage": 0.2,
+      "camera": { "structure": "^Kidney \\(left\\)$", "angle": "front", "zoom": 1.2 },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "protein",
+          "count": 10,
+          "duration": 3.5,
+          "path": [{"structure": "^Renal pelvis \\(left\\)$"}, {"along": "^Ureter \\(left\\)$"}, {"structure": "^Urinary bladder$"}],
+          "size": 0.0016
+        },
+        {
+          "type": "flow",
+          "kind": "protein",
+          "count": 10,
+          "duration": 3.5,
+          "path": [{"structure": "^Renal pelvis \\(right\\)$"}, {"along": "^Ureter \\(right\\)$"}, {"structure": "^Urinary bladder$"}],
+          "size": 0.0016
+        },
+        { "type": "grow", "from": 0.05, "to": 0.4, "duration": 5 }
+      ]
+    },
+    {
+      "title": { "en": "Scarred, shrinking kidneys", "ar": "كلى متليفة ومنكمشة" },
+      "text": {
+        "en": "Lost filters are replaced by scar tissue, so both kidneys gradually become smaller and work less. Blood tests show creatinine rising and eGFR falling.",
+        "ar": "تحل أنسجة ندبية محل المرشحات التالفة، فتصغر الكليتان تدريجيًا ويقل عملهما، وتُظهر التحاليل ارتفاع الكرياتينين وانخفاض معدل الترشيح."
+      },
+      "stage": 0.6,
+      "camera": { "focus": "abdomen", "angle": "back" },
+      "highlight": "^Kidney \\((left|right)\\)$",
+      "labels": [
+        { "structure": "^Kidney \\(right\\)$", "text": {"en": "Small kidney", "ar": "كلية صغيرة"} },
+        { "structure": "^Kidney \\(left\\)$", "text": {"en": "Small kidney", "ar": "كلية صغيرة"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "urine",
+          "count": 2,
+          "duration": 5,
+          "path": [{"structure": "^Renal pelvis \\(left\\)$"}, {"along": "^Ureter \\(left\\)$"}, {"structure": "^Urinary bladder$"}],
+          "size": 0.0018
+        },
+        {
+          "type": "flow",
+          "kind": "urine",
+          "count": 2,
+          "duration": 5,
+          "path": [{"structure": "^Renal pelvis \\(right\\)$"}, {"along": "^Ureter \\(right\\)$"}, {"structure": "^Urinary bladder$"}],
+          "size": 0.0018
+        },
+        { "type": "grow", "from": 0.4, "to": 0.8, "duration": 5 }
+      ]
+    },
+    {
+      "title": { "en": "Effects on the body", "ar": "التأثير على الجسم" },
+      "text": {
+        "en": "As function falls, anaemia makes you pale and tired, fluid causes swelling, and waste builds up. In the final stage dialysis or a transplant is needed.",
+        "ar": "مع ضعف الكلى تسبب الأنيميا الشحوب والإرهاق، وتسبب السوائل التورم، وتتراكم الفضلات، وفي المرحلة الأخيرة يحتاج المريض إلى غسيل كلوي أو زراعة كلى."
+      },
+      "stage": 1,
+      "camera": { "focus": "body" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "fluid",
+          "count": 10,
+          "duration": 4,
+          "path": [
+            { "along": "^Inferior vena cava-ab$" },
+            { "along": "^Common iliac vein \\(left\\)$" },
+            { "along": "^External iliac vein \\(left\\)$" },
+            { "along": "^Femoral vein \\(left\\)$" },
+            { "along": "^Popliteal vein \\(left\\)$" }
+          ],
+          "size": 0.0022
+        }
+      ]
+    },
+    {
+      "title": { "en": "Slowing it down", "ar": "إبطاء المرض" },
+      "text": {
+        "en": "Controlling blood pressure and sugar, kidney-protecting medicines (ACE inhibitors or ARBs and SGLT2 inhibitors), less salt and avoiding painkillers like ibuprofen protect the remaining kidney.",
+        "ar": "يحمي ما تبقى من الكلى ضبطُ الضغط والسكر، وأدوية حماية الكلى (مثبطات الإنزيم المحول أو حاصرات الأنجيوتنسين ومثبطات SGLT2)، وتقليل الملح، وتجنب المسكنات مثل الإيبوبروفين."
+      },
+      "stage": 0.5,
+      "camera": { "focus": "abdomen" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "medicine",
+          "count": 8,
+          "duration": 2.8,
+          "path": [{"along": "^Abdominal aorta$", "end": 0.3}, {"structure": "^Kidney \\(left\\)$"}],
+          "size": 0.0022
+        },
+        {
+          "type": "flow",
+          "kind": "medicine",
+          "count": 8,
+          "duration": 2.8,
+          "path": [{"along": "^Abdominal aorta$", "end": 0.3}, {"structure": "^Kidney \\(right\\)$"}],
+          "size": 0.0022
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "No symptoms in early stages", "Tiredness and pallor (anaemia)", "Swollen ankles and puffy eyes", "Foamy urine or passing urine at night",
+        "Itching, nausea and poor appetite in late stages"
+      ],
+      "ar": [
+        "لا أعراض في المراحل المبكرة", "إرهاق وشحوب (أنيميا)", "تورم القدمين وانتفاخ حول العين", "رغوة في البول أو التبول ليلًا",
+        "حكة وغثيان وفقدان شهية في المراحل المتأخرة"
+      ]
+    },
+    "causes": {
+      "en": [
+        "Diabetes", "High blood pressure", "Glomerulonephritis", "Polycystic kidney disease", "Repeated stones, blockage or infections",
+        "Long-term use of painkillers (NSAIDs)"
+      ],
+      "ar": ["مرض السكر", "ارتفاع ضغط الدم", "التهاب كبيبات الكلى", "تكيس الكلى", "حصوات أو انسداد أو التهابات متكررة", "الاستخدام الطويل للمسكنات"]
+    },
+    "tests": {
+      "en": ["Creatinine and eGFR blood test", "Urine albumin-to-creatinine ratio", "Kidney ultrasound", "Blood count, potassium, calcium and phosphate"],
+      "ar": ["تحليل الكرياتينين ومعدل الترشيح", "نسبة الألبومين إلى الكرياتينين في البول", "سونار على الكلى", "صورة دم وبوتاسيوم وكالسيوم وفوسفور"]
+    },
+    "treatment": {
+      "en": [
+        "Blood pressure control (ACE inhibitor or ARB)", "SGLT2 inhibitor (e.g. dapagliflozin, empagliflozin)", "Good diabetes control",
+        "Treat anaemia, bone and acid problems", "Dialysis or kidney transplant at stage 5"
+      ],
+      "ar": [
+        "ضبط الضغط (مثبط الإنزيم المحول أو حاصر الأنجيوتنسين)", "مثبط SGLT2 (مثل داباجليفلوزين أو إمباجليفلوزين)", "ضبط السكر جيدًا",
+        "علاج الأنيميا ومشاكل العظام والحموضة", "غسيل كلوي أو زراعة كلى في المرحلة ٥"
+      ]
+    },
+    "prevention": {
+      "en": [
+        "Check blood pressure, sugar and kidney tests yearly if at risk", "Limit salt", "Avoid unnecessary painkillers and herbal remedies",
+        "Stop smoking and keep a healthy weight"
+      ],
+      "ar": [
+        "فحص الضغط والسكر ووظائف الكلى سنويًا لمن لديهم خطورة", "تقليل الملح", "تجنب المسكنات والأعشاب غير الضرورية",
+        "الإقلاع عن التدخين والحفاظ على وزن صحي"
+      ]
+    },
+    "redFlags": {
+      "en": ["Very little urine", "Breathlessness or chest pain", "Severe weakness or palpitations (high potassium)", "Confusion or seizures"],
+      "ar": ["قلة شديدة في البول", "ضيق تنفس أو ألم بالصدر", "ضعف شديد أو خفقان (ارتفاع البوتاسيوم)", "تشوش أو تشنجات"]
+    }
+  },
+  "clinical": {
+    "summary": "CKD: abnormal kidney structure or function for > 3 months, staged by KDIGO GFR category (G1 ≥ 90 to G5 < 15 mL/min/1.73 m²) and albuminuria (A1–A3). Advanced disease shows small, echogenic kidneys with cortical thinning, renal anaemia, CKD–mineral bone disorder, metabolic acidosis and volume overload.",
+    "mechanism": [
+      "Diabetic and hypertensive injury causes glomerular hyperfiltration and glomerulosclerosis.",
+      "Loss of nephrons raises single-nephron GFR in the remainder, perpetuating injury and proteinuria.",
+      "Tubulointerstitial fibrosis and cortical atrophy shrink the kidneys.",
+      "Reduced erythropoietin causes anaemia; reduced phosphate excretion and calcitriol cause bone disease.",
+      "Retention of urea, potassium, acid and water leads to uraemia, hyperkalaemia, acidosis and oedema."
+    ]
+  }
+}

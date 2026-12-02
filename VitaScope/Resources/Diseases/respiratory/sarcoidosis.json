@@ -1,0 +1,225 @@
+{
+  "id": "sarcoidosis",
+  "system": "respiratory",
+  "name": { "en": "Sarcoidosis", "ar": "الساركويد" },
+  "synonyms": [
+    "sarcoidosis", "sarcoid", "pulmonary sarcoidosis", "bilateral hilar lymphadenopathy", "lofgren syndrome", "granulomatous disease", "ساركويد",
+    "الساركويد", "الساركويدوزيس", "مرض الساركويد", "ساركويدوز"
+  ],
+  "complaints": [
+    "dry cough", "breathlessness", "tiredness", "red painful shins", "erythema nodosum", "red eyes", "كحة ناشفة", "ضيق تنفس", "إرهاق",
+    "بقع حمراء مؤلمة في الساق", "احمرار العين"
+  ],
+  "focus": "lungs",
+  "sex": null,
+  "involves": "^(Right|Left) main bronchus$|^Superior lobe of (right|left) lung$",
+  "reveal": ["organs"],
+  "scale": {
+    "kind": "stage",
+    "levels": [
+      { "at": 0.0, "en": "Stage I – nodes", "ar": "المرحلة ١ – الغدد" },
+      { "at": 0.35, "en": "Stage II – nodes + lungs", "ar": "المرحلة ٢ – الغدد والرئة" },
+      { "at": 0.6, "en": "Stage III – lungs", "ar": "المرحلة ٣ – الرئة" },
+      { "at": 0.85, "en": "Stage IV – fibrosis", "ar": "المرحلة ٤ – تليف" }
+    ]
+  },
+  "default": 0.3,
+  "effects": [
+    { "type": "lymphNodes", "stations": ["hilar-right", "hilar-left"], "size": 0.013 },
+    { "type": "lymphNodes", "stations": ["paratracheal", "subcarinal"], "size": 0.01 },
+    {
+      "type": "lesion",
+      "targets": "^Superior lobe of right lung$",
+      "at": { "structure": "^Superior lobe of right lung$", "rel": [0.6, 0.55, 0.4] },
+      "kind": "inflammation",
+      "radius": 0.07,
+      "from": 0.35
+    },
+    {
+      "type": "lesion",
+      "targets": "^Superior lobe of left lung$",
+      "at": { "structure": "^Superior lobe of left lung$", "rel": [0.4, 0.55, 0.4] },
+      "kind": "inflammation",
+      "radius": 0.07,
+      "from": 0.35
+    },
+    {
+      "type": "mass",
+      "in": "^Superior lobe of right lung$",
+      "rel": [0.55, 0.55, 0.45],
+      "radius": 0.0025,
+      "kind": "nodule",
+      "count": 10,
+      "spread": 0.25,
+      "from": 0.35
+    },
+    {
+      "type": "mass",
+      "in": "^Superior lobe of left lung$",
+      "rel": [0.45, 0.55, 0.45],
+      "radius": 0.0025,
+      "kind": "nodule",
+      "count": 10,
+      "spread": 0.25,
+      "from": 0.35
+    },
+    {
+      "type": "lesion",
+      "targets": "^Superior lobe of right lung$",
+      "at": { "structure": "^Superior lobe of right lung$", "rel": [0.6, 0.65, 0.4] },
+      "kind": "fibrosis",
+      "radius": 0.08,
+      "from": 0.85
+    },
+    {
+      "type": "lesion",
+      "targets": "^Superior lobe of left lung$",
+      "at": { "structure": "^Superior lobe of left lung$", "rel": [0.4, 0.65, 0.4] },
+      "kind": "fibrosis",
+      "radius": 0.08,
+      "from": 0.85
+    },
+    { "type": "respRate", "value": 1.3 },
+    { "type": "breathingDepth", "value": 0.75 }
+  ],
+  "story": [
+    {
+      "title": { "en": "Lungs and lymph nodes", "ar": "الرئتان والغدد الليمفاوية" },
+      "text": {
+        "en": "Small lymph nodes sit at the root of each lung and in the centre of the chest. They are part of the immune system.",
+        "ar": "توجد غدد ليمفاوية صغيرة عند جذر كل رئة وفي منتصف الصدر، وهي جزء من جهاز المناعة."
+      },
+      "stage": 0,
+      "camera": { "focus": "lungs" },
+      "labels": [
+        { "structure": "^Right main bronchus$", "text": {"en": "Right lung root", "ar": "جذر الرئة اليمنى"} },
+        { "structure": "^Left main bronchus$", "text": {"en": "Left lung root", "ar": "جذر الرئة اليسرى"} }
+      ]
+    },
+    {
+      "title": { "en": "An overactive immune response", "ar": "رد فعل مناعي زائد" },
+      "text": {
+        "en": "For reasons not fully known, immune cells gather into tiny clumps called granulomas. It is not an infection or cancer and is not contagious.",
+        "ar": "لأسباب غير معروفة تمامًا، تتجمع خلايا المناعة في كتل صغيرة جدًا تُسمى الأورام الحبيبية. وهو ليس عدوى ولا سرطانًا ولا ينتقل للآخرين."
+      },
+      "stage": 0.1,
+      "camera": { "focus": "chest" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "immune",
+          "count": 10,
+          "duration": 3,
+          "path": [{"along": "^Right pulmonary artery$"}, {"station": "hilar-right"}],
+          "size": 0.002
+        },
+        {
+          "type": "flow",
+          "kind": "immune",
+          "count": 10,
+          "duration": 3,
+          "path": [{"along": "^Pulmonary trunk$"}, {"station": "hilar-left"}],
+          "size": 0.002
+        }
+      ]
+    },
+    {
+      "title": { "en": "Swollen nodes", "ar": "تضخم الغدد" },
+      "text": {
+        "en": "The lymph nodes on both sides of the lung roots swell. Often this is found by chance on an X-ray and causes few symptoms.",
+        "ar": "تتضخم الغدد الليمفاوية على جانبي جذور الرئتين، وكثيرًا ما يُكتشف ذلك صدفة في الأشعة دون أعراض تُذكر."
+      },
+      "stage": 0.25,
+      "camera": { "structure": "^Right main bronchus$", "angle": "front", "zoom": 0.7 },
+      "labels": [{"structure": "^Right main bronchus$", "text": {"en": "Enlarged nodes", "ar": "غدد متضخمة"}}],
+      "motions": [{"type": "grow", "from": 0.1, "to": 0.4, "duration": 5}]
+    },
+    {
+      "title": { "en": "Lung involvement", "ar": "إصابة الرئة" },
+      "text": {
+        "en": "Granulomas can spread into the upper and middle parts of the lungs. In a minority they leave permanent scarring (fibrosis).",
+        "ar": "قد تمتد الأورام الحبيبية إلى الأجزاء العلوية والوسطى من الرئتين، وعند قلة من المرضى تترك تليفًا دائمًا."
+      },
+      "stage": 0.9,
+      "camera": { "focus": "lungs" },
+      "highlight": "^Superior lobe of (right|left) lung$",
+      "motions": [
+        { "type": "grow", "from": 0.4, "to": 0.9, "duration": 5 },
+        { "type": "pulse", "at": {"structure": "^Superior lobe of right lung$"}, "kind": "immune", "radius": 0.05, "period": 1.8 }
+      ]
+    },
+    {
+      "title": { "en": "What you feel", "ar": "ما تشعر به" },
+      "text": {
+        "en": "Dry cough, breathlessness and tiredness. Some have painful red lumps on the shins, joint pain, red eyes or skin rashes.",
+        "ar": "كحة جافة وضيق تنفس وإرهاق، وقد تظهر لدى البعض بقع حمراء مؤلمة على الساقين أو آلام بالمفاصل أو احمرار العين أو طفح جلدي."
+      },
+      "stage": 0.4,
+      "camera": { "focus": "chest" }
+    },
+    {
+      "title": { "en": "Outlook and treatment", "ar": "التوقعات والعلاج" },
+      "text": {
+        "en": "Many cases settle by themselves within two years and only need monitoring. If organs are affected, steroids or other immune-calming medicines are used.",
+        "ar": "تتحسن حالات كثيرة تلقائيًا خلال عامين وتحتاج متابعة فقط، وإذا تأثرت أعضاء مهمة تُستخدم أدوية الكورتيزون أو أدوية أخرى تهدئ المناعة."
+      },
+      "stage": 0.2,
+      "camera": { "focus": "lungs" },
+      "motions": [{"type": "grow", "from": 0.6, "to": 0.1, "duration": 6}]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": ["Dry cough", "Shortness of breath", "Tiredness", "Painful red lumps on the shins", "Joint pain, red eyes or skin rash"],
+      "ar": ["كحة جافة", "ضيق في التنفس", "إرهاق", "بقع حمراء مؤلمة على الساقين", "آلام بالمفاصل أو احمرار العين أو طفح جلدي"]
+    },
+    "causes": {
+      "en": [
+        "Exact cause unknown", "Abnormal immune reaction in genetically prone people", "Most common between ages 20 and 50",
+        "Possible environmental triggers"
+      ],
+      "ar": ["السبب الدقيق غير معروف", "رد فعل مناعي غير طبيعي لدى أشخاص لديهم استعداد وراثي", "الأكثر شيوعًا بين سن ٢٠ و٥٠", "محفزات بيئية محتملة"]
+    },
+    "tests": {
+      "en": [
+        "Chest X-ray and CT", "Biopsy of a node (EBUS bronchoscopy) to confirm granulomas", "Lung function tests",
+        "Blood calcium, kidney and liver tests", "Eye examination and ECG"
+      ],
+      "ar": [
+        "أشعة عادية ومقطعية على الصدر", "عينة من الغدة بالمنظار الشعبي بالموجات فوق الصوتية لإثبات الأورام الحبيبية", "اختبار وظائف التنفس",
+        "تحاليل الكالسيوم ووظائف الكلى والكبد", "فحص العين ورسم القلب"
+      ]
+    },
+    "treatment": {
+      "en": [
+        "Observation if mild and stable", "Steroid tablets when organs are affected", "Methotrexate or other steroid-sparing medicines",
+        "Biologic drugs (anti-TNF) for resistant disease"
+      ],
+      "ar": [
+        "متابعة فقط إذا كانت الحالة بسيطة ومستقرة", "أقراص كورتيزون عند تأثر الأعضاء", "ميثوتريكسات أو أدوية أخرى لتقليل الكورتيزون",
+        "أدوية بيولوجية للحالات المقاومة"
+      ]
+    },
+    "prevention": {
+      "en": ["No known prevention", "Regular follow-up to catch organ involvement early"],
+      "ar": ["لا توجد وقاية معروفة", "متابعة منتظمة لاكتشاف إصابة الأعضاء مبكرًا"]
+    },
+    "redFlags": {
+      "en": [
+        "Palpitations, fainting or chest pain (heart involvement)", "Painful red eye or blurred vision", "Worsening breathlessness",
+        "Excessive thirst or confusion (high calcium)"
+      ],
+      "ar": ["خفقان أو إغماء أو ألم بالصدر (إصابة القلب)", "ألم واحمرار بالعين أو زغللة", "ضيق تنفس يزداد", "عطش شديد أو تشوش (ارتفاع الكالسيوم)"]
+    }
+  },
+  "clinical": {
+    "summary": "Multisystem non-caseating granulomatous disease of unknown cause, classically presenting with bilateral hilar and mediastinal lymphadenopathy. Scadding radiographic stages: I nodes only, II nodes plus parenchyma, III parenchyma only, IV fibrosis; treatment is reserved for symptomatic or organ-threatening disease (ERS 2021).",
+    "mechanism": [
+      "An unidentified antigen in a genetically susceptible host triggers a Th1/Th17 immune response.",
+      "Activated macrophages and CD4+ lymphocytes form non-caseating epithelioid granulomas.",
+      "Granulomas cluster in hilar/mediastinal nodes and along lymphatics in the upper and mid zones.",
+      "Most granulomas resolve spontaneously; persistent inflammation leads to fibrosis.",
+      "Extrapulmonary granulomas affect skin, eyes, heart and nerves; macrophage 1-α-hydroxylase activity can cause hypercalcaemia."
+    ]
+  }
+}

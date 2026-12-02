@@ -1,0 +1,209 @@
+{
+  "id": "colorectal-cancer",
+  "system": "digestive",
+  "name": { "en": "Colorectal Cancer", "ar": "سرطان القولون والمستقيم" },
+  "synonyms": [
+    "colorectal cancer", "colon cancer", "rectal cancer", "bowel cancer", "colorectal carcinoma", "colon adenocarcinoma", "rectal tumour",
+    "colon tumor", "colon tumour", "crc", "سرطان القولون", "سرطان المستقيم", "سرطان القولون والمستقيم", "ورم بالقولون", "ورم في القولون",
+    "ورم بالمستقيم", "كانسر القولون"
+  ],
+  "complaints": [
+    "blood in stool", "rectal bleeding", "change in bowel habit", "anaemia", "weight loss", "abdominal pain", "tenesmus", "دم في البراز",
+    "نزيف من الشرج", "تغير في عادات الإخراج", "أنيميا", "نقص الوزن", "ألم في البطن", "إحساس بعدم التفريغ"
+  ],
+  "focus": "abdomen",
+  "sex": null,
+  "involves": "^Colon$|^Descending colon$|^Transverse colon$|^Ascending colon$",
+  "reveal": ["organs"],
+  "scale": {
+    "kind": "stage",
+    "levels": [
+      { "at": 0.0, "en": "Stage I", "ar": "المرحلة الأولى" },
+      { "at": 0.3, "en": "Stage II", "ar": "المرحلة الثانية" },
+      { "at": 0.55, "en": "Stage III", "ar": "المرحلة الثالثة" },
+      { "at": 0.8, "en": "Stage IV", "ar": "المرحلة الرابعة" }
+    ]
+  },
+  "default": 0.45,
+  "effects": [
+    { "type": "mass", "in": "^Descending colon$", "rel": [0.75, 0.55, 0.5], "radius": 0.004, "kind": "polyp", "count": 2, "spread": 0.15 },
+    { "type": "tumor", "in": "^Colon$", "rel": [0.5, 0.75, 0.55], "radius": 0.017, "style": "infiltrative" },
+    { "type": "lymphNodes", "stations": ["mesenteric"], "size": 0.008, "from": 0.55 },
+    { "type": "lymphNodes", "stations": ["iliac-left", "para-aortic"], "size": 0.008, "from": 0.7 },
+    { "type": "metastases", "to": ["liver", "lung", "peritoneum"], "count": 3, "from": 0.8 },
+    { "type": "pallor", "value": 0.4, "from": 0.3 }
+  ],
+  "story": [
+    {
+      "title": { "en": "Your large bowel", "ar": "الأمعاء الغليظة" },
+      "text": {
+        "en": "The large bowel (colon) frames the belly and ends in the rectum. It absorbs water and stores stool until you go to the toilet.",
+        "ar": "تحيط الأمعاء الغليظة (القولون) بالبطن وتنتهي بالمستقيم، وتمتص الماء وتخزن البراز حتى الذهاب إلى الحمام."
+      },
+      "stage": 0,
+      "camera": { "focus": "abdomen" },
+      "labels": [
+        { "structure": "^Ascending colon$", "text": {"en": "Colon", "ar": "القولون"} },
+        { "structure": "^Colon$", "text": {"en": "Sigmoid and rectum", "ar": "السيني والمستقيم"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "food",
+          "count": 10,
+          "duration": 7,
+          "path": [{"along": "^Ascending colon$"}, {"along": "^Transverse colon$"}, {"along": "^Descending colon$"}],
+          "size": 0.004
+        }
+      ]
+    },
+    {
+      "title": { "en": "From polyp to cancer", "ar": "من زائدة لحمية إلى سرطان" },
+      "text": {
+        "en": "Most bowel cancers start as a small growth on the lining called a polyp. Over about 10 years some polyps become cancer, so removing them prevents it.",
+        "ar": "يبدأ معظم سرطان القولون كزائدة لحمية صغيرة (بوليب) على البطانة، وخلال حوالي ١٠ سنوات يتحول بعضها إلى سرطان، لذلك فإن إزالتها تمنعه."
+      },
+      "stage": 0.15,
+      "camera": { "structure": "^Descending colon$", "angle": "front", "zoom": 0.8 },
+      "labels": [{"structure": "^Descending colon$", "text": {"en": "Polyps", "ar": "زوائد لحمية"}}],
+      "motions": [{"type": "grow", "from": 0.0, "to": 0.3, "duration": 5}]
+    },
+    {
+      "title": { "en": "The tumour", "ar": "الورم" },
+      "text": {
+        "en": "The cancer grows through the bowel wall, here in the lower bowel. It may bleed, change your bowel habit or narrow the passage.",
+        "ar": "ينمو الورم عبر جدار الأمعاء، وهنا في الجزء السفلي منها، وقد ينزف أو يغيّر عادات الإخراج أو يضيّق المجرى."
+      },
+      "stage": 0.4,
+      "camera": { "structure": "^Colon$", "angle": "front", "zoom": 0.7 },
+      "highlight": "^Colon$",
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "food",
+          "count": 8,
+          "duration": 6,
+          "path": [{"along": "^Ascending colon$"}, {"along": "^Transverse colon$"}, {"structure": "^Colon$", "rel": [0.5, 0.75, 0.55]}],
+          "size": 0.004
+        },
+        { "type": "grow", "from": 0.3, "to": 0.55, "duration": 5 }
+      ]
+    },
+    {
+      "title": { "en": "Spread", "ar": "الانتشار" },
+      "text": {
+        "en": "Cancer cells can reach the lymph nodes beside the bowel (stage III), then the liver, lungs or lining of the belly (stage IV).",
+        "ar": "قد تصل الخلايا السرطانية إلى الغدد الليمفاوية بجوار الأمعاء (المرحلة الثالثة)، ثم إلى الكبد أو الرئتين أو الغشاء المبطن للبطن (المرحلة الرابعة)."
+      },
+      "stage": 1,
+      "camera": { "focus": "abdomen" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "cells",
+          "count": 6,
+          "duration": 4,
+          "path": [{"structure": "^Colon$", "rel": [0.5, 0.75, 0.55]}, {"station": "mesenteric"}, {"station": "para-aortic"}],
+          "size": 0.0026
+        },
+        {
+          "type": "flow",
+          "kind": "cells",
+          "count": 5,
+          "duration": 4,
+          "path": [{"structure": "^Colon$", "rel": [0.5, 0.75, 0.55]}, {"along": "^Superior mesenteric vein$"}, {"structure": "segment of liver"}],
+          "size": 0.0028
+        }
+      ]
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "Surgery removes the affected bowel and nearby nodes. Chemotherapy lowers the risk of return, and rectal cancers often receive radiotherapy first. Even liver spread can sometimes be removed.",
+        "ar": "تستأصل الجراحة الجزء المصاب من الأمعاء والغدد القريبة، ويقلل العلاج الكيماوي خطر العودة، وكثيرًا ما يُعطى إشعاع أولًا لسرطان المستقيم، وأحيانًا يمكن استئصال الانتشار في الكبد."
+      },
+      "stage": 0.4,
+      "camera": { "structure": "^Colon$", "angle": "front" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "medicine",
+          "count": 8,
+          "duration": 2.5,
+          "path": [{"along": "^Abdominal aorta$", "end": 0.25}, {"structure": "^Colon$", "rel": [0.5, 0.75, 0.55]}],
+          "size": 0.0022
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Blood in or on the stool", "Change in bowel habit for weeks", "Feeling the bowel has not emptied", "Tiredness from anaemia",
+        "Belly pain or a lump", "Weight loss"
+      ],
+      "ar": [
+        "دم في البراز أو عليه", "تغير في عادات الإخراج لأسابيع", "إحساس بعدم التفريغ الكامل", "إرهاق بسبب الأنيميا", "ألم أو كتلة في البطن",
+        "نقص الوزن"
+      ]
+    },
+    "causes": {
+      "en": [
+        "Age over 45–50", "Family history or inherited syndromes (Lynch, FAP)", "Long-standing ulcerative colitis or Crohn's",
+        "Red and processed meat, low fibre", "Obesity, inactivity, smoking and alcohol"
+      ],
+      "ar": [
+        "السن فوق ٤٥–٥٠", "تاريخ عائلي أو متلازمات وراثية", "التهاب القولون التقرحي أو كرون لفترة طويلة", "اللحوم الحمراء والمصنعة وقلة الألياف",
+        "السمنة وقلة الحركة والتدخين والكحول"
+      ]
+    },
+    "tests": {
+      "en": [
+        "Colonoscopy with biopsy", "Stool test for hidden blood (FIT)", "CT of chest, abdomen and pelvis", "Pelvic MRI for rectal cancer",
+        "CEA blood test; RAS, BRAF and MSI tumour tests"
+      ],
+      "ar": [
+        "منظار قولون مع عينة", "تحليل دم خفي في البراز", "أشعة مقطعية على الصدر والبطن والحوض", "رنين على الحوض لسرطان المستقيم",
+        "تحليل CEA وتحاليل جينية على الورم"
+      ]
+    },
+    "treatment": {
+      "en": [
+        "Surgery (colectomy or rectal resection)", "Chemotherapy after surgery for stage III",
+        "Chemoradiotherapy before surgery for many rectal cancers", "Targeted drugs and immunotherapy for advanced disease",
+        "Surgery or ablation for limited liver metastases"
+      ],
+      "ar": [
+        "جراحة لاستئصال الجزء المصاب", "علاج كيماوي بعد الجراحة للمرحلة الثالثة", "كيماوي وإشعاعي قبل الجراحة لكثير من أورام المستقيم",
+        "أدوية موجهة وعلاج مناعي للحالات المتقدمة", "جراحة أو كي للانتشار المحدود بالكبد"
+      ]
+    },
+    "prevention": {
+      "en": [
+        "Screening from age 45–50 (FIT or colonoscopy)", "Earlier screening if a close relative was affected",
+        "High-fibre diet, less red and processed meat", "Stay active, keep a healthy weight, do not smoke"
+      ],
+      "ar": [
+        "الفحص المبكر من سن ٤٥–٥٠ (تحليل البراز أو المنظار)", "فحص أبكر إذا أصيب قريب من الدرجة الأولى",
+        "أكل غني بالألياف وتقليل اللحوم الحمراء والمصنعة", "النشاط والوزن الصحي وعدم التدخين"
+      ]
+    },
+    "redFlags": {
+      "en": [
+        "Heavy bleeding from the back passage", "Belly swelling with vomiting and no stool or wind (obstruction)", "Severe belly pain",
+        "Rapid weight loss"
+      ],
+      "ar": ["نزيف شديد من الشرج", "انتفاخ البطن مع ترجيع وعدم خروج براز أو غازات (انسداد)", "ألم شديد في البطن", "نقص سريع في الوزن"]
+    }
+  },
+  "clinical": {
+    "summary": "Colorectal adenocarcinoma, here of the rectosigmoid, arising mostly via the adenoma-carcinoma sequence. Early-onset CRC (< 50 years) is notably common in Egypt. Stage by TNM: I–II node-negative, III node-positive (adjuvant FOLFOX/CAPOX), IV metastatic (liver, lung, peritoneum). Rectal cancer is staged with pelvic MRI and often managed with total neoadjuvant therapy; dMMR/MSI-H tumours respond to immune checkpoint inhibitors.",
+    "mechanism": [
+      "APC loss initiates an adenomatous polyp; KRAS and TP53 mutations drive progression (chromosomal instability), or mismatch-repair deficiency drives MSI tumours.",
+      "Invasive carcinoma penetrates the muscularis mucosae and grows through the bowel wall (T stage).",
+      "Annular growth narrows the lumen, causing altered bowel habit, bleeding and obstruction.",
+      "Lymphatic spread follows the mesenteric vessels to regional nodes (N stage).",
+      "Portal venous drainage makes the liver the commonest metastatic site; low rectal tumours also seed the lungs via systemic veins."
+    ]
+  }
+}

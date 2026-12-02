@@ -1,0 +1,250 @@
+{
+  "id": "polycystic-kidney-disease",
+  "system": "urinary",
+  "name": { "en": "Polycystic Kidney Disease", "ar": "مرض تكيس الكلى" },
+  "synonyms": [
+    "polycystic kidney disease", "pkd", "adpkd", "autosomal dominant polycystic kidney disease", "polycystic kidneys", "kidney cysts", "تكيس الكلى",
+    "الكلى متعددة الأكياس", "أكياس على الكلى", "تكيس كلوي وراثي", "أكياس بالكلى"
+  ],
+  "complaints": [
+    "flank pain", "back pain", "blood in urine", "high blood pressure", "enlarged abdomen", "family history of kidney disease", "ألم في الجنب",
+    "دم في البول", "ضغط عالي", "كبر حجم البطن"
+  ],
+  "focus": "abdomen",
+  "sex": null,
+  "involves": "^Kidney \\((left|right)\\)$|^Renal pelvis \\((left|right)\\)$|segment of liver",
+  "reveal": ["organs"],
+  "scale": {
+    "kind": "stage",
+    "levels": [
+      { "at": 0.0, "en": "Early – normal function", "ar": "مبكر – وظائف طبيعية" },
+      { "at": 0.4, "en": "Enlarging kidneys", "ar": "تضخم الكلى" },
+      { "at": 0.7, "en": "Reduced function", "ar": "ضعف الوظائف" },
+      { "at": 0.88, "en": "Kidney failure", "ar": "فشل كلوي" }
+    ]
+  },
+  "default": 0.5,
+  "effects": [
+    { "type": "enlarge", "structures": "^Kidney \\((left|right)\\)$", "factor": 1.7 },
+    { "type": "enlarge", "structures": "^Renal pelvis \\((left|right)\\)$", "factor": 1.4 },
+    {
+      "type": "mass",
+      "in": "^Kidney \\(left\\)$",
+      "rel": [0.55, 0.5, 0.5],
+      "radius": 0.012,
+      "kind": "cyst",
+      "count": 12,
+      "spread": 0.35,
+      "onSurface": true
+    },
+    { "type": "mass", "in": "^Kidney \\(left\\)$", "rel": [0.6, 0.5, 0.5], "radius": 0.009, "kind": "cyst", "count": 8, "spread": 0.3 },
+    {
+      "type": "mass",
+      "in": "^Kidney \\(right\\)$",
+      "rel": [0.45, 0.5, 0.5],
+      "radius": 0.012,
+      "kind": "cyst",
+      "count": 12,
+      "spread": 0.35,
+      "onSurface": true
+    },
+    { "type": "mass", "in": "^Kidney \\(right\\)$", "rel": [0.4, 0.5, 0.5], "radius": 0.009, "kind": "cyst", "count": 8, "spread": 0.3 },
+    {
+      "type": "mass",
+      "in": "^Posterior lateral segment of liver \\(VII\\)$",
+      "rel": [0.5, 0.5, 0.5],
+      "radius": 0.008,
+      "kind": "cyst",
+      "count": 5,
+      "spread": 0.3,
+      "from": 0.4
+    },
+    {
+      "type": "mass",
+      "in": "^Anterior lateral segment of liver \\(VI\\)$",
+      "rel": [0.5, 0.5, 0.5],
+      "radius": 0.007,
+      "kind": "cyst",
+      "count": 4,
+      "spread": 0.3,
+      "from": 0.55
+    },
+    { "type": "pallor", "value": 0.5, "from": 0.75 },
+    { "type": "legEdema", "left": 0.4, "right": 0.4, "from": 0.85 }
+  ],
+  "story": [
+    {
+      "title": { "en": "Your kidneys", "ar": "الكليتان" },
+      "text": {
+        "en": "Healthy kidneys are about the size of a fist and made of millions of tiny tubes that filter the blood and make urine.",
+        "ar": "الكلية السليمة في حجم قبضة اليد تقريبًا، وتتكون من ملايين الأنابيب الدقيقة التي تنقي الدم وتكوّن البول."
+      },
+      "stage": 0,
+      "camera": { "focus": "abdomen" },
+      "labels": [
+        { "structure": "^Kidney \\(right\\)$", "text": {"en": "Right kidney", "ar": "الكلية اليمنى"} },
+        { "structure": "^Kidney \\(left\\)$", "text": {"en": "Left kidney", "ar": "الكلية اليسرى"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "urine",
+          "count": 8,
+          "duration": 3.5,
+          "path": [{"structure": "^Renal pelvis \\(left\\)$"}, {"along": "^Ureter \\(left\\)$"}, {"structure": "^Urinary bladder$"}],
+          "size": 0.0018
+        },
+        {
+          "type": "flow",
+          "kind": "urine",
+          "count": 8,
+          "duration": 3.5,
+          "path": [{"structure": "^Renal pelvis \\(right\\)$"}, {"along": "^Ureter \\(right\\)$"}, {"structure": "^Urinary bladder$"}],
+          "size": 0.0018
+        }
+      ]
+    },
+    {
+      "title": { "en": "An inherited condition", "ar": "مرض وراثي" },
+      "text": {
+        "en": "A change in a gene (usually PKD1 or PKD2), passed down from a parent, makes the kidney tubes form fluid-filled sacs called cysts. Each child of an affected parent has a 50 % chance.",
+        "ar": "تغير في جين (غالبًا PKD1 أو PKD2) موروث من أحد الوالدين يجعل أنابيب الكلى تكوّن أكياسًا مليئة بالسوائل. ولكل طفل لأب أو أم مصابة احتمال ٥٠٪."
+      },
+      "stage": 0.15,
+      "camera": { "structure": "^Kidney \\(left\\)$", "angle": "front", "zoom": 1.2 },
+      "motions": [{"type": "grow", "from": 0.05, "to": 0.3, "duration": 5}]
+    },
+    {
+      "title": { "en": "Cysts grow", "ar": "نمو الأكياس" },
+      "text": {
+        "en": "Over decades the cysts multiply and grow in both kidneys, which become much larger. Cysts can also appear in the liver.",
+        "ar": "على مدى عشرات السنين تتكاثر الأكياس وتكبر في الكليتين فيزداد حجمهما كثيرًا، وقد تظهر أكياس في الكبد أيضًا."
+      },
+      "stage": 0.55,
+      "camera": { "focus": "abdomen", "angle": "back" },
+      "highlight": "^Kidney \\((left|right)\\)$",
+      "labels": [
+        { "structure": "^Kidney \\(left\\)$", "text": {"en": "Cysts", "ar": "أكياس"} },
+        { "structure": "^Posterior lateral segment of liver \\(VII\\)$", "text": {"en": "Liver cysts", "ar": "أكياس الكبد"} }
+      ],
+      "motions": [{"type": "grow", "from": 0.3, "to": 0.8, "duration": 6}]
+    },
+    {
+      "title": { "en": "Loss of function", "ar": "ضعف وظائف الكلى" },
+      "text": {
+        "en": "The growing cysts crowd out healthy tissue. Blood pressure rises, and many people reach kidney failure in middle age.",
+        "ar": "تزاحم الأكياس المتزايدة النسيج السليم، فيرتفع ضغط الدم، ويصل كثير من المرضى إلى الفشل الكلوي في منتصف العمر."
+      },
+      "stage": 1,
+      "camera": { "focus": "abdomen" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "urine",
+          "count": 2,
+          "duration": 5,
+          "path": [{"structure": "^Renal pelvis \\(left\\)$"}, {"along": "^Ureter \\(left\\)$"}, {"structure": "^Urinary bladder$"}],
+          "size": 0.0018
+        },
+        {
+          "type": "flow",
+          "kind": "urine",
+          "count": 2,
+          "duration": 5,
+          "path": [{"structure": "^Renal pelvis \\(right\\)$"}, {"along": "^Ureter \\(right\\)$"}, {"structure": "^Urinary bladder$"}],
+          "size": 0.0018
+        }
+      ]
+    },
+    {
+      "title": { "en": "What you feel", "ar": "ما تشعر به" },
+      "text": {
+        "en": "Back or side pain, blood in the urine, kidney stones, urine infections and a swollen abdomen. High blood pressure often comes first.",
+        "ar": "ألم في الظهر أو الجنب، ودم في البول، وحصوات والتهابات بولية، وكبر حجم البطن. وغالبًا يظهر ارتفاع ضغط الدم أولًا."
+      },
+      "stage": 0.5,
+      "camera": { "focus": "abdomen" }
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "Good blood pressure control, plenty of water and less salt protect the kidneys. Tolvaptan can slow cyst growth in some. Dialysis or transplant is used at kidney failure.",
+        "ar": "يحمي الكلى ضبطُ الضغط جيدًا وشرب الماء بكثرة وتقليل الملح، وقد يبطئ دواء تولفابتان نمو الأكياس لدى بعض المرضى، ويُلجأ للغسيل أو الزراعة عند الفشل الكلوي."
+      },
+      "stage": 0.4,
+      "camera": { "focus": "abdomen" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "medicine",
+          "count": 8,
+          "duration": 2.8,
+          "path": [{"along": "^Abdominal aorta$", "end": 0.3}, {"structure": "^Kidney \\(left\\)$"}],
+          "size": 0.0022
+        },
+        {
+          "type": "flow",
+          "kind": "medicine",
+          "count": 8,
+          "duration": 2.8,
+          "path": [{"along": "^Abdominal aorta$", "end": 0.3}, {"structure": "^Kidney \\(right\\)$"}],
+          "size": 0.0022
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "High blood pressure", "Back or side pain", "Blood in the urine", "Kidney stones and urine infections", "Enlarged abdomen",
+        "Tiredness in later stages"
+      ],
+      "ar": ["ارتفاع ضغط الدم", "ألم في الظهر أو الجنب", "دم في البول", "حصوات والتهابات بولية", "كبر حجم البطن", "إرهاق في المراحل المتأخرة"]
+    },
+    "causes": {
+      "en": [
+        "Inherited change in PKD1 or PKD2 gene (autosomal dominant)", "A parent with the disease (50 % chance for each child)",
+        "Rarely a new gene change"
+      ],
+      "ar": ["تغير وراثي في جين PKD1 أو PKD2 (وراثة سائدة)", "إصابة أحد الوالدين (احتمال ٥٠٪ لكل طفل)", "نادرًا تغير جيني جديد"]
+    },
+    "tests": {
+      "en": [
+        "Kidney ultrasound", "MRI to measure kidney volume", "Kidney function and urine tests", "Genetic testing in unclear cases",
+        "Brain MRA if family history of brain aneurysm"
+      ],
+      "ar": [
+        "سونار على الكلى", "رنين مغناطيسي لقياس حجم الكلى", "تحاليل وظائف الكلى والبول", "اختبار جيني في الحالات غير الواضحة",
+        "رنين على شرايين المخ عند وجود تاريخ عائلي لتمدد الشرايين"
+      ]
+    },
+    "treatment": {
+      "en": [
+        "Blood pressure control (ACE inhibitor or ARB)", "Drink plenty of water and limit salt", "Tolvaptan for rapidly progressing disease",
+        "Treat pain, stones and infections", "Dialysis or transplant at kidney failure"
+      ],
+      "ar": [
+        "ضبط الضغط (مثبط الإنزيم المحول أو حاصر الأنجيوتنسين)", "شرب الماء بكثرة وتقليل الملح", "تولفابتان للحالات سريعة التقدم",
+        "علاج الألم والحصوات والالتهابات", "غسيل كلوي أو زراعة عند الفشل الكلوي"
+      ]
+    },
+    "prevention": {
+      "en": ["Screening of family members", "Genetic counselling before pregnancy", "Avoid NSAID painkillers and contact sports if kidneys are large"],
+      "ar": ["فحص أفراد العائلة", "استشارة وراثية قبل الحمل", "تجنب المسكنات المضادة للالتهاب والرياضات العنيفة إذا كانت الكلى كبيرة"]
+    },
+    "redFlags": {
+      "en": ["Sudden severe headache (possible brain aneurysm bleed)", "Fever with side pain (infected cyst)", "Heavy blood in urine", "Very little urine"],
+      "ar": ["صداع شديد ومفاجئ (احتمال نزيف من تمدد شريان بالمخ)", "حرارة مع ألم في الجنب (كيس ملتهب)", "دم كثير في البول", "قلة شديدة في البول"]
+    }
+  },
+  "clinical": {
+    "summary": "Autosomal dominant polycystic kidney disease (PKD1 > PKD2) with progressive bilateral cyst formation and kidney enlargement; total kidney volume (Mayo class) predicts progression. Extrarenal features include liver cysts, intracranial aneurysms and mitral valve prolapse; tolvaptan slows eGFR decline in rapid progressors (KDIGO 2025).",
+    "mechanism": [
+      "Mutations in polycystin-1 or -2 disrupt ciliary calcium signalling in tubular cells.",
+      "Increased intracellular cAMP drives epithelial proliferation and fluid secretion.",
+      "Cysts form from all nephron segments and enlarge over decades.",
+      "Cyst expansion compresses parenchyma and activates the renin–angiotensin system, causing early hypertension.",
+      "Progressive fibrosis and nephron loss lead to kidney failure, typically in the 5th–6th decade."
+    ]
+  }
+}

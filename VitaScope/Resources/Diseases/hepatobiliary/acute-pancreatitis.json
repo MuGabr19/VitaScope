@@ -1,0 +1,240 @@
+{
+  "id": "acute-pancreatitis",
+  "system": "hepatobiliary",
+  "name": { "en": "Acute Pancreatitis", "ar": "التهاب البنكرياس الحاد" },
+  "synonyms": [
+    "acute pancreatitis", "pancreatitis", "gallstone pancreatitis", "biliary pancreatitis", "necrotising pancreatitis", "necrotizing pancreatitis",
+    "alcoholic pancreatitis", "التهاب البنكرياس", "التهاب البنكرياس الحاد", "التهاب حاد بالبنكرياس", "التهاب البنكرياس المراري"
+  ],
+  "complaints": [
+    "severe upper abdominal pain", "epigastric pain radiating to back", "vomiting", "raised amylase", "raised lipase", "ألم شديد أعلى البطن",
+    "ألم ينفذ للظهر", "ترجيع متكرر", "ارتفاع الأميليز", "ارتفاع الليباز"
+  ],
+  "focus": "upperAbdomen",
+  "sex": null,
+  "involves": "^Pancreas$|^Pancreatic duct$|^Gallbladder$|^Extrahepatic bile ducts$|^Duodenum$",
+  "reveal": ["organs"],
+  "scale": {
+    "kind": "severity",
+    "levels": [{"at": 0.0, "en": "Mild", "ar": "بسيط"}, {"at": 0.45, "en": "Moderately severe", "ar": "متوسط الشدة"}, {"at": 0.8, "en": "Severe", "ar": "شديد"}]
+  },
+  "default": 0.45,
+  "effects": [
+    { "type": "mass", "in": "^Gallbladder$", "rel": [0.5, 0.35, 0.5], "radius": 0.003, "kind": "stone", "count": 5, "spread": 0.25 },
+    { "type": "mass", "in": "^Extrahepatic bile ducts$", "rel": [0.75, 0.08, 0.5], "radius": 0.003, "kind": "stone", "count": 1, "spread": 0 },
+    {
+      "type": "lesion",
+      "targets": "^Pancreas$|^Pancreatic duct$",
+      "at": { "structure": "^Pancreas$", "rel": [0.45, 0.5, 0.5] },
+      "kind": "inflammation",
+      "radius": 0.09
+    },
+    { "type": "enlarge", "structures": "^Pancreas$", "factor": 1.3 },
+    {
+      "type": "lesion",
+      "targets": "^Pancreas$|^Duodenum$|^Transverse colon$|^Mesocolon$",
+      "at": { "structure": "^Pancreas$", "rel": [0.5, 0.4, 0.6] },
+      "kind": "fluid",
+      "radius": 0.07,
+      "from": 0.4
+    },
+    {
+      "type": "lesion",
+      "targets": "^Pancreas$",
+      "at": { "structure": "^Pancreas$", "rel": [0.6, 0.55, 0.5] },
+      "kind": "infarct",
+      "radius": 0.025,
+      "from": 0.7
+    },
+    {
+      "type": "lesion",
+      "targets": "^Inferior lobe of left lung$",
+      "at": { "structure": "^Inferior lobe of left lung$", "rel": [0.5, 0.0, 0.4] },
+      "kind": "effusion",
+      "radius": 0.05,
+      "from": 0.8
+    },
+    { "type": "heartRate", "value": 1.3 },
+    { "type": "respRate", "value": 1.3, "from": 0.6 }
+  ],
+  "story": [
+    {
+      "title": { "en": "Your pancreas", "ar": "البنكرياس" },
+      "text": {
+        "en": "The pancreas lies deep behind the stomach. It makes strong digestive juices that flow into the bowel, and insulin that controls blood sugar.",
+        "ar": "يقع البنكرياس في عمق البطن خلف المعدة، ويفرز عصارات هاضمة قوية تصب في الأمعاء، كما يفرز الإنسولين الذي ينظم السكر في الدم."
+      },
+      "stage": 0,
+      "camera": { "structure": "^Pancreas$", "angle": "front", "zoom": 0.8 },
+      "labels": [
+        { "structure": "^Pancreas$", "text": {"en": "Pancreas", "ar": "البنكرياس"} },
+        { "structure": "^Duodenum$", "text": {"en": "Duodenum", "ar": "الاثنى عشر"} },
+        { "structure": "^Gallbladder$", "text": {"en": "Gallbladder", "ar": "المرارة"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "bile",
+          "count": 8,
+          "duration": 3,
+          "path": [
+            { "structure": "^Gallbladder$", "rel": [0.7, 0.75, 0.35] },
+            { "along": "^Extrahepatic bile ducts$" },
+            { "structure": "^Duodenum$", "rel": [0.7, 0.5, 0.6] }
+          ],
+          "size": 0.0018
+        },
+        {
+          "type": "flow",
+          "kind": "fluid",
+          "count": 8,
+          "duration": 3,
+          "path": [{"structure": "^Pancreas$", "rel": [0.8, 0.5, 0.5]}, {"along": "^Pancreatic duct$"}, {"structure": "^Duodenum$", "rel": [0.7, 0.5, 0.6]}],
+          "size": 0.0018
+        }
+      ]
+    },
+    {
+      "title": { "en": "What sets it off", "ar": "ما الذي يسببه" },
+      "text": {
+        "en": "Most often a small gallstone blocks the shared opening of the bile and pancreatic ducts. Alcohol, very high blood fats and some medicines are other causes.",
+        "ar": "غالبًا تسد حصوة صغيرة من المرارة الفتحة المشتركة لقناتي المرارة والبنكرياس. ومن الأسباب الأخرى الكحول وارتفاع الدهون الثلاثية الشديد وبعض الأدوية."
+      },
+      "stage": 0.1,
+      "camera": { "structure": "^Extrahepatic bile ducts$", "angle": "front", "zoom": 0.8 },
+      "labels": [{"structure": "^Extrahepatic bile ducts$", "text": {"en": "Stone in the duct", "ar": "حصوة بالقناة"}}],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "stone",
+          "count": 1,
+          "duration": 4,
+          "path": [
+            { "structure": "^Gallbladder$", "rel": [0.5, 0.35, 0.5] },
+            { "structure": "^Gallbladder$", "rel": [0.7, 0.75, 0.35] },
+            { "along": "^Extrahepatic bile ducts$", "end": 0.9 }
+          ],
+          "size": 0.003,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "title": { "en": "The pancreas inflames", "ar": "التهاب البنكرياس" },
+      "text": {
+        "en": "Digestive enzymes switch on too early, inside the pancreas itself. The gland swells and becomes inflamed, causing severe upper belly pain that goes through to the back.",
+        "ar": "تنشط الإنزيمات الهاضمة مبكرًا داخل البنكرياس نفسه، فيتورم ويلتهب، ويحدث ألم شديد أعلى البطن ينفذ إلى الظهر."
+      },
+      "stage": 0.35,
+      "camera": { "structure": "^Pancreas$", "angle": "front", "zoom": 0.75 },
+      "highlight": "^Pancreas$",
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "fluid",
+          "count": 12,
+          "duration": 2.8,
+          "path": [
+            { "structure": "^Pancreas$", "rel": [0.45, 0.5, 0.5] },
+            { "structure": "^Pancreas$", "rel": [0.6, 0.5, 0.9] },
+            { "structure": "^Transverse colon$", "rel": [0.5, 0.5, 0.2] }
+          ],
+          "size": 0.002
+        },
+        { "type": "pulse", "at": {"structure": "^Pancreas$", "rel": [0.45, 0.5, 0.5]}, "kind": "immune", "radius": 0.04, "period": 1.4 },
+        { "type": "grow", "from": 0.2, "to": 0.55, "duration": 5 }
+      ]
+    },
+    {
+      "title": { "en": "Severe attacks", "ar": "النوبات الشديدة" },
+      "text": {
+        "en": "In about one in five people, fluid collects around the pancreas and parts of it can die (necrosis). Inflammation can then affect the lungs, kidneys and circulation.",
+        "ar": "عند واحد من كل خمسة تقريبًا تتجمع سوائل حول البنكرياس وقد يموت جزء منه (نخر)، وقد يمتد تأثير الالتهاب إلى الرئتين والكليتين والدورة الدموية."
+      },
+      "stage": 1,
+      "camera": { "focus": "upperAbdomen" },
+      "labels": [
+        { "structure": "^Pancreas$", "text": {"en": "Necrosis", "ar": "نخر"} },
+        { "structure": "^Inferior lobe of left lung$", "text": {"en": "Fluid by lung", "ar": "سوائل حول الرئة"} }
+      ],
+      "motions": [
+        { "type": "pulse", "at": {"structure": "^Pancreas$", "rel": [0.5, 0.4, 0.5]}, "kind": "fluid", "radius": 0.08, "period": 2.0 },
+        { "type": "grow", "from": 0.6, "to": 1.0, "duration": 5 }
+      ]
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "Care is in hospital with fluids into a vein, pain relief and early eating when possible. Gallstones are treated, usually by removing the gallbladder, so it does not happen again.",
+        "ar": "يتم العلاج بالمستشفى بالمحاليل الوريدية والمسكنات والعودة للأكل مبكرًا قدر الإمكان، ثم تُعالج الحصوات غالبًا باستئصال المرارة حتى لا يتكرر الالتهاب."
+      },
+      "stage": 0.2,
+      "camera": { "structure": "^Pancreas$", "angle": "front" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "fluid",
+          "count": 8,
+          "duration": 2.5,
+          "path": [{"along": "^Superior vena cava$"}, {"structure": "^Right atrium$"}],
+          "size": 0.002
+        },
+        { "type": "grow", "from": 0.5, "to": 0.1, "duration": 5 }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Sudden severe pain in the upper belly", "Pain going through to the back", "Repeated vomiting", "Fever and fast heartbeat",
+        "Tender, swollen belly"
+      ],
+      "ar": ["ألم شديد مفاجئ أعلى البطن", "ألم ينفذ إلى الظهر", "ترجيع متكرر", "حرارة وسرعة ضربات القلب", "بطن مؤلم ومنتفخ"]
+    },
+    "causes": {
+      "en": ["Gallstones (most common)", "Alcohol", "Very high triglycerides", "Some medicines", "After ERCP or abdominal injury", "High calcium"],
+      "ar": [
+        "حصوات المرارة (الأكثر شيوعًا)", "الكحول", "ارتفاع شديد في الدهون الثلاثية", "بعض الأدوية", "بعد منظار ERCP أو إصابة بالبطن",
+        "ارتفاع الكالسيوم"
+      ]
+    },
+    "tests": {
+      "en": [
+        "Lipase or amylase more than 3 times normal", "Abdominal ultrasound for gallstones",
+        "CT scan if the diagnosis is unclear or after 72 hours in severe cases", "Blood tests for kidneys, calcium, triglycerides"
+      ],
+      "ar": [
+        "الليباز أو الأميليز أكثر من ٣ أضعاف الطبيعي", "سونار على البطن للبحث عن حصوات",
+        "أشعة مقطعية إذا كان التشخيص غير واضح أو بعد ٧٢ ساعة في الحالات الشديدة", "تحاليل الكلى والكالسيوم والدهون الثلاثية"
+      ]
+    },
+    "treatment": {
+      "en": [
+        "Intravenous fluids (measured, not excessive)", "Pain relief", "Early feeding by mouth or tube", "ERCP if there is cholangitis",
+        "Remove the gallbladder in gallstone pancreatitis, ideally during the same admission", "Intensive care and drainage for complications"
+      ],
+      "ar": [
+        "محاليل وريدية بكميات محسوبة", "مسكنات للألم", "التغذية المبكرة بالفم أو بأنبوب", "منظار ERCP في حالة التهاب القنوات المرارية",
+        "استئصال المرارة في الالتهاب المراري ويفضل في نفس فترة الحجز", "العناية المركزة والتصريف عند حدوث مضاعفات"
+      ]
+    },
+    "prevention": {
+      "en": ["Treat symptomatic gallstones", "Avoid alcohol", "Control triglycerides"],
+      "ar": ["علاج حصوات المرارة المسببة للأعراض", "تجنب الكحول", "ضبط الدهون الثلاثية"]
+    },
+    "redFlags": {
+      "en": ["Severe constant belly pain with vomiting", "Shortness of breath", "Passing very little urine", "Confusion, cold clammy skin"],
+      "ar": ["ألم شديد مستمر في البطن مع ترجيع", "ضيق في التنفس", "قلة شديدة في البول", "تشوش أو برودة الجلد وتعرقه"]
+    }
+  },
+  "clinical": {
+    "summary": "Acute inflammation of the pancreas diagnosed by 2 of 3: typical epigastric pain radiating to the back, lipase/amylase > 3× ULN, characteristic imaging. Gallstones and alcohol account for most cases. Revised Atlanta classification: mild (no organ failure or local complications), moderately severe (transient organ failure < 48 h or local complications), severe (persistent organ failure > 48 h). Management is goal-directed moderate fluid resuscitation, analgesia, early enteral nutrition and treating the cause.",
+    "mechanism": [
+      "Ampullary obstruction by a gallstone or acinar toxicity (alcohol, triglycerides) triggers premature intra-acinar trypsinogen activation.",
+      "Activated enzymes autodigest pancreatic tissue, causing interstitial oedema and inflammation.",
+      "Cytokine release produces systemic inflammatory response; capillary leak causes fluid sequestration.",
+      "Microcirculatory failure leads to pancreatic and peripancreatic necrosis, which may become infected.",
+      "Persistent organ failure (respiratory, renal, cardiovascular) defines severe disease; pleural effusions are common."
+    ]
+  }
+}

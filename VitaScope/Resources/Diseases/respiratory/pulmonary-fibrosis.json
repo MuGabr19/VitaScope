@@ -1,0 +1,254 @@
+{
+  "id": "pulmonary-fibrosis",
+  "system": "respiratory",
+  "name": { "en": "Pulmonary Fibrosis", "ar": "التليف الرئوي" },
+  "synonyms": [
+    "pulmonary fibrosis", "idiopathic pulmonary fibrosis", "ipf", "interstitial lung disease", "ild", "lung fibrosis",
+    "usual interstitial pneumonia", "uip", "تليف رئوي", "التليف الرئوي", "تليف الرئة", "تليف بالرئة", "مرض الرئة الخلالي"
+  ],
+  "complaints": [
+    "progressive breathlessness", "dry cough", "finger clubbing", "crackles", "breathless on stairs", "نهجان يزيد تدريجيًا", "كحة ناشفة",
+    "تعجر الأصابع", "نهجان مع طلوع السلم"
+  ],
+  "focus": "lungs",
+  "sex": null,
+  "involves": "^Inferior lobe of (right|left) lung$",
+  "reveal": ["organs"],
+  "scale": {
+    "kind": "severity",
+    "levels": [{"at": 0.0, "en": "Mild", "ar": "بسيط"}, {"at": 0.4, "en": "Moderate", "ar": "متوسط"}, {"at": 0.75, "en": "Advanced", "ar": "متقدم"}]
+  },
+  "default": 0.5,
+  "effects": [
+    {
+      "type": "lesion",
+      "targets": "^Inferior lobe of right lung$",
+      "at": { "structure": "^Inferior lobe of right lung$", "rel": [0.25, 0.2, 0.3] },
+      "kind": "fibrosis",
+      "radius": 0.11
+    },
+    {
+      "type": "lesion",
+      "targets": "^Inferior lobe of left lung$",
+      "at": { "structure": "^Inferior lobe of left lung$", "rel": [0.75, 0.2, 0.3] },
+      "kind": "fibrosis",
+      "radius": 0.11
+    },
+    { "type": "shrink", "structures": "^Inferior lobe of right lung$", "factor": 0.82, "toward": [0.5, 0.85, 0.5] },
+    { "type": "shrink", "structures": "^Inferior lobe of left lung$", "factor": 0.82, "toward": [0.5, 0.85, 0.5] },
+    {
+      "type": "lesion",
+      "targets": "^Middle lobe of right lung$",
+      "at": { "structure": "^Middle lobe of right lung$", "rel": [0.2, 0.3, 0.5] },
+      "kind": "fibrosis",
+      "radius": 0.04,
+      "from": 0.6
+    },
+    { "type": "breathingDepth", "value": 0.6 },
+    { "type": "respRate", "value": 1.5 },
+    { "type": "heartRate", "value": 1.15 },
+    { "type": "cyanosis", "value": 0.45, "from": 0.75 },
+    { "type": "enlarge", "structures": "^Right ventricle$", "factor": 1.15, "from": 0.85 }
+  ],
+  "story": [
+    {
+      "title": { "en": "Healthy lungs", "ar": "الرئة السليمة" },
+      "text": {
+        "en": "The walls of the air sacs are thinner than paper and soft, so the lungs stretch easily and oxygen crosses quickly into the blood.",
+        "ar": "جدران الحويصلات الهوائية أرق من الورق ولينة، فتتمدد الرئتان بسهولة ويعبر الأكسجين إلى الدم بسرعة."
+      },
+      "stage": 0,
+      "camera": { "focus": "lungs" },
+      "labels": [
+        { "structure": "^Inferior lobe of right lung$", "text": {"en": "Lower lobe", "ar": "الفص السفلي"} },
+        { "structure": "^Inferior lobe of left lung$", "text": {"en": "Lower lobe", "ar": "الفص السفلي"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "air",
+          "count": 10,
+          "duration": 2.2,
+          "path": [
+            { "along": "^Trachea$" },
+            { "along": "^Right main bronchus$" },
+            { "along": "^Right inferior lobar bronchus$" },
+            { "structure": "^Inferior lobe of right lung$", "rel": [0.4, 0.3, 0.5] }
+          ],
+          "size": 0.0025
+        },
+        {
+          "type": "flow",
+          "kind": "air",
+          "count": 10,
+          "duration": 2.2,
+          "path": [
+            { "along": "^Trachea$" },
+            { "along": "^Left main bronchus$" },
+            { "along": "^Left inferior lobar bronchus$" },
+            { "structure": "^Inferior lobe of left lung$", "rel": [0.6, 0.3, 0.5] }
+          ],
+          "size": 0.0025
+        }
+      ]
+    },
+    {
+      "title": { "en": "Scar tissue forms", "ar": "تكوّن نسيج ندبي" },
+      "text": {
+        "en": "Repeated tiny injuries heal abnormally and lay down scar tissue in the lung walls. It starts at the edges and bottoms of the lungs.",
+        "ar": "تلتئم إصابات دقيقة متكررة بطريقة غير طبيعية فيترسب نسيج ندبي في جدران الرئة، ويبدأ عند أطراف الرئتين وقاعدتهما."
+      },
+      "stage": 0.2,
+      "camera": { "structure": "^Inferior lobe of right lung$", "angle": "back" },
+      "motions": [
+        {
+          "type": "pulse",
+          "at": { "structure": "^Inferior lobe of right lung$", "rel": [0.25, 0.2, 0.3] },
+          "kind": "immune",
+          "radius": 0.035,
+          "period": 1.8
+        },
+        { "type": "grow", "from": 0.05, "to": 0.35, "duration": 5 }
+      ]
+    },
+    {
+      "title": { "en": "Stiff, shrinking lungs", "ar": "رئة متيبسة ومنكمشة" },
+      "text": {
+        "en": "The scarred lower lobes become stiff and smaller. Thick walls slow the passage of oxygen, so breathing takes more effort.",
+        "ar": "تصبح الفصوص السفلية المتليفة متيبسة وأصغر حجمًا، وتبطئ الجدران السميكة مرور الأكسجين فيصبح التنفس مجهدًا."
+      },
+      "stage": 0.55,
+      "camera": { "structure": "^Inferior lobe of left lung$", "angle": "back" },
+      "highlight": "^Inferior lobe of (right|left) lung$",
+      "labels": [{"structure": "^Inferior lobe of left lung$", "text": {"en": "Scarred lobe", "ar": "فص متليف"}}],
+      "motions": [
+        { "type": "grow", "from": 0.35, "to": 0.7, "duration": 5 },
+        {
+          "type": "flow",
+          "kind": "air",
+          "count": 4,
+          "duration": 3,
+          "path": [
+            { "along": "^Trachea$" },
+            { "along": "^Right main bronchus$" },
+            { "along": "^Right inferior lobar bronchus$" },
+            { "structure": "^Inferior lobe of right lung$", "rel": [0.4, 0.3, 0.5] }
+          ],
+          "size": 0.0025
+        },
+        {
+          "type": "flow",
+          "kind": "air",
+          "count": 4,
+          "duration": 3,
+          "path": [
+            { "along": "^Trachea$" },
+            { "along": "^Left main bronchus$" },
+            { "along": "^Left inferior lobar bronchus$" },
+            { "structure": "^Inferior lobe of left lung$", "rel": [0.6, 0.3, 0.5] }
+          ],
+          "size": 0.0025
+        }
+      ]
+    },
+    {
+      "title": { "en": "Advanced fibrosis", "ar": "التليف المتقدم" },
+      "text": {
+        "en": "Scarring spreads upward. Oxygen levels fall with little effort, and the right side of the heart may be strained.",
+        "ar": "يمتد التليف لأعلى، فينخفض الأكسجين مع أقل مجهود، وقد يُجهد الجانب الأيمن من القلب."
+      },
+      "stage": 1,
+      "camera": { "focus": "lungs" },
+      "motions": [
+        { "type": "grow", "from": 0.7, "to": 1.0, "duration": 5 },
+        {
+          "type": "flow",
+          "kind": "oxygen",
+          "count": 3,
+          "duration": 3.5,
+          "path": [{"structure": "^Left superior pulmonary vein$"}, {"structure": "^Left atrium$"}],
+          "size": 0.0026
+        }
+      ]
+    },
+    {
+      "title": { "en": "What you feel", "ar": "ما تشعر به" },
+      "text": {
+        "en": "Breathlessness that slowly worsens, a dry persistent cough and tiredness. Fingertips may become rounded (clubbing).",
+        "ar": "ضيق تنفس يزداد ببطء، وكحة جافة مستمرة، وإرهاق، وقد تصبح أطراف الأصابع مستديرة (تعجر الأصابع)."
+      },
+      "stage": 0.5,
+      "camera": { "focus": "chest" }
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "Antifibrotic medicines (pirfenidone or nintedanib) slow the scarring. Pulmonary rehabilitation, oxygen and, for some, a lung transplant also help.",
+        "ar": "تبطئ الأدوية المضادة للتليف (بيرفينيدون أو نينتيدانيب) تكوّن الندبات، ويساعد أيضًا التأهيل التنفسي والأكسجين، وزراعة الرئة لبعض المرضى."
+      },
+      "stage": 0.4,
+      "camera": { "focus": "lungs" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "oxygen",
+          "count": 10,
+          "duration": 2,
+          "path": [{"along": "^Trachea$"}, {"along": "^Right main bronchus$"}, {"along": "^Right inferior lobar bronchus$"}],
+          "size": 0.0024
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": ["Slowly worsening breathlessness", "Dry cough", "Tiredness", "Clubbed fingertips", "Crackles heard at the lung bases"],
+      "ar": ["ضيق تنفس يزداد ببطء", "كحة جافة", "إرهاق", "تعجر أطراف الأصابع", "طقطقة تُسمع بالسماعة عند قاعدة الرئتين"]
+    },
+    "causes": {
+      "en": [
+        "Unknown cause (idiopathic) – most common over age 60", "Smoking", "Dust exposure (metal, wood, silica, asbestos)",
+        "Autoimmune disease (rheumatoid, scleroderma)", "Some medicines (amiodarone, methotrexate) or radiation", "Family history"
+      ],
+      "ar": [
+        "سبب غير معروف – الأكثر شيوعًا فوق سن ٦٠", "التدخين", "التعرض للأتربة (معادن، خشب، سيليكا، أسبستوس)",
+        "أمراض المناعة الذاتية (الروماتويد، تصلب الجلد)", "بعض الأدوية (أميودارون، ميثوتريكسات) أو الإشعاع", "وجود تاريخ عائلي"
+      ]
+    },
+    "tests": {
+      "en": [
+        "High-resolution CT of the chest", "Lung function tests including DLCO", "Six-minute walk test with oxygen level",
+        "Blood tests for autoimmune disease", "Lung biopsy in selected cases"
+      ],
+      "ar": [
+        "أشعة مقطعية عالية الدقة على الصدر", "اختبار وظائف التنفس وقياس انتشار الغازات", "اختبار المشي ٦ دقائق مع قياس الأكسجين",
+        "تحاليل دم لأمراض المناعة", "عينة من الرئة في حالات مختارة"
+      ]
+    },
+    "treatment": {
+      "en": [
+        "Antifibrotic drugs (pirfenidone, nintedanib)", "Pulmonary rehabilitation", "Oxygen therapy", "Treat acid reflux and other conditions",
+        "Lung transplant evaluation"
+      ],
+      "ar": ["أدوية مضادة للتليف (بيرفينيدون، نينتيدانيب)", "تأهيل تنفسي", "علاج بالأكسجين", "علاج ارتجاع المريء والأمراض المصاحبة", "تقييم لزراعة الرئة"]
+    },
+    "prevention": {
+      "en": ["Stop smoking", "Protective masks at dusty work", "Flu, pneumococcal and COVID-19 vaccines"],
+      "ar": ["الإقلاع عن التدخين", "كمامات واقية في العمل المترب", "تطعيمات الإنفلونزا والمكورات الرئوية وكوفيد-١٩"]
+    },
+    "redFlags": {
+      "en": ["Sudden worsening of breathlessness over days", "Breathlessness at rest or blue lips", "Fever with worsening cough"],
+      "ar": ["تدهور مفاجئ في ضيق التنفس خلال أيام", "ضيق تنفس أثناء الراحة أو ازرقاق الشفاه", "حرارة مع زيادة الكحة"]
+    }
+  },
+  "clinical": {
+    "summary": "Idiopathic pulmonary fibrosis with a usual interstitial pneumonia (UIP) pattern: subpleural, basal-predominant reticulation, traction bronchiectasis and honeycombing on HRCT. It is progressive with restrictive physiology and reduced DLCO; antifibrotics slow FVC decline (ATS/ERS/JRS/ALAT 2022).",
+    "mechanism": [
+      "Repetitive micro-injury to ageing alveolar epithelium in genetically susceptible individuals.",
+      "Aberrant wound healing activates fibroblasts and myofibroblasts (TGF-β driven).",
+      "Excess collagen deposition thickens the interstitium, starting subpleurally at the bases.",
+      "Lung compliance and volumes fall (restriction); diffusion capacity is impaired.",
+      "Exertional hypoxaemia progresses to resting hypoxaemia and pulmonary hypertension."
+    ]
+  }
+}

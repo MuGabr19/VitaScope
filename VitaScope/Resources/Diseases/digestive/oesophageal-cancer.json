@@ -1,0 +1,202 @@
+{
+  "id": "oesophageal-cancer",
+  "system": "digestive",
+  "name": { "en": "Oesophageal Cancer", "ar": "سرطان المريء" },
+  "synonyms": [
+    "oesophageal cancer", "esophageal cancer", "oesophageal carcinoma", "esophageal carcinoma", "squamous cell carcinoma of oesophagus",
+    "oesophageal adenocarcinoma", "esophageal tumor", "oesophageal tumour", "سرطان المريء", "ورم بالمريء", "ورم في المريء", "كانسر المريء"
+  ],
+  "complaints": [
+    "difficulty swallowing", "dysphagia", "food sticking", "painful swallowing", "weight loss", "hoarseness", "regurgitation", "صعوبة في البلع",
+    "الأكل بيقف", "ألم مع البلع", "نقص الوزن", "بحة"
+  ],
+  "focus": "chest",
+  "sex": null,
+  "involves": "^Oesophagus$|^Stomach$|^Trachea$",
+  "reveal": ["organs"],
+  "scale": {
+    "kind": "stage",
+    "levels": [
+      { "at": 0.0, "en": "Stage I", "ar": "المرحلة الأولى" },
+      { "at": 0.35, "en": "Stage II", "ar": "المرحلة الثانية" },
+      { "at": 0.6, "en": "Stage III", "ar": "المرحلة الثالثة" },
+      { "at": 0.85, "en": "Stage IV", "ar": "المرحلة الرابعة" }
+    ]
+  },
+  "default": 0.5,
+  "effects": [
+    { "type": "tumor", "in": "^Oesophagus$", "rel": [0.5, 0.3, 0.5], "radius": 0.014, "style": "infiltrative" },
+    { "type": "lymphNodes", "stations": ["subcarinal", "paratracheal"], "size": 0.008, "from": 0.35 },
+    { "type": "lymphNodes", "stations": ["porta-hepatis", "supraclavicular-right", "supraclavicular-left"], "size": 0.008, "from": 0.6 },
+    { "type": "metastases", "to": ["liver", "lung", "bone"], "count": 2, "from": 0.85 },
+    { "type": "pallor", "value": 0.3, "from": 0.5 }
+  ],
+  "story": [
+    {
+      "title": { "en": "Your food pipe", "ar": "المريء" },
+      "text": {
+        "en": "The oesophagus is a muscular tube about 25 cm long. It runs behind the windpipe and heart and pushes each swallow down to the stomach.",
+        "ar": "المريء أنبوب عضلي طوله حوالي ٢٥ سم، يمر خلف القصبة الهوائية والقلب ويدفع كل لقمة إلى المعدة."
+      },
+      "stage": 0,
+      "camera": { "structure": "^Oesophagus$", "angle": "front" },
+      "labels": [
+        { "structure": "^Oesophagus$", "text": {"en": "Oesophagus", "ar": "المريء"} },
+        { "structure": "^Trachea$", "text": {"en": "Windpipe", "ar": "القصبة الهوائية"} },
+        { "structure": "^Stomach$", "text": {"en": "Stomach", "ar": "المعدة"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "food",
+          "count": 4,
+          "duration": 3,
+          "path": [{"along": "^Oesophagus$"}, {"structure": "^Stomach$", "rel": [0.6, 0.7, 0.5]}],
+          "size": 0.005
+        }
+      ]
+    },
+    {
+      "title": { "en": "How it starts", "ar": "كيف يبدأ" },
+      "text": {
+        "en": "Smoking, alcohol and very hot drinks damage the lining of the middle part. Long-term acid reflux can change the lower part. Damaged cells may turn cancerous.",
+        "ar": "التدخين والكحول والمشروبات شديدة السخونة تؤذي بطانة الجزء الأوسط، والارتجاع المزمن قد يغير الجزء السفلي، وقد تتحول الخلايا المتضررة إلى خلايا سرطانية."
+      },
+      "stage": 0.05,
+      "camera": { "structure": "^Oesophagus$", "angle": "front", "zoom": 0.8 },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "acid",
+          "count": 12,
+          "duration": 2.2,
+          "path": [{"structure": "^Stomach$", "rel": [0.7, 0.85, 0.5]}, {"along": "^Oesophagus$", "end": 0.45}],
+          "size": 0.0022
+        },
+        { "type": "grow", "from": 0.0, "to": 0.12, "duration": 4 }
+      ]
+    },
+    {
+      "title": { "en": "The tumour narrows the tube", "ar": "الورم يضيّق المريء" },
+      "text": {
+        "en": "The tumour grows around the wall and narrows the passage. Solid food starts to stick, then soft food and later even liquids. Weight falls.",
+        "ar": "ينمو الورم حول جدار المريء ويضيّق مجراه، فيبدأ الطعام الصلب في التوقف ثم الطري ثم السوائل لاحقًا، وينقص الوزن."
+      },
+      "stage": 0.4,
+      "camera": { "structure": "^Oesophagus$", "angle": "left", "zoom": 0.7 },
+      "highlight": "^Oesophagus$",
+      "motions": [
+        { "type": "flow", "kind": "food", "count": 2, "duration": 3, "path": [{"along": "^Oesophagus$", "end": 0.62}], "size": 0.006, "loop": false },
+        { "type": "grow", "from": 0.25, "to": 0.55, "duration": 5 }
+      ]
+    },
+    {
+      "title": { "en": "Spread", "ar": "الانتشار" },
+      "text": {
+        "en": "The cancer can reach lymph nodes in the chest, upper belly and neck, and later the liver, lungs or bones.",
+        "ar": "قد يصل السرطان إلى الغدد الليمفاوية في الصدر وأعلى البطن والرقبة، ولاحقًا إلى الكبد أو الرئتين أو العظام."
+      },
+      "stage": 1,
+      "camera": { "focus": "chest" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "cells",
+          "count": 6,
+          "duration": 4,
+          "path": [
+            { "structure": "^Oesophagus$", "rel": [0.5, 0.3, 0.5] },
+            { "station": "subcarinal" },
+            { "station": "paratracheal" },
+            { "station": "supraclavicular-left" }
+          ],
+          "size": 0.0026
+        },
+        {
+          "type": "flow",
+          "kind": "cells",
+          "count": 3,
+          "duration": 5,
+          "path": [
+            { "structure": "^Oesophagus$", "rel": [0.5, 0.3, 0.5] },
+            { "along": "^Azygos vein$" },
+            { "along": "^Superior vena cava$" },
+            { "structure": "^Right atrium$" },
+            { "structure": "^Right ventricle$" },
+            { "along": "^Pulmonary trunk$" },
+            { "along": "^Right pulmonary artery$" },
+            { "structure": "^Inferior lobe of right lung$" }
+          ],
+          "size": 0.0028
+        }
+      ]
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "Many patients receive chemotherapy with radiotherapy, then surgery to remove the oesophagus. A stent or nutrition tube helps swallowing. Immunotherapy is used in some stages.",
+        "ar": "يتلقى كثير من المرضى علاجًا كيماويًا مع إشعاعي ثم جراحة لاستئصال المريء، وتساعد الدعامة أو أنبوب التغذية على البلع، ويُستخدم العلاج المناعي في بعض المراحل."
+      },
+      "stage": 0.4,
+      "camera": { "structure": "^Oesophagus$", "angle": "front" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "food",
+          "count": 4,
+          "duration": 3.5,
+          "path": [{"along": "^Oesophagus$"}, {"structure": "^Stomach$", "rel": [0.6, 0.7, 0.5]}],
+          "size": 0.005
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": ["Food sticking when swallowing, getting worse", "Pain on swallowing", "Weight loss", "Bringing food back up", "Hoarse voice or cough"],
+      "ar": ["توقف الطعام عند البلع ويزداد سوءًا", "ألم مع البلع", "نقص الوزن", "ارتجاع الطعام للفم", "بحة أو كحة"]
+    },
+    "causes": {
+      "en": [
+        "Smoking", "Alcohol", "Very hot drinks", "Long-standing reflux and Barrett's oesophagus (lower part)", "Obesity",
+        "Achalasia and old lye (caustic) injury"
+      ],
+      "ar": [
+        "التدخين", "الكحول", "المشروبات شديدة السخونة", "الارتجاع المزمن ومريء باريت (للجزء السفلي)", "السمنة",
+        "تعذر الارتخاء (الأكالازيا) وإصابات قديمة بمواد كاوية"
+      ]
+    },
+    "tests": {
+      "en": ["Upper endoscopy with biopsy", "CT of chest and abdomen", "PET-CT", "Endoscopic ultrasound for depth and nodes"],
+      "ar": ["منظار علوي مع عينة", "أشعة مقطعية على الصدر والبطن", "أشعة PET-CT", "سونار بالمنظار لتحديد العمق والغدد"]
+    },
+    "treatment": {
+      "en": [
+        "Endoscopic removal for very early cancer", "Chemoradiotherapy", "Oesophagectomy", "Immunotherapy (e.g. nivolumab after surgery)",
+        "Stent or feeding tube to help nutrition"
+      ],
+      "ar": [
+        "إزالة بالمنظار للسرطان المبكر جدًا", "علاج كيماوي وإشعاعي", "استئصال المريء جراحيًا", "العلاج المناعي (مثل نيفولوماب بعد الجراحة)",
+        "دعامة أو أنبوب تغذية"
+      ]
+    },
+    "prevention": {
+      "en": ["Do not smoke", "Avoid alcohol", "Let drinks cool before sipping", "Treat chronic reflux; surveillance for Barrett's oesophagus"],
+      "ar": ["عدم التدخين", "تجنب الكحول", "ترك المشروبات تبرد قليلًا قبل شربها", "علاج الارتجاع المزمن ومتابعة مريء باريت"]
+    },
+    "redFlags": {
+      "en": ["Unable to swallow even saliva", "Vomiting blood", "Choking or coughing when drinking", "Fast weight loss"],
+      "ar": ["عدم القدرة على بلع حتى الريق", "ترجيع دم", "شرقة أو كحة عند الشرب", "نقص سريع في الوزن"]
+    }
+  },
+  "clinical": {
+    "summary": "Oesophageal carcinoma: squamous cell carcinoma (mid-oesophagus; tobacco, alcohol, hot beverages, achalasia, caustic injury — the predominant type in Egypt and worldwide) or adenocarcinoma (distal; GERD, Barrett's, obesity). Progressive dysphagia and weight loss are typical. Staging by CT, PET-CT and EUS (TNM 8th). Locally advanced disease: neoadjuvant chemoradiotherapy (CROSS) or perioperative FLOT for adenocarcinoma, then oesophagectomy, with adjuvant nivolumab for residual disease; definitive chemoradiotherapy for cervical SCC or unfit patients.",
+    "mechanism": [
+      "Chronic mucosal injury (carcinogens, thermal injury or acid/bile reflux) causes dysplasia.",
+      "Invasive carcinoma infiltrates circumferentially, producing a malignant stricture.",
+      "The oesophagus lacks a serosa, allowing early local invasion of trachea, aorta or recurrent laryngeal nerve.",
+      "A rich submucosal lymphatic network spreads cancer to mediastinal, coeliac and cervical nodes early.",
+      "Haematogenous metastases reach the liver, lungs and bone."
+    ]
+  }
+}

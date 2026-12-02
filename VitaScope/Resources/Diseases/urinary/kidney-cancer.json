@@ -1,0 +1,210 @@
+{
+  "id": "kidney-cancer",
+  "system": "urinary",
+  "name": { "en": "Kidney Cancer (Renal Cell Carcinoma)", "ar": "سرطان الكلى (سرطان الخلايا الكلوية)" },
+  "synonyms": [
+    "kidney cancer", "renal cell carcinoma", "rcc", "clear cell renal cell carcinoma", "renal tumour", "renal tumor", "kidney tumour",
+    "kidney tumor", "renal mass", "hypernephroma", "سرطان الكلى", "سرطان الكلية", "ورم بالكلى", "ورم في الكلية", "ورم خبيث بالكلى", "كانسر الكلى"
+  ],
+  "complaints": ["blood in urine", "flank mass", "flank pain", "weight loss", "incidental kidney mass", "دم في البول", "كتلة في الجنب", "ألم في الجنب", "نقص الوزن"],
+  "focus": "abdomen",
+  "sex": null,
+  "involves": "^Kidney \\(right\\)$|^Renal pelvis \\(right\\)$|^Right renal vein$|^Inferior vena cava-ab$",
+  "reveal": ["organs", "veins"],
+  "scale": {
+    "kind": "stage",
+    "levels": [
+      { "at": 0.0, "en": "Stage I", "ar": "المرحلة الأولى" },
+      { "at": 0.35, "en": "Stage II", "ar": "المرحلة الثانية" },
+      { "at": 0.6, "en": "Stage III", "ar": "المرحلة الثالثة" },
+      { "at": 0.85, "en": "Stage IV", "ar": "المرحلة الرابعة" }
+    ]
+  },
+  "default": 0.35,
+  "effects": [
+    { "type": "tumor", "in": "^Kidney \\(right\\)$", "rel": [0.4, 0.72, 0.5], "radius": 0.032, "style": "lobulated" },
+    { "type": "occlusion", "vessels": "^Right renal vein$", "clotIn": "^Right renal vein$", "at": [0.4, 0.5, 0.5], "from": 0.6 },
+    { "type": "lymphNodes", "stations": ["para-aortic"], "size": 0.01, "from": 0.6 },
+    { "type": "metastases", "to": ["lung", "bone", "adrenal", "liver", "brain"], "count": 2, "from": 0.85 },
+    { "type": "pallor", "value": 0.35, "from": 0.6 }
+  ],
+  "story": [
+    {
+      "title": { "en": "Your kidneys", "ar": "الكليتان" },
+      "text": {
+        "en": "The kidneys lie at the back of the abdomen. Each one drains its blood through a renal vein into the large vein (vena cava) that returns to the heart.",
+        "ar": "تقع الكليتان في الجزء الخلفي من البطن، وتصرف كل منهما دمها عبر الوريد الكلوي إلى الوريد الأجوف الكبير العائد إلى القلب."
+      },
+      "stage": 0,
+      "camera": { "focus": "abdomen" },
+      "labels": [
+        { "structure": "^Kidney \\(right\\)$", "text": {"en": "Right kidney", "ar": "الكلية اليمنى"} },
+        { "structure": "^Right renal vein$", "text": {"en": "Renal vein", "ar": "الوريد الكلوي"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "blood",
+          "count": 12,
+          "duration": 3,
+          "path": [
+            { "along": "^Right renal artery$" },
+            { "structure": "^Kidney \\(right\\)$" },
+            { "along": "^Right renal vein$" },
+            { "along": "^Inferior vena cava-ab$" }
+          ],
+          "size": 0.0022
+        },
+        {
+          "type": "flow",
+          "kind": "urine",
+          "count": 8,
+          "duration": 4,
+          "path": [{"structure": "^Kidney \\(right\\)$"}, {"along": "^Ureter \\(right\\)$"}],
+          "size": 0.0018
+        }
+      ]
+    },
+    {
+      "title": { "en": "How it starts", "ar": "كيف يبدأ" },
+      "text": {
+        "en": "Cells lining the tiny kidney tubes change and grow out of control. Smoking, obesity and high blood pressure raise the risk.",
+        "ar": "تتغير الخلايا المبطنة لأنابيب الكلى الدقيقة وتنمو دون سيطرة، ويزيد التدخين والسمنة وارتفاع ضغط الدم من خطر الإصابة."
+      },
+      "stage": 0.05,
+      "camera": { "structure": "^Kidney \\(right\\)$", "angle": "front", "zoom": 1.2 }
+    },
+    {
+      "title": { "en": "The tumour", "ar": "الورم" },
+      "text": {
+        "en": "A round mass grows inside the kidney. Today most are found by chance on an ultrasound or CT done for another reason, while still small.",
+        "ar": "تنمو كتلة مستديرة داخل الكلية، ويُكتشف معظمها اليوم صدفة في سونار أو أشعة مقطعية لسبب آخر وهي ما زالت صغيرة."
+      },
+      "stage": 0.3,
+      "camera": { "structure": "^Kidney \\(right\\)$", "angle": "front", "zoom": 1.2 },
+      "highlight": "^Kidney \\(right\\)$",
+      "labels": [{"structure": "^Kidney \\(right\\)$", "text": {"en": "Tumour", "ar": "الورم"}}],
+      "motions": [{"type": "grow", "from": 0.05, "to": 0.45, "duration": 5}]
+    },
+    {
+      "title": { "en": "Local spread", "ar": "الانتشار الموضعي" },
+      "text": {
+        "en": "A larger tumour can grow into the kidney vein, sometimes up into the vena cava, or reach the lymph nodes beside the aorta (stage III).",
+        "ar": "قد يمتد الورم الأكبر إلى الوريد الكلوي، وأحيانًا إلى الوريد الأجوف، أو يصل إلى الغدد الليمفاوية بجوار الأورطى (المرحلة الثالثة)."
+      },
+      "stage": 0.7,
+      "camera": { "structure": "^Right renal vein$", "angle": "front", "zoom": 0.8 },
+      "labels": [{"structure": "^Right renal vein$", "text": {"en": "Tumour in vein", "ar": "ورم في الوريد"}}],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "cells",
+          "count": 5,
+          "duration": 4,
+          "path": [{"structure": "^Kidney \\(right\\)$", "rel": [0.4, 0.72, 0.5]}, {"along": "^Right renal vein$"}, {"along": "^Inferior vena cava-ab$"}],
+          "size": 0.0028
+        },
+        { "type": "grow", "from": 0.45, "to": 0.8, "duration": 5 }
+      ]
+    },
+    {
+      "title": { "en": "Advanced disease", "ar": "المرحلة المتقدمة" },
+      "text": {
+        "en": "In stage IV cancer cells reach other organs, most often the lungs, bones, liver, adrenal glands or brain.",
+        "ar": "في المرحلة الرابعة تصل الخلايا السرطانية إلى أعضاء أخرى، أكثرها الرئتان والعظام والكبد والغدة الكظرية والمخ."
+      },
+      "stage": 1,
+      "camera": { "focus": "body" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "cells",
+          "count": 4,
+          "duration": 6,
+          "path": [
+            { "structure": "^Kidney \\(right\\)$", "rel": [0.4, 0.72, 0.5] },
+            { "along": "^Right renal vein$" },
+            { "along": "^Inferior vena cava-ab$" },
+            { "along": "^Inferior vena cava-th$" },
+            { "structure": "^Right atrium$" },
+            { "structure": "^Right ventricle$" },
+            { "along": "^Pulmonary trunk$" },
+            { "along": "^Right pulmonary artery$" },
+            { "structure": "^Inferior lobe of right lung$" }
+          ],
+          "size": 0.0028
+        },
+        {
+          "type": "flow",
+          "kind": "cells",
+          "count": 6,
+          "duration": 4,
+          "path": [{"structure": "^Kidney \\(right\\)$", "rel": [0.4, 0.72, 0.5]}, {"station": "para-aortic"}],
+          "size": 0.0026
+        }
+      ]
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "Small tumours are removed by surgery, often keeping the rest of the kidney, or watched or frozen. Advanced cancer is treated with immunotherapy and targeted drugs.",
+        "ar": "تُستأصل الأورام الصغيرة جراحيًا مع الحفاظ غالبًا على باقي الكلية، أو تُتابع أو تُعالج بالتجميد، أما المتقدمة فتُعالج بالعلاج المناعي والأدوية الموجهة."
+      },
+      "stage": 0.3,
+      "camera": { "structure": "^Kidney \\(right\\)$", "angle": "back" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "medicine",
+          "count": 8,
+          "duration": 2.4,
+          "path": [{"along": "^Right renal artery$"}, {"structure": "^Kidney \\(right\\)$", "rel": [0.4, 0.72, 0.5]}],
+          "size": 0.0022
+        },
+        { "type": "grow", "from": 0.6, "to": 0.1, "duration": 5 }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Often none – found by chance", "Blood in the urine", "Pain in the side", "A lump in the side of the abdomen",
+        "Weight loss, fever or tiredness"
+      ],
+      "ar": ["غالبًا بدون أعراض – يُكتشف صدفة", "دم في البول", "ألم في الجنب", "كتلة في جانب البطن", "نقص الوزن أو حرارة أو إرهاق"]
+    },
+    "causes": {
+      "en": ["Smoking", "Obesity", "High blood pressure", "Long-term dialysis", "Inherited conditions such as von Hippel–Lindau"],
+      "ar": ["التدخين", "السمنة", "ارتفاع ضغط الدم", "الغسيل الكلوي لفترة طويلة", "أمراض وراثية مثل فون هيبل-لينداو"]
+    },
+    "tests": {
+      "en": ["CT scan with contrast", "MRI in some cases", "Chest CT to check spread", "Biopsy in selected cases", "Blood and kidney function tests"],
+      "ar": ["أشعة مقطعية بالصبغة", "رنين مغناطيسي في بعض الحالات", "أشعة مقطعية على الصدر لمعرفة الانتشار", "عينة في حالات مختارة", "تحاليل دم ووظائف كلى"]
+    },
+    "treatment": {
+      "en": [
+        "Partial nephrectomy (removing the tumour only)", "Radical nephrectomy (removing the kidney)",
+        "Active surveillance or ablation for small tumours", "Immunotherapy combinations", "Targeted therapy (e.g. VEGF inhibitors)"
+      ],
+      "ar": [
+        "استئصال جزئي للكلية (الورم فقط)", "استئصال الكلية بالكامل", "متابعة دقيقة أو كي حراري/تجميد للأورام الصغيرة", "علاج مناعي مركب",
+        "علاج موجّه (مثل مثبطات VEGF)"
+      ]
+    },
+    "prevention": { "en": ["Stop smoking", "Keep a healthy weight", "Control blood pressure"], "ar": ["الإقلاع عن التدخين", "الحفاظ على وزن صحي", "ضبط ضغط الدم"] },
+    "redFlags": {
+      "en": ["Heavy blood in the urine or clots", "New bone pain", "Sudden swelling of both legs", "New headache, weakness or seizures"],
+      "ar": ["دم كثير أو جلطات في البول", "ألم جديد في العظام", "تورم مفاجئ في الساقين", "صداع أو ضعف أو تشنجات جديدة"]
+    }
+  },
+  "clinical": {
+    "summary": "Renal cell carcinoma (most commonly clear cell) of the right upper pole. TNM 8th edition: T1 ≤ 7 cm, T2 > 7 cm confined to kidney, T3 extension into renal vein/IVC or perinephric fat, T4 beyond Gerota's fascia; N1 regional nodes; M1 distant metastasis (lung, bone, liver, adrenal, brain).",
+    "mechanism": [
+      "Loss of VHL tumour suppressor function (in clear cell RCC) stabilises HIF.",
+      "HIF drives VEGF and PDGF overexpression, producing a highly vascular tumour.",
+      "The tumour expands within the cortex as a well-circumscribed, often lobulated mass.",
+      "It characteristically invades the renal vein and may extend as tumour thrombus into the IVC.",
+      "Haematogenous spread to lung and bone predominates; paraneoplastic effects include anaemia, polycythaemia and hypercalcaemia."
+    ]
+  }
+}

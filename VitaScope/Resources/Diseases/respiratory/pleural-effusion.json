@@ -1,0 +1,202 @@
+{
+  "id": "pleural-effusion",
+  "system": "respiratory",
+  "name": { "en": "Pleural Effusion (Left)", "ar": "الانصباب البلوري (الأيسر)" },
+  "synonyms": [
+    "pleural effusion", "effusion", "hydrothorax", "fluid on the lung", "water on the lung", "parapneumonic effusion", "empyema", "مياه على الرئة",
+    "ماء على الرئة", "انصباب جنبي", "انصباب بلوري", "ميه على الرئة", "سوائل على الرئة"
+  ],
+  "complaints": ["breathlessness", "dull chest", "chest heaviness", "pleuritic pain", "dry cough", "ضيق تنفس", "تقل في الصدر", "ألم في الجنب", "كحة ناشفة"],
+  "focus": "lungs",
+  "sex": null,
+  "involves": "^Inferior lobe of left lung$|^Superior lobe of left lung$",
+  "reveal": ["organs"],
+  "scale": {
+    "kind": "severity",
+    "levels": [{"at": 0.0, "en": "Small", "ar": "صغير"}, {"at": 0.4, "en": "Moderate", "ar": "متوسط"}, {"at": 0.75, "en": "Large", "ar": "كبير"}]
+  },
+  "default": 0.45,
+  "effects": [
+    {
+      "type": "lesion",
+      "targets": "^Inferior lobe of left lung$",
+      "at": { "structure": "^Inferior lobe of left lung$", "rel": [0.6, 0.0, 0.35] },
+      "kind": "effusion",
+      "radius": 0.09
+    },
+    { "type": "shrink", "structures": "^Inferior lobe of left lung$", "factor": 0.8, "toward": [0.3, 1.0, 0.5] },
+    {
+      "type": "lesion",
+      "targets": "^Superior lobe of left lung$",
+      "at": { "structure": "^Superior lobe of left lung$", "rel": [0.7, 0.05, 0.6] },
+      "kind": "effusion",
+      "radius": 0.06,
+      "from": 0.75
+    },
+    { "type": "respRate", "value": 1.4 },
+    { "type": "breathingDepth", "value": 0.75 },
+    { "type": "heartRate", "value": 1.15 }
+  ],
+  "story": [
+    {
+      "title": { "en": "The pleura", "ar": "الغشاء البلوري" },
+      "text": {
+        "en": "A thin double layer (the pleura) lines each lung and the inside of the chest wall. Normally only a few drops of fluid let the layers glide as you breathe.",
+        "ar": "تبطن طبقة رقيقة مزدوجة (الغشاء البلوري) كل رئة وجدار الصدر من الداخل، وبينهما قطرات قليلة من السائل تسهّل انزلاقهما مع التنفس."
+      },
+      "stage": 0,
+      "camera": { "focus": "lungs" },
+      "labels": [
+        { "structure": "^Inferior lobe of left lung$", "text": {"en": "Left lower lobe", "ar": "الفص السفلي الأيسر"} },
+        { "structure": "^Diaphragm$", "text": {"en": "Diaphragm", "ar": "الحجاب الحاجز"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "air",
+          "count": 10,
+          "duration": 2.2,
+          "path": [
+            { "along": "^Trachea$" },
+            { "along": "^Right main bronchus$" },
+            { "along": "^Right inferior lobar bronchus$" },
+            { "structure": "^Inferior lobe of right lung$", "rel": [0.4, 0.3, 0.5] }
+          ],
+          "size": 0.0025
+        },
+        {
+          "type": "flow",
+          "kind": "air",
+          "count": 10,
+          "duration": 2.2,
+          "path": [
+            { "along": "^Trachea$" },
+            { "along": "^Left main bronchus$" },
+            { "along": "^Left inferior lobar bronchus$" },
+            { "structure": "^Inferior lobe of left lung$", "rel": [0.6, 0.3, 0.5] }
+          ],
+          "size": 0.0025
+        }
+      ]
+    },
+    {
+      "title": { "en": "Why fluid builds up", "ar": "لماذا يتجمع السائل" },
+      "text": {
+        "en": "More fluid is made than drained. Common causes are heart failure, pneumonia, cancer, tuberculosis, and liver or kidney disease.",
+        "ar": "يتكون سائل أكثر مما يُصرف. ومن أشهر الأسباب ضعف القلب والالتهاب الرئوي والأورام والدرن وأمراض الكبد أو الكلى."
+      },
+      "stage": 0.2,
+      "camera": { "structure": "^Inferior lobe of left lung$", "angle": "left" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "fluid",
+          "count": 10,
+          "duration": 3,
+          "path": [{"structure": "^Left superior pulmonary vein$"}, {"structure": "^Inferior lobe of left lung$", "rel": [0.6, 0.05, 0.5]}],
+          "size": 0.002
+        }
+      ]
+    },
+    {
+      "title": { "en": "Fluid at the base", "ar": "السائل في القاعدة" },
+      "text": {
+        "en": "Gravity pulls the fluid to the bottom of the chest. It presses on the lower lung from below so it cannot fully expand.",
+        "ar": "تسحب الجاذبية السائل إلى أسفل الصدر، فيضغط على الجزء السفلي من الرئة ويمنعه من التمدد الكامل."
+      },
+      "stage": 0.5,
+      "camera": { "structure": "^Inferior lobe of left lung$", "angle": "left" },
+      "highlight": "^Inferior lobe of left lung$",
+      "labels": [{"structure": "^Inferior lobe of left lung$", "text": {"en": "Compressed lobe", "ar": "فص مضغوط"}}],
+      "motions": [
+        {
+          "type": "pulse",
+          "at": { "structure": "^Inferior lobe of left lung$", "rel": [0.6, 0.0, 0.5] },
+          "kind": "fluid",
+          "radius": 0.05,
+          "period": 2.2
+        },
+        { "type": "grow", "from": 0.3, "to": 0.6, "duration": 5 }
+      ]
+    },
+    {
+      "title": { "en": "A large effusion", "ar": "الانصباب الكبير" },
+      "text": {
+        "en": "A large effusion can fill half of the chest and squeeze much of the lung, causing marked breathlessness, especially when lying down.",
+        "ar": "قد يملأ الانصباب الكبير نصف الصدر ويضغط على معظم الرئة، فيسبب ضيقًا شديدًا في التنفس خاصة عند الاستلقاء."
+      },
+      "stage": 1,
+      "camera": { "focus": "lungs" },
+      "motions": [{"type": "grow", "from": 0.6, "to": 1.0, "duration": 5}]
+    },
+    {
+      "title": { "en": "Tests and treatment", "ar": "الفحوص والعلاج" },
+      "text": {
+        "en": "Ultrasound shows the fluid, and a sample taken with a fine needle reveals the cause. Draining the fluid eases breathing, and treating the cause stops it returning.",
+        "ar": "يظهر السونار السائل، وتكشف عينة بإبرة رفيعة عن السبب. يريح سحب السائل التنفس، وعلاج السبب يمنع رجوعه."
+      },
+      "stage": 0.3,
+      "camera": { "structure": "^Inferior lobe of left lung$", "angle": "back" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "fluid",
+          "count": 10,
+          "duration": 2,
+          "path": [
+            { "structure": "^Inferior lobe of left lung$", "rel": [0.6, 0.0, 0.8] },
+            { "structure": "^Inferior lobe of left lung$", "rel": [0.9, 0.1, 1.0] }
+          ],
+          "size": 0.0022
+        },
+        { "type": "grow", "from": 0.8, "to": 0.2, "duration": 5 }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": ["Shortness of breath", "Chest heaviness or sharp pain on breathing", "Dry cough", "Fever if infected"],
+      "ar": ["ضيق في التنفس", "تقل في الصدر أو ألم حاد مع التنفس", "كحة جافة", "حرارة إذا كان السائل ملتهبًا"]
+    },
+    "causes": {
+      "en": [
+        "Heart failure (most common)", "Pneumonia (parapneumonic effusion or empyema)", "Cancer of the lung, breast or lymphoma", "Tuberculosis",
+        "Liver cirrhosis or kidney failure", "Pulmonary embolism"
+      ],
+      "ar": [
+        "ضعف عضلة القلب (الأكثر شيوعًا)", "الالتهاب الرئوي (انصباب أو صديد بالغشاء البلوري)", "أورام الرئة أو الثدي أو الغدد الليمفاوية", "الدرن",
+        "تليف الكبد أو الفشل الكلوي", "الجلطة الرئوية"
+      ]
+    },
+    "tests": {
+      "en": ["Chest X-ray", "Chest ultrasound", "Pleural tap: fluid analysis (Light's criteria), culture and cytology", "CT scan of the chest"],
+      "ar": ["أشعة عادية على الصدر", "سونار على الصدر", "بزل السائل وتحليله ومزرعته وفحص الخلايا", "أشعة مقطعية على الصدر"]
+    },
+    "treatment": {
+      "en": [
+        "Treat the cause (e.g. diuretics for heart failure)", "Drain the fluid with a needle or chest tube",
+        "Antibiotics and drainage for infected fluid", "Pleurodesis or indwelling catheter for recurrent malignant effusion"
+      ],
+      "ar": [
+        "علاج السبب (مثل مدرات البول لضعف القلب)", "سحب السائل بإبرة أو أنبوب صدري", "مضادات حيوية مع التصريف للسائل الملتهب",
+        "لصق الغشاء البلوري أو قسطرة دائمة للانصباب المتكرر بسبب الأورام"
+      ]
+    },
+    "prevention": {
+      "en": ["Good control of heart, liver and kidney disease", "Early treatment of chest infections"],
+      "ar": ["التحكم الجيد في أمراض القلب والكبد والكلى", "علاج النزلات الصدرية مبكرًا"]
+    },
+    "redFlags": {
+      "en": ["Breathlessness at rest", "High fever with chest pain", "Coughing blood or weight loss"],
+      "ar": ["ضيق تنفس أثناء الراحة", "حرارة عالية مع ألم بالصدر", "كحة بدم أو نقص في الوزن"]
+    }
+  },
+  "clinical": {
+    "summary": "Left pleural effusion layering dependently with compressive atelectasis of the lower lobe. Light's criteria separate transudates (heart failure, cirrhosis, nephrotic syndrome) from exudates (parapneumonic, malignancy, TB, PE); pH < 7.2 or pus indicates complicated effusion/empyema requiring drainage.",
+    "mechanism": [
+      "Fluid formation exceeds lymphatic absorption due to raised hydrostatic pressure, low oncotic pressure, increased capillary permeability or impaired lymphatic drainage.",
+      "Fluid accumulates in the dependent costophrenic recess, forming a meniscus.", "Adjacent lung undergoes compressive (passive) atelectasis.",
+      "Reduced lung volume and V/Q mismatch cause dyspnoea; large effusions shift the mediastinum away."
+    ]
+  }
+}

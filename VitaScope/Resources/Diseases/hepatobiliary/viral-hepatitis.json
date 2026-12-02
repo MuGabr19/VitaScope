@@ -1,0 +1,226 @@
+{
+  "id": "viral-hepatitis",
+  "system": "hepatobiliary",
+  "name": { "en": "Viral Hepatitis (B and C)", "ar": "الالتهاب الكبدي الفيروسي (بي و سي)" },
+  "synonyms": [
+    "viral hepatitis", "hepatitis", "hepatitis b", "hepatitis c", "hbv", "hcv", "chronic hepatitis", "chronic hepatitis c", "chronic hepatitis b",
+    "hep c", "hep b", "التهاب كبدي", "الالتهاب الكبدي الفيروسي", "فيروس سي", "فيروس بي", "فيروس الكبد", "التهاب الكبد الوبائي", "فيرس سي"
+  ],
+  "complaints": [
+    "fatigue", "jaundice", "yellow eyes", "dark urine", "right upper abdominal pain", "positive hcv antibody", "إرهاق", "صفار", "اصفرار العين",
+    "بول غامق", "ألم في الجنب الأيمن"
+  ],
+  "focus": "upperAbdomen",
+  "sex": null,
+  "involves": "segment of liver|^Spleen$|^Extrahepatic bile ducts$|^Gallbladder$",
+  "reveal": ["organs"],
+  "scale": {
+    "kind": "stage",
+    "levels": [
+      { "at": 0.0, "en": "Inflammation (F0–F1)", "ar": "التهاب (F0–F1)" },
+      { "at": 0.4, "en": "Fibrosis (F2–F3)", "ar": "تليف جزئي (F2–F3)" },
+      { "at": 0.75, "en": "Cirrhosis (F4)", "ar": "تليف كامل (F4)" }
+    ]
+  },
+  "default": 0.35,
+  "effects": [
+    {
+      "type": "lesion",
+      "targets": "segment of liver",
+      "at": { "structure": "^Posterior segment of liver \\(I\\)$", "rel": [0.5, 0.5, 0.5] },
+      "kind": "inflammation",
+      "radius": 0.3
+    },
+    {
+      "type": "lesion",
+      "targets": "segment of liver",
+      "at": { "structure": "^Posterior medial segment of liver \\(VIII\\)$", "rel": [0.5, 0.4, 0.5] },
+      "kind": "fibrosis",
+      "radius": 0.3,
+      "from": 0.4
+    },
+    { "type": "shrink", "structures": "segment of liver", "factor": 0.88, "toward": [0.5, 0.55, 0.45], "from": 0.75 },
+    { "type": "enlarge", "structures": "^Spleen$", "factor": 1.35, "from": 0.75 },
+    { "type": "jaundice", "value": 0.4, "from": 0.8 }
+  ],
+  "story": [
+    {
+      "title": { "en": "Your liver", "ar": "الكبد" },
+      "text": {
+        "en": "The liver is a large organ under the right ribs. It filters the blood, stores energy, makes proteins and produces bile.",
+        "ar": "الكبد عضو كبير تحت الضلوع اليمنى، ينقّي الدم ويخزن الطاقة ويصنع البروتينات ويفرز العصارة الصفراوية."
+      },
+      "stage": 0,
+      "camera": { "focus": "upperAbdomen" },
+      "labels": [
+        { "structure": "^Posterior medial segment of liver \\(VIII\\)$", "text": {"en": "Liver", "ar": "الكبد"} },
+        { "structure": "^Gallbladder$", "text": {"en": "Gallbladder", "ar": "المرارة"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "deoxygenated",
+          "count": 12,
+          "duration": 3,
+          "path": [{"along": "^Superior mesenteric vein$"}, {"along": "^Tributaries of hepatic portal vein$"}, {"structure": "segment of liver"}],
+          "size": 0.0022
+        }
+      ]
+    },
+    {
+      "title": { "en": "The virus gets in", "ar": "كيف يدخل الفيروس" },
+      "text": {
+        "en": "Hepatitis B and C spread through blood: unsafe injections, shared razors, unsterile tools, and for hepatitis B also from mother to baby and through sex. The virus lives inside liver cells.",
+        "ar": "ينتقل فيروسا بي وسي عن طريق الدم: الحقن غير الآمنة، ومشاركة أمواس الحلاقة، والأدوات غير المعقمة، وينتقل فيروس بي أيضًا من الأم للجنين وبالعلاقة الجنسية. ويعيش الفيروس داخل خلايا الكبد."
+      },
+      "stage": 0.1,
+      "camera": { "structure": "^Anterior medial segment of liver \\(V\\)$", "angle": "front" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "virus",
+          "count": 12,
+          "duration": 4,
+          "path": [
+            { "structure": "^Right atrium$" },
+            { "along": "^Abdominal aorta$", "end": 0.2 },
+            { "along": "^Coeliac trunk$" },
+            { "along": "^Common hepatic artery$" },
+            { "structure": "segment of liver" }
+          ],
+          "size": 0.0018
+        }
+      ]
+    },
+    {
+      "title": { "en": "A silent inflammation", "ar": "التهاب صامت" },
+      "text": {
+        "en": "The body's defences attack infected cells and the liver stays inflamed. For years there may be no symptoms at all, so many people find out only from a blood test.",
+        "ar": "يهاجم جهاز المناعة الخلايا المصابة فيظل الكبد ملتهبًا، وقد لا تظهر أي أعراض لسنوات، لذلك يكتشفه كثيرون صدفة من تحليل دم."
+      },
+      "stage": 0.3,
+      "camera": { "structure": "^Posterior medial segment of liver \\(VIII\\)$", "angle": "front", "zoom": 0.85 },
+      "highlight": "segment of liver",
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "immune",
+          "count": 10,
+          "duration": 3,
+          "path": [{"along": "^Coeliac trunk$"}, {"along": "^Common hepatic artery$"}, {"structure": "segment of liver"}],
+          "size": 0.002
+        },
+        { "type": "pulse", "at": {"structure": "segment of liver"}, "kind": "immune", "radius": 0.05, "period": 1.8 },
+        { "type": "grow", "from": 0.2, "to": 0.45, "duration": 5 }
+      ]
+    },
+    {
+      "title": { "en": "Scarring over time", "ar": "التليف مع الوقت" },
+      "text": {
+        "en": "Over 10 to 30 years the inflammation can leave scar tissue. Advanced scarring is cirrhosis, which also raises the risk of liver cancer.",
+        "ar": "على مدى ١٠ إلى ٣٠ سنة قد يترك الالتهاب نسيجًا ليفيًا، والتليف المتقدم هو تليف الكبد الكامل الذي يزيد أيضًا خطر سرطان الكبد."
+      },
+      "stage": 0.9,
+      "camera": { "focus": "upperAbdomen" },
+      "labels": [{"structure": "^Spleen$", "text": {"en": "Spleen enlarges", "ar": "تضخم الطحال"}}],
+      "motions": [{"type": "grow", "from": 0.45, "to": 0.9, "duration": 6}]
+    },
+    {
+      "title": { "en": "Treatment works", "ar": "العلاج فعّال" },
+      "text": {
+        "en": "Hepatitis C is cured in over 95% of people with 8–12 weeks of tablets. Hepatitis B is controlled with daily antiviral tablets. Treating early stops the damage.",
+        "ar": "يُشفى أكثر من ٩٥٪ من مرضى فيروس سي بأقراص لمدة ٨ إلى ١٢ أسبوعًا، ويُسيطر على فيروس بي بأقراص يومية مضادة للفيروس. العلاج المبكر يوقف التلف."
+      },
+      "stage": 0.2,
+      "camera": { "structure": "^Posterior medial segment of liver \\(VIII\\)$", "angle": "right" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "medicine",
+          "count": 10,
+          "duration": 3,
+          "path": [{"along": "^Coeliac trunk$"}, {"along": "^Common hepatic artery$"}, {"structure": "segment of liver"}],
+          "size": 0.002
+        },
+        { "type": "grow", "from": 0.5, "to": 0.05, "duration": 6 }
+      ]
+    },
+    {
+      "title": { "en": "Protect yourself and others", "ar": "احمِ نفسك وغيرك" },
+      "text": {
+        "en": "Get tested, vaccinate against hepatitis B, and never share needles, razors or toothbrushes. Egypt's national programme offers free testing and treatment.",
+        "ar": "اعمل التحاليل، وخذ تطعيم فيروس بي، ولا تشارك الإبر أو أمواس الحلاقة أو فرش الأسنان. وتوفر المبادرة الرئاسية في مصر الفحص والعلاج مجانًا."
+      },
+      "stage": 0,
+      "camera": { "focus": "upperAbdomen" },
+      "motions": [{"type": "pulse", "at": {"structure": "segment of liver"}, "kind": "immune", "radius": 0.06, "period": 2.0}]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Often none for many years", "Tiredness", "Poor appetite and nausea", "Dull ache under the right ribs",
+        "Yellow eyes and dark urine (acute or advanced)"
+      ],
+      "ar": [
+        "غالبًا لا أعراض لسنوات طويلة", "إرهاق", "ضعف الشهية وغثيان", "ألم خفيف تحت الضلوع اليمنى",
+        "اصفرار العين وبول غامق (في المرحلة الحادة أو المتقدمة)"
+      ]
+    },
+    "causes": {
+      "en": [
+        "Unsafe injections or blood transfusions", "Unsterile dental, surgical or tattoo tools", "Sharing razors, needles or toothbrushes",
+        "Mother to baby at birth (mainly hepatitis B)", "Sexual contact (mainly hepatitis B)",
+        "Past mass bilharzia injection campaigns spread hepatitis C in Egypt"
+      ],
+      "ar": [
+        "الحقن أو نقل الدم غير الآمن", "أدوات أسنان أو جراحة أو وشم غير معقمة", "مشاركة أمواس الحلاقة أو الإبر أو فرش الأسنان",
+        "من الأم للمولود (فيروس بي غالبًا)", "العلاقة الجنسية (فيروس بي غالبًا)", "حقن علاج البلهارسيا الجماعية قديمًا نشرت فيروس سي في مصر"
+      ]
+    },
+    "tests": {
+      "en": [
+        "HCV antibody and HCV RNA (PCR)", "HBsAg, HBV DNA and HBeAg", "Liver function tests", "FibroScan or FIB-4 to measure scarring",
+        "Abdominal ultrasound"
+      ],
+      "ar": [
+        "أجسام مضادة لفيروس سي وتحليل PCR", "تحليل HBsAg وكمية فيروس بي (DNA)", "تحاليل وظائف الكبد", "فايبروسكان أو مؤشر FIB-4 لقياس التليف",
+        "سونار على البطن"
+      ]
+    },
+    "treatment": {
+      "en": [
+        "Hepatitis C: direct-acting antivirals (e.g. sofosbuvir-based) for 8–12 weeks", "Hepatitis B: long-term tenofovir or entecavir when needed",
+        "Regular follow-up of liver tests", "Liver cancer screening if there is cirrhosis"
+      ],
+      "ar": [
+        "فيروس سي: أدوية مضادة للفيروس مباشرة (مثل السوفوسبوفير) لمدة ٨–١٢ أسبوعًا", "فيروس بي: تينوفوفير أو إنتيكافير لفترة طويلة عند الحاجة",
+        "متابعة دورية لتحاليل الكبد", "فحص دوري لسرطان الكبد في حالة التليف"
+      ]
+    },
+    "prevention": {
+      "en": [
+        "Hepatitis B vaccine (given to all Egyptian infants)", "Use only sterile, single-use needles", "Do not share razors or toothbrushes",
+        "Screen pregnant women; vaccinate newborns of infected mothers at birth"
+      ],
+      "ar": [
+        "تطعيم فيروس بي (ضمن تطعيمات الرضع في مصر)", "استخدام إبر معقمة لمرة واحدة فقط", "عدم مشاركة أمواس الحلاقة أو فرش الأسنان",
+        "فحص الحوامل وتطعيم مولود الأم المصابة فور الولادة"
+      ]
+    },
+    "redFlags": {
+      "en": ["Deep yellow skin with confusion or drowsiness", "Vomiting blood or black stools", "Swelling of the belly", "Bleeding that does not stop"],
+      "ar": ["صفار شديد مع تشوش أو نعاس", "ترجيع دم أو براز أسود", "انتفاخ البطن", "نزيف لا يتوقف"]
+    }
+  },
+  "clinical": {
+    "summary": "Chronic hepatitis B (HBsAg positive > 6 months) or chronic hepatitis C (detectable HCV RNA) causing necro-inflammation and progressive fibrosis (METAVIR F0–F4) over decades. Egypt historically had the world's highest HCV prevalence (genotype 4), largely iatrogenic from parenteral antischistosomal therapy; the national programme has since treated millions with DAAs. HCV is curable (SVR > 95%); HBV is suppressed with tenofovir/entecavir. Cirrhosis and HBV (even without cirrhosis) mandate HCC surveillance.",
+    "mechanism": [
+      "Parenteral, perinatal or sexual transmission delivers virus to hepatocytes.",
+      "Viral replication triggers a cytotoxic T-cell response that injures infected hepatocytes.",
+      "Persistent necro-inflammation activates stellate cells and drives fibrosis.",
+      "Bridging fibrosis progresses to cirrhosis with portal hypertension.",
+      "HBV DNA integration and chronic regeneration promote hepatocellular carcinoma."
+    ]
+  }
+}

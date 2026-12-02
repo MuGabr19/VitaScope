@@ -1,0 +1,228 @@
+{
+  "id": "pulmonary-hypertension",
+  "system": "respiratory",
+  "name": { "en": "Pulmonary Hypertension", "ar": "ارتفاع ضغط الشريان الرئوي" },
+  "synonyms": [
+    "pulmonary hypertension", "pulmonary arterial hypertension", "pah", "ph", "cor pulmonale", "raised pulmonary pressure",
+    "ارتفاع ضغط الشريان الرئوي", "ضغط الرئة", "ارتفاع ضغط الرئة", "ارتفاع الضغط الرئوي", "القلب الرئوي"
+  ],
+  "complaints": [
+    "breathlessness on exertion", "fatigue", "fainting on exertion", "ankle swelling", "chest pain on exertion", "نهجان مع المجهود", "إرهاق",
+    "إغماء مع المجهود", "تورم القدمين"
+  ],
+  "focus": "heart",
+  "sex": null,
+  "involves": "^Pulmonary trunk$|^Right pulmonary artery$|^Pulmonary arteries$|^Bifurcation of pulmonary trunk$|^Right ventricle$|^Right atrium$",
+  "reveal": ["organs", "arteries"],
+  "scale": {
+    "kind": "severity",
+    "levels": [
+      { "at": 0.0, "en": "Mild", "ar": "بسيط" },
+      { "at": 0.4, "en": "Moderate", "ar": "متوسط" },
+      { "at": 0.75, "en": "Severe / right heart failure", "ar": "شديد / ضعف القلب الأيمن" }
+    ]
+  },
+  "default": 0.5,
+  "effects": [
+    {
+      "type": "enlarge",
+      "structures": "^Pulmonary trunk$|^Bifurcation of pulmonary trunk$|^Right pulmonary artery$|^Pulmonary arteries$",
+      "factor": 1.45
+    },
+    { "type": "highlight", "structures": "^Pulmonary trunk$|^Right pulmonary artery$" },
+    { "type": "enlarge", "structures": "^Right ventricle$", "factor": 1.3, "from": 0.25 },
+    { "type": "enlarge", "structures": "^Right atrium$", "factor": 1.25, "from": 0.5 },
+    { "type": "heartRate", "value": 1.25 },
+    { "type": "respRate", "value": 1.3 },
+    { "type": "circulation", "value": 0.8, "from": 0.6 },
+    { "type": "legEdema", "left": 0.7, "right": 0.7, "from": 0.75 },
+    { "type": "ascites", "value": 0.3, "from": 0.85 },
+    { "type": "cyanosis", "value": 0.4, "from": 0.75 }
+  ],
+  "story": [
+    {
+      "title": { "en": "The right heart and lungs", "ar": "القلب الأيمن والرئتان" },
+      "text": {
+        "en": "The right ventricle pumps blood through the pulmonary artery into the lungs. Normally this circuit works at low pressure, so the right ventricle has a thin wall.",
+        "ar": "يضخ البطين الأيمن الدم عبر الشريان الرئوي إلى الرئتين، وتعمل هذه الدورة عادةً بضغط منخفض، لذلك يكون جدار البطين الأيمن رقيقًا."
+      },
+      "stage": 0,
+      "camera": { "focus": "heart" },
+      "labels": [
+        { "structure": "^Pulmonary trunk$", "text": {"en": "Pulmonary artery", "ar": "الشريان الرئوي"} },
+        { "structure": "^Right ventricle$", "text": {"en": "Right ventricle", "ar": "البطين الأيمن"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "deoxygenated",
+          "count": 10,
+          "duration": 3,
+          "path": [
+            { "along": "^Superior vena cava$" },
+            { "structure": "^Right atrium$" },
+            { "structure": "^Right ventricle$" },
+            { "along": "^Pulmonary trunk$" },
+            { "along": "^Right pulmonary artery$" }
+          ],
+          "size": 0.0026
+        }
+      ]
+    },
+    {
+      "title": { "en": "Narrowed lung vessels", "ar": "ضيق أوعية الرئة" },
+      "text": {
+        "en": "The small arteries in the lungs become thick and narrow, or are blocked by old clots, or pressure backs up from a weak left heart or lung disease.",
+        "ar": "تتضخم جدران الشرايين الصغيرة في الرئة وتضيق، أو تسدها جلطات قديمة، أو يرتد الضغط بسبب ضعف القلب الأيسر أو أمراض الرئة."
+      },
+      "stage": 0.2,
+      "camera": { "focus": "lungs" },
+      "motions": [
+        { "type": "grow", "from": 0.1, "to": 0.45, "duration": 5 },
+        {
+          "type": "flow",
+          "kind": "deoxygenated",
+          "count": 6,
+          "duration": 3.5,
+          "path": [{"structure": "^Right ventricle$"}, {"along": "^Pulmonary trunk$"}, {"along": "^Right pulmonary artery$"}],
+          "size": 0.0024
+        }
+      ]
+    },
+    {
+      "title": { "en": "High pressure", "ar": "ارتفاع الضغط" },
+      "text": {
+        "en": "Pressure in the pulmonary artery rises and the artery widens. The right ventricle must push much harder and its wall thickens.",
+        "ar": "يرتفع الضغط في الشريان الرئوي فيتسع، ويضطر البطين الأيمن لبذل مجهود أكبر بكثير فيزداد سمك جداره."
+      },
+      "stage": 0.5,
+      "camera": { "structure": "^Pulmonary trunk$", "angle": "front", "zoom": 0.8 },
+      "highlight": "^Pulmonary trunk$|^Right pulmonary artery$",
+      "labels": [
+        { "structure": "^Pulmonary trunk$", "text": {"en": "Widened artery", "ar": "شريان متسع"} },
+        { "structure": "^Right ventricle$", "text": {"en": "Thickened ventricle", "ar": "بطين متضخم"} }
+      ],
+      "motions": [
+        { "type": "pulse", "at": {"structure": "^Pulmonary trunk$"}, "kind": "blood", "radius": 0.03, "period": 0.8 },
+        {
+          "type": "flow",
+          "kind": "deoxygenated",
+          "count": 4,
+          "duration": 4,
+          "path": [{"structure": "^Right ventricle$"}, {"along": "^Pulmonary trunk$"}, {"along": "^Right pulmonary artery$"}],
+          "size": 0.0024
+        }
+      ]
+    },
+    {
+      "title": { "en": "Right heart failure", "ar": "ضعف القلب الأيمن" },
+      "text": {
+        "en": "Over time the right heart stretches and weakens. Blood backs up into the body, causing swollen legs and fluid in the abdomen.",
+        "ar": "مع الوقت يتمدد القلب الأيمن ويضعف، فيرتد الدم إلى الجسم مسببًا تورم الساقين وتجمع سوائل في البطن."
+      },
+      "stage": 1,
+      "camera": { "focus": "body" },
+      "labels": [{"structure": "^Right atrium$", "text": {"en": "Enlarged right atrium", "ar": "أذين أيمن متضخم"}}],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "fluid",
+          "count": 10,
+          "duration": 4,
+          "path": [
+            { "along": "^Inferior vena cava-th$" },
+            { "along": "^Inferior vena cava-ab$" },
+            { "along": "^Common iliac vein \\(left\\)$" },
+            { "along": "^External iliac vein \\(left\\)$" },
+            { "along": "^Femoral vein \\(left\\)$" }
+          ],
+          "size": 0.0022
+        },
+        { "type": "grow", "from": 0.6, "to": 1.0, "duration": 5 }
+      ]
+    },
+    {
+      "title": { "en": "What you feel", "ar": "ما تشعر به" },
+      "text": {
+        "en": "Breathlessness and tiredness with activity are the first signs. Later come chest pain or fainting on effort and swollen ankles.",
+        "ar": "ضيق التنفس والإرهاق مع المجهود هما أول العلامات، ثم يظهر لاحقًا ألم بالصدر أو إغماء مع المجهود وتورم القدمين."
+      },
+      "stage": 0.5,
+      "camera": { "focus": "chest" }
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "Treatment depends on the cause: lung or heart disease, clots, or a specific artery disease treated with vessel-widening drugs. Oxygen, diuretics and supervised exercise also help.",
+        "ar": "يعتمد العلاج على السبب: مرض بالرئة أو القلب، أو جلطات، أو مرض خاص بالشرايين يُعالج بأدوية موسعة للأوعية. ويفيد أيضًا الأكسجين ومدرات البول والتمارين تحت الإشراف."
+      },
+      "stage": 0.4,
+      "camera": { "focus": "heart" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "medicine",
+          "count": 10,
+          "duration": 3,
+          "path": [{"along": "^Superior vena cava$"}, {"structure": "^Right atrium$"}, {"structure": "^Right ventricle$"}, {"along": "^Pulmonary trunk$"}],
+          "size": 0.002
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": ["Breathlessness on effort", "Tiredness", "Chest pain or fainting during exercise", "Swollen ankles and abdomen", "Palpitations"],
+      "ar": ["ضيق تنفس مع المجهود", "إرهاق", "ألم بالصدر أو إغماء أثناء المجهود", "تورم القدمين والبطن", "خفقان"]
+    },
+    "causes": {
+      "en": [
+        "Left heart disease (most common)", "Lung disease such as COPD or fibrosis, or sleep apnoea", "Old blood clots in the lungs (CTEPH)",
+        "Pulmonary arterial hypertension (idiopathic, connective tissue disease, congenital heart disease, schistosomiasis)",
+        "Some drugs and toxins"
+      ],
+      "ar": [
+        "أمراض القلب الأيسر (الأكثر شيوعًا)", "أمراض الرئة مثل السدة الرئوية أو التليف، أو انقطاع النفس أثناء النوم", "جلطات رئوية قديمة",
+        "مرض الشرايين الرئوية (مجهول السبب، أمراض النسيج الضام، عيوب القلب الخلقية، البلهارسيا)", "بعض الأدوية والمواد السامة"
+      ]
+    },
+    "tests": {
+      "en": [
+        "Echocardiogram", "Right heart catheterisation (confirms the diagnosis)", "ECG and chest X-ray", "Lung function tests and CT",
+        "V/Q lung scan for old clots", "NT-proBNP blood test"
+      ],
+      "ar": [
+        "إيكو على القلب", "قسطرة القلب الأيمن (تؤكد التشخيص)", "رسم قلب وأشعة على الصدر", "اختبار وظائف التنفس وأشعة مقطعية",
+        "مسح رئوي للبحث عن جلطات قديمة", "تحليل NT-proBNP"
+      ]
+    },
+    "treatment": {
+      "en": [
+        "Treat the cause (heart, lung disease, sleep apnoea)", "Diuretics for fluid", "Oxygen if levels are low",
+        "Specific drugs for PAH (sildenafil, bosentan/macitentan, prostacyclins)", "Anticoagulation and surgery or balloon angioplasty for CTEPH"
+      ],
+      "ar": [
+        "علاج السبب (أمراض القلب أو الرئة أو انقطاع النفس)", "مدرات البول للتخلص من السوائل", "أكسجين عند انخفاضه",
+        "أدوية خاصة لارتفاع ضغط الشريان الرئوي (سيلدينافيل، بوسنتان، بروستاسيكلين)", "مسيلات الدم وجراحة أو بالون للجلطات القديمة"
+      ]
+    },
+    "prevention": {
+      "en": ["Control heart and lung disease", "Stop smoking", "Treat schistosomiasis early", "Avoid pregnancy without specialist advice"],
+      "ar": ["التحكم في أمراض القلب والرئة", "الإقلاع عن التدخين", "علاج البلهارسيا مبكرًا", "تجنب الحمل دون استشارة متخصصة"]
+    },
+    "redFlags": {
+      "en": ["Fainting or near-fainting", "Chest pain on effort", "Rapidly increasing leg swelling or weight", "Coughing up blood"],
+      "ar": ["إغماء أو شعور بقرب الإغماء", "ألم بالصدر مع المجهود", "زيادة سريعة في تورم الساقين أو الوزن", "كحة بدم"]
+    }
+  },
+  "clinical": {
+    "summary": "Pulmonary hypertension defined (ESC/ERS 2022) as mean pulmonary arterial pressure > 20 mmHg at rest on right heart catheterisation; pre-capillary PH also requires PVR > 2 WU. Five clinical groups: PAH, left heart disease, lung disease/hypoxia, CTEPH and multifactorial.",
+    "mechanism": [
+      "Vasoconstriction, endothelial dysfunction and vascular remodelling (intimal and medial hypertrophy, plexiform lesions) narrow pulmonary arterioles.",
+      "Pulmonary vascular resistance and pulmonary arterial pressure rise; the main pulmonary artery dilates.",
+      "The right ventricle hypertrophies to overcome the afterload.",
+      "Eventually the RV dilates and fails, with tricuspid regurgitation and right atrial enlargement.",
+      "Systemic venous congestion causes peripheral oedema, hepatomegaly and ascites; low output causes exertional syncope."
+    ]
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "id": "stomach-cancer",
+  "system": "digestive",
+  "name": { "en": "Stomach Cancer", "ar": "سرطان المعدة" },
+  "synonyms": [
+    "stomach cancer", "gastric cancer", "gastric carcinoma", "gastric adenocarcinoma", "stomach tumor", "stomach tumour", "gastric mass",
+    "سرطان المعدة", "ورم بالمعدة", "ورم في المعدة", "ورم خبيث بالمعدة", "كانسر المعدة"
+  ],
+  "complaints": [
+    "weight loss", "early satiety", "indigestion", "epigastric pain", "vomiting", "black stool", "anaemia", "difficulty swallowing", "نقص الوزن",
+    "شبع سريع", "عسر هضم", "ألم في فم المعدة", "ترجيع", "براز أسود", "أنيميا"
+  ],
+  "focus": "upperAbdomen",
+  "sex": null,
+  "involves": "^Stomach$|^Duodenum$|^Pancreas$",
+  "reveal": ["organs"],
+  "scale": {
+    "kind": "stage",
+    "levels": [
+      { "at": 0.0, "en": "Stage I", "ar": "المرحلة الأولى" },
+      { "at": 0.35, "en": "Stage II", "ar": "المرحلة الثانية" },
+      { "at": 0.6, "en": "Stage III", "ar": "المرحلة الثالثة" },
+      { "at": 0.85, "en": "Stage IV", "ar": "المرحلة الرابعة" }
+    ]
+  },
+  "default": 0.45,
+  "effects": [
+    { "type": "lesion", "targets": "^Stomach$", "at": {"structure": "^Stomach$", "rel": [0.3, 0.3, 0.6]}, "kind": "inflammation", "radius": 0.04 },
+    { "type": "tumor", "in": "^Stomach$", "rel": [0.25, 0.25, 0.6], "radius": 0.022, "style": "infiltrative" },
+    { "type": "lymphNodes", "stations": ["porta-hepatis"], "size": 0.008, "from": 0.35 },
+    { "type": "lymphNodes", "stations": ["para-aortic"], "size": 0.009, "from": 0.6 },
+    { "type": "lymphNodes", "stations": ["supraclavicular-left"], "size": 0.009, "from": 0.85 },
+    { "type": "metastases", "to": ["liver", "peritoneum"], "count": 3, "from": 0.85 },
+    { "type": "ascites", "value": 0.45, "from": 0.9 },
+    { "type": "pallor", "value": 0.45, "from": 0.3 }
+  ],
+  "story": [
+    {
+      "title": { "en": "Your stomach", "ar": "المعدة" },
+      "text": {
+        "en": "The stomach is a muscular bag under the left ribs. It stores food, mixes it with acid and passes it through its lower part (antrum) into the duodenum.",
+        "ar": "المعدة كيس عضلي تحت الضلوع اليسرى، تخزن الطعام وتخلطه بالحمض ثم تمرره من جزئها السفلي (الغار) إلى الاثنى عشر."
+      },
+      "stage": 0,
+      "camera": { "structure": "^Stomach$", "angle": "front", "zoom": 0.9 },
+      "labels": [
+        { "structure": "^Stomach$", "text": {"en": "Stomach", "ar": "المعدة"} },
+        { "structure": "^Duodenum$", "text": {"en": "Duodenum", "ar": "الاثنى عشر"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "food",
+          "count": 6,
+          "duration": 5,
+          "path": [
+            { "along": "^Oesophagus$", "start": 0.5 },
+            { "structure": "^Stomach$", "rel": [0.7, 0.8, 0.5] },
+            { "structure": "^Stomach$", "rel": [0.45, 0.35, 0.6] },
+            { "structure": "^Stomach$", "rel": [0.15, 0.3, 0.5] },
+            { "along": "^Duodenum$" }
+          ],
+          "size": 0.0045
+        }
+      ]
+    },
+    {
+      "title": { "en": "Years of irritation", "ar": "سنوات من الالتهاب" },
+      "text": {
+        "en": "Long-term H. pylori infection, smoking and very salty, smoked or pickled food inflame the lining. Over many years some cells change and become cancerous.",
+        "ar": "الإصابة الطويلة بجرثومة المعدة، والتدخين، والأطعمة شديدة الملوحة أو المدخنة أو المخللات تلهب البطانة، ومع سنوات طويلة تتغير بعض الخلايا وتصبح سرطانية."
+      },
+      "stage": 0.05,
+      "camera": { "structure": "^Stomach$", "angle": "front", "zoom": 0.8 },
+      "highlight": "^Stomach$",
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "bacteria",
+          "count": 14,
+          "duration": 4,
+          "path": [
+            { "structure": "^Stomach$", "rel": [0.7, 0.75, 0.6] },
+            { "structure": "^Stomach$", "rel": [0.45, 0.4, 0.65] },
+            { "structure": "^Stomach$", "rel": [0.25, 0.25, 0.6] }
+          ],
+          "size": 0.0018
+        },
+        { "type": "pulse", "at": {"structure": "^Stomach$", "rel": [0.25, 0.25, 0.6]}, "kind": "immune", "radius": 0.035, "period": 1.8 }
+      ]
+    },
+    {
+      "title": { "en": "The tumour", "ar": "الورم" },
+      "text": {
+        "en": "A tumour grows in the stomach wall, often in the lower part. It may cause indigestion, feeling full quickly, weight loss or slow bleeding that leads to anaemia.",
+        "ar": "ينمو ورم في جدار المعدة، غالبًا في الجزء السفلي، وقد يسبب عسر هضم وشبعًا سريعًا ونقصًا في الوزن أو نزيفًا بطيئًا يؤدي إلى الأنيميا."
+      },
+      "stage": 0.35,
+      "camera": { "structure": "^Stomach$", "angle": "front", "zoom": 0.7 },
+      "labels": [{"structure": "^Stomach$", "text": {"en": "Tumour", "ar": "الورم"}}],
+      "motions": [{"type": "grow", "from": 0.05, "to": 0.45, "duration": 5}]
+    },
+    {
+      "title": { "en": "Spread", "ar": "الانتشار" },
+      "text": {
+        "en": "Cancer cells can reach lymph nodes around the stomach, then the liver and the lining of the belly, sometimes a node above the left collarbone.",
+        "ar": "قد تصل الخلايا السرطانية إلى الغدد الليمفاوية حول المعدة، ثم إلى الكبد والغشاء المبطن للبطن، وأحيانًا إلى غدة فوق عظمة الترقوة اليسرى."
+      },
+      "stage": 1,
+      "camera": { "focus": "abdomen" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "cells",
+          "count": 6,
+          "duration": 5,
+          "path": [
+            { "structure": "^Stomach$", "rel": [0.25, 0.25, 0.6] },
+            { "station": "porta-hepatis" },
+            { "station": "para-aortic" },
+            { "station": "supraclavicular-left" }
+          ],
+          "size": 0.0026
+        },
+        {
+          "type": "flow",
+          "kind": "cells",
+          "count": 4,
+          "duration": 4,
+          "path": [{"structure": "^Stomach$", "rel": [0.25, 0.25, 0.6]}, {"structure": "^Splenic vein$"}, {"structure": "segment of liver"}],
+          "size": 0.0028
+        }
+      ]
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "Very early tumours can be removed through an endoscope. Most need chemotherapy and surgery to remove part or all of the stomach. Advanced disease uses chemotherapy, immunotherapy and targeted drugs.",
+        "ar": "الأورام المبكرة جدًا يمكن إزالتها بالمنظار، ومعظم الحالات تحتاج علاجًا كيماويًا وجراحة لاستئصال جزء من المعدة أو كلها، والحالات المتقدمة تُعالج بالكيماوي والعلاج المناعي والأدوية الموجهة."
+      },
+      "stage": 0.35,
+      "camera": { "structure": "^Stomach$", "angle": "front" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "medicine",
+          "count": 8,
+          "duration": 2.5,
+          "path": [{"along": "^Abdominal aorta$", "end": 0.25}, {"structure": "^Stomach$", "rel": [0.25, 0.25, 0.6]}],
+          "size": 0.0022
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Indigestion that does not go away", "Feeling full after small meals", "Unexplained weight loss", "Upper belly pain",
+        "Vomiting, black stools or anaemia", "Difficulty swallowing (tumours near the top)"
+      ],
+      "ar": [
+        "عسر هضم مستمر", "الشبع بعد وجبات صغيرة", "نقص وزن بدون سبب", "ألم أعلى البطن", "ترجيع أو براز أسود أو أنيميا",
+        "صعوبة البلع (في أورام أعلى المعدة)"
+      ]
+    },
+    "causes": {
+      "en": [
+        "Helicobacter pylori infection", "Smoking", "Diet high in salt, smoked and pickled foods (e.g. salted fish)", "Age over 50, male sex",
+        "Family history"
+      ],
+      "ar": ["عدوى جرثومة المعدة", "التدخين", "الأكل الغني بالملح والمدخن والمخلل (مثل الأسماك المملحة)", "السن فوق ٥٠ والذكور", "تاريخ عائلي"]
+    },
+    "tests": {
+      "en": [
+        "Upper endoscopy with biopsy", "CT scan of chest, abdomen and pelvis", "Endoscopic ultrasound", "Laparoscopy to check the belly lining",
+        "HER2, PD-L1 and MSI tests on the tumour"
+      ],
+      "ar": [
+        "منظار علوي مع أخذ عينة", "أشعة مقطعية على الصدر والبطن والحوض", "سونار بالمنظار", "منظار بطن لفحص الغشاء البريتوني",
+        "تحاليل على الورم مثل HER2 وPD-L1"
+      ]
+    },
+    "treatment": {
+      "en": [
+        "Endoscopic removal of very early cancer", "Chemotherapy before and after surgery (e.g. FLOT)",
+        "Partial or total gastrectomy with lymph node removal", "Immunotherapy and targeted drugs (e.g. trastuzumab for HER2+)",
+        "Nutritional and palliative support"
+      ],
+      "ar": [
+        "إزالة السرطان المبكر جدًا بالمنظار", "علاج كيماوي قبل الجراحة وبعدها (مثل FLOT)", "استئصال جزئي أو كلي للمعدة مع الغدد الليمفاوية",
+        "العلاج المناعي والأدوية الموجهة (مثل تراستوزوماب)", "دعم غذائي ورعاية تلطيفية"
+      ]
+    },
+    "prevention": {
+      "en": [
+        "Test for and treat H. pylori", "Eat less salty and smoked food, more fruit and vegetables", "Do not smoke",
+        "Endoscopy for persistent indigestion over 55 or with warning signs"
+      ],
+      "ar": [
+        "الكشف عن جرثومة المعدة وعلاجها", "تقليل الأطعمة المملحة والمدخنة والإكثار من الخضروات والفاكهة", "عدم التدخين",
+        "منظار لعسر الهضم المستمر بعد سن ٥٥ أو مع علامات الخطر"
+      ]
+    },
+    "redFlags": {
+      "en": ["Vomiting blood or black stools", "Vomiting everything you eat", "Difficulty swallowing", "Rapid weight loss"],
+      "ar": ["ترجيع دم أو براز أسود", "ترجيع كل ما تأكله", "صعوبة في البلع", "نقص سريع في الوزن"]
+    }
+  },
+  "clinical": {
+    "summary": "Gastric adenocarcinoma (intestinal or diffuse Lauren type), here antral. Intestinal type follows the Correa cascade from H. pylori gastritis. Staging by endoscopy/EUS, CT and diagnostic laparoscopy (TNM 8th). Locally advanced resectable disease receives perioperative FLOT with D2 gastrectomy; metastatic disease is treated with fluoropyrimidine-platinum chemotherapy plus nivolumab (PD-L1 CPS ≥ 5) or trastuzumab (HER2+) and zolbetuximab (claudin 18.2).",
+    "mechanism": [
+      "Chronic H. pylori gastritis progresses through atrophy and intestinal metaplasia to dysplasia (Correa cascade).",
+      "Dysplasia becomes invasive adenocarcinoma infiltrating the gastric wall.",
+      "Lymphatic spread to perigastric, coeliac and para-aortic nodes; Virchow's node in the left supraclavicular fossa.",
+      "Transcoelomic spread causes peritoneal carcinomatosis, malignant ascites and ovarian (Krukenberg) deposits.",
+      "Portal venous spread seeds the liver."
+    ]
+  }
+}

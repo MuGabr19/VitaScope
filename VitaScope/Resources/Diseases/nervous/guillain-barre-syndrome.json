@@ -1,0 +1,213 @@
+{
+  "id": "guillain-barre-syndrome",
+  "system": "nervous",
+  "name": { "en": "Guillain–Barré Syndrome", "ar": "متلازمة غيلان باريه" },
+  "synonyms": [
+    "guillain barre", "guillain-barre", "gbs", "aidp", "ascending paralysis", "acute polyneuropathy", "جيلان باريه", "غيلان باريه",
+    "متلازمة جيلان باريه", "شلل صاعد"
+  ],
+  "complaints": [
+    "leg weakness spreading up", "tingling feet and hands", "can't walk", "weakness after infection", "ضعف في الرجلين بيطلع لفوق",
+    "تنميل في الإيدين والرجلين", "مش قادر أمشي", "ضعف بعد دور برد أو إسهال"
+  ],
+  "focus": "body",
+  "sex": null,
+  "involves": "^Tibial nerve \\((left|right)\\)$|^Common fibular nerve \\((left|right)\\)$|^Deep fibular nerve \\((left|right)\\)$|^Superficial fibular nerve \\((left|right)\\)$|^Sciatic nerve \\((left|right)\\)$|^Femoral nerve \\((left|right)\\)$|^Median nerve \\((left|right)\\)$|^Ulnar nerve \\((left|right)\\)$|^Radial nerve \\((left|right)\\)$|^Spinal nerves$",
+  "reveal": ["nerves"],
+  "scale": {
+    "kind": "severity",
+    "levels": [
+      { "at": 0.0, "en": "Tingling, mild weakness", "ar": "تنميل وضعف بسيط" },
+      { "at": 0.4, "en": "Can't walk unaided", "ar": "لا يستطيع المشي بمفرده" },
+      { "at": 0.7, "en": "Bed-bound", "ar": "ملازم للفراش" },
+      { "at": 0.9, "en": "Needs a ventilator", "ar": "يحتاج جهاز تنفس" }
+    ]
+  },
+  "default": 0.5,
+  "effects": [
+    {
+      "type": "highlight",
+      "structures": "^Tibial nerve \\((left|right)\\)$|^Common fibular nerve \\((left|right)\\)$|^Deep fibular nerve \\((left|right)\\)$|^Superficial fibular nerve \\((left|right)\\)$"
+    },
+    { "type": "highlight", "structures": "^Sciatic nerve \\((left|right)\\)$|^Femoral nerve \\((left|right)\\)$", "from": 0.3 },
+    {
+      "type": "highlight",
+      "structures": "^Median nerve \\((left|right)\\)$|^Ulnar nerve \\((left|right)\\)$|^Radial nerve \\((left|right)\\)$",
+      "from": 0.5
+    },
+    { "type": "highlight", "structures": "^Intercostal nerves \\((left|right)\\)$|^Facial nerve \\(VII\\) \\((left|right)\\)$", "from": 0.75 },
+    { "type": "breathingDepth", "value": 0.55, "from": 0.8 },
+    { "type": "respRate", "value": 1.4, "from": 0.8 },
+    { "type": "heartRate", "value": 1.2, "from": 0.6 }
+  ],
+  "story": [
+    {
+      "title": { "en": "The body's wiring", "ar": "أسلاك الجسم" },
+      "text": {
+        "en": "Long nerves carry signals between the spinal cord and your muscles and skin. A fatty coat called myelin lets the signals travel fast.",
+        "ar": "أعصاب طويلة تنقل الإشارات بين النخاع الشوكي والعضلات والجلد، ويغلفها غشاء دهني اسمه الميالين يجعل الإشارة تسري بسرعة."
+      },
+      "stage": 0,
+      "camera": { "focus": "legs" },
+      "labels": [{"structure": "^Sciatic nerve \\(left\\)$", "text": {"en": "Leg nerve", "ar": "عصب الساق"}}],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "impulse",
+          "count": 10,
+          "duration": 1.6,
+          "path": [{"along": "^Spinal dura$"}, {"along": "^Sciatic nerve \\(left\\)$"}, {"along": "^Tibial nerve \\(left\\)$"}]
+        },
+        {
+          "type": "flow",
+          "kind": "impulse",
+          "count": 10,
+          "duration": 1.6,
+          "path": [{"along": "^Spinal dura$"}, {"along": "^Sciatic nerve \\(right\\)$"}, {"along": "^Tibial nerve \\(right\\)$"}]
+        }
+      ]
+    },
+    {
+      "title": { "en": "The immune system gets confused", "ar": "المناعة تخطئ الهدف" },
+      "text": {
+        "en": "A week or two after a stomach bug or a cold, antibodies made against the germ attack the nerves' own coating by mistake.",
+        "ar": "بعد أسبوع أو اثنين من نزلة معوية أو دور برد، تهاجم الأجسام المضادة التي صنعها الجسم ضد الميكروب غلافَ الأعصاب نفسه بالخطأ."
+      },
+      "stage": 0.2,
+      "camera": { "focus": "legs" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "immune",
+          "count": 8,
+          "duration": 3.5,
+          "path": [{"along": "^Femoral nerve \\(left\\)$"}, {"along": "^Tibial nerve \\(left\\)$"}],
+          "size": 0.0022
+        },
+        {
+          "type": "flow",
+          "kind": "immune",
+          "count": 8,
+          "duration": 3.5,
+          "path": [{"along": "^Femoral nerve \\(right\\)$"}, {"along": "^Tibial nerve \\(right\\)$"}],
+          "size": 0.0022
+        }
+      ]
+    },
+    {
+      "title": { "en": "Weakness climbs upward", "ar": "الضعف يصعد لأعلى" },
+      "text": {
+        "en": "The longest nerves fail first, so weakness and tingling start in the feet and climb up the legs to the arms over days.",
+        "ar": "الأعصاب الأطول تتأثر أولًا، لذلك يبدأ الضعف والتنميل في القدمين ثم يصعد للساقين ثم الذراعين خلال أيام."
+      },
+      "stage": 0.6,
+      "camera": { "focus": "body", "zoom": 1.35 },
+      "motions": [
+        {
+          "type": "wave",
+          "sequence": [
+            "^Tibial nerve \\((left|right)\\)$|^Common fibular nerve \\((left|right)\\)$|^Deep fibular nerve \\((left|right)\\)$|^Superficial fibular nerve \\((left|right)\\)$",
+            "^Sciatic nerve \\((left|right)\\)$|^Femoral nerve \\((left|right)\\)$", "^Spinal nerves$",
+            "^Median nerve \\((left|right)\\)$|^Ulnar nerve \\((left|right)\\)$|^Radial nerve \\((left|right)\\)$",
+            "^Intercostal nerves \\((left|right)\\)$|^Facial nerve \\(VII\\) \\((left|right)\\)$"
+          ],
+          "period": 0.8,
+          "cumulative": true
+        },
+        { "type": "grow", "from": 0.2, "to": 0.75, "duration": 5 }
+      ]
+    },
+    {
+      "title": { "en": "When breathing is affected", "ar": "عندما يتأثر التنفس" },
+      "text": {
+        "en": "In about a quarter of people the breathing muscles weaken, so patients are watched closely in hospital and some need a ventilator for a while.",
+        "ar": "عند حوالي ربع المرضى تضعف عضلات التنفس، لذلك يُتابع المريض بدقة في المستشفى وقد يحتاج بعضهم جهاز تنفس لفترة."
+      },
+      "stage": 0.9,
+      "camera": { "focus": "chest" },
+      "highlight": "^Intercostal nerves \\((left|right)\\)$|^Diaphragm$",
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "impulse",
+          "count": 3,
+          "duration": 4,
+          "path": [{"structure": "^Brainstem$"}, {"along": "^Intercostal nerves \\(left\\)$"}]
+        }
+      ]
+    },
+    {
+      "title": { "en": "Treatment and recovery", "ar": "العلاج والتعافي" },
+      "text": {
+        "en": "Immunoglobulin through a drip or plasma exchange calms the attack. Nerves then heal slowly; most people walk again within months.",
+        "ar": "الجلوبيولين المناعي بالوريد أو تغيير البلازما يهدئ الهجوم المناعي، ثم تلتئم الأعصاب ببطء ويعود معظم المرضى للمشي خلال شهور."
+      },
+      "stage": 0.3,
+      "camera": { "focus": "legs" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "medicine",
+          "count": 8,
+          "duration": 3,
+          "path": [{"along": "^Femoral nerve \\(left\\)$"}, {"along": "^Tibial nerve \\(left\\)$"}],
+          "size": 0.002
+        },
+        {
+          "type": "flow",
+          "kind": "medicine",
+          "count": 8,
+          "duration": 3,
+          "path": [{"along": "^Femoral nerve \\(right\\)$"}, {"along": "^Tibial nerve \\(right\\)$"}],
+          "size": 0.002
+        },
+        { "type": "grow", "from": 0.7, "to": 0.15, "duration": 5 }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Tingling in feet and hands", "Weakness starting in the legs and spreading upward", "Loss of reflexes", "Back or leg pain",
+        "Facial weakness, swallowing or breathing difficulty in severe cases"
+      ],
+      "ar": [
+        "تنميل في القدمين واليدين", "ضعف يبدأ في الساقين ويصعد لأعلى", "غياب ردود الأفعال العصبية", "ألم في الظهر أو الساقين",
+        "ضعف الوجه أو صعوبة البلع أو التنفس في الحالات الشديدة"
+      ]
+    },
+    "causes": {
+      "en": ["Infection 1–4 weeks earlier (Campylobacter diarrhoea, flu, CMV, Zika, COVID-19)", "Rarely after surgery or vaccination"],
+      "ar": ["عدوى قبلها بأسبوع إلى ٤ أسابيع (إسهال الكامبيلوباكتر، الإنفلونزا، فيروسات أخرى)", "نادرًا بعد جراحة أو تطعيم"]
+    },
+    "tests": {
+      "en": ["Nerve conduction studies", "Lumbar puncture (high protein, normal cells)", "Breathing capacity monitoring", "Blood tests"],
+      "ar": ["رسم الأعصاب", "بزل قطني (بروتين عالٍ وخلايا طبيعية)", "متابعة سعة التنفس", "تحاليل دم"]
+    },
+    "treatment": {
+      "en": [
+        "Intravenous immunoglobulin (IVIG)", "Plasma exchange", "Monitoring in hospital, ICU if breathing weakens",
+        "Clot prevention, pain control, physiotherapy and rehabilitation"
+      ],
+      "ar": [
+        "جلوبيولين مناعي بالوريد", "تغيير البلازما", "متابعة بالمستشفى ورعاية مركزة إذا ضعف التنفس",
+        "منع الجلطات وعلاج الألم والعلاج الطبيعي والتأهيل"
+      ]
+    },
+    "prevention": { "en": [], "ar": [] },
+    "redFlags": {
+      "en": ["Weakness that spreads quickly", "Breathlessness or difficulty swallowing", "Fast or irregular heartbeat, dizziness"],
+      "ar": ["ضعف ينتشر بسرعة", "ضيق تنفس أو صعوبة بلع", "سرعة أو عدم انتظام ضربات القلب أو دوخة"]
+    }
+  },
+  "clinical": {
+    "summary": "Guillain–Barré syndrome is an acute, immune-mediated polyradiculoneuropathy, typically post-infectious (Campylobacter jejuni, CMV, EBV, Zika), presenting with progressive symmetrical ascending weakness and areflexia over < 4 weeks. AIDP (demyelinating) predominates in Europe/North America; AMAN (axonal) is common in Asia. CSF shows albuminocytological dissociation. Treatment is IVIG or plasma exchange plus supportive care with FVC/NIF monitoring.",
+    "mechanism": [
+      "Molecular mimicry: antibodies against microbial antigens cross-react with peripheral nerve gangliosides (e.g. GM1, GQ1b).",
+      "Complement activation and macrophage invasion strip myelin at nerve roots and peripheral nerves (AIDP) or attack the axolemma (AMAN).",
+      "Conduction block occurs first in the longest fibres, producing distal-onset ascending weakness and areflexia.",
+      "Involvement of phrenic/intercostal and autonomic nerves leads to respiratory failure and dysautonomia.",
+      "Schwann-cell remyelination over weeks to months allows recovery."
+    ]
+  }
+}

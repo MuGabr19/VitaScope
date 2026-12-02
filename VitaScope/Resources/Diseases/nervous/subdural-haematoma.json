@@ -1,0 +1,175 @@
+{
+  "id": "subdural-haematoma",
+  "system": "nervous",
+  "name": { "en": "Subdural Haematoma", "ar": "نزيف تحت الأم الجافية (نزيف بين المخ والجمجمة)" },
+  "synonyms": [
+    "subdural haematoma", "subdural hematoma", "sdh", "chronic subdural", "head injury bleed", "نزيف تحت الجافية", "نزيف على المخ",
+    "نزيف بعد خبطة في الدماغ", "تجمع دموي على المخ"
+  ],
+  "complaints": [
+    "headache after fall", "confusion after head injury", "drowsiness", "worsening headache", "صداع بعد وقعة", "تشوش بعد خبطة", "نعاس",
+    "لخبطة في الكلام"
+  ],
+  "focus": "head",
+  "sex": null,
+  "involves": "^Parietal lobe$|^Frontal lobe$|^Walls of lateral ventricle$",
+  "reveal": ["nerves", "veins"],
+  "scale": {
+    "kind": "severity",
+    "levels": [{"at": 0.0, "en": "Small", "ar": "صغير"}, {"at": 0.4, "en": "Moderate", "ar": "متوسط"}, {"at": 0.7, "en": "Large, pressing", "ar": "كبير وضاغط"}]
+  },
+  "default": 0.5,
+  "effects": [
+    {
+      "type": "mass",
+      "in": "^Parietal lobe$",
+      "rel": [0.92, 0.75, 0.5],
+      "radius": 0.028,
+      "kind": "hematoma",
+      "onSurface": true,
+      "count": 3,
+      "spread": 0.18
+    },
+    { "type": "shrink", "structures": "^Parietal lobe$|^Frontal lobe$", "factor": 0.95, "toward": [0.2, 0.5, 0.5], "from": 0.3 },
+    { "type": "shrink", "structures": "^Walls of lateral ventricle$", "factor": 0.8, "toward": [0.2, 0.5, 0.5], "from": 0.5 },
+    {
+      "type": "lesion",
+      "targets": "^Parietal lobe$|^Frontal lobe$|^Temporal lobe$",
+      "at": { "structure": "^Parietal lobe$", "rel": [0.92, 0.75, 0.5] },
+      "kind": "ischemia",
+      "radius": 0.05,
+      "from": 0.6
+    }
+  ],
+  "story": [
+    {
+      "title": { "en": "Between brain and skull", "ar": "بين المخ والجمجمة" },
+      "text": {
+        "en": "Small bridging veins cross the thin space between the brain and its tough outer covering. In older people the brain shrinks and these veins are stretched.",
+        "ar": "أوردة صغيرة تعبر المسافة الرفيعة بين المخ وغشائه الخارجي القوي. مع التقدم في السن ينكمش المخ فتُشد هذه الأوردة."
+      },
+      "stage": 0,
+      "camera": { "structure": "^Parietal lobe$", "angle": "left" },
+      "labels": [{"structure": "^Dural venous sinuses$", "text": {"en": "Venous sinuses", "ar": "الجيوب الوريدية"}}],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "deoxygenated",
+          "count": 10,
+          "duration": 3,
+          "path": [
+            { "structure": "^Parietal lobe$", "rel": [0.9, 0.9, 0.6] },
+            { "structure": "^Dural venous sinuses$" },
+            { "along": "^Internal jugular vein \\(left\\)$" }
+          ],
+          "size": 0.002
+        }
+      ]
+    },
+    {
+      "title": { "en": "A vein tears", "ar": "تمزق وريد" },
+      "text": {
+        "en": "A fall or knock, sometimes a minor one, tears a bridging vein. Blood seeps slowly into the space, especially in people on blood thinners.",
+        "ar": "وقعة أو خبطة، وأحيانًا بسيطة، تمزق أحد هذه الأوردة فيتسرب الدم ببطء، خاصة عند من يتناولون مسيلات الدم."
+      },
+      "stage": 0.25,
+      "camera": { "structure": "^Parietal lobe$", "angle": "left" },
+      "motions": [
+        { "type": "pulse", "at": {"structure": "^Parietal lobe$", "rel": [0.92, 0.75, 0.5]}, "kind": "blood", "radius": 0.03, "period": 1.1 },
+        { "type": "grow", "from": 0.05, "to": 0.45, "duration": 5 }
+      ]
+    },
+    {
+      "title": { "en": "Pressure on the brain", "ar": "ضغط على المخ" },
+      "text": {
+        "en": "Over days or weeks the collection grows, pushes the brain aside and squeezes the fluid spaces in the middle.",
+        "ar": "على مدار أيام أو أسابيع يكبر التجمع ويدفع المخ للجانب ويضغط على تجاويف السائل في المنتصف."
+      },
+      "stage": 0.75,
+      "camera": { "focus": "head", "angle": "front" },
+      "highlight": "^Walls of lateral ventricle$",
+      "labels": [{"structure": "^Walls of lateral ventricle$", "text": {"en": "Pushed aside", "ar": "مدفوع للجانب"}}],
+      "motions": [
+        { "type": "pulse", "at": {"structure": "^Parietal lobe$", "rel": [0.92, 0.75, 0.5]}, "kind": "fluid", "radius": 0.07, "period": 2.2 },
+        { "type": "grow", "from": 0.45, "to": 0.85, "duration": 5 }
+      ]
+    },
+    {
+      "title": { "en": "What you notice", "ar": "ماذا تلاحظ" },
+      "text": {
+        "en": "Headache, confusion, drowsiness, weakness of one side or unsteady walking, sometimes appearing weeks after the fall.",
+        "ar": "صداع وتشوش ونعاس وضعف في جانب واحد أو عدم ثبات في المشي، وقد تظهر بعد أسابيع من الوقعة."
+      },
+      "stage": 0.6,
+      "camera": { "focus": "head" }
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "Small collections may be watched with scans. Larger ones are drained through small holes in the skull (burr holes) or an operation. Blood thinners are reviewed.",
+        "ar": "التجمعات الصغيرة قد تُتابع بالأشعة. أما الكبيرة فتُسحب من خلال فتحات صغيرة في الجمجمة أو بجراحة، ويُراجع الطبيب أدوية السيولة."
+      },
+      "stage": 0.3,
+      "camera": { "structure": "^Parietal lobe$", "angle": "left" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "blood",
+          "count": 8,
+          "duration": 2,
+          "path": [
+            { "structure": "^Parietal lobe$", "rel": [0.92, 0.75, 0.5] },
+            { "structure": "^Parietal lobe$", "rel": [1.0, 0.95, 0.5] },
+            { "structure": "^Bones of cranium$", "rel": [1.0, 0.85, 0.5] }
+          ],
+          "size": 0.002
+        },
+        { "type": "grow", "from": 0.6, "to": 0.1, "duration": 4 }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Headache that keeps getting worse", "Confusion or memory problems", "Drowsiness", "Weakness or numbness on one side", "Unsteady walking",
+        "Slurred speech"
+      ],
+      "ar": ["صداع يزداد تدريجيًا", "تشوش أو مشكلات في الذاكرة", "نعاس", "ضعف أو تنميل في جانب واحد", "عدم ثبات في المشي", "ثقل في الكلام"]
+    },
+    "causes": {
+      "en": ["Head injury, even minor", "Older age (brain shrinkage)", "Blood thinners", "Heavy alcohol use", "Repeated falls"],
+      "ar": ["إصابة في الرأس ولو بسيطة", "التقدم في السن (انكماش المخ)", "مسيلات الدم", "الإفراط في الكحوليات", "تكرار الوقوع"]
+    },
+    "tests": {
+      "en": ["CT scan of the brain", "MRI in some cases", "Clotting tests"],
+      "ar": ["أشعة مقطعية على المخ", "رنين مغناطيسي في بعض الحالات", "تحاليل سيولة الدم"]
+    },
+    "treatment": {
+      "en": [
+        "Observation with repeat scans for small bleeds", "Burr-hole drainage", "Craniotomy for large or acute bleeds", "Reversing blood thinners",
+        "Embolisation of the middle meningeal artery to prevent recurrence"
+      ],
+      "ar": [
+        "المتابعة بالأشعة للنزيف الصغير", "تفريغ النزيف من فتحات صغيرة في الجمجمة", "جراحة فتح الجمجمة للنزيف الكبير أو الحاد",
+        "إيقاف أو عكس مفعول مسيلات الدم", "قسطرة لسد الشريان السحائي الأوسط لمنع تكرار النزيف"
+      ]
+    },
+    "prevention": {
+      "en": ["Prevent falls (good lighting, no loose rugs)", "Review blood thinners regularly"],
+      "ar": ["الوقاية من الوقوع (إضاءة جيدة وإزالة السجاجيد المنزلقة)", "مراجعة أدوية السيولة بانتظام"]
+    },
+    "redFlags": {
+      "en": ["Worsening headache or drowsiness after a head injury", "Weakness, confusion or a seizure", "Any head injury while on blood thinners"],
+      "ar": ["صداع أو نعاس يزداد بعد إصابة في الرأس", "ضعف أو تشوش أو تشنج", "أي خبطة في الرأس أثناء تناول مسيلات الدم"]
+    }
+  },
+  "clinical": {
+    "summary": "Subdural haematoma is blood between the dura and arachnoid, usually from tearing of bridging veins. Acute SDH follows significant trauma; chronic SDH typically affects older or anticoagulated patients after minor trauma and presents subacutely with headache, cognitive decline or hemiparesis. CT shows a crescentic collection; symptomatic or large collections need burr-hole drainage or craniotomy.",
+    "mechanism": [
+      "Brain atrophy stretches bridging veins crossing the subdural space.",
+      "Acceleration–deceleration shears a vein, producing venous bleeding into the dural border cell layer.",
+      "In chronic SDH, inflammation and fragile neomembranes cause repeated micro-bleeds and enlargement.",
+      "Mass effect causes midline shift and compression of the lateral ventricle, then raised ICP and possible herniation."
+    ]
+  }
+}

@@ -1,0 +1,203 @@
+{
+  "id": "acute-appendicitis",
+  "system": "digestive",
+  "name": { "en": "Acute Appendicitis", "ar": "التهاب الزائدة الدودية الحاد" },
+  "synonyms": [
+    "appendicitis", "acute appendicitis", "perforated appendix", "appendix abscess", "appendiceal abscess", "inflamed appendix", "الزائدة الدودية",
+    "التهاب الزائدة", "التهاب الزايدة", "الزايدة", "انفجار الزائدة", "التهاب الزائدة الدودية"
+  ],
+  "complaints": [
+    "right lower abdominal pain", "pain around the navel", "loss of appetite", "nausea", "vomiting", "fever", "ألم أسفل البطن يمين", "ألم حول السرة",
+    "فقدان الشهية", "غثيان", "ترجيع", "حرارة"
+  ],
+  "focus": "abdomen",
+  "sex": null,
+  "involves": "^Vermiform appendix$|^Meso-appendix$|^Ascending colon$",
+  "reveal": ["organs"],
+  "scale": {
+    "kind": "severity",
+    "levels": [
+      { "at": 0.0, "en": "Early", "ar": "مبكر" },
+      { "at": 0.4, "en": "Suppurative", "ar": "صديدي" },
+      { "at": 0.65, "en": "Gangrenous", "ar": "غرغريني" },
+      { "at": 0.85, "en": "Perforated", "ar": "منفجر" }
+    ]
+  },
+  "default": 0.45,
+  "effects": [
+    { "type": "mass", "in": "^Vermiform appendix$", "rel": [0.18, 0.5, 0.5], "radius": 0.003, "kind": "stone", "count": 1, "spread": 0 },
+    {
+      "type": "lesion",
+      "targets": "^Vermiform appendix$|^Meso-appendix$",
+      "at": { "structure": "^Vermiform appendix$", "rel": [0.55, 0.5, 0.5] },
+      "kind": "inflammation",
+      "radius": 0.045
+    },
+    { "type": "enlarge", "structures": "^Vermiform appendix$", "factor": 1.6 },
+    {
+      "type": "lesion",
+      "targets": "^Vermiform appendix$",
+      "at": { "structure": "^Vermiform appendix$", "rel": [0.85, 0.5, 0.5] },
+      "kind": "infarct",
+      "radius": 0.015,
+      "from": 0.65
+    },
+    {
+      "type": "mass",
+      "in": "^Vermiform appendix$",
+      "rel": [0.85, 0.3, 0.5],
+      "radius": 0.015,
+      "kind": "abscess",
+      "count": 1,
+      "spread": 0,
+      "onSurface": true,
+      "from": 0.85
+    },
+    {
+      "type": "lesion",
+      "targets": "^Vermiform appendix$|^Meso-appendix$|^Ascending colon$|^Jejunum$",
+      "at": { "structure": "^Vermiform appendix$", "rel": [0.6, 0.5, 0.5] },
+      "kind": "infection",
+      "radius": 0.06,
+      "from": 0.85
+    },
+    { "type": "heartRate", "value": 1.25 }
+  ],
+  "story": [
+    {
+      "title": { "en": "Your appendix", "ar": "الزائدة الدودية" },
+      "text": {
+        "en": "The appendix is a small, finger-shaped tube hanging from the start of the large bowel, in the lower right part of the belly.",
+        "ar": "الزائدة الدودية أنبوب صغير يشبه الإصبع يتدلى من بداية الأمعاء الغليظة في الجزء الأيمن السفلي من البطن."
+      },
+      "stage": 0,
+      "camera": { "structure": "^Vermiform appendix$", "angle": "front", "zoom": 0.8 },
+      "labels": [
+        { "structure": "^Vermiform appendix$", "text": {"en": "Appendix", "ar": "الزائدة الدودية"} },
+        { "structure": "^Ascending colon$", "text": {"en": "Large bowel", "ar": "الأمعاء الغليظة"} }
+      ],
+      "motions": [{"type": "flow", "kind": "food", "count": 6, "duration": 5, "path": [{"along": "^Ascending colon$", "reverse": true}], "size": 0.004}]
+    },
+    {
+      "title": { "en": "A blockage", "ar": "الانسداد" },
+      "text": {
+        "en": "The opening of the appendix gets blocked, often by a small hard piece of stool or swollen lymph tissue. Mucus and germs build up inside.",
+        "ar": "تُسد فتحة الزائدة غالبًا بقطعة صغيرة صلبة من البراز أو بتورم الأنسجة الليمفاوية، فتتجمع الإفرازات والميكروبات بداخلها."
+      },
+      "stage": 0.15,
+      "camera": { "structure": "^Vermiform appendix$", "angle": "front", "zoom": 0.6 },
+      "motions": [
+        { "type": "pulse", "at": {"structure": "^Vermiform appendix$", "rel": [0.18, 0.5, 0.5]}, "kind": "food", "radius": 0.012, "period": 1.6 },
+        { "type": "grow", "from": 0.05, "to": 0.3, "duration": 4 }
+      ]
+    },
+    {
+      "title": { "en": "Inflammation", "ar": "الالتهاب" },
+      "text": {
+        "en": "The appendix swells, fills with pus and becomes inflamed. Pain usually starts around the navel, then moves to the lower right belly, with loss of appetite and nausea.",
+        "ar": "تتورم الزائدة وتمتلئ بالصديد وتلتهب. يبدأ الألم عادة حول السرة ثم ينتقل إلى أسفل البطن يمينًا، مع فقدان الشهية والغثيان."
+      },
+      "stage": 0.45,
+      "camera": { "structure": "^Vermiform appendix$", "angle": "front", "zoom": 0.6 },
+      "highlight": "^Vermiform appendix$",
+      "motions": [
+        { "type": "pulse", "at": {"structure": "^Vermiform appendix$", "rel": [0.55, 0.5, 0.5]}, "kind": "bacteria", "radius": 0.02, "period": 1.2 },
+        {
+          "type": "flow",
+          "kind": "immune",
+          "count": 8,
+          "duration": 3,
+          "path": [{"along": "^Superior mesenteric artery$"}, {"structure": "^Vermiform appendix$", "rel": [0.55, 0.5, 0.5]}],
+          "size": 0.002
+        },
+        { "type": "grow", "from": 0.3, "to": 0.6, "duration": 5 }
+      ]
+    },
+    {
+      "title": { "en": "If it bursts", "ar": "إذا انفجرت" },
+      "text": {
+        "en": "Without treatment the wall can die and burst, usually after 1–3 days. Pus spreads into the belly (peritonitis) or forms an abscess. This is serious.",
+        "ar": "بدون علاج قد يموت جدار الزائدة وتنفجر، عادة بعد يوم إلى ثلاثة أيام، فينتشر الصديد في البطن (التهاب بريتوني) أو يتكون خراج، وهذه حالة خطيرة."
+      },
+      "stage": 1,
+      "camera": { "structure": "^Vermiform appendix$", "angle": "front", "zoom": 0.8 },
+      "labels": [{"structure": "^Vermiform appendix$", "text": {"en": "Abscess", "ar": "خراج"}}],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "pus",
+          "count": 12,
+          "duration": 3.5,
+          "path": [
+            { "structure": "^Vermiform appendix$", "rel": [0.85, 0.3, 0.5] },
+            { "structure": "^Jejunum$", "rel": [0.25, 0.3, 0.6] },
+            { "structure": "^Jejunum$", "rel": [0.5, 0.2, 0.7] },
+            { "structure": "^Jejunum$", "rel": [0.7, 0.4, 0.7] }
+          ],
+          "size": 0.0025
+        }
+      ]
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "Most people have the appendix removed, usually by keyhole surgery, and go home within a day or two. Some simple cases can be treated with antibiotics alone.",
+        "ar": "يتم استئصال الزائدة لمعظم المرضى، غالبًا بالمنظار الجراحي، والعودة للمنزل خلال يوم أو يومين. وبعض الحالات البسيطة يمكن علاجها بالمضادات الحيوية فقط."
+      },
+      "stage": 0.3,
+      "camera": { "focus": "abdomen" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "medicine",
+          "count": 8,
+          "duration": 2.6,
+          "path": [{"along": "^Superior mesenteric artery$"}, {"structure": "^Vermiform appendix$", "rel": [0.55, 0.5, 0.5]}],
+          "size": 0.002
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Pain starting around the navel then moving to the lower right belly", "Pain worse on moving or coughing", "Loss of appetite",
+        "Nausea or vomiting", "Mild fever"
+      ],
+      "ar": ["ألم يبدأ حول السرة ثم ينتقل إلى أسفل البطن يمينًا", "ألم يزيد مع الحركة أو الكحة", "فقدان الشهية", "غثيان أو ترجيع", "حرارة خفيفة"]
+    },
+    "causes": {
+      "en": ["Blockage by a hard stool pellet (faecolith)", "Swollen lymph tissue after an infection", "Most common age 10–30, but can happen at any age"],
+      "ar": ["انسداد بقطعة براز متحجرة", "تورم الأنسجة الليمفاوية بعد عدوى", "الأكثر شيوعًا بين ١٠ و٣٠ سنة لكن قد يحدث في أي سن"]
+    },
+    "tests": {
+      "en": [
+        "Examination of the belly", "Blood count and CRP", "Ultrasound (first choice in children and pregnancy)", "CT scan in adults when unclear",
+        "Pregnancy test in women"
+      ],
+      "ar": [
+        "فحص البطن", "صورة دم كاملة ودلالة الالتهاب CRP", "سونار (الاختيار الأول للأطفال والحوامل)", "أشعة مقطعية للبالغين عند عدم الوضوح",
+        "اختبار حمل للسيدات"
+      ]
+    },
+    "treatment": {
+      "en": ["Laparoscopic appendicectomy", "Antibiotics", "Drainage of an abscess", "Antibiotics alone in selected uncomplicated cases"],
+      "ar": ["استئصال الزائدة بالمنظار", "مضادات حيوية", "تصريف الخراج إن وجد", "مضادات حيوية فقط في حالات بسيطة مختارة"]
+    },
+    "prevention": { "en": [], "ar": [] },
+    "redFlags": {
+      "en": ["Pain that gets steadily worse", "Pain spreading over the whole belly", "High fever or shivering", "Hard, rigid belly"],
+      "ar": ["ألم يزداد تدريجيًا", "ألم ينتشر في البطن كله", "حرارة عالية أو رعشة", "بطن صلب متخشب"]
+    }
+  },
+  "clinical": {
+    "summary": "Acute inflammation of the vermiform appendix, usually from luminal obstruction (faecolith, lymphoid hyperplasia). Classic migratory periumbilical-to-RIF pain with anorexia; tenderness at McBurney's point, Rovsing and psoas signs. Risk scores (Alvarado, AIR) guide imaging: ultrasound first in children and pregnancy, CT in adults. Laparoscopic appendicectomy is standard; non-operative antibiotic management is an option in selected CT-confirmed uncomplicated cases without an appendicolith.",
+    "mechanism": [
+      "Luminal obstruction traps mucus; intraluminal pressure rises.",
+      "Distension stimulates visceral afferents (T10), giving vague periumbilical pain.",
+      "Venous congestion and bacterial overgrowth cause transmural suppurative inflammation; parietal peritoneal irritation localises pain to the RIF.",
+      "Arterial compromise leads to gangrene, usually of the antimesenteric wall or tip.",
+      "Perforation produces a periappendiceal abscess or generalised peritonitis."
+    ]
+  }
+}

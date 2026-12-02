@@ -1,0 +1,274 @@
+{
+  "id": "lung-cancer",
+  "system": "respiratory",
+  "name": { "en": "Lung Cancer", "ar": "سرطان الرئة" },
+  "synonyms": [
+    "lung cancer", "bronchogenic carcinoma", "lung carcinoma", "non-small cell lung cancer", "nsclc", "small cell lung cancer", "sclc",
+    "lung adenocarcinoma", "lung mass", "lung tumor", "lung tumour", "سرطان الرئة", "سرطان الرئه", "ورم بالرئة", "ورم في الرئة", "ورم خبيث بالرئة",
+    "كانسر الرئة"
+  ],
+  "complaints": ["haemoptysis", "hemoptysis", "coughing blood", "weight loss", "chronic cough", "hoarseness", "كحة بدم", "نقص الوزن", "كحة مستمرة", "بحة في الصوت"],
+  "focus": "lungs",
+  "sex": null,
+  "involves": "^Superior lobe of right lung$|^Right superior lobar bronchus$|^Apical segmental bronchus of right lung",
+  "reveal": ["organs"],
+  "scale": {
+    "kind": "stage",
+    "levels": [
+      { "at": 0.0, "en": "Stage I", "ar": "المرحلة الأولى" },
+      { "at": 0.35, "en": "Stage II", "ar": "المرحلة الثانية" },
+      { "at": 0.6, "en": "Stage III", "ar": "المرحلة الثالثة" },
+      { "at": 0.85, "en": "Stage IV", "ar": "المرحلة الرابعة" }
+    ]
+  },
+  "default": 0.45,
+  "effects": [
+    { "type": "tumor", "in": "^Superior lobe of right lung$", "rel": [0.38, 0.62, 0.58], "radius": 0.024, "style": "spiculated" },
+    { "type": "lymphNodes", "stations": ["hilar-right"], "size": 0.009, "from": 0.35 },
+    { "type": "lymphNodes", "stations": ["subcarinal", "paratracheal"], "size": 0.01, "from": 0.6 },
+    { "type": "lymphNodes", "stations": ["supraclavicular-right"], "size": 0.008, "from": 0.75 },
+    {
+      "type": "lesion",
+      "targets": "^Inferior lobe of right lung$",
+      "at": { "structure": "^Inferior lobe of right lung$", "rel": [0.5, 0.0, 0.4] },
+      "kind": "effusion",
+      "radius": 0.07,
+      "from": 0.85
+    },
+    { "type": "metastases", "to": ["brain", "bone", "liver", "adrenal"], "count": 2, "from": 0.85 },
+    { "type": "respRate", "value": 1.3 },
+    { "type": "breathingDepth", "value": 0.8 }
+  ],
+  "story": [
+    {
+      "title": { "en": "Your lungs", "ar": "الرئتان" },
+      "text": {
+        "en": "Air travels down the windpipe into branching airways that end in millions of tiny air sacs. There, oxygen passes into your blood.",
+        "ar": "يدخل الهواء من القصبة الهوائية إلى شُعب تتفرع حتى تنتهي بملايين الحويصلات الهوائية الصغيرة، وهناك ينتقل الأكسجين إلى الدم."
+      },
+      "stage": 0,
+      "camera": { "focus": "lungs" },
+      "labels": [
+        { "structure": "^Trachea$", "text": {"en": "Windpipe", "ar": "القصبة الهوائية"} },
+        { "structure": "^Superior lobe of right lung$", "text": {"en": "Right upper lobe", "ar": "الفص العلوي الأيمن"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "air",
+          "count": 12,
+          "duration": 2.2,
+          "path": [
+            { "along": "^Trachea$" },
+            { "along": "^Right main bronchus$" },
+            { "along": "^Right superior lobar bronchus$" },
+            { "structure": "^Superior lobe of right lung$", "rel": [0.38, 0.62, 0.58] }
+          ],
+          "size": 0.0025
+        },
+        {
+          "type": "flow",
+          "kind": "air",
+          "count": 8,
+          "duration": 2.2,
+          "path": [{"along": "^Trachea$"}, {"along": "^Left main bronchus$"}, {"along": "^Left inferior lobar bronchus$"}],
+          "size": 0.0025
+        }
+      ]
+    },
+    {
+      "title": { "en": "How it starts", "ar": "كيف يبدأ" },
+      "text": {
+        "en": "Years of smoke damage the cells lining an airway. One cell's genes change so it keeps dividing out of control and forms a small lump.",
+        "ar": "يؤذي التدخين على مدى سنوات الخلايا المبطنة للشُعب الهوائية، فتتغير جينات إحدى الخلايا وتبدأ في الانقسام دون توقف مكوّنة كتلة صغيرة."
+      },
+      "stage": 0.05,
+      "camera": { "structure": "^Superior lobe of right lung$", "angle": "front", "zoom": 1.1 },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "smoke",
+          "count": 14,
+          "duration": 2.6,
+          "path": [
+            { "along": "^Trachea$" },
+            { "along": "^Right main bronchus$" },
+            { "along": "^Right superior lobar bronchus$" },
+            { "structure": "^Superior lobe of right lung$", "rel": [0.38, 0.62, 0.58] }
+          ],
+          "size": 0.0028
+        },
+        {
+          "type": "pulse",
+          "at": { "structure": "^Superior lobe of right lung$", "rel": [0.38, 0.62, 0.58] },
+          "kind": "cells",
+          "radius": 0.02,
+          "period": 1.6
+        },
+        { "type": "grow", "from": 0.0, "to": 0.15, "duration": 4 }
+      ]
+    },
+    {
+      "title": { "en": "The tumour", "ar": "الورم" },
+      "text": {
+        "en": "The lump grows inside the lung and sends finger-like strands into the healthy tissue around it. Early on it often causes no symptoms.",
+        "ar": "تكبر الكتلة داخل الرئة وتمد امتدادات تشبه الأصابع في النسيج السليم حولها، وغالبًا لا تسبب أعراضًا في البداية."
+      },
+      "stage": 0.3,
+      "camera": { "structure": "^Superior lobe of right lung$", "angle": "front", "zoom": 0.9 },
+      "highlight": "^Superior lobe of right lung$",
+      "motions": [{"type": "grow", "from": 0.1, "to": 0.5, "duration": 5}]
+    },
+    {
+      "title": { "en": "Spread to lymph nodes", "ar": "الانتشار للغدد الليمفاوية" },
+      "text": {
+        "en": "Cancer cells can travel to the lymph nodes at the root of the lung and in the middle of the chest. This decides the stage and the treatment.",
+        "ar": "قد تنتقل الخلايا السرطانية إلى الغدد الليمفاوية عند جذر الرئة ووسط الصدر، وهذا يحدد المرحلة ونوع العلاج."
+      },
+      "stage": 0.7,
+      "camera": { "focus": "chest" },
+      "labels": [{"structure": "^Right main bronchus$", "text": {"en": "Lung root", "ar": "جذر الرئة"}}],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "cells",
+          "count": 6,
+          "duration": 5,
+          "path": [
+            { "structure": "^Superior lobe of right lung$", "rel": [0.38, 0.62, 0.58] },
+            { "station": "hilar-right" },
+            { "station": "subcarinal" },
+            { "station": "paratracheal" },
+            { "station": "supraclavicular-right" }
+          ],
+          "size": 0.0026
+        },
+        { "type": "grow", "from": 0.45, "to": 0.8, "duration": 5 }
+      ]
+    },
+    {
+      "title": { "en": "Advanced disease", "ar": "المرحلة المتقدمة" },
+      "text": {
+        "en": "In stage IV the cancer reaches other organs such as the brain, bones, liver or adrenal glands, or fluid collects around the lung.",
+        "ar": "في المرحلة الرابعة يصل السرطان إلى أعضاء أخرى مثل المخ أو العظام أو الكبد أو الغدة الكظرية، أو تتجمع سوائل حول الرئة."
+      },
+      "stage": 1,
+      "camera": { "focus": "body" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "cells",
+          "count": 3,
+          "duration": 6,
+          "path": [
+            { "structure": "^Superior lobe of right lung$", "rel": [0.38, 0.62, 0.58] },
+            { "structure": "^Right superior pulmonary vein$" },
+            { "structure": "^Left atrium$" },
+            { "structure": "^Left ventricle$", "rel": [0.4, 0.6, 0.5] },
+            { "along": "^Ascending aorta$" },
+            { "along": "^Aortic arch$" },
+            { "along": "^Left common carotid artery$" },
+            { "along": "^Internal carotid artery \\(left\\)$" },
+            { "structure": "^Frontal lobe$", "rel": [0.7, 0.5, 0.6] }
+          ],
+          "size": 0.0028
+        },
+        {
+          "type": "flow",
+          "kind": "cells",
+          "count": 3,
+          "duration": 6,
+          "path": [
+            { "structure": "^Superior lobe of right lung$", "rel": [0.38, 0.62, 0.58] },
+            { "structure": "^Right superior pulmonary vein$" },
+            { "structure": "^Left atrium$" },
+            { "structure": "^Left ventricle$", "rel": [0.4, 0.6, 0.5] },
+            { "along": "^Ascending aorta$" },
+            { "along": "^Aortic arch$" },
+            { "along": "^Thoracic aorta$" },
+            { "along": "^Abdominal aorta$", "end": 0.3 },
+            { "structure": "^Suprarenal gland \\(left\\)$" }
+          ],
+          "size": 0.0028
+        },
+        {
+          "type": "flow",
+          "kind": "cells",
+          "count": 3,
+          "duration": 6,
+          "path": [
+            { "structure": "^Superior lobe of right lung$", "rel": [0.38, 0.62, 0.58] },
+            { "structure": "^Right superior pulmonary vein$" },
+            { "structure": "^Left atrium$" },
+            { "structure": "^Left ventricle$", "rel": [0.4, 0.6, 0.5] },
+            { "along": "^Ascending aorta$" },
+            { "along": "^Aortic arch$" },
+            { "along": "^Thoracic aorta$" },
+            { "structure": "^Vertebra T12$" }
+          ],
+          "size": 0.0028
+        }
+      ]
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "Early tumours are often removed by surgery or treated with focused radiation. Later stages use chemotherapy, targeted drugs and immunotherapy. Stopping smoking helps at every stage.",
+        "ar": "الأورام المبكرة كثيرًا ما تُستأصل جراحيًا أو تُعالج بإشعاع مركّز، أما المراحل المتأخرة فتُعالج بالكيماوي والأدوية الموجهة والعلاج المناعي. والإقلاع عن التدخين يفيد في كل مرحلة."
+      },
+      "stage": 0.3,
+      "camera": { "structure": "^Superior lobe of right lung$", "angle": "right" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "medicine",
+          "count": 10,
+          "duration": 2.4,
+          "path": [
+            { "along": "^Pulmonary trunk$" },
+            { "along": "^Right pulmonary artery$" },
+            { "structure": "^Superior lobe of right lung$", "rel": [0.38, 0.62, 0.58] }
+          ],
+          "size": 0.0022
+        },
+        { "type": "grow", "from": 0.5, "to": 0.1, "duration": 5 }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": ["Cough that does not go away", "Coughing up blood", "Chest pain", "Shortness of breath", "Unexplained weight loss", "Hoarse voice"],
+      "ar": ["كحة مستمرة لا تتحسن", "كحة مصحوبة بدم", "ألم في الصدر", "ضيق في التنفس", "فقدان وزن بدون سبب", "بحة في الصوت"]
+    },
+    "causes": {
+      "en": ["Smoking (the main cause)", "Second-hand smoke", "Radon and asbestos exposure", "Air pollution", "Family history"],
+      "ar": ["التدخين (السبب الرئيسي)", "التدخين السلبي", "التعرض للرادون أو الأسبستوس", "تلوث الهواء", "وجود تاريخ عائلي"]
+    },
+    "tests": {
+      "en": ["Chest CT scan", "PET-CT to check spread", "Biopsy (bronchoscopy or needle)", "Brain MRI in advanced stages"],
+      "ar": ["أشعة مقطعية على الصدر", "أشعة PET-CT لمعرفة الانتشار", "أخذ عينة (منظار شُعبي أو بالإبرة)", "رنين على المخ في المراحل المتقدمة"]
+    },
+    "treatment": {
+      "en": ["Surgery to remove the tumour", "Radiotherapy", "Chemotherapy", "Targeted therapy for specific mutations", "Immunotherapy"],
+      "ar": ["جراحة لاستئصال الورم", "العلاج الإشعاعي", "العلاج الكيماوي", "علاج موجّه لطفرات معينة", "العلاج المناعي"]
+    },
+    "prevention": {
+      "en": ["Never start or stop smoking", "Avoid second-hand smoke", "Low-dose CT screening for heavy smokers aged 50–80"],
+      "ar": ["عدم البدء في التدخين أو الإقلاع عنه", "تجنب التدخين السلبي", "أشعة مقطعية منخفضة الجرعة للفحص المبكر للمدخنين بكثرة من سن ٥٠ إلى ٨٠"]
+    },
+    "redFlags": {
+      "en": ["Coughing up a lot of blood", "Sudden severe breathlessness", "New weakness, confusion or seizures"],
+      "ar": ["كحة بكمية كبيرة من الدم", "ضيق تنفس شديد ومفاجئ", "ضعف أو تشوش أو تشنجات جديدة"]
+    }
+  },
+  "clinical": {
+    "summary": "Primary bronchogenic carcinoma of the right upper lobe (most often adenocarcinoma or squamous cell carcinoma in smokers). Staging follows TNM 8th edition: tumour size and invasion (T), hilar/mediastinal/supraclavicular nodes (N1–N3) and distant metastasis (M1: contralateral lung, malignant pleural effusion, brain, bone, liver, adrenal).",
+    "mechanism": [
+      "Carcinogens in tobacco smoke cause cumulative mutations (e.g. TP53, KRAS, EGFR) in bronchial epithelium.",
+      "Dysplasia progresses to carcinoma in situ and then invasive carcinoma.",
+      "The tumour grows with spiculated margins into surrounding parenchyma and may obstruct an airway.",
+      "Lymphatic spread reaches ipsilateral hilar (N1), mediastinal/subcarinal (N2) and supraclavicular (N3) nodes.",
+      "Haematogenous spread seeds the brain, bone, liver and adrenals; pleural involvement causes malignant effusion."
+    ]
+  }
+}

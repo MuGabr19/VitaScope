@@ -1,0 +1,200 @@
+{
+  "id": "ectopic-pregnancy",
+  "system": "reproductive",
+  "name": { "en": "Ectopic Pregnancy", "ar": "الحمل خارج الرحم" },
+  "synonyms": [
+    "ectopic pregnancy", "tubal pregnancy", "ectopic", "ruptured ectopic", "extrauterine pregnancy", "pregnancy of unknown location",
+    "حمل خارج الرحم", "الحمل خارج الرحم", "حمل في الأنبوب", "حمل في قناة فالوب", "حمل خارج الرحم منفجر"
+  ],
+  "complaints": [
+    "missed period with pelvic pain", "vaginal spotting", "one-sided lower abdominal pain", "shoulder tip pain", "dizziness", "fainting",
+    "positive pregnancy test with pain", "تأخر الدورة مع ألم", "نزيف بسيط", "ألم في جنب واحد أسفل البطن", "ألم في طرف الكتف", "دوخة", "إغماء"
+  ],
+  "focus": "pelvis",
+  "sex": "female",
+  "involves": "^Uterine tube \\(right\\)$|^Ovary \\(right\\)$|^Uterus$",
+  "reveal": ["organs"],
+  "scale": {
+    "kind": "severity",
+    "levels": [
+      { "at": 0.0, "en": "Early, unruptured", "ar": "مبكر غير منفجر" },
+      { "at": 0.45, "en": "Growing", "ar": "متزايد الحجم" },
+      { "at": 0.8, "en": "Ruptured", "ar": "منفجر" }
+    ]
+  },
+  "default": 0.4,
+  "effects": [
+    { "type": "mass", "in": "^Uterine tube \\(right\\)$", "rel": [0.3, 0.5, 0.5], "radius": 0.011, "kind": "cyst", "count": 1, "spread": 0 },
+    { "type": "enlarge", "structures": "^Uterine tube \\(right\\)$", "factor": 1.4 },
+    { "type": "highlight", "structures": "^Uterine tube \\(right\\)$", "from": 0.2 },
+    { "type": "enlarge", "structures": "^Uterus$", "factor": 1.1 },
+    {
+      "type": "lesion",
+      "targets": "^Uterine tube \\(right\\)$|^Ovary \\(right\\)$|^Uterus$",
+      "at": { "structure": "^Uterine tube \\(right\\)$", "rel": [0.3, 0.4, 0.5] },
+      "kind": "hemorrhage",
+      "radius": 0.04,
+      "from": 0.8
+    },
+    {
+      "type": "mass",
+      "in": "^Uterus$",
+      "rel": [0.5, 0.2, 0.0],
+      "radius": 0.02,
+      "kind": "hematoma",
+      "count": 1,
+      "spread": 0,
+      "onSurface": true,
+      "from": 0.8
+    },
+    { "type": "pallor", "value": 0.65, "from": 0.8 },
+    { "type": "heartRate", "value": 1.4, "from": 0.8 }
+  ],
+  "story": [
+    {
+      "title": { "en": "Where pregnancy should grow", "ar": "مكان الحمل الطبيعي" },
+      "text": {
+        "en": "An egg is fertilised in the fallopian tube and normally travels to the womb within a few days, where it implants and grows.",
+        "ar": "تُخصَّب البويضة في قناة فالوب، وفي الطبيعي تنتقل إلى الرحم خلال أيام قليلة حيث تنغرس وتنمو."
+      },
+      "stage": 0,
+      "camera": { "structure": "^Uterus$", "angle": "front", "zoom": 0.6 },
+      "labels": [
+        { "structure": "^Uterine tube \\(right\\)$", "text": {"en": "Fallopian tube", "ar": "قناة فالوب"} },
+        { "structure": "^Uterus$", "text": {"en": "Uterus", "ar": "الرحم"} },
+        { "structure": "^Ovary \\(right\\)$", "text": {"en": "Ovary", "ar": "المبيض"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "sperm",
+          "count": 10,
+          "duration": 4,
+          "path": [
+            { "structure": "^Vagina$", "rel": [0.5, 0.2, 0.6] },
+            { "structure": "^Cervix of uterus$" },
+            { "structure": "^Uterus$" },
+            { "along": "^Uterine tube \\(right\\)$" }
+          ],
+          "size": 0.0012
+        },
+        {
+          "type": "flow",
+          "kind": "cells",
+          "count": 1,
+          "duration": 5,
+          "path": [{"structure": "^Ovary \\(right\\)$"}, {"along": "^Uterine tube \\(right\\)$"}, {"structure": "^Uterus$"}],
+          "size": 0.0025
+        }
+      ]
+    },
+    {
+      "title": { "en": "Stuck in the tube", "ar": "التوقف في القناة" },
+      "text": {
+        "en": "If the tube is damaged, for example by a past infection or surgery, the fertilised egg can get stuck and start growing there. This pregnancy cannot survive.",
+        "ar": "إذا كانت القناة متضررة، مثلًا بسبب عدوى أو جراحة سابقة، قد تتوقف البويضة المخصبة وتبدأ في النمو داخلها، وهذا الحمل لا يمكن أن يستمر."
+      },
+      "stage": 0.2,
+      "camera": { "structure": "^Uterine tube \\(right\\)$", "angle": "front", "zoom": 0.5 },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "cells",
+          "count": 1,
+          "duration": 4,
+          "path": [{"structure": "^Ovary \\(right\\)$"}, {"along": "^Uterine tube \\(right\\)$", "end": 0.5}],
+          "size": 0.0025,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "title": { "en": "The tube stretches", "ar": "تمدد القناة" },
+      "text": {
+        "en": "As it grows the thin tube stretches. A missed period, light bleeding and pain on one side of the lower belly are common warning signs.",
+        "ar": "مع النمو تتمدد القناة الرفيعة، ومن العلامات الشائعة تأخر الدورة ونزيف خفيف وألم في جانب واحد أسفل البطن."
+      },
+      "stage": 0.5,
+      "camera": { "structure": "^Uterine tube \\(right\\)$", "angle": "front", "zoom": 0.5 },
+      "highlight": "^Uterine tube \\(right\\)$",
+      "motions": [{"type": "grow", "from": 0.3, "to": 0.7, "duration": 5}]
+    },
+    {
+      "title": { "en": "Rupture is an emergency", "ar": "الانفجار حالة طارئة" },
+      "text": {
+        "en": "The tube can burst and bleed inside the belly. This causes sudden severe pain, shoulder tip pain, dizziness or fainting. Call for emergency help.",
+        "ar": "قد تنفجر القناة وتنزف داخل البطن، فيحدث ألم مفاجئ شديد وألم في طرف الكتف ودوخة أو إغماء، ويجب طلب الإسعاف فورًا."
+      },
+      "stage": 1,
+      "camera": { "structure": "^Uterus$", "angle": "front", "zoom": 0.6 },
+      "labels": [{"structure": "^Uterine tube \\(right\\)$", "text": {"en": "Ruptured tube", "ar": "قناة منفجرة"}}],
+      "motions": [{"type": "pulse", "at": {"structure": "^Uterine tube \\(right\\)$", "rel": [0.5, 0.5, 0.5]}, "kind": "blood", "radius": 0.06, "period": 1.1}]
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "Found early, an injection of methotrexate can stop it, or keyhole surgery removes it. A ruptured ectopic needs emergency surgery. Most women can have a normal pregnancy later.",
+        "ar": "عند الاكتشاف المبكر يمكن إيقافه بحقنة ميثوتريكسات أو إزالته بالمنظار، أما المنفجر فيحتاج جراحة طارئة. ومعظم السيدات يمكنهن الحمل بشكل طبيعي لاحقًا."
+      },
+      "stage": 0.3,
+      "camera": { "structure": "^Uterine tube \\(right\\)$", "angle": "front", "zoom": 0.6 }
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Missed period or positive pregnancy test", "Light vaginal bleeding or brown discharge", "Pain low in the belly on one side",
+        "Pain at the tip of the shoulder", "Dizziness or fainting (rupture)"
+      ],
+      "ar": [
+        "تأخر الدورة أو اختبار حمل إيجابي", "نزيف مهبلي خفيف أو إفرازات بنية", "ألم في جانب واحد أسفل البطن", "ألم في طرف الكتف",
+        "دوخة أو إغماء (عند الانفجار)"
+      ]
+    },
+    "causes": {
+      "en": [
+        "Previous pelvic infection (e.g. chlamydia)", "Previous ectopic pregnancy", "Previous tubal surgery", "Pregnancy with an IUD in place",
+        "IVF and smoking"
+      ],
+      "ar": [
+        "عدوى سابقة بالحوض (مثل الكلاميديا)", "حمل خارج الرحم سابق", "جراحة سابقة في قناتي فالوب", "حدوث حمل مع وجود اللولب",
+        "أطفال الأنابيب والتدخين"
+      ]
+    },
+    "tests": {
+      "en": ["Pregnancy test", "Transvaginal ultrasound", "Repeated blood beta-hCG levels", "Blood count and blood group"],
+      "ar": ["اختبار حمل", "سونار مهبلي", "تحليل هرمون الحمل في الدم بشكل متكرر", "صورة دم وفصيلة الدم"]
+    },
+    "treatment": {
+      "en": [
+        "Methotrexate injection for small, stable cases", "Watchful waiting if hCG is low and falling", "Laparoscopic salpingectomy or salpingotomy",
+        "Emergency surgery and blood transfusion for rupture", "Anti-D if Rh-negative and surgically treated"
+      ],
+      "ar": [
+        "حقنة ميثوتريكسات للحالات الصغيرة المستقرة", "المتابعة فقط إذا كان الهرمون منخفضًا ويقل", "إزالة القناة أو فتحها بالمنظار",
+        "جراحة طارئة ونقل دم في حالة الانفجار", "حقنة Anti-D لفصيلة الدم السالبة بعد الجراحة"
+      ]
+    },
+    "prevention": {
+      "en": [
+        "Treat pelvic infections early", "Safe sex to avoid sexually transmitted infections",
+        "Early ultrasound in future pregnancies if you had an ectopic"
+      ],
+      "ar": ["علاج التهابات الحوض مبكرًا", "علاقة آمنة لتجنب العدوى المنقولة جنسيًا", "سونار مبكر في الحمل القادم إذا سبق حدوث حمل خارج الرحم"]
+    },
+    "redFlags": {
+      "en": ["Sudden severe belly pain", "Fainting, dizziness or very pale skin", "Shoulder tip pain with belly pain", "Heavy vaginal bleeding"],
+      "ar": ["ألم مفاجئ شديد في البطن", "إغماء أو دوخة أو شحوب شديد", "ألم طرف الكتف مع ألم البطن", "نزيف مهبلي شديد"]
+    }
+  },
+  "clinical": {
+    "summary": "Implantation of a pregnancy outside the uterine cavity, > 95% in the fallopian tube (ampulla most common). Suspect in any woman of reproductive age with pain or bleeding and a positive pregnancy test. Diagnosis by transvaginal ultrasound (adnexal mass, empty uterus) and serial beta-hCG. Management: expectant (low, falling hCG), methotrexate (hCG < 5000, no cardiac activity, unruptured, haemodynamically stable) or laparoscopic salpingectomy; rupture with haemoperitoneum is a surgical emergency.",
+    "mechanism": [
+      "Tubal damage (salpingitis, prior surgery) impairs ciliary transport of the embryo.",
+      "The blastocyst implants in the tubal mucosa, usually in the ampulla.",
+      "Trophoblast invades the thin tubal wall, which cannot accommodate growth.",
+      "Distension causes unilateral pain; falling progesterone causes uterine bleeding.",
+      "Erosion through the wall leads to rupture and haemoperitoneum collecting in the pouch of Douglas, with hypovolaemic shock."
+    ]
+  }
+}

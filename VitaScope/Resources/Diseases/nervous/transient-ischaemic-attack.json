@@ -1,0 +1,194 @@
+{
+  "id": "transient-ischaemic-attack",
+  "system": "nervous",
+  "name": { "en": "Transient Ischaemic Attack (Mini-stroke)", "ar": "نوبة نقص التروية العابرة (جلطة عابرة)" },
+  "synonyms": [
+    "tia", "transient ischaemic attack", "transient ischemic attack", "mini stroke", "mini-stroke", "amaurosis fugax", "جلطة عابرة", "جلطة صغيرة",
+    "نقص تروية عابر", "سكتة عابرة"
+  ],
+  "complaints": [
+    "temporary weakness", "temporary loss of speech", "brief numbness", "temporary vision loss", "ضعف مؤقت", "تنميل وراح", "الكلام اتقل شوية ورجع",
+    "زغللة مؤقتة"
+  ],
+  "focus": "head",
+  "sex": null,
+  "involves": "^Middle cerebral artery.*\\(left\\)$|^Internal carotid artery \\(left\\)$|^Left common carotid artery$",
+  "reveal": ["nerves", "arteries"],
+  "scale": {
+    "kind": "severity",
+    "levels": [
+      { "at": 0.0, "en": "Low risk", "ar": "خطورة منخفضة" },
+      { "at": 0.4, "en": "Moderate risk", "ar": "خطورة متوسطة" },
+      { "at": 0.7, "en": "High risk", "ar": "خطورة عالية" }
+    ]
+  },
+  "default": 0.45,
+  "effects": [
+    { "type": "stenosis", "vessels": "^Internal carotid artery \\(left\\)$|^Left common carotid artery$", "plaques": 3 },
+    {
+      "type": "lesion",
+      "targets": "^Frontal lobe$|^Parietal lobe$",
+      "at": { "structure": "^Middle cerebral artery \\(M3 segment\\) \\(left\\)$", "rel": [0.8, 0.6, 0.6] },
+      "kind": "ischemia",
+      "radius": 0.025,
+      "from": 0.3
+    },
+    { "type": "highlight", "structures": "^Internal carotid artery \\(left\\)$", "from": 0.5 }
+  ],
+  "story": [
+    {
+      "title": { "en": "Blood to the brain", "ar": "الدم الواصل للمخ" },
+      "text": {
+        "en": "The carotid arteries in your neck carry blood to most of the brain. Fatty plaque can narrow them over the years.",
+        "ar": "الشريانان السباتيان في الرقبة يوصلان الدم لمعظم المخ، ومع السنين قد تضيقهما ترسبات دهنية."
+      },
+      "stage": 0,
+      "camera": { "structure": "^Internal carotid artery \\(left\\)$|^Left common carotid artery$", "angle": "left" },
+      "labels": [{"structure": "^Left common carotid artery$", "text": {"en": "Carotid artery", "ar": "الشريان السباتي"}}],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "blood",
+          "count": 16,
+          "duration": 2.6,
+          "path": [
+            { "along": "^Left common carotid artery$" },
+            { "along": "^Internal carotid artery \\(left\\)$" },
+            { "along": "^Middle cerebral artery \\(M1-segment\\) \\(left\\)$" },
+            { "along": "^Middle cerebral artery \\(M3 segment\\) \\(left\\)$" }
+          ],
+          "size": 0.0022
+        }
+      ]
+    },
+    {
+      "title": { "en": "A tiny clot passes", "ar": "جلطة صغيرة تعبر" },
+      "text": {
+        "en": "A small clot breaks off a plaque and blocks a brain artery for a few minutes, then breaks up and blood flows again.",
+        "ar": "تنفصل جلطة صغيرة من الترسبات وتسد شريانًا في المخ لدقائق، ثم تتفتت ويعود الدم للمرور."
+      },
+      "stage": 0.35,
+      "camera": {
+        "structure": "^Left common carotid artery$|^Internal carotid artery \\(left\\)$|^Middle cerebral artery \\(M1-segment\\) \\(left\\)$",
+        "angle": "front"
+      },
+      "highlight": "^Middle cerebral artery \\(M1-segment\\) \\(left\\)$",
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "clot",
+          "count": 1,
+          "duration": 4,
+          "path": [
+            { "along": "^Left common carotid artery$", "start": 0.5 },
+            { "along": "^Internal carotid artery \\(left\\)$" },
+            { "along": "^Middle cerebral artery \\(M1-segment\\) \\(left\\)$" },
+            { "along": "^Middle cerebral artery \\(M3 segment\\) \\(left\\)$", "end": 0.5 }
+          ],
+          "size": 0.0035
+        },
+        {
+          "type": "flow",
+          "kind": "blood",
+          "count": 10,
+          "duration": 2.2,
+          "path": [
+            { "along": "^Left common carotid artery$" },
+            { "along": "^Internal carotid artery \\(left\\)$" },
+            { "along": "^Middle cerebral artery \\(M1-segment\\) \\(left\\)$" }
+          ],
+          "size": 0.002
+        }
+      ]
+    },
+    {
+      "title": { "en": "Symptoms that go away", "ar": "أعراض تختفي" },
+      "text": {
+        "en": "For minutes the face, arm or speech may be affected, then everything returns to normal. Because the brain recovers, many people ignore it.",
+        "ar": "لدقائق قد يتأثر الوجه أو الذراع أو الكلام، ثم يعود كل شيء طبيعيًا. ولأن المخ يتعافى يتجاهلها كثير من الناس."
+      },
+      "stage": 0.45,
+      "camera": { "focus": "head", "angle": "left" },
+      "highlight": "^Frontal lobe$",
+      "motions": [{"type": "grow", "from": 0.0, "to": 0.5, "duration": 3.5}]
+    },
+    {
+      "title": { "en": "A warning sign", "ar": "إنذار مبكر" },
+      "text": {
+        "en": "A TIA is a warning: up to 1 in 10 people have a full stroke within weeks, often in the first 48 hours. Seek care the same day.",
+        "ar": "الجلطة العابرة إنذار: حتى ١ من كل ١٠ أشخاص يصابون بجلطة كاملة خلال أسابيع، غالبًا في أول ٤٨ ساعة. اذهب للطبيب في نفس اليوم."
+      },
+      "stage": 0.7,
+      "camera": { "structure": "^Internal carotid artery \\(left\\)$", "angle": "left" },
+      "highlight": "^Internal carotid artery \\(left\\)$",
+      "labels": [{"structure": "^Internal carotid artery \\(left\\)$", "text": {"en": "Narrowed artery", "ar": "شريان ضيق"}}]
+    },
+    {
+      "title": { "en": "Preventing a stroke", "ar": "الوقاية من الجلطة" },
+      "text": {
+        "en": "Aspirin and other blood thinners, statins, blood-pressure control and sometimes clearing the carotid artery greatly lower the risk.",
+        "ar": "الأسبرين ومسيلات الدم الأخرى وأدوية الكوليسترول وضبط الضغط، وأحيانًا تنظيف الشريان السباتي، تقلل الخطر كثيرًا."
+      },
+      "stage": 0.2,
+      "camera": { "structure": "^Internal carotid artery \\(left\\)$", "angle": "left" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "medicine",
+          "count": 10,
+          "duration": 2.4,
+          "path": [
+            { "along": "^Left common carotid artery$" },
+            { "along": "^Internal carotid artery \\(left\\)$" },
+            { "along": "^Middle cerebral artery \\(M1-segment\\) \\(left\\)$" }
+          ],
+          "size": 0.0022
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Sudden weakness or numbness on one side that goes away", "Brief speech trouble", "Temporary loss of vision in one eye",
+        "Dizziness or loss of balance"
+      ],
+      "ar": ["ضعف أو تنميل مفاجئ في جانب واحد ثم يختفي", "صعوبة مؤقتة في الكلام", "فقدان مؤقت للرؤية في عين واحدة", "دوخة أو فقدان التوازن"]
+    },
+    "causes": {
+      "en": ["Carotid artery narrowing", "Atrial fibrillation", "High blood pressure", "Diabetes, cholesterol, smoking"],
+      "ar": ["ضيق الشريان السباتي", "الرجفان الأذيني", "ارتفاع ضغط الدم", "السكري والكوليسترول والتدخين"]
+    },
+    "tests": {
+      "en": ["Brain MRI", "Carotid Doppler ultrasound", "ECG and heart rhythm monitoring", "Blood sugar and cholesterol"],
+      "ar": ["رنين مغناطيسي على المخ", "دوبلر على الشرايين السباتية", "رسم قلب ومتابعة النبض", "السكر والكوليسترول"]
+    },
+    "treatment": {
+      "en": [
+        "Antiplatelets (aspirin, clopidogrel)", "Statins", "Blood pressure control", "Anticoagulants if atrial fibrillation",
+        "Carotid surgery or stent for severe narrowing"
+      ],
+      "ar": [
+        "مضادات الصفائح (أسبرين وكلوبيدوجريل)", "أدوية الكوليسترول (الستاتين)", "ضبط ضغط الدم", "مضادات التجلط عند الرجفان الأذيني",
+        "جراحة أو دعامة للشريان السباتي عند الضيق الشديد"
+      ]
+    },
+    "prevention": {
+      "en": ["Stop smoking", "Control pressure, sugar and cholesterol", "Exercise and a healthy diet"],
+      "ar": ["الإقلاع عن التدخين", "ضبط الضغط والسكر والكوليسترول", "الرياضة والأكل الصحي"]
+    },
+    "redFlags": {
+      "en": ["Any stroke symptom, even if it passes: call an ambulance", "Repeated attacks"],
+      "ar": ["أي عرض جلطة حتى لو اختفى: اطلب الإسعاف", "تكرار النوبات"]
+    }
+  },
+  "clinical": {
+    "summary": "A TIA is a transient episode of focal neurological dysfunction caused by focal brain or retinal ischaemia without acute infarction. Early stroke risk is high (ABCD2 stratification); urgent work-up (MRI-DWI, carotid imaging, ECG monitoring) and secondary prevention (dual antiplatelet therapy for 21 days in minor events, statin, BP control, carotid endarterectomy for symptomatic ≥ 50–70 % stenosis) reduce recurrence.",
+    "mechanism": [
+      "Artery-to-artery embolism from a carotid plaque, cardio-embolism (AF) or small-vessel disease causes transient focal hypoperfusion.",
+      "Endogenous fibrinolysis or collateral flow restores perfusion before infarction develops.",
+      "Symptoms resolve, typically within an hour, with no lesion on diffusion-weighted MRI.",
+      "The unstable source persists, so recurrence and completed stroke are most likely in the first 48 hours."
+    ]
+  }
+}

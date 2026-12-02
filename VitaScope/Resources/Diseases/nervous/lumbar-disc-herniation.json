@@ -1,0 +1,184 @@
+{
+  "id": "lumbar-disc-herniation",
+  "system": "nervous",
+  "name": { "en": "Lumbar Disc Herniation (Sciatica)", "ar": "انزلاق غضروفي قطني (عرق النسا)" },
+  "synonyms": [
+    "lumbar disc herniation", "herniated disc", "slipped disc", "disc prolapse", "prolapsed disc", "disc bulge", "sciatica", "lumbar radiculopathy",
+    "l4-l5 disc", "l5-s1 disc", "انزلاق غضروفي", "غضروف", "غضروف قطني", "ديسك", "انزلاق غضروفي قطني", "عرق النسا", "عرق النسه"
+  ],
+  "complaints": [
+    "back pain", "low back pain", "leg pain", "pain down the leg", "numbness in leg", "tingling in foot", "foot weakness", "ألم أسفل الظهر",
+    "وجع في الضهر", "ألم ينزل على الرجل", "تنميل في الرجل", "شكشكة في القدم", "ضعف في القدم"
+  ],
+  "focus": "pelvis",
+  "sex": null,
+  "involves": "^Vertebra L4$|^Vertebra L5$|^Spinal nerves$|^Spinal dura$|^Sciatic nerve \\(left\\)$|^Tibial nerve \\(left\\)$|^Common fibular nerve \\(left\\)$",
+  "reveal": ["skeleton", "nerves"],
+  "scale": {
+    "kind": "severity",
+    "levels": [
+      { "at": 0.0, "en": "Disc bulge", "ar": "بروز بسيط" },
+      { "at": 0.35, "en": "Herniation, nerve irritated", "ar": "انزلاق مع تهيج العصب" },
+      { "at": 0.7, "en": "Nerve compressed, weakness", "ar": "ضغط على العصب مع ضعف" }
+    ]
+  },
+  "default": 0.45,
+  "effects": [
+    { "type": "mass", "in": "^Vertebra L5$", "rel": [0.62, 0.86, 0.5], "radius": 0.006, "kind": "nodule" },
+    {
+      "type": "lesion",
+      "targets": "^Spinal nerves$|^Spinal dura$|^Vertebra L4$|^Vertebra L5$",
+      "at": { "structure": "^Vertebra L5$", "rel": [0.62, 0.86, 0.5] },
+      "kind": "inflammation",
+      "radius": 0.02,
+      "from": 0.2
+    },
+    { "type": "highlight", "structures": "^Sciatic nerve \\(left\\)$", "from": 0.3 },
+    {
+      "type": "highlight",
+      "structures": "^Common fibular nerve \\(left\\)$|^Tibial nerve \\(left\\)$|^Superficial fibular nerve \\(left\\)$|^Deep fibular nerve \\(left\\)$",
+      "from": 0.5
+    }
+  ],
+  "story": [
+    {
+      "title": { "en": "Your lower spine", "ar": "أسفل العمود الفقري" },
+      "text": {
+        "en": "Five lumbar vertebrae carry most of your weight. Between them are discs, soft cushions with a jelly-like centre. Nerve roots leave the spine here and join to form the sciatic nerve.",
+        "ar": "تحمل الفقرات القطنية الخمس معظم وزن الجسم، وبينها غضاريف تعمل كوسائد لها مركز هلامي. وتخرج هنا جذور الأعصاب وتتجمع لتكوّن العصب الوركي (عرق النسا)."
+      },
+      "stage": 0,
+      "camera": { "structure": "^Vertebra L5$", "angle": "back", "zoom": 1.2 },
+      "labels": [
+        { "structure": "^Vertebra L4$", "text": {"en": "L4 vertebra", "ar": "الفقرة القطنية الرابعة"} },
+        { "structure": "^Vertebra L5$", "text": {"en": "L5 vertebra", "ar": "الفقرة القطنية الخامسة"} },
+        { "structure": "^Sciatic nerve \\(left\\)$", "text": {"en": "Sciatic nerve", "ar": "العصب الوركي"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "impulse",
+          "count": 8,
+          "duration": 2.2,
+          "path": [{"along": "^Spinal dura$"}, {"along": "^Sciatic nerve \\(left\\)$"}, {"along": "^Tibial nerve \\(left\\)$"}]
+        }
+      ]
+    },
+    {
+      "title": { "en": "The disc slips out", "ar": "خروج الغضروف" },
+      "text": {
+        "en": "With wear over time or heavy lifting, the outer ring of the L4–L5 disc tears and some of the soft centre pushes out backwards, towards the nerve roots.",
+        "ar": "مع التآكل بمرور الوقت أو حمل شيء ثقيل يتمزق الغلاف الخارجي للغضروف بين الفقرتين الرابعة والخامسة، فيخرج جزء من المركز الطري للخلف نحو جذور الأعصاب."
+      },
+      "stage": 0.3,
+      "camera": { "structure": "^Vertebra L5$", "angle": "left", "zoom": 1.4 },
+      "labels": [{"structure": "^Vertebra L5$", "text": {"en": "Herniated disc", "ar": "الغضروف المنزلق"}}],
+      "motions": [{"type": "grow", "from": 0.05, "to": 0.45, "duration": 4}]
+    },
+    {
+      "title": { "en": "The nerve root is pinched", "ar": "انضغاط جذر العصب" },
+      "text": {
+        "en": "The disc material presses on a nerve root and makes it inflamed. Pain then shoots along the nerve's path: through the buttock and down the back of the leg. This is sciatica.",
+        "ar": "يضغط الجزء المنزلق على جذر العصب ويسبب التهابه، فيمتد الألم على مسار العصب من الأرداف إلى خلف الساق. وهذا هو عرق النسا."
+      },
+      "stage": 0.55,
+      "camera": { "structure": "^Sciatic nerve \\(left\\)$", "angle": "back", "zoom": 0.8 },
+      "highlight": "^Sciatic nerve \\(left\\)$",
+      "motions": [
+        { "type": "pulse", "at": {"structure": "^Vertebra L5$", "rel": [0.62, 0.86, 0.5]}, "kind": "impulse", "radius": 0.03, "period": 1.0 },
+        {
+          "type": "flow",
+          "kind": "impulse",
+          "count": 8,
+          "duration": 1.6,
+          "path": [{"structure": "^Vertebra L5$", "rel": [0.62, 0.86, 0.5]}, {"along": "^Sciatic nerve \\(left\\)$"}, {"along": "^Tibial nerve \\(left\\)$"}]
+        }
+      ]
+    },
+    {
+      "title": { "en": "What you feel", "ar": "ماذا تشعر" },
+      "text": {
+        "en": "Low back pain with sharp or burning leg pain, often worse when sitting, coughing or bending. There may be tingling or numbness in the foot, or a weak ankle or big toe.",
+        "ar": "ألم أسفل الظهر مع ألم حاد أو حارق في الساق يزداد غالبًا مع الجلوس أو الكحة أو الانحناء، وقد يوجد تنميل في القدم أو ضعف في الكاحل أو إصبع القدم الكبير."
+      },
+      "stage": 0.7,
+      "camera": { "focus": "legs" },
+      "labels": [{"structure": "^Common fibular nerve \\(left\\)$", "text": {"en": "Pain and tingling", "ar": "ألم وتنميل"}}],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "impulse",
+          "count": 10,
+          "duration": 1.5,
+          "path": [{"along": "^Sciatic nerve \\(left\\)$"}, {"along": "^Tibial nerve \\(left\\)$"}]
+        }
+      ]
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "Most cases improve within 6–12 weeks as the disc material shrinks. Stay gently active, use pain relief and physiotherapy. Surgery is considered for severe weakness or pain that does not settle.",
+        "ar": "تتحسن معظم الحالات خلال ٦ إلى ١٢ أسبوعًا مع انكماش الجزء المنزلق. حافظ على حركة خفيفة واستخدم المسكنات والعلاج الطبيعي، وتُدرس الجراحة عند الضعف الشديد أو الألم الذي لا يتحسن."
+      },
+      "stage": 0.3,
+      "camera": { "structure": "^Vertebra L5$", "angle": "back" }
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Low back pain", "Pain shooting down one leg below the knee", "Tingling or numbness in the leg or foot", "Weakness of the foot or ankle",
+        "Pain worse with sitting, coughing or sneezing"
+      ],
+      "ar": [
+        "ألم أسفل الظهر", "ألم ينزل في ساق واحدة إلى ما تحت الركبة", "تنميل أو شكشكة في الساق أو القدم", "ضعف في القدم أو الكاحل",
+        "ألم يزداد مع الجلوس أو الكحة أو العطس"
+      ]
+    },
+    "causes": {
+      "en": ["Age-related disc wear", "Lifting heavy objects with a bent back", "Overweight", "Smoking", "Jobs with prolonged sitting or vibration"],
+      "ar": ["تآكل الغضروف مع السن", "حمل أشياء ثقيلة مع انحناء الظهر", "زيادة الوزن", "التدخين", "الأعمال التي تتطلب جلوسًا طويلًا أو اهتزازًا"]
+    },
+    "tests": {
+      "en": [
+        "Clinical examination (straight leg raise)", "MRI of the lumbar spine if severe or not improving",
+        "Nerve conduction studies in selected cases"
+      ],
+      "ar": ["الفحص السريري (رفع الساق مفرودة)", "رنين مغناطيسي على الفقرات القطنية عند الشدة أو عدم التحسن", "رسم أعصاب لبعض الحالات"]
+    },
+    "treatment": {
+      "en": [
+        "Staying active; avoid long bed rest", "Pain relief (NSAIDs; nerve-pain medicines if needed)", "Physiotherapy and exercises",
+        "Epidural steroid injection in selected cases", "Surgery (microdiscectomy) for severe or persistent cases"
+      ],
+      "ar": [
+        "الاستمرار في الحركة وتجنب الراحة الطويلة في السرير", "مسكنات (مضادات الالتهاب، وأدوية ألم الأعصاب عند الحاجة)", "العلاج الطبيعي والتمارين",
+        "حقنة كورتيزون فوق الجافية لحالات مختارة", "جراحة استئصال الغضروف بالمنظار أو الميكروسكوب للحالات الشديدة أو المستمرة"
+      ]
+    },
+    "prevention": {
+      "en": ["Lift with your knees, not your back", "Keep a healthy weight", "Strengthen back and core muscles", "Stop smoking"],
+      "ar": ["احمل الأشياء بثني الركبتين وليس الظهر", "الحفاظ على وزن صحي", "تقوية عضلات الظهر والبطن", "الإقلاع عن التدخين"]
+    },
+    "redFlags": {
+      "en": [
+        "Numbness around the genitals or buttocks (saddle area)", "Loss of bladder or bowel control",
+        "Weakness in both legs or rapidly worsening weakness", "Back pain with fever or weight loss"
+      ],
+      "ar": [
+        "تنميل حول الأعضاء التناسلية أو الأرداف (منطقة السرج)", "فقدان التحكم في البول أو البراز", "ضعف في الساقين أو ضعف يزداد بسرعة",
+        "ألم الظهر مع حرارة أو نقص وزن"
+      ]
+    }
+  },
+  "clinical": {
+    "summary": "Posterolateral L4–L5 disc herniation compressing the traversing left L5 nerve root (L5–S1 herniation affects S1). The model has no intervertebral disc mesh, so the extruded nucleus is shown as a small mass at the L4–L5 level with an inflamed root and a glowing sciatic nerve. Most radiculopathies resolve with conservative care; cauda equina syndrome is a surgical emergency.",
+    "mechanism": [
+      "Degeneration and dehydration of the nucleus pulposus weaken the annulus fibrosus.",
+      "Axial load with flexion causes an annular tear and posterolateral extrusion of nuclear material.",
+      "The fragment compresses the traversing nerve root in the lateral recess.",
+      "Mechanical compression and chemical inflammation (TNF-α, phospholipase A2) cause radicular pain in the L5 dermatome.",
+      "Severe compression produces motor deficit (ankle/great-toe dorsiflexion); spontaneous resorption occurs in many cases."
+    ]
+  }
+}

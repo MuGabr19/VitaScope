@@ -1,0 +1,232 @@
+{
+  "id": "bronchiectasis",
+  "system": "respiratory",
+  "name": { "en": "Bronchiectasis", "ar": "توسع الشعب الهوائية" },
+  "synonyms": [
+    "bronchiectasis", "bronchiectatic disease", "dilated bronchi", "non-cf bronchiectasis", "cystic bronchiectasis", "توسع الشعب",
+    "توسع الشعب الهوائية", "توسع القصبات", "اتساع الشعب الهوائية"
+  ],
+  "complaints": [
+    "chronic productive cough", "daily sputum", "large amount of phlegm", "recurrent chest infections", "haemoptysis", "hemoptysis", "بلغم كثير",
+    "كحة ببلغم يومي", "نزلات صدرية متكررة", "كحة بدم"
+  ],
+  "focus": "lungs",
+  "sex": null,
+  "involves": "basal segmental bronchus|inferior lobar bronchus|^Inferior lobe of (right|left) lung$",
+  "reveal": ["organs"],
+  "scale": {
+    "kind": "severity",
+    "levels": [{"at": 0.0, "en": "Mild", "ar": "بسيط"}, {"at": 0.4, "en": "Moderate", "ar": "متوسط"}, {"at": 0.75, "en": "Severe", "ar": "شديد"}]
+  },
+  "default": 0.45,
+  "effects": [
+    { "type": "enlarge", "structures": "basal segmental bronchus of (right|left) lung|^(Right|Left) inferior lobar bronchus$", "factor": 1.6 },
+    { "type": "highlight", "structures": "basal segmental bronchus of (right|left) lung" },
+    {
+      "type": "lesion",
+      "targets": "^Inferior lobe of right lung$",
+      "at": { "structure": "^Inferior lobe of right lung$", "rel": [0.4, 0.25, 0.4] },
+      "kind": "infection",
+      "radius": 0.05,
+      "from": 0.35
+    },
+    {
+      "type": "lesion",
+      "targets": "^Inferior lobe of left lung$",
+      "at": { "structure": "^Inferior lobe of left lung$", "rel": [0.6, 0.25, 0.4] },
+      "kind": "infection",
+      "radius": 0.05,
+      "from": 0.55
+    },
+    { "type": "respRate", "value": 1.35 },
+    { "type": "breathingDepth", "value": 0.8 },
+    { "type": "cyanosis", "value": 0.35, "from": 0.8 }
+  ],
+  "story": [
+    {
+      "title": { "en": "Your airways", "ar": "الشعب الهوائية" },
+      "text": {
+        "en": "Airways branch into ever smaller tubes. Their lining has tiny hairs that sweep mucus and trapped dust upward so you can clear it.",
+        "ar": "تتفرع الشعب الهوائية إلى أنابيب أصغر فأصغر، وفي بطانتها شعيرات دقيقة تدفع المخاط والأتربة المحبوسة لأعلى لتتخلص منها."
+      },
+      "stage": 0,
+      "camera": { "focus": "lungs" },
+      "labels": [
+        { "structure": "^Right inferior lobar bronchus$", "text": {"en": "Lower-lobe airway", "ar": "شعبة الفص السفلي"} },
+        { "structure": "^Inferior lobe of left lung$", "text": {"en": "Left lower lobe", "ar": "الفص السفلي الأيسر"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "air",
+          "count": 10,
+          "duration": 2.2,
+          "path": [
+            { "along": "^Trachea$" },
+            { "along": "^Right main bronchus$" },
+            { "along": "^Right inferior lobar bronchus$" },
+            { "structure": "^Inferior lobe of right lung$", "rel": [0.4, 0.3, 0.5] }
+          ],
+          "size": 0.0025
+        },
+        {
+          "type": "flow",
+          "kind": "air",
+          "count": 10,
+          "duration": 2.2,
+          "path": [
+            { "along": "^Trachea$" },
+            { "along": "^Left main bronchus$" },
+            { "along": "^Left inferior lobar bronchus$" },
+            { "structure": "^Inferior lobe of left lung$", "rel": [0.6, 0.3, 0.5] }
+          ],
+          "size": 0.0025
+        },
+        {
+          "type": "flow",
+          "kind": "pus",
+          "count": 3,
+          "duration": 4,
+          "path": [{"along": "^Right inferior lobar bronchus$", "reverse": true}, {"along": "^Trachea$", "reverse": true}],
+          "size": 0.002
+        }
+      ]
+    },
+    {
+      "title": { "en": "Damage to the walls", "ar": "تلف جدران الشعب" },
+      "text": {
+        "en": "A severe infection in the past (such as TB, whooping cough or measles), weak immunity or poor mucus clearance damages the airway walls.",
+        "ar": "تؤدي عدوى شديدة سابقة (مثل الدرن أو السعال الديكي أو الحصبة) أو ضعف المناعة أو ضعف تنظيف المخاط إلى تلف جدران الشعب."
+      },
+      "stage": 0.15,
+      "camera": { "structure": "^Right inferior lobar bronchus$", "angle": "front", "zoom": 0.8 },
+      "motions": [{"type": "pulse", "at": {"structure": "^Right inferior lobar bronchus$"}, "kind": "bacteria", "radius": 0.025, "period": 1.4}]
+    },
+    {
+      "title": { "en": "Widened airways", "ar": "شعب متسعة" },
+      "text": {
+        "en": "The damaged airways widen permanently and become floppy. Mucus pools inside them, mostly in the lower lobes, and germs grow there.",
+        "ar": "تتسع الشعب المتضررة بشكل دائم وتصبح رخوة، فيتجمع المخاط داخلها خاصة في الفصوص السفلية وتتكاثر فيه الميكروبات."
+      },
+      "stage": 0.45,
+      "camera": { "structure": "^Right inferior lobar bronchus$", "angle": "front", "zoom": 0.7 },
+      "highlight": "basal segmental bronchus of (right|left) lung",
+      "labels": [{"structure": "^Lateral basal segmental bronchus of right lung$", "text": {"en": "Widened bronchus", "ar": "شعبة متسعة"}}],
+      "motions": [{"type": "grow", "from": 0.3, "to": 0.7, "duration": 5}]
+    },
+    {
+      "title": { "en": "The vicious circle", "ar": "الحلقة المفرغة" },
+      "text": {
+        "en": "Infection causes inflammation, which damages the airways further and lets more mucus collect. Flare-ups bring more phlegm, fever and tiredness.",
+        "ar": "تسبب العدوى التهابًا يزيد تلف الشعب ويسمح بتجمع مزيد من المخاط، ومع النوبات يزيد البلغم وتظهر الحرارة والإرهاق."
+      },
+      "stage": 1,
+      "camera": { "focus": "lungs" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "bacteria",
+          "count": 10,
+          "duration": 3,
+          "path": [
+            { "along": "^Trachea$" },
+            { "along": "^Right main bronchus$" },
+            { "along": "^Right inferior lobar bronchus$" },
+            { "structure": "^Inferior lobe of right lung$", "rel": [0.4, 0.3, 0.5] }
+          ],
+          "size": 0.0018
+        },
+        {
+          "type": "flow",
+          "kind": "pus",
+          "count": 10,
+          "duration": 3.5,
+          "path": [
+            { "structure": "^Right inferior lobar bronchus$" },
+            { "along": "^Right main bronchus$", "reverse": true },
+            { "along": "^Trachea$", "reverse": true }
+          ],
+          "size": 0.0025
+        },
+        {
+          "type": "pulse",
+          "at": { "structure": "^Inferior lobe of right lung$", "rel": [0.4, 0.25, 0.5] },
+          "kind": "immune",
+          "radius": 0.04,
+          "period": 1.4
+        }
+      ]
+    },
+    {
+      "title": { "en": "What helps", "ar": "ما يساعد" },
+      "text": {
+        "en": "Daily airway-clearance exercises with a physiotherapist's technique are the cornerstone. Antibiotics treat flare-ups, and vaccines reduce infections.",
+        "ar": "تمارين تنظيف الشعب يوميًا بالطريقة التي يعلمها أخصائي العلاج الطبيعي هي أساس العلاج، والمضادات الحيوية تعالج النوبات، والتطعيمات تقلل العدوى."
+      },
+      "stage": 0.3,
+      "camera": { "focus": "lungs" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "pus",
+          "count": 14,
+          "duration": 3.5,
+          "path": [
+            { "structure": "^Right inferior lobar bronchus$" },
+            { "along": "^Right main bronchus$", "reverse": true },
+            { "along": "^Trachea$", "reverse": true }
+          ],
+          "size": 0.0025
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": ["Daily cough with a lot of phlegm", "Frequent chest infections", "Shortness of breath", "Coughing up blood at times", "Tiredness"],
+      "ar": ["كحة يومية ببلغم كثير", "نزلات صدرية متكررة", "ضيق في التنفس", "كحة بدم أحيانًا", "إرهاق"]
+    },
+    "causes": {
+      "en": [
+        "Previous severe infection (TB, pneumonia, whooping cough, measles)", "Immune deficiency", "Cystic fibrosis or primary ciliary dyskinesia",
+        "Allergic bronchopulmonary aspergillosis", "Rheumatoid arthritis or inflammatory bowel disease"
+      ],
+      "ar": [
+        "عدوى شديدة سابقة (درن، التهاب رئوي، سعال ديكي، حصبة)", "نقص المناعة", "التليف الكيسي أو خلل الأهداب الأولي",
+        "حساسية الرئة من فطر الأسبرجيلس", "الروماتويد أو التهاب القولون المزمن"
+      ]
+    },
+    "tests": {
+      "en": ["High-resolution CT scan of the chest", "Sputum culture", "Lung function tests", "Blood tests for immunity and allergy"],
+      "ar": ["أشعة مقطعية عالية الدقة على الصدر", "مزرعة بلغم", "اختبار وظائف التنفس", "تحاليل دم للمناعة والحساسية"]
+    },
+    "treatment": {
+      "en": [
+        "Daily airway-clearance physiotherapy", "Antibiotics for flare-ups (14 days)", "Long-term macrolide for frequent flare-ups",
+        "Inhaled bronchodilators if wheezy", "Surgery rarely, for one localised area"
+      ],
+      "ar": [
+        "علاج طبيعي يومي لتنظيف الشعب", "مضادات حيوية للنوبات (١٤ يومًا)", "مضاد حيوي طويل المدى لمن تتكرر لديهم النوبات",
+        "بخاخات موسعة للشعب عند وجود صفير", "جراحة نادرًا لمنطقة محدودة"
+      ]
+    },
+    "prevention": {
+      "en": ["Flu and pneumococcal vaccines", "Early treatment of chest infections", "Stop smoking", "Childhood vaccines (measles, whooping cough)"],
+      "ar": ["تطعيم الإنفلونزا والمكورات الرئوية", "علاج النزلات الصدرية مبكرًا", "الإقلاع عن التدخين", "تطعيمات الأطفال (الحصبة والسعال الديكي)"]
+    },
+    "redFlags": {
+      "en": ["Coughing up more than a few spoonfuls of blood", "High fever with breathlessness", "Breathlessness at rest"],
+      "ar": ["كحة بدم أكثر من بضع ملاعق", "حرارة عالية مع ضيق تنفس", "ضيق تنفس أثناء الراحة"]
+    }
+  },
+  "clinical": {
+    "summary": "Permanent, abnormal dilatation of bronchi (bronchoarterial ratio > 1, lack of tapering on HRCT), here predominantly in the lower-lobe basal segments. Managed per ERS guidelines with airway clearance, treatment of the underlying cause, exacerbation antibiotics and long-term macrolides for ≥ 3 exacerbations per year.",
+    "mechanism": [
+      "An initial insult (infection, impaired mucociliary clearance, immune defect) damages the bronchial wall.",
+      "Impaired clearance allows mucus retention and chronic bacterial colonisation (e.g. Haemophilus, Pseudomonas).",
+      "Neutrophilic inflammation releases elastase that destroys elastin and muscle in the bronchial wall.",
+      "Weakened walls dilate irreversibly, worsening clearance (Cole's vicious cycle).",
+      "Hypertrophied bronchial arteries can bleed, causing haemoptysis."
+    ]
+  }
+}

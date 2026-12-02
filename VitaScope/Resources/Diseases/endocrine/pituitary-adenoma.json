@@ -1,0 +1,170 @@
+{
+  "id": "pituitary-adenoma",
+  "system": "endocrine",
+  "name": { "en": "Pituitary Adenoma", "ar": "ورم الغدة النخامية الحميد" },
+  "synonyms": [
+    "pituitary adenoma", "pituitary tumour", "pituitary tumor", "pituitary macroadenoma", "pituitary microadenoma", "prolactinoma",
+    "pituitary neuroendocrine tumour", "pitnet", "ورم الغدة النخامية", "ورم بالغدة النخامية", "ورم النخامية", "برولاكتينوما",
+    "ورم حميد بالغدة النخامية"
+  ],
+  "complaints": [
+    "headache", "loss of side vision", "tunnel vision", "irregular periods", "milky nipple discharge", "low libido", "enlarged hands and feet",
+    "صداع", "ضعف النظر الجانبي", "اضطراب الدورة", "إفرازات لبنية من الثدي", "ضعف الرغبة الجنسية", "كبر اليدين والقدمين"
+  ],
+  "focus": "head",
+  "sex": null,
+  "involves": "^Hyposphysis$|^Sphenoid bone$|^Cerebral arterial circle$|^Internal carotid artery",
+  "reveal": ["organs", "nerves"],
+  "scale": {
+    "kind": "severity",
+    "levels": [
+      { "at": 0.0, "en": "Microadenoma (<1 cm)", "ar": "ورم صغير (أقل من ١ سم)" },
+      { "at": 0.45, "en": "Macroadenoma", "ar": "ورم كبير" },
+      { "at": 0.75, "en": "Pressing on optic nerves", "ar": "ضغط على أعصاب الإبصار" }
+    ]
+  },
+  "default": 0.5,
+  "effects": [
+    { "type": "tumor", "in": "^Hyposphysis$", "rel": [0.5, 0.65, 0.5], "radius": 0.012, "style": "smooth" },
+    { "type": "highlight", "structures": "^Eyeball$", "from": 0.7 },
+    { "type": "highlight", "structures": "^Internal carotid artery", "from": 0.85 }
+  ],
+  "story": [
+    {
+      "title": { "en": "The master gland", "ar": "الغدة المايسترو" },
+      "text": {
+        "en": "The pituitary is a pea-sized gland under the brain, sitting in a small bony cup behind the eyes. It controls the thyroid, adrenal glands, ovaries or testes, growth and breast milk.",
+        "ar": "الغدة النخامية غدة بحجم حبة البازلاء تحت المخ، تجلس في تجويف عظمي صغير خلف العينين، وتتحكم في الغدة الدرقية والكظرية والمبايض أو الخصيتين والنمو وإدرار اللبن."
+      },
+      "stage": 0,
+      "camera": { "structure": "^Hyposphysis$", "angle": "left", "zoom": 1.2 },
+      "labels": [
+        { "structure": "^Hyposphysis$", "text": {"en": "Pituitary gland", "ar": "الغدة النخامية"} },
+        { "structure": "^Sphenoid bone$", "text": {"en": "Bony cup (sella)", "ar": "السرج التركي"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "hormone",
+          "count": 10,
+          "duration": 3.2,
+          "path": [
+            { "structure": "^Hyposphysis$", "rel": [0.5, 0.65, 0.5] },
+            { "along": "^Internal jugular vein \\(left\\)$" },
+            { "structure": "^Superior vena cava$" }
+          ],
+          "size": 0.0018
+        }
+      ]
+    },
+    {
+      "title": { "en": "A benign growth", "ar": "ورم حميد" },
+      "text": {
+        "en": "A pituitary adenoma is a slow-growing benign lump. Many are tiny and found by chance. Some make too much of one hormone.",
+        "ar": "ورم الغدة النخامية كتلة حميدة بطيئة النمو، وكثير منها صغير جدًا ويُكتشف بالصدفة، وبعضها يفرز كمية زائدة من هرمون معين."
+      },
+      "stage": 0.1,
+      "camera": { "structure": "^Hyposphysis$", "angle": "left", "zoom": 1.4 },
+      "motions": [{"type": "grow", "from": 0.02, "to": 0.3, "duration": 5}]
+    },
+    {
+      "title": { "en": "Too much hormone", "ar": "زيادة الهرمون" },
+      "text": {
+        "en": "Extra prolactin stops periods and can cause breast milk; extra growth hormone enlarges hands, feet and face; extra ACTH causes Cushing's disease.",
+        "ar": "زيادة البرولاكتين توقف الدورة وقد تسبب إفراز اللبن، وزيادة هرمون النمو تكبّر اليدين والقدمين والوجه، وزيادة ACTH تسبب مرض كوشينج."
+      },
+      "stage": 0.4,
+      "camera": { "structure": "^Hyposphysis$", "angle": "front", "zoom": 1.3 },
+      "highlight": "^Hyposphysis$",
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "hormone",
+          "count": 24,
+          "duration": 2.2,
+          "path": [
+            { "structure": "^Hyposphysis$", "rel": [0.5, 0.65, 0.5] },
+            { "along": "^Internal jugular vein \\(left\\)$" },
+            { "structure": "^Superior vena cava$" }
+          ],
+          "size": 0.0018
+        }
+      ]
+    },
+    {
+      "title": { "en": "Pressing upwards", "ar": "الضغط لأعلى" },
+      "text": {
+        "en": "A large adenoma grows up out of its cup and presses on the optic nerves crossing just above it. Side vision in both eyes is lost first. It can also squeeze the normal gland.",
+        "ar": "يكبر الورم الكبير لأعلى خارج تجويفه ويضغط على أعصاب الإبصار المتقاطعة فوقه مباشرة، فيضعف النظر الجانبي في العينين أولًا، وقد يضغط أيضًا على الغدة السليمة."
+      },
+      "stage": 0.9,
+      "camera": { "structure": "^Hyposphysis$", "angle": "front", "zoom": 1.1 },
+      "labels": [{"structure": "^Eyeball$", "text": {"en": "Side vision affected", "ar": "تأثر النظر الجانبي"}}],
+      "motions": [
+        { "type": "pulse", "at": {"structure": "^Hyposphysis$", "rel": [0.5, 1.0, 0.5]}, "kind": "fluid", "radius": 0.03, "period": 1.8 },
+        { "type": "grow", "from": 0.5, "to": 0.9, "duration": 5 }
+      ]
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "Prolactinomas usually shrink with tablets (cabergoline). Other adenomas that cause problems are removed through the nose (transsphenoidal surgery). Small silent ones may just be watched.",
+        "ar": "يتقلص ورم البرولاكتين عادة بالأقراص (كابرجولين)، أما الأورام الأخرى التي تسبب مشاكل فتُستأصل عن طريق الأنف بالمنظار، والأورام الصغيرة غير النشطة قد تُتابع فقط."
+      },
+      "stage": 0.3,
+      "camera": { "structure": "^Hyposphysis$", "angle": "left", "zoom": 1.2 },
+      "motions": [{"type": "grow", "from": 0.8, "to": 0.15, "duration": 5}]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Often none (found by chance)", "Headache", "Loss of side vision in both eyes", "Irregular or absent periods, breast milk discharge",
+        "Low sex drive or erectile problems", "Enlarged hands and feet or Cushing's features (depending on type)"
+      ],
+      "ar": [
+        "غالبًا بلا أعراض (يُكتشف بالصدفة)", "صداع", "ضعف النظر الجانبي في العينين", "اضطراب أو انقطاع الدورة وإفراز لبن من الثدي",
+        "ضعف الرغبة الجنسية أو الانتصاب", "كبر اليدين والقدمين أو علامات كوشينج (حسب النوع)"
+      ]
+    },
+    "causes": {
+      "en": ["Usually no known cause", "Rare inherited syndromes (MEN1, AIP mutations)"],
+      "ar": ["غالبًا لا يوجد سبب معروف", "متلازمات وراثية نادرة (MEN1، طفرات AIP)"]
+    },
+    "tests": {
+      "en": ["MRI of the pituitary with contrast", "Hormone blood tests (prolactin, IGF-1, cortisol, thyroid, sex hormones)", "Visual field test"],
+      "ar": [
+        "رنين مغناطيسي على الغدة النخامية بالصبغة", "تحاليل الهرمونات (البرولاكتين، IGF-1، الكورتيزول، الغدة الدرقية، الهرمونات الجنسية)",
+        "فحص مجال الإبصار"
+      ]
+    },
+    "treatment": {
+      "en": [
+        "Cabergoline for prolactinoma", "Transsphenoidal surgery", "Radiotherapy for residual or recurrent tumour",
+        "Replacement of missing hormones", "Observation for small non-functioning adenomas"
+      ],
+      "ar": [
+        "كابرجولين لورم البرولاكتين", "جراحة عبر الأنف بالمنظار", "العلاج الإشعاعي للورم المتبقي أو المرتجع", "تعويض الهرمونات الناقصة",
+        "المتابعة للأورام الصغيرة غير النشطة"
+      ]
+    },
+    "prevention": { "en": [], "ar": [] },
+    "redFlags": {
+      "en": [
+        "Sudden severe headache with vision loss or double vision (pituitary apoplexy)", "Rapidly worsening vision",
+        "Vomiting, dizziness or collapse (low cortisol)"
+      ],
+      "ar": ["صداع مفاجئ شديد مع فقدان النظر أو ازدواجه (نزيف الغدة النخامية)", "تدهور سريع في النظر", "قيء أو دوخة أو إغماء (نقص الكورتيزول)"]
+    }
+  },
+  "clinical": {
+    "summary": "Pituitary adenoma (pituitary neuroendocrine tumour): micro- (<10 mm) or macroadenoma (≥10 mm), functioning (prolactinoma, somatotroph, corticotroph) or non-functioning. Macroadenomas with suprasellar extension compress the optic chiasm (bitemporal hemianopia) and may invade the cavernous sinus around the internal carotid; the optic chiasm is not modelled, so the eyes are highlighted instead. Prolactinomas are treated with dopamine agonists; others with transsphenoidal resection ± radiotherapy.",
+    "mechanism": [
+      "Monoclonal proliferation of adenohypophyseal cells (e.g. GNAS in somatotroph, USP8 in corticotroph adenomas).",
+      "Functioning tumours secrete excess prolactin, GH or ACTH, producing hormonal syndromes.",
+      "Macroadenomas expand the sella and extend suprasellarly to compress the optic chiasm.",
+      "Compression of normal pituitary and stalk causes hypopituitarism and mild hyperprolactinaemia (stalk effect).",
+      "Lateral extension invades the cavernous sinus; haemorrhage or infarction causes pituitary apoplexy."
+    ]
+  }
+}

@@ -1,0 +1,197 @@
+{
+  "id": "epilepsy",
+  "system": "nervous",
+  "name": { "en": "Epilepsy (Seizures)", "ar": "الصرع (نوبات التشنج)" },
+  "synonyms": [
+    "epilepsy", "seizure", "seizures", "fits", "convulsions", "temporal lobe epilepsy", "focal seizure", "tonic clonic", "grand mal", "صرع", "الصرع",
+    "تشنجات", "نوبة صرع", "كهربا زيادة في المخ", "نوبات تشنج"
+  ],
+  "complaints": ["seizure", "convulsions", "loss of consciousness", "staring spells", "jerking", "تشنج", "اغماء مع رعشة", "سرحان مفاجئ", "عض اللسان"],
+  "focus": "head",
+  "sex": null,
+  "involves": "^Temporal lobe$|^Limbic lobe$",
+  "reveal": ["nerves"],
+  "scale": {
+    "kind": "severity",
+    "levels": [
+      { "at": 0.0, "en": "Focal aware", "ar": "بؤرية مع وعي" },
+      { "at": 0.35, "en": "Focal, impaired awareness", "ar": "بؤرية مع غياب الوعي" },
+      { "at": 0.65, "en": "Generalised tonic–clonic", "ar": "تشنج عام" },
+      { "at": 0.9, "en": "Status epilepticus", "ar": "نوبة مستمرة (حالة صرعية)" }
+    ]
+  },
+  "default": 0.5,
+  "effects": [
+    { "type": "highlight", "structures": "^Temporal lobe$", "from": 0.2 },
+    {
+      "type": "lesion",
+      "targets": "^Temporal lobe$|^Limbic lobe$",
+      "at": { "structure": "^Temporal lobe$", "rel": [0.82, 0.45, 0.55] },
+      "kind": "inflammation",
+      "radius": 0.03
+    },
+    { "type": "shrink", "structures": "^Limbic lobe$", "factor": 0.93, "toward": [0.7, 0.4, 0.5], "from": 0.5 },
+    { "type": "highlight", "structures": "^Frontal lobe$|^Parietal lobe$", "from": 0.65 },
+    { "type": "heartRate", "value": 1.35, "from": 0.6 },
+    { "type": "respRate", "value": 1.3, "from": 0.6 }
+  ],
+  "story": [
+    {
+      "title": { "en": "Electric signals in the brain", "ar": "إشارات كهربائية في المخ" },
+      "text": {
+        "en": "Billions of nerve cells talk to each other with tiny, orderly electrical signals. That is how you move, feel, remember and think.",
+        "ar": "مليارات الخلايا العصبية تتواصل بإشارات كهربائية صغيرة ومنظمة، وبها تتحرك وتحس وتتذكر وتفكر."
+      },
+      "stage": 0,
+      "camera": { "focus": "head" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "impulse",
+          "count": 8,
+          "duration": 2.2,
+          "path": [
+            { "structure": "^Temporal lobe$", "rel": [0.82, 0.45, 0.55] },
+            { "structure": "^Frontal lobe$", "rel": [0.7, 0.6, 0.8] },
+            { "structure": "^Parietal lobe$", "rel": [0.6, 0.7, 0.5] },
+            { "structure": "^Occipital lobe$", "rel": [0.6, 0.5, 0.4] }
+          ]
+        }
+      ]
+    },
+    {
+      "title": { "en": "An irritable spot", "ar": "بؤرة مُستثارة" },
+      "text": {
+        "en": "In epilepsy a small area, often in the temporal lobe, is irritable. A scar, a birth injury, an infection or genes can make its cells fire too easily.",
+        "ar": "في الصرع توجد منطقة صغيرة مُستثارة، غالبًا في الفص الصدغي. قد يكون السبب ندبة أو إصابة عند الولادة أو التهابًا سابقًا أو عاملًا وراثيًا يجعل خلاياها تنطلق بسهولة."
+      },
+      "stage": 0.25,
+      "camera": { "structure": "^Temporal lobe$", "angle": "left" },
+      "highlight": "^Temporal lobe$",
+      "labels": [{"structure": "^Temporal lobe$", "text": {"en": "Seizure focus", "ar": "بؤرة النوبة"}}],
+      "motions": [{"type": "pulse", "at": {"structure": "^Temporal lobe$", "rel": [0.82, 0.45, 0.55]}, "kind": "impulse", "radius": 0.035, "period": 0.7}]
+    },
+    {
+      "title": { "en": "The storm spreads", "ar": "العاصفة تنتشر" },
+      "text": {
+        "en": "During a seizure the cells fire all at once. The electrical storm can stay in one area or sweep across the whole brain, causing a convulsion and loss of consciousness.",
+        "ar": "أثناء النوبة تنطلق الخلايا كلها في وقت واحد. قد تبقى هذه العاصفة الكهربائية في منطقة واحدة، أو تنتشر في المخ كله فيحدث تشنج وفقدان للوعي."
+      },
+      "stage": 0.75,
+      "camera": { "focus": "head", "angle": "left" },
+      "motions": [
+        {
+          "type": "wave",
+          "sequence": ["^Temporal lobe$", "^Frontal lobe$", "^Parietal lobe$", "^Occipital lobe$", "^Brainstem$|^Midbrain \\((left|right)\\)$"],
+          "period": 0.45,
+          "cumulative": true
+        },
+        { "type": "pulse", "at": {"structure": "^Temporal lobe$", "rel": [0.82, 0.45, 0.55]}, "kind": "impulse", "radius": 0.08, "period": 0.6 }
+      ]
+    },
+    {
+      "title": { "en": "What you notice", "ar": "ماذا تلاحظ" },
+      "text": {
+        "en": "A strange feeling in the stomach, déjà vu or a smell can come first. Then staring, chewing movements or jerking of the body. Afterwards, tiredness and confusion.",
+        "ar": "قد تبدأ النوبة بإحساس غريب في المعدة أو شعور بأنك عشت الموقف من قبل أو شم رائحة. ثم تحديق أو حركات مضغ أو انتفاض في الجسم، وبعدها تعب وتشوش."
+      },
+      "stage": 0.5,
+      "camera": { "focus": "head" },
+      "labels": [
+        { "structure": "^Temporal lobe$", "text": {"en": "Smell, memory, feelings", "ar": "الشم والذاكرة والمشاعر"} },
+        { "structure": "^Frontal lobe$", "text": {"en": "Movement", "ar": "الحركة"} }
+      ],
+      "motions": [{"type": "wave", "sequence": ["^Temporal lobe$", "^Frontal lobe$"], "period": 0.5}]
+    },
+    {
+      "title": { "en": "First aid", "ar": "الإسعافات الأولية" },
+      "text": {
+        "en": "Lay the person on their side, protect the head, loosen tight clothing and time the seizure. Never put anything in the mouth. Call an ambulance if it lasts over 5 minutes.",
+        "ar": "ضع المريض على جنبه، واحمِ رأسه، وفُك الملابس الضيقة، واحسب مدة النوبة. لا تضع أي شيء في فمه. اطلب الإسعاف إذا زادت النوبة عن ٥ دقائق."
+      },
+      "stage": 0.6,
+      "camera": { "focus": "head" }
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "Anti-seizure medicines calm the over-excited cells and control seizures in about 7 of 10 people. Regular sleep and taking every dose matter. Surgery helps some others.",
+        "ar": "أدوية الصرع تهدئ الخلايا المُستثارة وتتحكم في النوبات عند حوالي ٧ من كل ١٠ مرضى. انتظام النوم وعدم نسيان أي جرعة مهمان جدًا، والجراحة تفيد بعض الحالات الأخرى."
+      },
+      "stage": 0.2,
+      "camera": { "structure": "^Temporal lobe$", "angle": "left" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "medicine",
+          "count": 10,
+          "duration": 2.6,
+          "path": [
+            { "along": "^Left common carotid artery$" },
+            { "along": "^Internal carotid artery \\(left\\)$" },
+            { "along": "^Middle cerebral artery \\(M1-segment\\) \\(left\\)$" },
+            { "structure": "^Temporal lobe$", "rel": [0.82, 0.45, 0.55] }
+          ],
+          "size": 0.0022
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Sudden jerking of the arms and legs", "Staring spells or brief absences", "Strange smells, tastes or déjà vu before an attack",
+        "Loss of consciousness, tongue biting, wetting", "Confusion and sleepiness afterwards"
+      ],
+      "ar": [
+        "انتفاض مفاجئ في الذراعين والساقين", "تحديق أو غياب قصير عن الوعي", "شم أو تذوق غريب أو إحساس بأنك عشت الموقف قبل النوبة",
+        "فقدان الوعي وعض اللسان أو التبول اللاإرادي", "تشوش ونعاس بعد النوبة"
+      ]
+    },
+    "causes": {
+      "en": [
+        "Brain scar after injury or stroke", "Birth injury or developmental problems", "Past brain infection (meningitis, encephalitis)",
+        "Brain tumour", "Genetic tendency", "Often no cause is found"
+      ],
+      "ar": [
+        "ندبة في المخ بعد إصابة أو جلطة", "إصابة أثناء الولادة أو مشكلات في نمو المخ", "التهاب سابق في المخ أو أغشيته", "ورم في المخ", "عامل وراثي",
+        "كثيرًا لا يُعرف سبب واضح"
+      ]
+    },
+    "tests": {
+      "en": ["EEG (brain-wave recording)", "MRI of the brain", "Blood tests (sugar, salts)", "Video recording of the attacks"],
+      "ar": ["رسم المخ الكهربائي", "رنين مغناطيسي على المخ", "تحاليل دم (السكر والأملاح)", "تصوير النوبات بالفيديو"]
+    },
+    "treatment": {
+      "en": [
+        "Anti-seizure medicines taken every day", "Regular sleep, avoiding triggers", "Epilepsy surgery when medicines fail",
+        "Nerve stimulation or a special diet for some patients"
+      ],
+      "ar": [
+        "أدوية مضادة للصرع يوميًا وبانتظام", "انتظام النوم وتجنب المحفزات", "جراحة الصرع إذا فشلت الأدوية",
+        "منبه العصب الحائر أو نظام غذائي خاص لبعض المرضى"
+      ]
+    },
+    "prevention": {
+      "en": ["Do not miss doses", "Sleep enough; limit alcohol", "Avoid swimming or driving alone until controlled"],
+      "ar": ["لا تنسَ أي جرعة", "نم جيدًا وتجنب الكحوليات", "تجنب السباحة أو القيادة بمفردك حتى تستقر النوبات"]
+    },
+    "redFlags": {
+      "en": [
+        "A seizure lasting more than 5 minutes", "One seizure after another without waking up", "Seizure in water, in pregnancy or with an injury",
+        "First seizure ever"
+      ],
+      "ar": ["نوبة تستمر أكثر من ٥ دقائق", "نوبات متتالية دون استعادة الوعي بينها", "نوبة في الماء أو أثناء الحمل أو مع إصابة", "أول نوبة في حياتك"]
+    }
+  },
+  "clinical": {
+    "summary": "Epilepsy is an enduring predisposition to unprovoked seizures. Focal-onset seizures (commonly from mesial temporal sclerosis) may remain focal or propagate to bilateral tonic–clonic seizures. Diagnosis rests on history, EEG and MRI; first-line therapy is anti-seizure medication (e.g. levetiracetam, lamotrigine), with resective surgery for drug-resistant focal epilepsy.",
+    "mechanism": [
+      "A cortical focus (scar, dysplasia, mesial temporal sclerosis) has an excitation–inhibition imbalance (reduced GABAergic, increased glutamatergic activity).",
+      "Paroxysmal depolarisation shifts synchronise neighbouring neurons into an interictal spike.",
+      "Failure of surround inhibition lets the discharge spread along cortical and thalamocortical networks.",
+      "Bilateral spread produces generalised tonic–clonic activity with autonomic surge (tachycardia, hypertension).",
+      "Seizures > 5 min (status epilepticus) cause excitotoxic neuronal injury and require emergency benzodiazepines."
+    ]
+  }
+}

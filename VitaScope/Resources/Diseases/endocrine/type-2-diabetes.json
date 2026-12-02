@@ -1,0 +1,301 @@
+{
+  "id": "type-2-diabetes",
+  "system": "endocrine",
+  "name": { "en": "Type 2 Diabetes and its Complications", "ar": "السكري من النوع الثاني ومضاعفاته" },
+  "synonyms": [
+    "type 2 diabetes", "type 2 diabetes mellitus", "t2dm", "diabetes", "diabetes mellitus", "dm", "high blood sugar", "hyperglycaemia",
+    "hyperglycemia", "diabetic nephropathy", "diabetic neuropathy", "السكري", "السكر", "مرض السكر", "سكر من النوع الثاني", "السكري النوع الثاني",
+    "ارتفاع السكر", "مضاعفات السكر"
+  ],
+  "complaints": [
+    "thirst", "frequent urination", "tiredness", "blurred vision", "slow healing wounds", "numb feet", "burning feet", "عطش", "كثرة التبول", "إرهاق",
+    "زغللة", "جروح لا تلتئم", "تنميل في القدمين", "حرقان في القدمين"
+  ],
+  "focus": "body",
+  "sex": null,
+  "involves": "^Pancreas$|^Kidney \\((left|right)\\)$|^Anterior interventricular artery|^Circumflex artery of heart$|^Right coronary artery$|^Femoral artery|^Popliteal artery|^Anterior tibial artery|^Posterior tibial artery|^Dorsalis pedis artery",
+  "reveal": ["organs", "arteries"],
+  "scale": {
+    "kind": "stage",
+    "levels": [
+      { "at": 0.0, "en": "Diabetes, no complications", "ar": "سكري بدون مضاعفات" },
+      { "at": 0.35, "en": "Kidney and nerve damage", "ar": "تأثر الكلى والأعصاب" },
+      { "at": 0.6, "en": "Heart and leg arteries", "ar": "شرايين القلب والساقين" },
+      { "at": 0.85, "en": "Advanced complications", "ar": "مضاعفات متقدمة" }
+    ]
+  },
+  "default": 0.5,
+  "effects": [
+    { "type": "highlight", "structures": "^Pancreas$" },
+    {
+      "type": "lesion",
+      "targets": "^Kidney \\(left\\)$",
+      "at": { "structure": "^Kidney \\(left\\)$", "rel": [0.5, 0.5, 0.5] },
+      "kind": "fibrosis",
+      "radius": 0.07,
+      "from": 0.35
+    },
+    {
+      "type": "lesion",
+      "targets": "^Kidney \\(right\\)$",
+      "at": { "structure": "^Kidney \\(right\\)$", "rel": [0.5, 0.5, 0.5] },
+      "kind": "fibrosis",
+      "radius": 0.07,
+      "from": 0.35
+    },
+    { "type": "shrink", "structures": "^Kidney \\((left|right)\\)$", "factor": 0.88, "toward": [0.5, 0.5, 0.5], "from": 0.85 },
+    { "type": "highlight", "structures": "^Eyeball$", "from": 0.35 },
+    {
+      "type": "highlight",
+      "structures": "^Tibial nerve \\((left|right)\\)$|^Medial plantar nerve|^Lateral plantar nerve|^Superficial fibular nerve",
+      "from": 0.4
+    },
+    {
+      "type": "stenosis",
+      "vessels": "^Anterior interventricular artery|^Circumflex artery of heart$|^Right coronary artery$",
+      "plaques": 8,
+      "from": 0.6
+    },
+    {
+      "type": "stenosis",
+      "vessels": "^Popliteal artery|^Anterior tibial artery|^Posterior tibial artery|^Dorsalis pedis artery",
+      "plaques": 12,
+      "from": 0.6
+    },
+    { "type": "legEdema", "left": 0.35, "right": 0.35, "from": 0.85 }
+  ],
+  "story": [
+    {
+      "title": { "en": "How sugar is used", "ar": "كيف يستخدم الجسم السكر" },
+      "text": {
+        "en": "After a meal, sugar (glucose) enters the blood. The pancreas releases insulin, a hormone that acts like a key letting sugar into muscle, liver and fat cells for energy.",
+        "ar": "بعد الأكل يدخل السكر (الجلوكوز) إلى الدم، فيفرز البنكرياس الإنسولين، وهو هرمون يعمل كمفتاح يُدخل السكر إلى خلايا العضلات والكبد والدهون لإنتاج الطاقة."
+      },
+      "stage": 0,
+      "camera": { "structure": "^Pancreas$", "angle": "front", "zoom": 1.2 },
+      "labels": [{"structure": "^Pancreas$", "text": {"en": "Pancreas (insulin)", "ar": "البنكرياس (الإنسولين)"}}],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "hormone",
+          "count": 10,
+          "duration": 3,
+          "path": [{"structure": "^Pancreas$", "rel": [0.6, 0.5, 0.5]}, {"structure": "^Splenic vein$"}, {"structure": "segment of liver"}],
+          "size": 0.0018
+        }
+      ]
+    },
+    {
+      "title": { "en": "The key stops working", "ar": "المفتاح لا يعمل جيدًا" },
+      "text": {
+        "en": "With extra weight, especially around the belly, and little activity, cells resist insulin. The pancreas works harder, then gradually tires. Blood sugar stays high.",
+        "ar": "مع زيادة الوزن خاصة حول البطن وقلة الحركة تقاوم الخلايا الإنسولين، فيعمل البنكرياس بجهد أكبر ثم يتعب تدريجيًا، ويظل سكر الدم مرتفعًا."
+      },
+      "stage": 0.1,
+      "camera": { "structure": "^Pancreas$", "angle": "front", "zoom": 1.1 },
+      "highlight": "^Pancreas$",
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "hormone",
+          "count": 4,
+          "duration": 3,
+          "path": [{"structure": "^Pancreas$", "rel": [0.6, 0.5, 0.5]}, {"structure": "^Splenic vein$"}, {"structure": "segment of liver"}],
+          "size": 0.0018
+        },
+        {
+          "type": "flow",
+          "kind": "protein",
+          "count": 14,
+          "duration": 3,
+          "path": [
+            { "structure": "^Left superior pulmonary vein$" },
+            { "structure": "^Left atrium$" },
+            { "structure": "^Left ventricle$", "rel": [0.4, 0.55, 0.5] },
+            { "along": "^Ascending aorta$" },
+            { "along": "^Aortic arch$" },
+            { "along": "^Thoracic aorta$", "end": 0.4 }
+          ],
+          "size": 0.002
+        }
+      ]
+    },
+    {
+      "title": { "en": "Small vessels: kidneys, eyes, nerves", "ar": "الأوعية الدقيقة: الكلى والعين والأعصاب" },
+      "text": {
+        "en": "Years of high sugar damage tiny blood vessels. The kidney filters scar and leak protein, the back of the eye (retina) can bleed, and nerves in the feet lose feeling.",
+        "ar": "يؤدي ارتفاع السكر لسنوات إلى تلف الأوعية الدقيقة، فتتليف مرشحات الكلى ويتسرب البروتين في البول، وقد تنزف شبكية العين، وتفقد أعصاب القدمين الإحساس."
+      },
+      "stage": 0.45,
+      "camera": { "focus": "abdomen" },
+      "labels": [
+        { "structure": "^Kidney \\(left\\)$", "text": {"en": "Kidney damage", "ar": "تأثر الكلى"} },
+        { "structure": "^Kidney \\(right\\)$", "text": {"en": "Kidney damage", "ar": "تأثر الكلى"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "protein",
+          "count": 12,
+          "duration": 3,
+          "path": [{"along": "^Abdominal aorta$", "end": 0.3}, {"along": "^Left renal artery$"}, {"structure": "^Kidney \\(left\\)$"}],
+          "size": 0.0018
+        },
+        { "type": "grow", "from": 0.3, "to": 0.6, "duration": 5 }
+      ]
+    },
+    {
+      "title": { "en": "Large arteries: heart and legs", "ar": "الشرايين الكبيرة: القلب والساقان" },
+      "text": {
+        "en": "Diabetes speeds up fatty plaque build-up in arteries. Narrowed heart arteries can cause angina or a heart attack; narrowed leg arteries cause pain on walking and poor healing.",
+        "ar": "يسرّع السكري ترسب الدهون في الشرايين، فضيق شرايين القلب قد يسبب ذبحة أو جلطة، وضيق شرايين الساقين يسبب ألمًا مع المشي وبطء التئام الجروح."
+      },
+      "stage": 0.75,
+      "camera": { "focus": "heart" },
+      "labels": [{"structure": "^Anterior interventricular artery", "text": {"en": "Heart artery", "ar": "شريان القلب"}}],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "plaque",
+          "count": 10,
+          "duration": 3,
+          "path": [
+            { "along": "^Ascending aorta$", "end": 0.15 },
+            { "along": "^Left coronary artery$" },
+            { "along": "^Anterior interventricular artery", "end": 0.5 }
+          ],
+          "size": 0.0016
+        }
+      ]
+    },
+    {
+      "title": { "en": "The feet at risk", "ar": "القدمان في خطر" },
+      "text": {
+        "en": "Numb feet plus poor blood flow mean small injuries go unnoticed and heal slowly. Check your feet daily: ulcers caught early can be treated and amputations prevented.",
+        "ar": "تنميل القدمين مع ضعف الدورة الدموية يعني أن الجروح الصغيرة قد لا تُلاحظ وتلتئم ببطء. افحص قدميك يوميًا، فعلاج القرح مبكرًا يمنع البتر."
+      },
+      "stage": 1,
+      "camera": { "focus": "legs" },
+      "labels": [
+        { "structure": "^Popliteal artery \\(right\\)$", "text": {"en": "Narrowed leg artery", "ar": "شريان الساق الضيق"} },
+        { "structure": "^Tibial nerve \\(right\\)$", "text": {"en": "Damaged nerve", "ar": "العصب المتأثر"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "oxygen",
+          "count": 4,
+          "duration": 5,
+          "path": [
+            { "along": "^Abdominal aorta$", "start": 0.6 },
+            { "along": "^Common iliac artery \\(right\\)$" },
+            { "along": "^External iliac artery \\(right\\)$" },
+            { "along": "^Femoral artery \\(right\\)$" },
+            { "along": "^Popliteal artery \\(right\\)$" },
+            { "along": "^Posterior tibial artery \\(right\\)$" },
+            { "along": "^Dorsalis pedis artery \\(right\\)$" }
+          ],
+          "size": 0.0022
+        },
+        { "type": "pulse", "at": {"structure": "^Phalanges of foot$"}, "kind": "impulse", "radius": 0.03, "period": 1.2 }
+      ]
+    },
+    {
+      "title": { "en": "Treatment and control", "ar": "العلاج والتحكم" },
+      "text": {
+        "en": "Healthy eating, activity and weight loss come first; metformin and newer medicines (SGLT2 inhibitors, GLP-1 agonists) also protect the heart and kidneys. Control blood pressure and cholesterol, stop smoking and have yearly eye, kidney and foot checks.",
+        "ar": "يأتي الأكل الصحي والنشاط وإنقاص الوزن أولًا، والميتفورمين والأدوية الحديثة (مثبطات SGLT2 ومحفزات GLP-1) تحمي القلب والكلى أيضًا. اضبط الضغط والكوليسترول وأقلع عن التدخين واكشف سنويًا على العين والكلى والقدمين."
+      },
+      "stage": 0.2,
+      "camera": { "focus": "body" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "medicine",
+          "count": 8,
+          "duration": 3,
+          "path": [{"structure": "^Pancreas$", "rel": [0.6, 0.5, 0.5]}, {"structure": "segment of liver"}],
+          "size": 0.002
+        },
+        {
+          "type": "flow",
+          "kind": "hormone",
+          "count": 10,
+          "duration": 3,
+          "path": [{"structure": "^Pancreas$", "rel": [0.6, 0.5, 0.5]}, {"structure": "^Splenic vein$"}, {"structure": "segment of liver"}],
+          "size": 0.0018
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Often none for years", "Thirst and passing a lot of urine", "Tiredness", "Blurred vision", "Slow-healing wounds and frequent infections",
+        "Numbness or burning in the feet"
+      ],
+      "ar": ["غالبًا بلا أعراض لسنوات", "عطش وكثرة التبول", "إرهاق", "زغللة", "جروح بطيئة الالتئام والتهابات متكررة", "تنميل أو حرقان في القدمين"]
+    },
+    "causes": {
+      "en": [
+        "Overweight, especially belly fat", "Physical inactivity", "Family history", "Older age", "History of diabetes in pregnancy",
+        "Unhealthy diet high in sugar and refined carbohydrates"
+      ],
+      "ar": [
+        "زيادة الوزن خاصة دهون البطن", "قلة النشاط البدني", "تاريخ عائلي", "التقدم في السن", "سكري سابق أثناء الحمل",
+        "أكل غير صحي غني بالسكريات والنشويات المكررة"
+      ]
+    },
+    "tests": {
+      "en": [
+        "HbA1c (cumulative sugar) 6.5% or more", "Fasting blood sugar 126 mg/dL or more", "Urine albumin and kidney function (eGFR)",
+        "Yearly eye (retina) exam", "Foot examination", "Cholesterol and blood pressure"
+      ],
+      "ar": [
+        "السكر التراكمي ٦٫٥٪ أو أكثر", "سكر صائم ١٢٦ مجم/ديسيلتر أو أكثر", "زلال البول ووظائف الكلى", "فحص قاع العين سنويًا", "فحص القدمين",
+        "الكوليسترول وضغط الدم"
+      ]
+    },
+    "treatment": {
+      "en": [
+        "Diet, activity and weight loss", "Metformin", "SGLT2 inhibitors (protect heart and kidneys)",
+        "GLP-1 receptor agonists (weight and heart benefit)", "Insulin when needed", "Statins and blood-pressure control"
+      ],
+      "ar": [
+        "تنظيم الأكل والنشاط وإنقاص الوزن", "ميتفورمين", "مثبطات SGLT2 (تحمي القلب والكلى)", "محفزات مستقبلات GLP-1 (تساعد في الوزن وتحمي القلب)",
+        "الإنسولين عند الحاجة", "أدوية الكوليسترول (الستاتين) وضبط الضغط"
+      ]
+    },
+    "prevention": {
+      "en": [
+        "Lose 5–7% of body weight if overweight", "At least 150 minutes of activity a week", "Less sugar, sweet drinks and white bread",
+        "Regular screening if at risk"
+      ],
+      "ar": [
+        "إنقاص ٥ إلى ٧٪ من الوزن عند زيادته", "١٥٠ دقيقة نشاط على الأقل أسبوعيًا", "تقليل السكريات والمشروبات المحلاة والعيش الأبيض",
+        "الفحص الدوري لمن لديهم عوامل خطورة"
+      ]
+    },
+    "redFlags": {
+      "en": [
+        "Very high sugar with vomiting, drowsiness or deep breathing", "Low sugar: sweating, shaking, confusion (take sugar at once)",
+        "A foot wound that is red, hot or black", "Chest pain or sudden weakness"
+      ],
+      "ar": [
+        "ارتفاع شديد في السكر مع قيء أو نعاس أو تنفس عميق", "هبوط السكر: عرق ورعشة وتشوش (تناول سكرًا فورًا)", "جرح بالقدم أحمر أو ساخن أو أسود",
+        "ألم في الصدر أو ضعف مفاجئ"
+      ]
+    }
+  },
+  "clinical": {
+    "summary": "Type 2 diabetes mellitus: progressive hyperglycaemia from insulin resistance with relative β-cell failure (ADA: HbA1c ≥6.5%, FPG ≥126 mg/dL, 2-h OGTT ≥200 mg/dL). Shown progressively: microvascular complications (diabetic kidney disease, retinopathy, peripheral neuropathy) then macrovascular atherosclerosis of coronary and infrapopliteal arteries. Management per ADA/EASD: lifestyle, metformin, and SGLT2i/GLP-1 RA chosen for cardiorenal benefit, plus BP, lipid and smoking control.",
+    "mechanism": [
+      "Visceral adiposity and lipotoxicity cause hepatic and muscle insulin resistance.",
+      "Compensatory hyperinsulinaemia fails as β-cell mass and function decline (glucotoxicity, amyloid deposition).",
+      "Chronic hyperglycaemia forms advanced glycation end-products and activates the polyol and PKC pathways, damaging microvascular endothelium.",
+      "Glomerular hyperfiltration progresses to mesangial expansion, albuminuria and nodular glomerulosclerosis.",
+      "Endothelial dysfunction, dyslipidaemia and inflammation accelerate atherosclerosis, especially in coronary and tibial arteries.",
+      "Neuropathy plus peripheral arterial disease predispose to foot ulceration and amputation."
+    ]
+  }
+}

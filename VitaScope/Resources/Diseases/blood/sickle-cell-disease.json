@@ -1,0 +1,274 @@
+{
+  "id": "sickle-cell-disease",
+  "system": "blood",
+  "name": { "en": "Sickle Cell Disease", "ar": "الأنيميا المنجلية" },
+  "synonyms": [
+    "sickle cell disease", "sickle cell anaemia", "sickle cell anemia", "scd", "hbss", "sickle cell crisis", "vaso-occlusive crisis", "sickling",
+    "الأنيميا المنجلية", "انيميا منجلية", "فقر الدم المنجلي", "مرض الخلايا المنجلية", "أزمة الأنيميا المنجلية"
+  ],
+  "complaints": [
+    "bone pain", "pain crisis", "severe limb pain", "yellow eyes", "jaundice", "fatigue", "chest pain with fever", "ألم في العظام", "أزمة ألم",
+    "اصفرار العين", "صفار", "تعب"
+  ],
+  "focus": "body",
+  "sex": null,
+  "involves": "^Spleen$|^Femur \\((left|right)\\)$|^Gallbladder$",
+  "reveal": ["organs", "skeleton"],
+  "scale": {
+    "kind": "severity",
+    "levels": [
+      { "at": 0.0, "en": "Stable", "ar": "مستقرة" },
+      { "at": 0.35, "en": "Pain crisis", "ar": "أزمة ألم" },
+      { "at": 0.7, "en": "Organ damage", "ar": "تضرر الأعضاء" }
+    ]
+  },
+  "default": 0.45,
+  "effects": [
+    { "type": "pallor", "value": 0.55 },
+    { "type": "jaundice", "value": 0.35 },
+    { "type": "heartRate", "value": 1.25 },
+    {
+      "type": "lesion",
+      "targets": "^Spleen$",
+      "at": { "structure": "^Spleen$", "rel": [0.55, 0.55, 0.45] },
+      "kind": "infarct",
+      "radius": 0.02,
+      "from": 0.15
+    },
+    {
+      "type": "highlight",
+      "structures": "^Femur \\((left|right)\\)$|^Humerus \\((left|right)\\)$|^Tibia \\((left|right)\\)$|^Vertebral column$",
+      "from": 0.35
+    },
+    { "type": "mass", "in": "^Gallbladder$", "rel": [0.5, 0.35, 0.5], "radius": 0.003, "kind": "stone", "count": 4, "from": 0.45 },
+    { "type": "shrink", "structures": "^Spleen$", "factor": 0.5, "toward": [0.5, 0.5, 0.5], "from": 0.6 },
+    {
+      "type": "lesion",
+      "targets": "^Femur \\(left\\)$",
+      "at": { "structure": "^Femur \\(left\\)$", "rel": [0.15, 0.95, 0.6] },
+      "kind": "infarct",
+      "radius": 0.014,
+      "from": 0.7
+    },
+    {
+      "type": "lesion",
+      "targets": "^Inferior lobe of right lung$|^Inferior lobe of left lung$",
+      "at": { "structure": "^Inferior lobe of right lung$", "rel": [0.6, 0.3, 0.5] },
+      "kind": "infection",
+      "radius": 0.05,
+      "from": 0.85
+    },
+    { "type": "respRate", "value": 1.4, "from": 0.85 }
+  ],
+  "story": [
+    {
+      "title": { "en": "Healthy red cells", "ar": "كرات الدم الحمراء السليمة" },
+      "text": {
+        "en": "Normal red blood cells are soft, round discs. They bend easily to squeeze through the tiniest blood vessels and live about 120 days.",
+        "ar": "كرات الدم الحمراء الطبيعية أقراص مستديرة لينة، تنثني بسهولة لتمر في أدق الأوعية الدموية وتعيش حوالي ١٢٠ يومًا."
+      },
+      "stage": 0,
+      "camera": { "focus": "body" },
+      "labels": [{"structure": "^Spleen$", "text": {"en": "Spleen (blood filter)", "ar": "الطحال (مصفاة الدم)"}}],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "oxygen",
+          "count": 14,
+          "duration": 3,
+          "path": [
+            { "structure": "^Left superior pulmonary vein$" },
+            { "structure": "^Left atrium$" },
+            { "structure": "^Left ventricle$", "rel": [0.4, 0.55, 0.5] },
+            { "along": "^Ascending aorta$" },
+            { "along": "^Aortic arch$" },
+            { "along": "^Thoracic aorta$", "end": 0.4 }
+          ],
+          "size": 0.0026
+        }
+      ]
+    },
+    {
+      "title": { "en": "Sickle-shaped cells", "ar": "خلايا على شكل منجل" },
+      "text": {
+        "en": "An inherited change in haemoglobin (from both parents) makes red cells turn stiff and crescent-shaped when oxygen is low. They break down early, causing anaemia and yellow eyes.",
+        "ar": "تغيّر وراثي في الهيموجلوبين (من الأب والأم) يجعل كرات الدم تتيبس وتأخذ شكل الهلال عند نقص الأكسجين، فتتكسر مبكرًا مسببة أنيميا واصفرار العين."
+      },
+      "stage": 0.15,
+      "camera": { "focus": "body" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "protein",
+          "count": 12,
+          "duration": 3.4,
+          "path": [
+            { "structure": "^Left superior pulmonary vein$" },
+            { "structure": "^Left atrium$" },
+            { "structure": "^Left ventricle$", "rel": [0.4, 0.55, 0.5] },
+            { "along": "^Ascending aorta$" },
+            { "along": "^Aortic arch$" },
+            { "along": "^Thoracic aorta$", "end": 0.4 }
+          ],
+          "size": 0.0026
+        }
+      ]
+    },
+    {
+      "title": { "en": "Blocked small vessels", "ar": "انسداد الأوعية الصغيرة" },
+      "text": {
+        "en": "Sickled cells jam small blood vessels, starving bones of oxygen. This causes sudden severe pain in the back, arms and legs: a pain crisis.",
+        "ar": "تتكدس الخلايا المنجلية في الأوعية الصغيرة فتحرم العظام من الأكسجين، مما يسبب ألمًا شديدًا مفاجئًا في الظهر والذراعين والساقين: أزمة الألم."
+      },
+      "stage": 0.45,
+      "camera": { "focus": "body" },
+      "labels": [
+        { "structure": "^Femur \\(right\\)$", "text": {"en": "Bone pain", "ar": "ألم العظام"} },
+        { "structure": "^Vertebral column$", "text": {"en": "Back pain", "ar": "ألم الظهر"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "protein",
+          "count": 10,
+          "duration": 4,
+          "path": [
+            { "along": "^Abdominal aorta$", "start": 0.6 },
+            { "along": "^Common iliac artery \\(right\\)$" },
+            { "along": "^External iliac artery \\(right\\)$" },
+            { "along": "^Femoral artery \\(right\\)$" },
+            { "along": "^Popliteal artery \\(right\\)$" }
+          ],
+          "size": 0.003,
+          "loop": false
+        },
+        { "type": "pulse", "at": {"structure": "^Femur \\(right\\)$", "rel": [0.5, 0.8, 0.5]}, "kind": "impulse", "radius": 0.04, "period": 1.0 }
+      ]
+    },
+    {
+      "title": { "en": "Damage over time", "ar": "الضرر مع الوقت" },
+      "text": {
+        "en": "Repeated blockages scar the spleen until it shrinks, raising infection risk. The hip bone can lose its blood supply and gallstones may form.",
+        "ar": "الانسدادات المتكررة تُتلف الطحال حتى ينكمش فيزيد خطر العدوى، وقد يفقد رأس عظمة الفخذ إمداده الدموي وتتكون حصوات في المرارة."
+      },
+      "stage": 0.75,
+      "camera": { "focus": "upperAbdomen" },
+      "labels": [
+        { "structure": "^Spleen$", "text": {"en": "Scarred spleen", "ar": "طحال متليف"} },
+        { "structure": "^Gallbladder$", "text": {"en": "Gallstones", "ar": "حصوات المرارة"} }
+      ],
+      "motions": [{"type": "grow", "from": 0.5, "to": 0.9, "duration": 5}]
+    },
+    {
+      "title": { "en": "Acute chest syndrome", "ar": "متلازمة الصدر الحادة" },
+      "text": {
+        "en": "Sickling in the lungs causes chest pain, fever and breathlessness. This is an emergency and needs hospital care straight away.",
+        "ar": "حدوث التمنجل في الرئتين يسبب ألمًا في الصدر وسخونية ونهجانًا، وهذه حالة طارئة تحتاج المستشفى فورًا."
+      },
+      "stage": 1,
+      "camera": { "focus": "lungs" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "protein",
+          "count": 8,
+          "duration": 3,
+          "path": [
+            { "structure": "^Right ventricle$" },
+            { "along": "^Pulmonary trunk$" },
+            { "along": "^Right pulmonary artery$" },
+            { "structure": "^Inferior lobe of right lung$" }
+          ],
+          "size": 0.003,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "title": { "en": "Living with SCD", "ar": "التعايش مع المرض" },
+      "text": {
+        "en": "Drink plenty, keep warm, avoid over-exertion and take hydroxyurea, folic acid and penicillin as advised. Vaccines and regular checks prevent many problems.",
+        "ar": "اشرب كثيرًا، وحافظ على الدفء، وتجنب الإجهاد الشديد، وخذ الهيدروكسي يوريا وحمض الفوليك والبنسلين حسب التعليمات. التطعيمات والمتابعة تمنع كثيرًا من المشاكل."
+      },
+      "stage": 0.2,
+      "camera": { "focus": "body" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "fluid",
+          "count": 10,
+          "duration": 3,
+          "path": [
+            { "structure": "^Left superior pulmonary vein$" },
+            { "structure": "^Left atrium$" },
+            { "structure": "^Left ventricle$", "rel": [0.4, 0.55, 0.5] },
+            { "along": "^Ascending aorta$" },
+            { "along": "^Aortic arch$" },
+            { "along": "^Thoracic aorta$", "end": 0.4 }
+          ],
+          "size": 0.0022
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Sudden severe pain in bones, back, chest or belly", "Tiredness and pallor", "Yellow eyes", "Painful swelling of hands and feet in babies",
+        "Frequent infections", "Delayed growth in children"
+      ],
+      "ar": [
+        "ألم شديد مفاجئ في العظام أو الظهر أو الصدر أو البطن", "تعب وشحوب", "اصفرار العين", "تورم مؤلم في اليدين والقدمين عند الرضع", "عدوى متكررة",
+        "تأخر النمو عند الأطفال"
+      ]
+    },
+    "causes": {
+      "en": ["Inheriting the sickle gene from both parents (HbSS)", "Crises triggered by dehydration, cold, infection, stress or low oxygen"],
+      "ar": ["وراثة جين الأنيميا المنجلية من الأب والأم معًا", "الأزمات تنتج عن الجفاف أو البرد أو العدوى أو الإجهاد أو نقص الأكسجين"]
+    },
+    "tests": {
+      "en": [
+        "Haemoglobin electrophoresis or HPLC", "Complete blood count and reticulocytes", "Newborn and premarital screening",
+        "Transcranial Doppler yearly in children (stroke risk)"
+      ],
+      "ar": [
+        "فصل الهيموجلوبين بالكهرباء أو HPLC", "صورة دم كاملة وعدد الخلايا الشبكية", "فحص حديثي الولادة وفحص ما قبل الزواج",
+        "دوبلر على شرايين المخ سنويًا للأطفال (خطر السكتة)"
+      ]
+    },
+    "treatment": {
+      "en": [
+        "Pain relief, fluids and warmth during crises", "Hydroxyurea to reduce crises", "Folic acid",
+        "Penicillin and vaccines (spleen does not work well)", "Blood transfusions for complications",
+        "Bone-marrow transplant or gene therapy in selected patients"
+      ],
+      "ar": [
+        "مسكنات وسوائل ودفء أثناء الأزمات", "الهيدروكسي يوريا لتقليل الأزمات", "حمض الفوليك", "البنسلين والتطعيمات (لأن الطحال لا يعمل جيدًا)",
+        "نقل الدم عند المضاعفات", "زرع النخاع أو العلاج الجيني لبعض المرضى"
+      ]
+    },
+    "prevention": {
+      "en": ["Premarital screening and genetic counselling", "Drink enough water and avoid extreme cold", "Keep all vaccinations up to date"],
+      "ar": ["فحص ما قبل الزواج والاستشارة الوراثية", "شرب ماء كافٍ وتجنب البرد الشديد", "استكمال جميع التطعيمات"]
+    },
+    "redFlags": {
+      "en": [
+        "Fever of 38 °C or more", "Chest pain or breathlessness", "Sudden weakness, speech or vision problems",
+        "Painful erection lasting over 2 hours", "Sudden belly swelling and pallor in a child (spleen sequestration)"
+      ],
+      "ar": [
+        "حرارة ٣٨ درجة أو أكثر", "ألم في الصدر أو نهجان", "ضعف مفاجئ أو مشاكل في الكلام أو النظر", "انتصاب مؤلم يستمر أكثر من ساعتين",
+        "انتفاخ مفاجئ في البطن مع شحوب عند الطفل (احتباس الدم في الطحال)"
+      ]
+    }
+  },
+  "clinical": {
+    "summary": "Homozygous HbSS sickle cell disease: chronic haemolytic anaemia with recurrent vaso-occlusion. Key complications are painful crises, acute chest syndrome, stroke, splenic sequestration and autosplenectomy, avascular necrosis of the femoral head, pigment gallstones and priapism. Disease-modifying therapy is hydroxyurea; transfusion, crizanlizumab-era agents and curative HSCT/gene therapy are used in selected patients.",
+    "mechanism": [
+      "A Glu→Val substitution in β-globin produces HbS.", "Deoxygenated HbS polymerises, deforming red cells into rigid sickles.",
+      "Sickled cells haemolyse (anaemia, raised bilirubin, pigment stones).",
+      "Adhesion to endothelium and microvascular occlusion cause ischaemic pain and infarcts in bone, lung, brain and spleen.",
+      "Repeated splenic infarction causes functional asplenia and susceptibility to encapsulated bacteria."
+    ]
+  }
+}

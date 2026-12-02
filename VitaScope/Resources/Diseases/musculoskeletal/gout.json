@@ -1,0 +1,243 @@
+{
+  "id": "gout",
+  "system": "musculoskeletal",
+  "name": { "en": "Gout", "ar": "النقرس" },
+  "synonyms": [
+    "gout", "gouty arthritis", "acute gout", "podagra", "hyperuricaemia", "hyperuricemia", "high uric acid", "tophaceous gout", "النقرس", "نقرس",
+    "داء الملوك", "ارتفاع حمض اليوريك", "زيادة الأملاح", "أملاح في الدم"
+  ],
+  "complaints": [
+    "big toe pain", "swollen big toe", "red hot joint", "sudden joint pain at night", "painful foot", "ألم في صباع الرجل الكبير",
+    "تورم صباع القدم الكبير", "مفصل أحمر وسخن", "ألم مفاجئ في المفصل بالليل", "ألم في القدم"
+  ],
+  "focus": "legs",
+  "sex": null,
+  "involves": "^Phalanges of foot$|^Metatarsal bones$|^Bones of foot$|^Kidney \\(right\\)$",
+  "reveal": ["skeleton"],
+  "scale": {
+    "kind": "stage",
+    "levels": [
+      { "at": 0.0, "en": "High uric acid", "ar": "ارتفاع حمض اليوريك" },
+      { "at": 0.3, "en": "Acute attack", "ar": "نوبة حادة" },
+      { "at": 0.6, "en": "Recurrent attacks", "ar": "نوبات متكررة" },
+      { "at": 0.85, "en": "Chronic tophaceous gout", "ar": "نقرس مزمن مع ترسبات" }
+    ]
+  },
+  "default": 0.45,
+  "effects": [
+    {
+      "type": "lesion",
+      "targets": "^Phalanges of foot$|^Metatarsal bones$|^Bones of foot$",
+      "at": { "structure": "^Bones of foot$", "rel": [0.5, 0.5, 0.5] },
+      "kind": "inflammation",
+      "radius": 0.022,
+      "from": 0.2
+    },
+    { "type": "highlight", "structures": "^Bones of foot$", "from": 0.2 },
+    {
+      "type": "mass",
+      "in": "^Phalanges of foot$",
+      "rel": [0.87, 0.5, 0.18],
+      "radius": 0.004,
+      "kind": "nodule",
+      "count": 3,
+      "onSurface": true,
+      "spread": 0.12,
+      "from": 0.8
+    },
+    {
+      "type": "mass",
+      "in": "^Kidney \\(right\\)$",
+      "rel": [0.4, 0.4, 0.5],
+      "radius": 0.003,
+      "kind": "stone",
+      "count": 2,
+      "spread": 0.15,
+      "from": 0.85
+    }
+  ],
+  "story": [
+    {
+      "title": { "en": "Your big toe joint", "ar": "مفصل إصبع القدم الكبير" },
+      "text": {
+        "en": "Uric acid is a waste product from breaking down purines in food and your own cells. Normally the kidneys pass it out in urine.",
+        "ar": "حمض اليوريك فضلات تنتج من تكسير البيورينات الموجودة في الطعام وفي خلايا الجسم، وفي الطبيعي تتخلص منه الكلى في البول."
+      },
+      "stage": 0,
+      "camera": { "structure": "^Phalanges of foot$", "angle": "front", "zoom": 1.4 },
+      "labels": [
+        { "structure": "^Bones of foot$", "text": {"en": "Big toe joint", "ar": "مفصل الإصبع الكبير"} },
+        { "structure": "^Metatarsal bones$", "text": {"en": "Foot bones", "ar": "عظام مشط القدم"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "oxygen",
+          "count": 10,
+          "duration": 4,
+          "path": [
+            { "along": "^Abdominal aorta$", "start": 0.6 },
+            { "along": "^Common iliac artery \\(right\\)$" },
+            { "along": "^External iliac artery \\(right\\)$" },
+            { "along": "^Femoral artery \\(right\\)$" },
+            { "along": "^Popliteal artery \\(right\\)$" },
+            { "along": "^Posterior tibial artery \\(right\\)$" },
+            { "along": "^Dorsalis pedis artery \\(right\\)$" }
+          ],
+          "size": 0.0022
+        }
+      ]
+    },
+    {
+      "title": { "en": "Crystals form", "ar": "تكوّن البلورات" },
+      "text": {
+        "en": "When uric acid builds up in the blood, it forms needle-shaped crystals in joints, especially cooler joints far from the body's centre like the big toe.",
+        "ar": "عندما يرتفع حمض اليوريك في الدم يكوّن بلورات تشبه الإبر داخل المفاصل، خاصة المفاصل الأبرد البعيدة عن مركز الجسم مثل إصبع القدم الكبير."
+      },
+      "stage": 0.1,
+      "camera": { "structure": "^Bones of foot$", "angle": "front", "zoom": 1.6 },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "stone",
+          "count": 12,
+          "duration": 4,
+          "path": [
+            { "along": "^Abdominal aorta$", "start": 0.6 },
+            { "along": "^Common iliac artery \\(right\\)$" },
+            { "along": "^External iliac artery \\(right\\)$" },
+            { "along": "^Femoral artery \\(right\\)$" },
+            { "along": "^Popliteal artery \\(right\\)$" },
+            { "along": "^Posterior tibial artery \\(right\\)$" },
+            { "along": "^Dorsalis pedis artery \\(right\\)$" },
+            { "structure": "^Phalanges of foot$" }
+          ],
+          "size": 0.0012
+        },
+        { "type": "grow", "from": 0.0, "to": 0.3, "duration": 4 }
+      ]
+    },
+    {
+      "title": { "en": "A gout attack", "ar": "نوبة النقرس" },
+      "text": {
+        "en": "The immune system attacks the crystals. Within hours, often at night, the joint becomes red, hot, swollen and so painful that even a bedsheet hurts.",
+        "ar": "يهاجم جهاز المناعة البلورات، فيصبح المفصل خلال ساعات، وغالبًا بالليل، أحمر وساخنًا ومتورمًا ومؤلمًا لدرجة أن لمس الغطاء يؤلم."
+      },
+      "stage": 0.4,
+      "camera": { "structure": "^Bones of foot$", "angle": "front", "zoom": 1.6 },
+      "highlight": "^Bones of foot$|^Phalanges of foot$",
+      "motions": [
+        { "type": "pulse", "at": {"structure": "^Bones of foot$", "rel": [0.7, 0.2, 0.85]}, "kind": "immune", "radius": 0.03, "period": 1.2 },
+        { "type": "pulse", "at": {"structure": "^Bones of foot$", "rel": [0.7, 0.2, 0.85]}, "kind": "impulse", "radius": 0.02, "period": 0.7 }
+      ]
+    },
+    {
+      "title": { "en": "Chronic gout", "ar": "النقرس المزمن" },
+      "text": {
+        "en": "Without treatment, attacks return more often. Chalky lumps of crystals (tophi) form around joints, damage them, and uric acid stones can form in the kidneys.",
+        "ar": "بدون علاج تتكرر النوبات أكثر، وتتكون كتل طباشيرية من البلورات (توفات) حول المفاصل فتتلفها، وقد تتكون حصوات حمض اليوريك في الكلى."
+      },
+      "stage": 1,
+      "camera": { "structure": "^Phalanges of foot$", "angle": "front", "zoom": 1.4 },
+      "labels": [{"structure": "^Phalanges of foot$", "text": {"en": "Tophi", "ar": "ترسبات (توفات)"}}],
+      "motions": [{"type": "grow", "from": 0.6, "to": 1.0, "duration": 5}]
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "Attacks are treated with anti-inflammatory tablets, colchicine or steroids. Long-term allopurinol or febuxostat lowers uric acid, dissolves crystals and prevents attacks.",
+        "ar": "تُعالج النوبات بمضادات الالتهاب أو الكولشيسين أو الكورتيزون، ويخفض الألوبيورينول أو الفيبوكسوستات على المدى الطويل حمض اليوريك ويذيب البلورات ويمنع النوبات."
+      },
+      "stage": 0.3,
+      "camera": { "structure": "^Bones of foot$", "angle": "front", "zoom": 1.4 },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "medicine",
+          "count": 10,
+          "duration": 4,
+          "path": [
+            { "along": "^Abdominal aorta$", "start": 0.6 },
+            { "along": "^Common iliac artery \\(right\\)$" },
+            { "along": "^External iliac artery \\(right\\)$" },
+            { "along": "^Femoral artery \\(right\\)$" },
+            { "along": "^Popliteal artery \\(right\\)$" },
+            { "along": "^Posterior tibial artery \\(right\\)$" },
+            { "along": "^Dorsalis pedis artery \\(right\\)$" }
+          ],
+          "size": 0.002
+        },
+        { "type": "grow", "from": 0.6, "to": 0.1, "duration": 5 }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Sudden severe pain in one joint, often the big toe", "Red, hot, swollen, very tender joint", "Attack often starts at night",
+        "Chalky lumps under the skin (tophi) in long-standing gout", "Kidney stones"
+      ],
+      "ar": [
+        "ألم شديد مفاجئ في مفصل واحد غالبًا إصبع القدم الكبير", "مفصل أحمر وساخن ومتورم وشديد الإيلام", "تبدأ النوبة غالبًا ليلًا",
+        "كتل طباشيرية تحت الجلد (توفات) في النقرس طويل الأمد", "حصوات الكلى"
+      ]
+    },
+    "causes": {
+      "en": [
+        "Kidneys not removing enough uric acid", "Red meat, organ meat and seafood", "Beer, spirits and sugary drinks (fructose)",
+        "Overweight, high blood pressure, diabetes", "Diuretic medicines (water pills)", "Kidney disease"
+      ],
+      "ar": [
+        "عدم تخلص الكلى من كمية كافية من حمض اليوريك", "اللحوم الحمراء والكبدة والكلاوي والمأكولات البحرية",
+        "البيرة والكحول والمشروبات المحلاة (الفركتوز)", "زيادة الوزن وارتفاع الضغط والسكري", "مدرات البول", "أمراض الكلى"
+      ]
+    },
+    "tests": {
+      "en": [
+        "Joint fluid test showing urate crystals (gold standard)", "Blood uric acid level (check 2–4 weeks after an attack)", "Kidney function",
+        "Ultrasound or dual-energy CT for crystals"
+      ],
+      "ar": [
+        "تحليل سائل المفصل وإظهار بلورات اليورات (الأدق)", "مستوى حمض اليوريك في الدم (بعد النوبة بأسبوعين إلى أربعة)", "وظائف الكلى",
+        "موجات صوتية أو أشعة مقطعية ثنائية الطاقة للكشف عن البلورات"
+      ]
+    },
+    "treatment": {
+      "en": [
+        "NSAIDs, colchicine or steroids for an attack", "Rest, ice and raising the foot",
+        "Allopurinol or febuxostat to keep uric acid below 6 mg/dL", "Colchicine cover for the first months of urate-lowering therapy"
+      ],
+      "ar": [
+        "مضادات الالتهاب أو الكولشيسين أو الكورتيزون أثناء النوبة", "الراحة والثلج ورفع القدم",
+        "ألوبيورينول أو فيبوكسوستات لإبقاء حمض اليوريك أقل من ٦ مجم/ديسيلتر", "الكولشيسين للوقاية في الأشهر الأولى من علاج خفض اليوريك"
+      ]
+    },
+    "prevention": {
+      "en": [
+        "Lose weight gradually", "Limit red meat, organ meat, seafood, beer and sugary drinks", "Drink plenty of water",
+        "Take urate-lowering medicine daily, even between attacks"
+      ],
+      "ar": [
+        "إنقاص الوزن تدريجيًا", "تقليل اللحوم الحمراء والكبدة والمأكولات البحرية والبيرة والمشروبات المحلاة", "شرب كمية كبيرة من الماء",
+        "تناول دواء خفض اليوريك يوميًا حتى بين النوبات"
+      ]
+    },
+    "redFlags": {
+      "en": [
+        "Hot swollen joint with fever or shivering (could be joint infection)", "Attack not improving after a few days of treatment",
+        "Rash or fever after starting allopurinol"
+      ],
+      "ar": ["مفصل ساخن متورم مع حرارة أو رعشة (قد يكون عدوى بالمفصل)", "نوبة لا تتحسن بعد أيام من العلاج", "طفح جلدي أو حرارة بعد بدء الألوبيورينول"]
+    }
+  },
+  "clinical": {
+    "summary": "Gout: monosodium urate crystal deposition from sustained hyperuricaemia (>6.8 mg/dL), classically presenting as acute podagra of the first metatarsophalangeal joint. Shown here at the right first MTP (sesamoid region) with tophi and uric acid nephrolithiasis in chronic disease. Treat flares with NSAIDs, low-dose colchicine or glucocorticoids; start treat-to-target urate-lowering therapy (allopurinol first-line, serum urate <6 mg/dL, <5 with tophi) with flare prophylaxis (ACR 2020/EULAR).",
+    "mechanism": [
+      "Under-excretion (most cases) or over-production of urate raises serum levels above saturation.",
+      "MSU crystals precipitate in cooler, previously damaged peripheral joints such as the first MTP.",
+      "Crystals activate the NLRP3 inflammasome in macrophages, releasing IL-1β and recruiting neutrophils.",
+      "The flare is self-limiting over 1–2 weeks, but crystals persist between attacks.",
+      "Chronic deposition forms tophi and erosive arthropathy; urate stones and nephropathy affect the kidneys."
+    ]
+  }
+}

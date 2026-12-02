@@ -1,0 +1,214 @@
+{
+  "id": "aortic-stenosis",
+  "system": "cardiovascular",
+  "name": { "en": "Aortic Stenosis", "ar": "ضيق الصمام الأورطي" },
+  "synonyms": [
+    "aortic stenosis", "aortic valve stenosis", "calcific aortic stenosis", "calcific aortic valve disease", "bicuspid aortic valve",
+    "aortic valve disease", "ضيق الصمام الأورطي", "ضيق الصمام الاورطي", "ضيق الأورطي", "تكلس الصمام الأورطي", "ضيق صمام الأورطى"
+  ],
+  "complaints": [
+    "exertional chest pain", "fainting on exertion", "syncope", "breathless on effort", "heart murmur", "إغماء مع المجهود",
+    "ألم في الصدر مع المجهود", "نهجان", "لغط في القلب"
+  ],
+  "focus": "heart",
+  "sex": null,
+  "involves": "^Ascending aorta$|^Left atrium$|^Left ventricle$|^(Left coronary|Right coronary|Non-coronary) leaflet$",
+  "reveal": ["organs"],
+  "scale": {
+    "kind": "severity",
+    "levels": [
+      { "at": 0.0, "en": "Mild", "ar": "بسيط" },
+      { "at": 0.35, "en": "Moderate", "ar": "متوسط" },
+      { "at": 0.65, "en": "Severe", "ar": "شديد" },
+      { "at": 0.85, "en": "Severe with symptoms", "ar": "شديد مع أعراض" }
+    ]
+  },
+  "default": 0.65,
+  "effects": [
+    {
+      "type": "mass",
+      "in": "^(Left coronary|Right coronary|Non-coronary) leaflet$",
+      "rel": [0.5, 0.5, 0.5],
+      "radius": 0.0028,
+      "kind": "stone",
+      "count": 9,
+      "onSurface": true
+    },
+    { "type": "highlight", "structures": "^(Left coronary|Right coronary|Non-coronary) leaflet$" },
+    { "type": "enlarge", "structures": "^Left ventricle$", "factor": 1.18, "from": 0.3 },
+    { "type": "aneurysm", "vessel": "^Ascending aorta$", "factor": 1.25, "from": 0.5 },
+    { "type": "contractility", "value": 0.75, "from": 0.85 },
+    {
+      "type": "lesion",
+      "targets": "^Inferior lobe of right lung$",
+      "at": { "structure": "^Inferior lobe of right lung$", "rel": [0.5, 0.25, 0.45] },
+      "kind": "fluid",
+      "radius": 0.055,
+      "from": 0.85
+    },
+    {
+      "type": "lesion",
+      "targets": "^Inferior lobe of left lung$",
+      "at": { "structure": "^Inferior lobe of left lung$", "rel": [0.5, 0.25, 0.45] },
+      "kind": "fluid",
+      "radius": 0.055,
+      "from": 0.85
+    },
+    { "type": "respRate", "value": 1.3, "from": 0.85 }
+  ],
+  "story": [
+    {
+      "title": { "en": "The aortic valve", "ar": "الصمام الأورطي" },
+      "text": {
+        "en": "Between the left ventricle and the aorta sits a valve with three thin leaflets. It opens wide with every beat and closes to stop blood flowing back.",
+        "ar": "بين البطين الأيسر والشريان الأورطي صمام له ثلاث شُرفات رقيقة، ينفتح على اتساعه مع كل نبضة ثم ينغلق ليمنع رجوع الدم."
+      },
+      "stage": 0,
+      "camera": { "focus": "heart", "angle": "front" },
+      "labels": [
+        { "structure": "^Right coronary leaflet$", "text": {"en": "Aortic valve", "ar": "الصمام الأورطي"} },
+        { "structure": "^Ascending aorta$", "text": {"en": "Aorta", "ar": "الأورطي"} }
+      ],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "oxygen",
+          "count": 12,
+          "duration": 2.5,
+          "path": [
+            { "structure": "^Left atrium$" },
+            { "structure": "^Left ventricle$", "rel": [0.4, 0.55, 0.5] },
+            { "structure": "^Non-coronary leaflet$" },
+            { "along": "^Ascending aorta$" },
+            { "along": "^Aortic arch$" }
+          ],
+          "size": 0.0026
+        }
+      ]
+    },
+    {
+      "title": { "en": "Calcium builds up", "ar": "ترسب الكالسيوم" },
+      "text": {
+        "en": "With age, or earlier if the valve was born with two leaflets or damaged by rheumatic fever, calcium deposits form and the leaflets stiffen.",
+        "ar": "مع التقدم في السن، أو مبكرًا إذا وُلد الصمام بشُرفتين أو أصابته الحمى الروماتيزمية، يترسب الكالسيوم وتتيبس الشُرفات."
+      },
+      "stage": 0.3,
+      "camera": { "focus": "heart", "angle": "front" },
+      "highlight": "^(Left coronary|Right coronary|Non-coronary) leaflet$",
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "plaque",
+          "count": 8,
+          "duration": 3,
+          "path": [{"structure": "^Ascending aorta$", "rel": [0.5, 0.0, 0.5]}, {"structure": "^Non-coronary leaflet$"}],
+          "size": 0.0016
+        },
+        { "type": "grow", "from": 0.1, "to": 0.5, "duration": 5 }
+      ]
+    },
+    {
+      "title": { "en": "A narrow opening", "ar": "فتحة ضيقة" },
+      "text": {
+        "en": "The stiff valve opens only partly. The left ventricle must push much harder, so its wall thickens.",
+        "ar": "الصمام المتيبس لا ينفتح إلا جزئيًا، فيضطر البطين الأيسر للضغط بقوة أكبر بكثير فيزداد سُمك جداره."
+      },
+      "stage": 0.65,
+      "camera": { "structure": "^Left ventricle$", "angle": "left" },
+      "labels": [{"structure": "^Left ventricle$", "text": {"en": "Thickened wall", "ar": "جدار سميك"}}],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "oxygen",
+          "count": 5,
+          "duration": 1.4,
+          "path": [
+            { "structure": "^Left atrium$" },
+            { "structure": "^Left ventricle$", "rel": [0.4, 0.55, 0.5] },
+            { "structure": "^Non-coronary leaflet$" },
+            { "along": "^Ascending aorta$" },
+            { "along": "^Aortic arch$" }
+          ],
+          "size": 0.0022
+        },
+        { "type": "pulse", "at": {"structure": "^Non-coronary leaflet$"}, "kind": "blood", "radius": 0.025, "period": 0.8 }
+      ]
+    },
+    {
+      "title": { "en": "When symptoms start", "ar": "عند ظهور الأعراض" },
+      "text": {
+        "en": "Chest pain, fainting or breathlessness on effort mean the narrowing is severe. From this point the valve should be treated soon.",
+        "ar": "ألم الصدر أو الإغماء أو النهجان مع المجهود تعني أن الضيق أصبح شديدًا، ومن هنا يجب علاج الصمام قريبًا."
+      },
+      "stage": 1,
+      "camera": { "focus": "chest" }
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "No medicine can open the valve. It is replaced either by open-heart surgery or through a catheter from the groin (TAVI).",
+        "ar": "لا يوجد دواء يفتح الصمام، ويتم تغييره إما بجراحة قلب مفتوح أو بالقسطرة من أعلى الفخذ (TAVI)."
+      },
+      "stage": 0.65,
+      "camera": { "structure": "^Ascending aorta$", "angle": "front" },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "oxygen",
+          "count": 12,
+          "duration": 2.5,
+          "path": [
+            { "structure": "^Left atrium$" },
+            { "structure": "^Left ventricle$", "rel": [0.4, 0.55, 0.5] },
+            { "structure": "^Non-coronary leaflet$" },
+            { "along": "^Ascending aorta$" },
+            { "along": "^Aortic arch$" }
+          ],
+          "size": 0.0026
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Breathlessness on effort", "Chest pain on effort", "Dizziness or fainting during exercise", "Reduced exercise tolerance",
+        "A murmur heard by the doctor"
+      ],
+      "ar": ["نهجان مع المجهود", "ألم في الصدر مع المجهود", "دوخة أو إغماء أثناء المجهود", "قلة القدرة على المجهود", "لغط يسمعه الطبيب بالسماعة"]
+    },
+    "causes": {
+      "en": ["Age-related calcification", "Bicuspid (two-leaflet) valve from birth", "Rheumatic heart disease", "Risk factors similar to atherosclerosis"],
+      "ar": ["تكلس مرتبط بالسن", "صمام ثنائي الشُرفات منذ الولادة", "الحمى الروماتيزمية", "عوامل خطورة تشبه تصلب الشرايين"]
+    },
+    "tests": {
+      "en": ["Echocardiogram (valve area, gradient, velocity)", "ECG", "CT scan before TAVI", "Coronary angiography before treatment"],
+      "ar": ["إيكو (مساحة الصمام وفرق الضغط والسرعة)", "رسم قلب", "أشعة مقطعية قبل TAVI", "قسطرة على الشرايين التاجية قبل العلاج"]
+    },
+    "treatment": {
+      "en": [
+        "Regular echo follow-up while mild or moderate", "Transcatheter valve replacement (TAVI)", "Surgical valve replacement",
+        "Treat blood pressure and heart failure symptoms"
+      ],
+      "ar": ["متابعة دورية بالإيكو في الحالات البسيطة والمتوسطة", "تغيير الصمام بالقسطرة (TAVI)", "تغيير الصمام جراحيًا", "علاج الضغط وأعراض هبوط القلب"]
+    },
+    "prevention": {
+      "en": ["Treat sore throats properly to prevent rheumatic fever", "Control blood pressure and cholesterol", "Good dental hygiene"],
+      "ar": ["علاج التهاب الحلق جيدًا لمنع الحمى الروماتيزمية", "ضبط الضغط والكوليسترول", "العناية بصحة الأسنان"]
+    },
+    "redFlags": {
+      "en": ["Fainting, especially during effort", "Chest pain at rest", "Breathlessness lying flat"],
+      "ar": ["إغماء خاصة أثناء المجهود", "ألم في الصدر أثناء الراحة", "نهجان عند النوم على الظهر"]
+    }
+  },
+  "clinical": {
+    "summary": "Calcific aortic stenosis with progressive leaflet calcification and restricted opening. Severe AS: Vmax ≥4 m/s, mean gradient ≥40 mmHg, AVA ≤1.0 cm². Symptomatic severe AS (angina, syncope, dyspnoea) or LVEF <50% is an indication for aortic valve replacement (TAVI or SAVR, chosen by the Heart Team per ESC/EACTS 2021 and ACC/AHA 2020).",
+    "mechanism": [
+      "Endothelial injury, lipid infiltration and inflammation initiate leaflet calcification.",
+      "Progressive calcification stiffens the cusps and narrows the orifice.",
+      "Chronic pressure overload causes concentric LV hypertrophy and diastolic dysfunction.",
+      "Supply–demand mismatch causes angina; fixed output causes exertional syncope.",
+      "Late decompensation produces pulmonary congestion and falling ejection fraction."
+    ]
+  }
+}

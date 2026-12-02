@@ -1,0 +1,172 @@
+{
+  "id": "laryngeal-cancer",
+  "system": "respiratory",
+  "name": { "en": "Laryngeal Cancer (Voice-box Cancer)", "ar": "سرطان الحنجرة" },
+  "synonyms": [
+    "laryngeal cancer", "larynx cancer", "voice box cancer", "throat cancer", "glottic cancer", "head and neck cancer", "سرطان الحنجرة",
+    "ورم في الحنجرة", "سرطان الزور", "ورم في الأحبال الصوتية"
+  ],
+  "complaints": [
+    "hoarseness", "persistent hoarse voice", "voice change", "lump in neck", "difficulty swallowing", "بحة في الصوت", "بحة مستمرة", "تغير في الصوت",
+    "كتلة في الرقبة"
+  ],
+  "focus": "chest",
+  "sex": null,
+  "involves": "^Larynx$|^Thyroid cartilage$|^Trachea$",
+  "reveal": ["organs"],
+  "scale": {
+    "kind": "stage",
+    "levels": [
+      { "at": 0.0, "en": "Stage I", "ar": "المرحلة الأولى" },
+      { "at": 0.35, "en": "Stage II", "ar": "المرحلة الثانية" },
+      { "at": 0.6, "en": "Stage III", "ar": "المرحلة الثالثة" },
+      { "at": 0.85, "en": "Stage IV", "ar": "المرحلة الرابعة" }
+    ]
+  },
+  "default": 0.35,
+  "effects": [
+    { "type": "tumor", "in": "^Larynx$", "rel": [0.7, 0.55, 0.6], "radius": 0.007, "style": "infiltrative" },
+    { "type": "highlight", "structures": "^Thyroid cartilage$", "from": 0.6 },
+    { "type": "lymphNodes", "stations": ["neck-left"], "size": 0.008, "from": 0.45 },
+    { "type": "lymphNodes", "stations": ["neck-right", "supraclavicular-left"], "size": 0.008, "from": 0.7 },
+    { "type": "metastases", "to": ["lung"], "count": 2, "from": 0.88 },
+    { "type": "respRate", "value": 1.2, "from": 0.7 }
+  ],
+  "story": [
+    {
+      "title": { "en": "Your voice box", "ar": "صندوق الصوت" },
+      "text": {
+        "en": "The larynx sits at the top of the windpipe. Air passing between the vocal cords makes them vibrate and produce your voice.",
+        "ar": "الحنجرة في أعلى القصبة الهوائية، ومرور الهواء بين الأحبال الصوتية يجعلها تهتز فيخرج صوتك."
+      },
+      "stage": 0,
+      "camera": { "structure": "^Thyroid cartilage$|^Trachea$", "angle": "front", "zoom": 1.2 },
+      "highlight": "^Larynx$",
+      "labels": [{"structure": "^Larynx$", "text": {"en": "Vocal cords", "ar": "الأحبال الصوتية"}}],
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "air",
+          "count": 10,
+          "duration": 2,
+          "path": [{"along": "^Trachea$", "reverse": true}, {"structure": "^Larynx$"}],
+          "size": 0.002
+        },
+        { "type": "pulse", "at": {"structure": "^Larynx$"}, "kind": "impulse", "radius": 0.012, "period": 0.4 }
+      ]
+    },
+    {
+      "title": { "en": "Smoke damages the lining", "ar": "الدخان يُتلف البطانة" },
+      "text": {
+        "en": "Tobacco smoke and alcohol bathe the lining of the larynx for years. The cells change, first to pre-cancer, then to cancer.",
+        "ar": "دخان التبغ والكحول يلامسان بطانة الحنجرة لسنوات، فتتغير الخلايا إلى ما قبل السرطان ثم إلى سرطان."
+      },
+      "stage": 0.05,
+      "camera": { "structure": "^Thyroid cartilage$", "angle": "front", "zoom": 1.4 },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "smoke",
+          "count": 12,
+          "duration": 2.4,
+          "path": [{"structure": "^Thyroid cartilage$", "rel": [0.5, 1.0, 0.6]}, {"structure": "^Larynx$"}, {"along": "^Trachea$"}],
+          "size": 0.0022
+        },
+        { "type": "grow", "from": 0.0, "to": 0.15, "duration": 4 }
+      ]
+    },
+    {
+      "title": { "en": "The tumour on the cords", "ar": "الورم على الأحبال الصوتية" },
+      "text": {
+        "en": "A tumour on a vocal cord stops it vibrating evenly, so the voice becomes hoarse early. A hoarse voice for over 3 weeks needs a check.",
+        "ar": "الورم على الحبل الصوتي يمنعه من الاهتزاز بانتظام، فتظهر بحة في الصوت مبكرًا. أي بحة أكثر من ٣ أسابيع تحتاج فحصًا."
+      },
+      "stage": 0.3,
+      "camera": { "structure": "^Thyroid cartilage$", "angle": "front", "zoom": 1.6 },
+      "motions": [{"type": "grow", "from": 0.1, "to": 0.5, "duration": 5}]
+    },
+    {
+      "title": { "en": "Spread in the neck", "ar": "الانتشار في الرقبة" },
+      "text": {
+        "en": "Larger tumours can narrow the airway and spread to lymph nodes in the neck, causing a lump.",
+        "ar": "الأورام الأكبر قد تضيّق مجرى الهواء وتنتشر للغدد الليمفاوية في الرقبة فتظهر كتلة."
+      },
+      "stage": 0.75,
+      "camera": { "structure": "^Thyroid cartilage$|^Trachea$", "angle": "front", "zoom": 0.9 },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "cells",
+          "count": 6,
+          "duration": 4,
+          "path": [{"structure": "^Larynx$", "rel": [0.7, 0.55, 0.6]}, {"station": "neck-left"}, {"station": "supraclavicular-left"}],
+          "size": 0.0026
+        },
+        { "type": "grow", "from": 0.5, "to": 0.85, "duration": 5 },
+        {
+          "type": "flow",
+          "kind": "air",
+          "count": 3,
+          "duration": 3,
+          "path": [{"along": "^Trachea$", "reverse": true}, {"structure": "^Larynx$"}],
+          "size": 0.002
+        }
+      ]
+    },
+    {
+      "title": { "en": "Treatment", "ar": "العلاج" },
+      "text": {
+        "en": "Early cancer is often cured with radiotherapy or laser surgery that keeps the voice. Advanced cancer may need chemo-radiotherapy or removal of the larynx. Stopping smoking helps treatment work.",
+        "ar": "السرطان المبكر يُشفى غالبًا بالإشعاع أو جراحة الليزر مع الحفاظ على الصوت. أما المتقدم فقد يحتاج علاجًا كيماويًا وإشعاعيًا أو استئصال الحنجرة. والإقلاع عن التدخين يحسن نتيجة العلاج."
+      },
+      "stage": 0.2,
+      "camera": { "structure": "^Thyroid cartilage$", "angle": "front", "zoom": 1.4 },
+      "motions": [
+        {
+          "type": "flow",
+          "kind": "medicine",
+          "count": 8,
+          "duration": 2.4,
+          "path": [{"along": "^Left common carotid artery$"}, {"structure": "^Larynx$", "rel": [0.7, 0.55, 0.6]}],
+          "size": 0.002
+        },
+        { "type": "grow", "from": 0.5, "to": 0.05, "duration": 5 }
+      ]
+    }
+  ],
+  "facts": {
+    "symptoms": {
+      "en": [
+        "Hoarse voice lasting more than 3 weeks", "Pain or difficulty swallowing", "Ear pain", "A lump in the neck",
+        "Noisy breathing or breathlessness", "Persistent cough"
+      ],
+      "ar": ["بحة في الصوت أكثر من ٣ أسابيع", "ألم أو صعوبة في البلع", "ألم في الأذن", "كتلة في الرقبة", "صوت مع التنفس أو ضيق نفس", "كحة مستمرة"]
+    },
+    "causes": {
+      "en": ["Smoking (cigarettes, shisha)", "Heavy alcohol use", "Older age, male sex", "HPV infection, workplace exposures (asbestos)"],
+      "ar": ["التدخين (السجائر والشيشة)", "الإفراط في الكحوليات", "التقدم في السن والذكور أكثر", "عدوى فيروس الورم الحليمي والتعرض المهني (الأسبستوس)"]
+    },
+    "tests": {
+      "en": ["Laryngoscopy (camera exam of the voice box)", "Biopsy", "CT or MRI of the neck", "Chest CT or PET for staging"],
+      "ar": ["منظار الحنجرة", "عينة", "أشعة مقطعية أو رنين على الرقبة", "أشعة مقطعية على الصدر أو PET لتحديد المرحلة"]
+    },
+    "treatment": {
+      "en": ["Radiotherapy", "Transoral laser surgery", "Chemo-radiotherapy", "Partial or total laryngectomy", "Speech and swallowing rehabilitation"],
+      "ar": ["العلاج الإشعاعي", "جراحة الليزر من خلال الفم", "علاج كيماوي وإشعاعي معًا", "استئصال جزئي أو كلي للحنجرة", "تأهيل للكلام والبلع"]
+    },
+    "prevention": { "en": ["Stop smoking and shisha", "Limit alcohol"], "ar": ["الإقلاع عن التدخين والشيشة", "تقليل الكحوليات"] },
+    "redFlags": {
+      "en": ["Noisy breathing or struggling to breathe", "Coughing blood", "Unable to swallow"],
+      "ar": ["صوت عالٍ مع التنفس أو صعوبة شديدة فيه", "كحة بدم", "عدم القدرة على البلع"]
+    }
+  },
+  "clinical": {
+    "summary": "Laryngeal cancer is predominantly squamous cell carcinoma, strongly linked to tobacco and alcohol. Glottic tumours present early with hoarseness and rarely metastasise to nodes; supraglottic tumours spread early to cervical nodes. Early disease (T1–T2) is treated with radiotherapy or transoral laser microsurgery; advanced disease with organ-preserving chemoradiotherapy or total laryngectomy.",
+    "mechanism": [
+      "Carcinogen exposure causes squamous metaplasia, dysplasia and carcinoma in situ of the laryngeal mucosa.",
+      "Invasive carcinoma of the vocal fold impairs mucosal wave vibration, causing hoarseness.",
+      "Deep invasion fixes the cord and erodes cartilage; airway narrowing causes stridor.",
+      "Lymphatic spread to levels II–IV cervical nodes, later haematogenous spread to lung."
+    ]
+  }
+}
