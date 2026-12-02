@@ -425,7 +425,7 @@ final class BodyScene {
 
     /// The plane that cuts a structure, if any.
     private func plane(for n: Node) -> ClipPlane? {
-        guard n.dissected else { return nil }
+        guard n.dissected, !LaunchOptions.xNoDissect else { return nil }
         if Self.wallLayers.contains(n.layer) { return dissection }
         // Vessels and nerves are never cut (a cut vessel looks like it ends in mid-air or runs into an organ):
         // unrelated ones in front of the region are removed whole instead (see updateCulling).
@@ -1762,7 +1762,7 @@ final class BodyScene {
                 break
             }
         }
-        for (n, w) in abdominal {
+        for (n, w) in abdominal where !LaunchOptions.xNoAbdomen {
             // Keeps any disease deformation (enlarged spleen…) and adds the push of the diaphragm.
             place(n, sm: one, cm: .zero, extra: down * w)
         }

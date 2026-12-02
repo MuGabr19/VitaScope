@@ -23,6 +23,8 @@ enum LaunchOptions {
     static let xNativeScale = args.contains("-xNativeScale")
     static let xTwoLights = args.contains("-xTwoLights")
     static let orbit = args.contains("-vsOrbit")
+    static let xNoDissect = args.contains("-xNoDissect")
+    static let xNoAbdomen = args.contains("-xNoAbdomen")
 
     /// `-vsFocus <region>`: camera region after loading (screenshots).
     static var focus: FocusRegion? {
