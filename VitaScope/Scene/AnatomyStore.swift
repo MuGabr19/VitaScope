@@ -46,15 +46,21 @@ final class AnatomyStore {
     private func template(_ file: String) -> Task<Entity?, Never> {
         if let task = loads[file] { return task }
         let task = Task { @MainActor () -> Entity? in
-            guard let url = AnatomyManifest.resourceURL(file) else { return nil }
-            do {
-                let root = try await Entity(contentsOf: url)
-                PerfLog.mark("parsed \(file)")
-                return root
-            } catch {
-                print("VitaScope: failed to load \(file) – \(error)")
-                return nil
+            // Prefer the precompiled RealityKit file (Tools/compile_reality.sh): it loads without processing
+            // USD on the device, which took anywhere from 1 to 37 s per launch.
+            let compiled = (file as NSString).deletingPathExtension + ".reality"
+            let candidates = [LaunchOptions.xUSD ? nil : AnatomyManifest.resourceURL(compiled), AnatomyManifest.resourceURL(file)]
+            for url in candidates.compactMap({ $0 }) {
+                do {
+                    let root = try await Entity(contentsOf: url)
+                    PerfLog.mark("parsed \(url.lastPathComponent)")
+                    return root
+                } catch {
+                    // A compiled file that can't be read (e.g. built for another platform) falls back to USD.
+                    print("VitaScope: failed to load \(url.lastPathComponent) – \(error)")
+                }
             }
+            return nil
         }
         loads[file] = task
         return task

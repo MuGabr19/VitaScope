@@ -139,6 +139,13 @@ uv venv -p 3.11 .venv && uv pip install -p .venv/bin/python bpy usd-core numpy
 .venv/bin/python -c "import sys; sys.argv=['b','--src','<FBX folder>','--out','VitaScope/Resources/Anatomy']; exec(open('Tools/build_anatomy.py').read())"
 ```
 
+### Compiling the anatomy for fast loading
+After rebuilding any `.usdz` layer, compile them into RealityKit's runtime format (the app loads these in about
+1 s on an iPhone 14; the raw USD took up to 35 s when iOS had to re-process it):
+```bash
+Tools/compile_reality.sh
+```
+
 ### Segmenting a patient's scan on a Mac
 ```bash
 pip install TotalSegmentator scikit-image usd-core

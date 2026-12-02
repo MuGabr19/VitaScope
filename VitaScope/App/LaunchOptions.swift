@@ -25,6 +25,8 @@ enum LaunchOptions {
     static let orbit = args.contains("-vsOrbit")
     static let xNoDissect = args.contains("-xNoDissect")
     static let xNoAbdomen = args.contains("-xNoAbdomen")
+    /// Load the .usdz layers even when precompiled .reality files are bundled.
+    static let xUSD = args.contains("-xUSD")
 
     /// `-vsFocus <region>`: camera region after loading (screenshots).
     static var focus: FocusRegion? {
