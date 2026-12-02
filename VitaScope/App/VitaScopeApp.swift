@@ -34,6 +34,9 @@ struct RootView: View {
             ViewerScreen(model: model)
         }
         .task {
+            // Parse the anatomy while the user browses, so opening a condition is quick.
+            AnatomyStore.shared.prefetch()
+            Task { await MaterialLibrary.prepare() }
             guard let id = LaunchOptions.sampleID, viewer == nil else { return }
             if let sample = Patient.samples.first(where: { $0.id == id }) {
                 patient = sample.patient

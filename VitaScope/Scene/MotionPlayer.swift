@@ -171,6 +171,7 @@ final class MotionPlayer {
         }
     }
 
+    @MainActor
     private struct Flow {
         struct Particle {
             let core: ModelEntity
@@ -239,6 +240,7 @@ final class MotionPlayer {
         }
     }
 
+    @MainActor
     private struct Pulse {
         let center: Vec3
         let radius: Float

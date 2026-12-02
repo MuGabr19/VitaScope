@@ -79,7 +79,7 @@ final class BodyScene {
     var speed: Float = 1 { didSet { if oldValue != speed { refreshMaterials() } } }
 
     // MARK: Structure
-    private let manifest = AnatomyManifest.load()
+    private let manifest = AnatomyStore.shared.manifest
     private let body = Entity()
     private var layerRoots: [AnatomyLayer: Entity] = [:]
     private var nodes: [String: Node] = [:]
@@ -209,7 +209,9 @@ final class BodyScene {
         }
         let shownNow = { (layer: AnatomyLayer) in (self.layerSettings[layer] ?? layer.defaultSetting).visible }
         let firstFiles = files.filter { shownNow($0.0) }
+        async let programs: Void = MaterialLibrary.prepare()
         await load(firstFiles, manifest: manifest)
+        await programs
         isLoaded = !nodes.isEmpty || firstFiles.isEmpty
         PerfLog.measure("initial materials") { refreshMaterials() }
         applyOpacities()
@@ -232,22 +234,11 @@ final class BodyScene {
     }
 
     private func load(_ files: [(AnatomyLayer, String)], manifest: AnatomyManifest) async {
-        // Start every file at once; RealityKit parses them concurrently.
-        let loads = files.map { layer, file in
-            (layer, file, Task { @MainActor () -> Entity? in
-                guard let url = AnatomyManifest.resourceURL(file) else { return nil }
-                do {
-                    let root = try await Entity(contentsOf: url)
-                    PerfLog.mark("parsed \(file)")
-                    return root
-                } catch {
-                    print("VitaScope: failed to load \(file) – \(error)")
-                    return nil
-                }
-            })
-        }
-        for (layer, file, task) in loads {
-            guard let root = await task.value else {
+        // The store parses every file once per app run (it starts at launch); each viewer gets clones.
+        let store = AnatomyStore.shared
+        store.prefetch()
+        for (layer, file) in files {
+            guard let root = await store.instance(of: file) else {
                 loadError = "Could not load \(file)."
                 continue
             }
@@ -256,6 +247,7 @@ final class BodyScene {
         }
 
         orderedNodes = nodes.values.sorted { $0.id < $1.id }
+        pickWarmIndex = 0
         computeAnchors()
         applySexVisibility()
         for node in orderedNodes where Self.redundantNames.contains(node.info.name) {
@@ -489,6 +481,7 @@ final class BodyScene {
 
     private func finishScan() {
         orderedNodes = nodes.values.sorted { $0.id < $1.id }
+        pickWarmIndex = 0
         matchCache.removeAll()
         layerRoots[.scan]?.position = scanAlignment + scanOffset
         refreshMaterials()
@@ -600,6 +593,20 @@ final class BodyScene {
         case .axial: return p.y > c.position
         case .coronal: return p.z > c.position
         case .sagittal: return p.x < c.position
+        }
+    }
+
+    /// Builds the tap-picking copies of the meshes a little each frame after loading (≈2 ms/frame),
+    /// so the first tap doesn't stall for half a second building all of them at once.
+    private var pickWarmIndex = 0
+    private func warmPickCache() {
+        guard pickWarmIndex < orderedNodes.count else { return }
+        let deadline = CACurrentMediaTime() + 0.004
+        while pickWarmIndex < orderedNodes.count, CACurrentMediaTime() < deadline {
+            let n = orderedNodes[pickWarmIndex]
+            pickWarmIndex += 1
+            guard n.layer != .skin, !hiddenBySex.contains(n.id) else { continue }
+            for model in n.models { _ = pickMesh(model) }
         }
     }
 
@@ -1217,7 +1224,13 @@ final class BodyScene {
     func refreshMaterials() {
         guard isLoaded else { return }
         let g = currentGlobals()
+        materialStats = (0, 0, 0)
         for n in orderedNodes { refresh(n, globals: g) }
+        if LaunchOptions.perf, materialStats.changed > 0 {
+            PerfLog.mark(String(format: "materials: %d changed, lookup %.1f ms, assign %.1f ms, library %d",
+                                materialStats.changed, materialStats.lookup * 1000, materialStats.assign * 1000,
+                                MaterialLibrary.cachedCount))
+        }
         for (e, tissue) in overlays {
             var look = Look()
             look.glow = ![.cyst, .fibroid, .stone, .ascites, .varix].contains(tissue)
@@ -1238,8 +1251,19 @@ final class BodyScene {
                               appearance: n.layer == .skin ? appearance : nil)
         guard key != n.materialKey else { return }
         n.materialKey = key
-        setMaterial(MaterialLibrary.material(for: key), on: n.models)
+        guard LaunchOptions.perf else {
+            setMaterial(MaterialLibrary.material(for: key), on: n.models)
+            return
+        }
+        let t0 = CACurrentMediaTime()
+        let material = MaterialLibrary.material(for: key)
+        let t1 = CACurrentMediaTime()
+        setMaterial(material, on: n.models)
+        materialStats.changed += 1
+        materialStats.lookup += t1 - t0
+        materialStats.assign += CACurrentMediaTime() - t1
     }
+    private var materialStats: (changed: Int, lookup: Double, assign: Double) = (0, 0, 0)
 
     private func setMaterial(_ material: RealityKit.Material, on entities: [Entity]) {
         for e in entities {
@@ -1264,6 +1288,7 @@ final class BodyScene {
         guard isLoaded else { return }
         motionPlayer.update(dt)
         if frameCount % 12 == 0 { updateCulling() }
+        warmPickCache()
 
         let p = physiology.params
         let c = physiology.contraction

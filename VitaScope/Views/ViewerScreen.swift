@@ -44,7 +44,7 @@ struct ViewerScreen: View {
                             SelectionCard(summary: s, model: model)
                                 .transition(.move(edge: .top).combined(with: .opacity))
                         }
-                        if false { unrecognisedNotice }
+                        if model.showUnrecognisedNotice { unrecognisedNotice }
                     }
                     .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).maxY } action: { topCover = $0 }
                     Spacer()
@@ -298,20 +298,29 @@ private struct LabelLayer: View {
 
     var body: some View {
         GeometryReader { _ in
+            // Leader lines from each structure to its (de-overlapped) callout.
+            Path { path in
+                for label in model.labels {
+                    guard let p = positions.points[label.id] else { continue }
+                    path.move(to: p.anchor)
+                    path.addLine(to: CGPoint(x: p.text.x + 22, y: p.text.y))
+                }
+            }
+            .stroke(Theme.accent.opacity(0.7), lineWidth: 1)
             ForEach(model.labels) { label in
                 if let p = positions.points[label.id] {
-                    HStack(spacing: 5) {
-                        Circle().fill(Theme.accent).frame(width: 7, height: 7)
-                            .overlay(Circle().stroke(.white.opacity(0.8), lineWidth: 1))
-                        Text(label.text)
-                            .font(.caption.weight(.semibold))
-                            .padding(.horizontal, 8).padding(.vertical, 4)
-                            .background(.ultraThinMaterial, in: Capsule())
-                            .overlay(Capsule().stroke(Theme.accent.opacity(0.6), lineWidth: 0.8))
-                    }
-                    .fixedSize()
-                    .position(x: p.x + 40, y: p.y)
-                    .transition(.opacity)
+                    Circle().fill(Theme.accent).frame(width: 7, height: 7)
+                        .overlay(Circle().stroke(.white.opacity(0.8), lineWidth: 1))
+                        .position(p.anchor)
+                    Text(label.text)
+                        .font(.caption.weight(.semibold))
+                        .padding(.horizontal, 8).padding(.vertical, 4)
+                        .background(.ultraThinMaterial, in: Capsule())
+                        .overlay(Capsule().stroke(Theme.accent.opacity(0.6), lineWidth: 0.8))
+                        .fixedSize()
+                        .alignmentGuide(.leading) { _ in 0 }
+                        .position(x: p.text.x + 22 + CGFloat(label.text.count) * 3.6 + 8, y: p.text.y)
+                        .transition(.opacity)
                 }
             }
         }
@@ -507,28 +516,6 @@ struct ConditionTab: View {
                 }
             }
 
-            if false {
-                VStack(alignment: .leading, spacing: 6) {
-                    Label("“\(model.patient.diagnosis.trimmingCharacters(in: .whitespacesAndNewlines))” isn’t in the 3D library yet, so a healthy body is shown.",
-                          systemImage: "info.circle")
-                        .font(.caption)
-                        .foregroundStyle(.orange)
-                    let related = model.relatedConditions
-                    if !related.isEmpty {
-                        ScrollView(.horizontal, showsIndicators: false) {
-                            HStack(spacing: 6) {
-                                Text("Related:").font(.caption).foregroundStyle(.secondary)
-                                ForEach(related) { r in
-                                    Button(r.name) { model.diseaseID = r.id }
-                                        .buttonStyle(.bordered)
-                                        .controlSize(.mini)
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-
             if d.id != DiseaseLibrary.healthy.id {
                 VStack(alignment: .leading, spacing: 4) {
                     HStack {
@@ -582,7 +569,7 @@ struct ConditionTab: View {
 
             SectionTitle("What’s happening")
             ForEach(Array(d.mechanism.enumerated()), id: \.offset) { index, step in
-                let active = false
+                let active = d.story.isEmpty && model.chapterIndex == index + 1
                 HStack(alignment: .firstTextBaseline, spacing: 10) {
                     Text("\(index + 1)")
                         .font(.caption2.weight(.bold))

@@ -12,7 +12,13 @@ struct StoryLabel: Identifiable, Equatable {
 /// (kept separate so only the label layer redraws).
 @MainActor
 final class LabelPositions: ObservableObject {
-    @Published var points: [Int: CGPoint] = [:]
+    @Published var points: [Int: LabelPlacement] = [:]
+}
+
+/// Where a callout points (the structure) and where its text sits (moved clear of other callouts).
+struct LabelPlacement: Equatable {
+    var anchor: CGPoint
+    var text: CGPoint
 }
 
 @MainActor
@@ -40,6 +46,7 @@ final class ViewerModel: ObservableObject, Identifiable {
     @Published var diseaseID: String {
         didSet {
             guard oldValue != diseaseID else { return }
+            disease = DiseaseLibrary.template(id: diseaseID) ?? DiseaseLibrary.healthy
             conditionChosenInViewer = true
             narrator.stop()
             revealLayers()
@@ -87,15 +94,19 @@ final class ViewerModel: ObservableObject, Identifiable {
 
     private var stageAnimation: Task<Void, Never>?
 
-    var disease: DiseaseTemplate { DiseaseLibrary.template(id: diseaseID) ?? DiseaseLibrary.healthy }
+    /// The condition shown (looked up once per change; read many times per frame by the views).
+    private(set) var disease: DiseaseTemplate {
+        didSet { chapters = Self.chapters(for: disease) }
+    }
     var availableDiseases: [DiseaseTemplate] { DiseaseLibrary.all.filter { $0.sex == nil || $0.sex == patient.sex } }
     var clip: ClipPlane { ClipPlane(mode: clipMode, fraction: Float(clipFraction)) }
     var searchResults: [StructureSummary] { scene.search(searchText) }
     var isHealthy: Bool { diseaseID == DiseaseLibrary.healthy.id }
 
     /// The guided explanation: from the condition file, or built from the clinical steps for older templates.
-    var chapters: [StoryChapter] {
-        let d = disease
+    private(set) var chapters: [StoryChapter]
+
+    private static func chapters(for d: DiseaseTemplate) -> [StoryChapter] {
         if !d.story.isEmpty { return d.story }
         let cam = StoryChapter.Camera(focus: d.focus)
         var out = [StoryChapter(title: LocalizedText(en: d.name, ar: d.name), text: LocalizedText(d.summary), stage: d.id == DiseaseLibrary.healthy.id ? 0 : 0,
@@ -140,6 +151,8 @@ final class ViewerModel: ObservableObject, Identifiable {
         var chosen = overrideID.flatMap { DiseaseLibrary.template(id: $0) } ?? matched ?? DiseaseLibrary.healthy
         if let sex = chosen.sex, sex != patient.sex { chosen = DiseaseLibrary.healthy }
         self.diseaseID = chosen.id
+        self.disease = chosen
+        self.chapters = Self.chapters(for: chosen)
         self.severity = 0
         var initialLayers = AnatomyLayer.defaults
         for l in LaunchOptions.hiddenLayers { initialLayers[l]?.visible = false }
@@ -331,7 +344,36 @@ final class ViewerModel: ObservableObject, Identifiable {
         for l in labels {
             if let p = scene.project(l.anchor) { points[l.id] = p }
         }
-        if points != labelPositions.points { labelPositions.points = points }
+        let placed = Self.separated(points, labels: labels)
+        if placed != labelPositions.points { labelPositions.points = placed }
+    }
+
+    /// Pushes callouts apart vertically so their text never overlaps (structures that sit close
+    /// together, e.g. a ventricle and the coronary artery on it, used to stack their labels).
+    /// Rounded to whole points so tiny camera moves don't redraw the layer.
+    static func separated(_ points: [Int: CGPoint], labels: [StoryLabel]) -> [Int: LabelPlacement] {
+        let height: CGFloat = 28
+        let widths = Dictionary(uniqueKeysWithValues: labels.map { ($0.id, CGFloat($0.text.count) * 7.2 + 34) })
+        var placed: [(id: Int, rect: CGRect)] = []
+        var out: [Int: LabelPlacement] = [:]
+        for (id, p) in points.sorted(by: { ($0.value.y, $0.key) < ($1.value.y, $1.key) }) {
+            let w = widths[id] ?? 120
+            var rect = CGRect(x: p.x, y: p.y - height / 2, width: w, height: height)
+            var moved = true
+            var guardCount = 0
+            while moved && guardCount < 12 {
+                moved = false
+                guardCount += 1
+                for other in placed where other.rect.intersects(rect) {
+                    rect.origin.y = other.rect.maxY + 2
+                    moved = true
+                }
+            }
+            placed.append((id, rect))
+            let anchor = CGPoint(x: p.x.rounded(), y: p.y.rounded())
+            out[id] = LabelPlacement(anchor: anchor, text: CGPoint(x: anchor.x, y: rect.midY.rounded()))
+        }
+        return out
     }
 
     // MARK: Selection

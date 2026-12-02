@@ -785,8 +785,10 @@ enum DiseaseLibrary {
         )
     ]
 
+    private static let byID: [String: DiseaseTemplate] = Dictionary(all.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+
     static func template(id: String) -> DiseaseTemplate? {
-        all.first { $0.id == id }
+        byID[id]
     }
 }
 

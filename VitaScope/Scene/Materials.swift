@@ -297,11 +297,61 @@ enum MaterialLibrary {
     private static var cache: [MaterialKey: RealityKit.Material] = [:]
     /// False if the Metal shaders could not be loaded (falls back to PBR).
     private(set) static var shadersAvailable = true
+    static var cachedCount: Int { cache.count }
+
+    /// Every shader combination the app uses (surface function, geometry modifier, unlit).
+    private static let variants: [(String, String?, Bool)] = [
+        ("vsTissue", nil, false), ("vsTissue", nil, true),
+        ("vsTissue", "vsInflate", false), ("vsTissue", "vsInflate", true),
+        ("vsLesion", "vsLesionShape", false), ("vsLesion", "vsLesionShape", true),
+        ("vsSkin", "vsSkinShape", false), ("vsSkin", "vsSkinShape", true),
+        ("vsFlow", nil, true)
+    ]
+    private static var programs: [String: CustomMaterial.Program] = [:]
+    private static var preparing: Task<Void, Never>?
+
+    private static func variantKey(_ function: String, _ geometry: String?, _ unlit: Bool) -> String {
+        function + (geometry ?? "") + (unlit ? "-unlit" : "-lit")
+    }
+
+    /// Compiles every shader program off the main thread. Creating the first material of each kind
+    /// synchronously used to block the UI for ~1.5 s when a condition opened; this runs at app launch.
+    static func prepare() async {
+        if let preparing { return await preparing.value }
+        let task = Task { @MainActor in
+            guard !LaunchOptions.xNoShaders, let library else { return }
+            await withTaskGroup(of: (String, CustomMaterial.Program?).self) { group in
+                for (function, geometry, unlit) in variants {
+                    let key = variantKey(function, geometry, unlit)
+                    let surface = CustomMaterial.SurfaceShader(named: function, in: library)
+                    let modifier = geometry.map { CustomMaterial.GeometryModifier(named: $0, in: library) }
+                    var descriptor = CustomMaterial.Program.Descriptor()
+                    descriptor.lightingModel = unlit ? .unlit : .lit
+                    group.addTask {
+                        let program = try? await CustomMaterial.Program(surfaceShader: surface, geometryModifier: modifier,
+                                                                         descriptor: descriptor)
+                        return (key, program)
+                    }
+                }
+                for await (key, program) in group {
+                    if let program { programs[key] = program }
+                }
+            }
+            PerfLog.mark("shader programs ready (\(programs.count))")
+        }
+        preparing = task
+        await task.value
+    }
 
     private static func prototype(_ function: String, unlit: Bool, geometry: String? = nil) -> CustomMaterial? {
         if LaunchOptions.xNoShaders { return nil }
-        let key = function + (geometry ?? "") + (unlit ? "-unlit" : "-lit")
+        let key = variantKey(function, geometry, unlit)
         if let p = prototypes[key] { return p }
+        if let program = programs[key] {
+            let material = CustomMaterial(program: program)
+            prototypes[key] = material
+            return material
+        }
         guard shadersAvailable, let library else { shadersAvailable = false; return nil }
         do {
             let shader = CustomMaterial.SurfaceShader(named: function, in: library)
