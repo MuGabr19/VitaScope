@@ -46,6 +46,12 @@ open VitaScope.xcodeproj
 - **Explore**: search all 1,000+ structures by name (aorta, femur, vagus...)
 - Female patients: male-specific organs are hidden automatically
 
+**Realistic rendering**
+- Studio image-based lighting (generated on the device) gives wet organs real reflections
+- Procedural surface detail per tissue: liver lobules, muscle fibres, lung lobules with carbon specks, epicardial fat on the heart, bone pores, serosal vessels on the bowel, plus light scattering under the surface
+- **Cutaway focus mode**: anatomy stays solid and anything unrelated between the camera and the affected organs is removed (like a dissection), instead of stacked see-through layers
+- Pathology looks like gross pathology (no glowing blobs): tumours with haemorrhage and necrosis, clots with fibrin bands, gritty plaques and stones
+
 **Living physiology**
 - Heartbeat with the real ventricles, atria that contract before the ventricles, and coronary arteries and cardiac veins that move with the heart
 - Breathing: the 5 lung lobes, the bronchial tree, the ribs and sternum, the diaphragm, and the chest-wall skin
@@ -85,13 +91,25 @@ open VitaScope.xcodeproj
 
 Plus a healthy baseline. Labs (troponin, BNP, WBC, CRP, SpO₂, BP) set the severity, and vitals you enter take priority over the template's estimates.
 
+## Tests
+```bash
+xcodebuild test -project VitaScope.xcodeproj -scheme VitaScope -destination 'platform=iOS Simulator,name=iPhone 16'
+```
+Covers diagnosis matching (English and Arabic), the condition library, Child-Pugh / MELD / CRB-65, label layout, geometry helpers and the lighting environment.
+
+Developer launch arguments (`-vsPerf`, `-vsSample <id>`, `-vsFocus <region>`, `-vsChapter <n>`, `-vsLang ar|en`, `-vsTab none`) are listed in `App/LaunchOptions.swift`. With `-vsPerf`, load phases and frame times go to `Documents/perf.log`.
+
+> The Simulator has no real GPU: the first time each shader is used it can take 10–30 s before the body appears. On an iPhone this takes well under a second and is cached.
+
 ## Project structure
 ```
 VitaScope/
-  App/                 App entry point + theme
+  App/                 App entry point, theme, localisation (Arabic / English)
   Models/              Patient, disease library, layers
   Scene/
-    BodyScene.swift          Loads the anatomy, physiology, diseases
+    BodyScene.swift          Builds the body, physiology, diseases, cutaway
+    AnatomyStore.swift       Parses the anatomy once per launch; viewers get clones
+    StudioEnvironment.swift  Image-based lighting
     AnatomyShaders.metal     Blood flow, lesions, cross-section
     Materials.swift          Tissue materials + MRI mode
     AnatomyManifest.swift    Structure index
@@ -137,6 +155,5 @@ Remove `--fast` for higher accuracy (slower), add `--mr` for MRI, and use `--dev
 
 ## Next steps
 1. Reading compressed DICOM (JPEG / JPEG 2000) directly in the app
-2. Arabic narration
-3. Understanding the diagnosis with an optional language model
-4. More diseases (fractures, tumours in other organs, pregnancy)
+2. Understanding the diagnosis with an optional language model
+3. More diseases (fractures, tumours in other organs, pregnancy)

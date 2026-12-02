@@ -46,8 +46,6 @@ final class BodyScene {
         var context = false
         /// Not drawn: far from the view, or cut away in front of the pathology.
         var culled = false
-        /// Context made see-through where it covers the pathology.
-        var thinned = false
 
         init(id: String, info: AnatomyManifest.Structure, entity: Entity, models: [Entity], layer: AnatomyLayer) {
             self.id = id
@@ -330,14 +328,15 @@ final class BodyScene {
     // MARK: Culling and cutaway
 
     /// In focus mode the rest of the body stays solid (as in a dissection or an anatomy atlas) instead of
-    /// turning into stacked see-through layers: structures between the camera and the affected organs are
-    /// cut away, the other lobes of an affected organ thin out where they cover it, and context far from
-    /// the view is not drawn at all. Solid surfaces also cost far less to draw than layered transparency.
+    /// turning into stacked see-through layers: unrelated structures between the camera and the affected
+    /// organs are cut away, and context far from the view is not drawn at all. Solid surfaces also cost far less to draw than layered transparency.
     private var cullCenter = Vec3(repeating: 1e6)
     private var cullRadius: Float = 0
     private var cullDirection = Vec3.zero
     /// Union of the affected structures (body space), the region the cutaway keeps clear.
     private var focusBox: Bounds?
+    private var focusSignature = "-"
+    private var focusNodeCount = 0
 
     private func updateCulling(force: Bool = false) {
         let c = camera.target / heightScale
@@ -357,7 +356,7 @@ final class BodyScene {
         // over about their width (capped, so a long vessel doesn't open the whole trunk). Anything unrelated
         // that a ray meets before its target is removed.
         var rays: [(origin: Vec3, direction: Vec3, length: Float)] = []
-        func aim(at target: Vec3, radius: Float, rings: [Float]) {
+        func aim(at target: Vec3, radius: Float, rings: [Float], count: Int = 8) {
             let toTarget = target - eye
             let depth = simd_length(toTarget)
             guard depth > 1e-3 else { return }
@@ -366,8 +365,8 @@ final class BodyScene {
             let up = simd_cross(right, axis)
             var offsets: [Vec3] = [.zero]
             for ring in rings {
-                for k in 0..<8 {
-                    let a = Float(k) / 8 * 2 * .pi + (ring < 0.5 ? 0 : .pi / 8)
+                for k in 0..<count {
+                    let a = Float(k) / Float(count) * 2 * .pi + (ring < 0.5 ? 0 : .pi / Float(count))
                     offsets.append((right * cos(a) + up * sin(a)) * ring)
                 }
             }
@@ -385,14 +384,18 @@ final class BodyScene {
             // Each affected structure (largest first), so a lesion stays visible from any distance.
             let targets = orderedNodes.filter { $0.involved && $0.layer != .skin }
                 .sorted { simd_length($0.info.bounds.size) > simd_length($1.info.bounds.size) }
-                .prefix(16)
+                .prefix(8)
             for n in targets {
                 let b = n.info.bounds
-                aim(at: b.center, radius: clampf(simd_reduce_min(b.size) * 0.5, 0.008, 0.05), rings: [0.8])
+                aim(at: b.center, radius: clampf(simd_reduce_min(b.size) * 0.5, 0.008, 0.05), rings: [0.8], count: 4)
             }
         }
         var cutCount = 0
+        let started = CACurrentMediaTime()
         defer {
+            if LaunchOptions.perf && !force, CACurrentMediaTime() - started > 0.004 {
+                PerfLog.mark(String(format: "cutaway follow camera: %.1f ms, %d rays", (CACurrentMediaTime() - started) * 1000, rays.count))
+            }
             if LaunchOptions.perf && force {
                 PerfLog.mark("cull: \(cutCount) hidden, \(rays.count) cut rays, "
                              + "background \(orderedNodes.filter(\.background).count), context \(orderedNodes.filter(\.context).count)")
@@ -400,15 +403,10 @@ final class BodyScene {
         }
         for n in orderedNodes {
             var hide = n.background && n.info.bounds.distance(to: c) > r
-            let thin = false
             // The rest of an affected organ stays (the lung around a tumour is part of the picture); only
             // unrelated anatomy in front is removed.
             if !hide, !rays.isEmpty, n.background, n.layer != .skin, covers(n, rays: rays) {
                 hide = true
-            }
-            if thin != n.thinned {
-                n.thinned = thin
-                applyOpacity(n)
             }
             if hide { cutCount += 1 }
             guard hide != n.culled else { continue }
@@ -430,18 +428,16 @@ final class BodyScene {
             if tFar >= tNear && tNear < ray.length { boxHits.append(i) }
         }
         guard !boxHits.isEmpty else { return false }
-        let meshes = n.models.compactMap { m in pickCache[m.id].map { (m, $0) } }
-        guard meshes.count == n.models.count else { return true }
+        let grids = n.models.compactMap { m in occupancy[m.id].map { (m, $0) } }
+        guard grids.count == n.models.count else { return true }
         for i in boxHits {
             let ray = rays[i]
             let originW = ray.origin * heightScale
-            for (model, mesh) in meshes {
+            for (model, grid) in grids {
                 let o = model.convert(position: originW, from: nil)
                 let d = model.convert(position: originW + ray.direction, from: nil) - o
                 // t is in units of the (world) direction, so the limit scales with the body.
-                if let t = mesh.intersect(origin: o, direction: d, accept: { _ in true }), t < ray.length * heightScale {
-                    return true
-                }
+                if grid.hit(origin: o, direction: d, maxT: ray.length * heightScale) { return true }
             }
         }
         return false
@@ -449,7 +445,17 @@ final class BodyScene {
 
     /// Layer opacity and focus-mode state, set per structure and only where it changed.
     private func applyOpacities() {
-        defer { updateCulling(force: true) }
+        // The cutaway only needs recomputing when what is in focus changes (not on every severity step).
+        defer {
+            let signature = focusMode && involvedCount > 0
+                ? orderedNodes.lazy.filter { $0.involved || self.motionInvolved.contains($0.id) }.map(\.id).joined(separator: ",")
+                : ""
+            if signature != focusSignature || orderedNodes.count != focusNodeCount {
+                focusSignature = signature
+                focusNodeCount = orderedNodes.count
+                PerfLog.measure("cutaway") { updateCulling(force: true) }
+            }
+        }
         let fading = focusMode && involvedCount > 0
         // The rest of the affected organ (e.g. the other lung lobes) stays as clear context.
         let contextTissues = Set(orderedNodes.filter(\.involved).map(\.tissue)).subtracting([.artery, .vein, .bone, .muscle])
@@ -475,7 +481,6 @@ final class BodyScene {
     private func applyOpacity(_ n: Node) {
         var o = (layerSettings[n.layer] ?? n.layer.defaultSetting).opacity
         if focusMode && involvedCount > 0 && n.layer == .skin { o *= 0.45 }
-        if n.thinned { o *= 0.3 }
         guard abs(o - n.opacity) > 0.001 else { return }
         n.opacity = o
         if LaunchOptions.xNoTransparency, n.layer != .skin { o = 1 }
@@ -570,7 +575,7 @@ final class BodyScene {
 
     func clearScan() {
         for n in scanNodes {
-            for m in n.models { pickCache[m.id] = nil }
+            for m in n.models { pickCache[m.id] = nil; occupancy[m.id] = nil }
             nodes[n.id] = nil
         }
         orderedNodes.removeAll { $0.id.hasPrefix("scan") }
@@ -711,6 +716,8 @@ final class BodyScene {
     /// Builds the tap-picking copies of the meshes a little each frame after loading (≈2 ms/frame),
     /// so the first tap doesn't stall for half a second building all of them at once.
     private var pickWarmIndex = 0
+    /// Coarse shapes for the cutaway, built alongside the pick meshes.
+    private var occupancy: [Entity.ID: OccupancyGrid] = [:]
     private func warmPickCache() {
         guard pickWarmIndex < orderedNodes.count else { return }
         let deadline = CACurrentMediaTime() + 0.004
@@ -718,7 +725,9 @@ final class BodyScene {
             let n = orderedNodes[pickWarmIndex]
             pickWarmIndex += 1
             guard n.layer != .skin, !hiddenBySex.contains(n.id) else { continue }
-            for model in n.models { _ = pickMesh(model) }
+            for model in n.models where occupancy[model.id] == nil {
+                if let mesh = pickMesh(model), let grid = OccupancyGrid(mesh) { occupancy[model.id] = grid }
+            }
         }
         // The cutaway can now use exact shapes instead of boxes.
         if pickWarmIndex >= orderedNodes.count { updateCulling(force: true) }

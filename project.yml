@@ -40,3 +40,19 @@ targets:
         MARKETING_VERSION: "0.1.0"
         CURRENT_PROJECT_VERSION: "1"
         ENABLE_PREVIEWS: YES
+    scheme:
+      testTargets:
+        - VitaScopeTests
+  VitaScopeTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: VitaScopeTests
+    dependencies:
+      - target: VitaScope
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.mohammedgabr.vitascope.tests
+        DEVELOPMENT_TEAM: H4SVRJ9YQY
+        CODE_SIGN_STYLE: Automatic

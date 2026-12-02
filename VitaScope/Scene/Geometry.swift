@@ -187,3 +187,93 @@ enum LesionMesh {
         return (v, f)
     }
 }
+
+/// Coarse solid occupancy of a mesh (about 20 cells along its longest side), for fast "does this ray pass
+/// through the structure" questions (the cutaway asks dozens of them per camera move). The surface is
+/// rasterised from the triangles, then everything not reachable from outside is filled as interior.
+struct OccupancyGrid {
+    private let lo: Vec3
+    private let cell: Vec3
+    private let dims: SIMD3<Int>
+    private var bits: [UInt64]
+
+    init?(_ mesh: PickMesh, resolution: Int = 20) {
+        let size = mesh.hi - mesh.lo
+        let longest = simd_reduce_max(size)
+        guard longest > 0 else { return nil }
+        let n = SIMD3<Int>(max(2, Int((size.x / longest * Float(resolution)).rounded(.up))),
+                           max(2, Int((size.y / longest * Float(resolution)).rounded(.up))),
+                           max(2, Int((size.z / longest * Float(resolution)).rounded(.up))))
+        lo = mesh.lo
+        dims = n
+        cell = size / Vec3(Float(n.x), Float(n.y), Float(n.z))
+        bits = [UInt64](repeating: 0, count: (n.x * n.y * n.z + 63) / 64)
+
+        // Surface: sample each triangle densely enough that no cell it crosses is skipped.
+        var surface = [Bool](repeating: false, count: n.x * n.y * n.z)
+        let minCell = simd_reduce_min(cell)
+        var i = 0
+        let idx = mesh.indices, pos = mesh.positions
+        while i + 2 < idx.count {
+            let a = pos[Int(idx[i])], b = pos[Int(idx[i + 1])], c = pos[Int(idx[i + 2])]
+            i += 3
+            let edge = max(simd_distance(a, b), simd_distance(b, c), simd_distance(c, a))
+            let steps = min(24, max(1, Int(edge / (minCell * 0.5)) + 1))
+            for u in 0...steps {
+                for v in 0...(steps - u) {
+                    let fu = Float(u) / Float(steps), fv = Float(v) / Float(steps)
+                    let p = a + (b - a) * fu + (c - a) * fv
+                    if let k = index(of: p) { surface[k] = true }
+                }
+            }
+        }
+        // Flood the outside from the border; whatever it can't reach is the structure.
+        var outside = [Bool](repeating: false, count: surface.count)
+        var stack: [SIMD3<Int>] = []
+        for z in 0..<n.z { for y in 0..<n.y { for x in 0..<n.x
+            where x == 0 || y == 0 || z == 0 || x == n.x - 1 || y == n.y - 1 || z == n.z - 1 {
+            let k = x + n.x * (y + n.y * z)
+            if !surface[k] && !outside[k] { outside[k] = true; stack.append(SIMD3(x, y, z)) }
+        } } }
+        while let p = stack.popLast() {
+            for d in [SIMD3(1, 0, 0), SIMD3(-1, 0, 0), SIMD3(0, 1, 0), SIMD3(0, -1, 0), SIMD3(0, 0, 1), SIMD3(0, 0, -1)] {
+                let q = p &+ d
+                guard q.x >= 0, q.y >= 0, q.z >= 0, q.x < n.x, q.y < n.y, q.z < n.z else { continue }
+                let k = q.x + n.x * (q.y + n.y * q.z)
+                if !surface[k] && !outside[k] { outside[k] = true; stack.append(q) }
+            }
+        }
+        for k in 0..<surface.count where !outside[k] { bits[k >> 6] |= 1 << UInt64(k & 63) }
+    }
+
+    private func index(of p: Vec3) -> Int? {
+        let f = (p - lo) / cell
+        let x = Int(f.x), y = Int(f.y), z = Int(f.z)
+        guard f.x >= 0, f.y >= 0, f.z >= 0 else { return nil }
+        let cx = min(x, dims.x - 1), cy = min(y, dims.y - 1), cz = min(z, dims.z - 1)
+        guard x <= dims.x, y <= dims.y, z <= dims.z else { return nil }
+        return cx + dims.x * (cy + dims.y * cz)
+    }
+
+    private func solid(_ p: Vec3) -> Bool {
+        guard let k = index(of: p) else { return false }
+        return bits[k >> 6] & (1 << UInt64(k & 63)) != 0
+    }
+
+    /// Whether the ray `o + d·t`, 0 ≤ t < maxT, passes through the structure.
+    func hit(origin o: Vec3, direction d: Vec3, maxT: Float) -> Bool {
+        let hi = lo + cell * Vec3(Float(dims.x), Float(dims.y), Float(dims.z))
+        let inv = 1 / d
+        let t0 = (lo - o) * inv, t1 = (hi - o) * inv
+        let tNear = max(simd_reduce_max(simd_min(t0, t1)), 0)
+        let tFar = min(simd_reduce_min(simd_max(t0, t1)), maxT)
+        guard tFar > tNear else { return false }
+        let step = simd_reduce_min(cell) * 0.5 / max(simd_length(d), 1e-6)
+        var t = tNear + step * 0.5
+        while t < tFar {
+            if solid(o + d * t) { return true }
+            t += step
+        }
+        return false
+    }
+}
