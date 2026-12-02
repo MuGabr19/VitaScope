@@ -36,6 +36,7 @@ struct ViewerScreen: View {
                     .ignoresSafeArea()
                     .allowsHitTesting(false)
 
+                if !LaunchOptions.xNoPanels {
                 VStack(spacing: 10) {
                     VStack(spacing: 10) {
                         topBar
@@ -71,6 +72,7 @@ struct ViewerScreen: View {
                 }
                 .padding(.horizontal, 12)
                 .padding(.bottom, 6)
+                }
 
                 if !model.isLoaded {
                     LoadingOverlay(error: model.loadError, lang: lang)

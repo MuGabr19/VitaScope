@@ -1,3 +1,4 @@
+import Metal
 import RealityKit
 import SwiftUI
 import UIKit
@@ -21,6 +22,20 @@ struct AnatomyView: UIViewRepresentable {
         // Render at 2× instead of the native 3×: half the pixels to shade, no visible loss on a phone.
         if !LaunchOptions.xNativeScale {
             view.contentScaleFactor = min(UIScreen.main.scale, 2)
+        }
+        if LaunchOptions.xNoHDR { view.renderOptions.insert(.disableHDR) }
+        if LaunchOptions.perf {
+            // Measures how long the GPU spends on each frame (copying the frame through unchanged).
+            view.renderCallbacks.postProcess = { context in
+                if let blit = context.commandBuffer.makeBlitCommandEncoder() {
+                    blit.copy(from: context.sourceColorTexture, to: context.targetColorTexture)
+                    blit.endEncoding()
+                }
+                context.commandBuffer.addCompletedHandler { buffer in
+                    let seconds = buffer.gpuEndTime - buffer.gpuStartTime
+                    if seconds > 0 && seconds < 1 { GPUTimer.shared.add(seconds) }
+                }
+            }
         }
         scene.attach(to: view)
         context.coordinator.install(on: view)
