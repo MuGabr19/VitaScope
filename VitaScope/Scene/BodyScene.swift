@@ -7,7 +7,7 @@ struct StructureSummary: Identifiable, Equatable {
     let id: String
     let name: String
     let layer: AnatomyLayer
-    let tissue: String
+    let tissue: Tissue
     let members: [String]
 }
 
@@ -644,7 +644,7 @@ final class BodyScene {
 
     func summary(_ id: String) -> StructureSummary? {
         guard let n = nodes[id] else { return nil }
-        return StructureSummary(id: n.id, name: n.info.name, layer: n.layer, tissue: n.tissue.title, members: n.info.members)
+        return StructureSummary(id: n.id, name: n.info.name, layer: n.layer, tissue: n.tissue, members: n.info.members)
     }
 
     func search(_ query: String, limit: Int = 40) -> [StructureSummary] {

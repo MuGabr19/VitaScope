@@ -28,14 +28,15 @@ struct RootView: View {
                     }
                 }
         }
-        .environment(\.layoutDirection, language.isRTL ? .rightToLeft : .leftToRight)
+        .appLanguage(language)
         .onChange(of: language) { _, new in UserDefaults.standard.set(new.rawValue, forKey: "language") }
         .fullScreenCover(item: $viewer, onDismiss: { language = .current }) { model in
             ViewerScreen(model: model)
         }
         .task {
             // Parse the anatomy while the user browses, so opening a condition is quick.
-            AnatomyStore.shared.prefetch()
+            // (after the first screen is up, so launch stays instant).
+            AnatomyStore.shared.prefetch(after: .milliseconds(LaunchOptions.sampleID == nil ? 700 : 0))
             Task { await MaterialLibrary.prepare() }
             Task { _ = await StudioEnvironment.resource() }
             guard let id = LaunchOptions.sampleID, viewer == nil else { return }

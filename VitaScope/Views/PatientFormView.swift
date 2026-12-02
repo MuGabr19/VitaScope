@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct PatientFormView: View {
+    @Environment(\.appLanguage) private var lang
     @Binding var patient: Patient
     @Binding var templateOverride: String?
     @Binding var scan: PatientScan?
@@ -16,39 +17,39 @@ struct PatientFormView: View {
                     Image(systemName: "figure.stand")
                         .font(.system(size: 34, weight: .light))
                         .foregroundStyle(Theme.accent)
-                    Text("Enter what you know. Only age and diagnosis are required — everything else refines the 3D model.")
+                    Text(lang.t("Enter what you know. Only age and diagnosis are required — everything else refines the 3D model.", "أدخل ما تعرفه. العمر والتشخيص فقط مطلوبان، وكل ما عداهما يحسّن دقة المجسم."))
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
                 .padding(.vertical, 4)
             }
 
-            Section("Required") {
+            Section(lang.t("Required", "مطلوب")) {
                 Stepper(value: $patient.age, in: 0...110) {
                     HStack {
-                        Text("Age")
+                        Text(lang.t("Age", "العمر"))
                         Spacer()
-                        Text("\(patient.age) years").foregroundStyle(.secondary).monospacedDigit()
+                        Text(lang.t("\(patient.age) years", "\(patient.age) سنة")).foregroundStyle(.secondary).monospacedDigit()
                     }
                 }
-                Picker("Sex", selection: $patient.sex) {
-                    ForEach(Sex.allCases) { Text($0.rawValue).tag($0) }
+                Picker(lang.t("Sex", "النوع"), selection: $patient.sex) {
+                    ForEach(Sex.allCases) { Text($0.title(lang)).tag($0) }
                 }
                 .pickerStyle(.segmented)
-                TextField("Diagnosis, e.g. anterior STEMI", text: $patient.diagnosis, axis: .vertical)
+                TextField(lang.t("Diagnosis, e.g. anterior STEMI", "التشخيص، مثلاً: جلطة قلبية أمامية"), text: $patient.diagnosis, axis: .vertical)
                     .lineLimit(1...3)
                 matchRow
             }
 
             Section {
-                TextField("Chief complaint", text: $patient.complaint, axis: .vertical)
+                TextField(lang.t("Chief complaint", "الشكوى الرئيسية"), text: $patient.complaint, axis: .vertical)
                     .lineLimit(2...4)
                 if !suggestions.isEmpty {
                     ScrollView(.horizontal, showsIndicators: false) {
                         HStack(spacing: 6) {
-                            Text("Fits:").font(.caption).foregroundStyle(.secondary)
+                            Text(lang.t("Fits:", "يناسب:")).font(.caption).foregroundStyle(.secondary)
                             ForEach(suggestions) { d in
-                                Button(d.name) { templateOverride = d.id }
+                                Button(d.title(lang)) { templateOverride = d.id }
                                     .buttonStyle(.bordered)
                                     .controlSize(.mini)
                             }
@@ -56,26 +57,26 @@ struct PatientFormView: View {
                     }
                 }
             } header: {
-                Text("Complaint")
+                Text(lang.t("Complaint", "الشكوى"))
             }
 
             Section {
-                OptionalNumberField(title: "Height", unit: "cm", value: $patient.heightCm)
-                OptionalNumberField(title: "Weight", unit: "kg", value: $patient.weightKg)
+                OptionalNumberField(title: lang.t("Height", "الطول"), unit: lang.t("cm", "سم"), value: $patient.heightCm)
+                OptionalNumberField(title: lang.t("Weight", "الوزن"), unit: lang.t("kg", "كجم"), value: $patient.weightKg)
                 if let bmi = patient.bmi {
-                    LabeledContent("BMI", value: String(format: "%.1f", bmi))
+                    LabeledContent(lang.t("BMI", "مؤشر كتلة الجسم"), value: String(format: "%.1f", bmi))
                 }
             } header: {
-                Text("Body (optional)")
+                Text(lang.t("Body (optional)", "الجسم (اختياري)"))
             }
 
             Section {
-                OptionalNumberField(title: "Heart rate", unit: "bpm", value: $patient.heartRate)
-                OptionalNumberField(title: "Respiratory rate", unit: "/min", value: $patient.respiratoryRate)
-                OptionalNumberField(title: "Systolic BP", unit: "mmHg", value: $patient.systolicBP)
-                OptionalNumberField(title: "SpO₂", unit: "%", value: $patient.spo2)
+                OptionalNumberField(title: lang.t("Heart rate", "معدل النبض"), unit: "bpm", value: $patient.heartRate)
+                OptionalNumberField(title: lang.t("Respiratory rate", "معدل التنفس"), unit: "/min", value: $patient.respiratoryRate)
+                OptionalNumberField(title: lang.t("Systolic BP", "الضغط الانقباضي"), unit: "mmHg", value: $patient.systolicBP)
+                OptionalNumberField(title: lang.t("SpO₂", "تشبع الأكسجين"), unit: "%", value: $patient.spo2)
             } header: {
-                Text("Vitals (optional)")
+                Text(lang.t("Vitals (optional)", "العلامات الحيوية (اختياري)"))
             }
 
             Section {
@@ -83,46 +84,46 @@ struct PatientFormView: View {
                 OptionalNumberField(title: "BNP", unit: "pg/mL", value: $patient.labs.bnp)
                 OptionalNumberField(title: "WBC", unit: "×10⁹/L", value: $patient.labs.wbc)
                 OptionalNumberField(title: "CRP", unit: "mg/L", value: $patient.labs.crp)
-                OptionalNumberField(title: "Haemoglobin", unit: "g/dL", value: $patient.labs.hemoglobin)
+                OptionalNumberField(title: lang.t("Haemoglobin", "الهيموجلوبين"), unit: "g/dL", value: $patient.labs.hemoglobin)
                 OptionalNumberField(title: "D-dimer", unit: "ng/mL", value: $patient.labs.dDimer)
             } header: {
-                Text("Labs (optional)")
+                Text(lang.t("Labs (optional)", "التحاليل (اختياري)"))
             } footer: {
-                Text("Labs and vitals set the severity and the animated heart/breathing rates. Low SpO₂ shows cyanosis, low haemoglobin pallor.")
+                Text(lang.t("Labs and vitals set the severity and the animated heart/breathing rates. Low SpO₂ shows cyanosis, low haemoglobin pallor.", "التحاليل والعلامات الحيوية تحدد شدة المرض ومعدل النبض والتنفس في المجسم. انخفاض الأكسجين يظهر زُرقة، وانخفاض الهيموجلوبين يظهر شحوبًا."))
             }
 
             Section {
-                OptionalNumberField(title: "Bilirubin", unit: "mg/dL", value: $patient.labs.bilirubin)
-                OptionalNumberField(title: "Albumin", unit: "g/dL", value: $patient.labs.albumin)
+                OptionalNumberField(title: lang.t("Bilirubin", "البيليروبين"), unit: "mg/dL", value: $patient.labs.bilirubin)
+                OptionalNumberField(title: lang.t("Albumin", "الألبومين"), unit: "g/dL", value: $patient.labs.albumin)
                 OptionalNumberField(title: "INR", unit: "", value: $patient.labs.inr)
-                OptionalNumberField(title: "Creatinine", unit: "mg/dL", value: $patient.labs.creatinine)
+                OptionalNumberField(title: lang.t("Creatinine", "الكرياتينين"), unit: "mg/dL", value: $patient.labs.creatinine)
             } header: {
-                Text("Liver & kidney (optional)")
+                Text(lang.t("Liver & kidney (optional)", "الكبد والكلى (اختياري)"))
             } footer: {
-                Text("Used for Child-Pugh and MELD. Bilirubin above ~2.5 mg/dL shows jaundice.")
+                Text(lang.t("Used for Child-Pugh and MELD. Bilirubin above ~2.5 mg/dL shows jaundice.", "تُستخدم لحساب Child-Pugh وMELD. البيليروبين فوق 2.5 مجم/دسل تقريبًا يظهر صفارًا."))
             }
 
-            Section("Imaging notes (optional)") {
-                TextField("e.g. CXR: RLL consolidation", text: $patient.imagingNotes, axis: .vertical)
+            Section(lang.t("Imaging notes (optional)", "ملاحظات الأشعة (اختياري)")) {
+                TextField(lang.t("e.g. CXR: RLL consolidation", "مثلاً: أشعة صدر بها التهاب بالفص السفلي الأيمن"), text: $patient.imagingNotes, axis: .vertical)
                     .lineLimit(1...4)
             }
 
             ImagingSection(scan: $scan)
 
             Section {
-                Picker("3D template", selection: $templateOverride) {
-                    Text("Automatic").tag(String?.none)
+                Picker(lang.t("3D template", "النموذج ثلاثي الأبعاد"), selection: $templateOverride) {
+                    Text(lang.t("Automatic", "تلقائي")).tag(String?.none)
                     ForEach(DiseaseLibrary.all.filter { $0.sex == nil || $0.sex == patient.sex }) { d in
-                        Text(d.name).tag(Optional(d.id))
+                        Text(d.title(lang)).tag(Optional(d.id))
                     }
                 }
             } footer: {
-                Text("Automatic picks the template from the diagnosis text (English or Arabic).")
+                Text(lang.t("Automatic picks the template from the diagnosis text (English or Arabic).", "الاختيار التلقائي يحدد النموذج من نص التشخيص (عربي أو إنجليزي)."))
             }
 
             Section {
                 Button(action: onGenerate) {
-                    Label("Generate 3D Patient", systemImage: "cube.transparent")
+                    Label(lang.t("Generate 3D Patient", "إنشاء المريض ثلاثي الأبعاد"), systemImage: "cube.transparent")
                         .font(.headline)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 6)
@@ -136,7 +137,7 @@ struct PatientFormView: View {
                 Disclaimer()
             }
         }
-        .navigationTitle("VitaScope")
+        .navigationTitle(lang.t("Patient case", "حالة مريض"))
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Menu {
@@ -147,12 +148,12 @@ struct PatientFormView: View {
                         }
                     }
                     Divider()
-                    Button("Clear form", role: .destructive) {
+                    Button(lang.t("Clear form", "مسح البيانات"), role: .destructive) {
                         patient = Patient()
                         templateOverride = nil
                     }
                 } label: {
-                    Label("Samples", systemImage: "list.bullet.clipboard")
+                    Label(lang.t("Samples", "أمثلة"), systemImage: "list.bullet.clipboard")
                 }
             }
         }
@@ -162,25 +163,25 @@ struct PatientFormView: View {
     @ViewBuilder
     private var matchRow: some View {
         if let override = templateOverride, let d = DiseaseLibrary.template(id: override) {
-            Label("Template: \(d.name) (manual)", systemImage: "hand.point.up.left")
+            Label(lang.t("Template: \(d.name) (manual)", "النموذج: \(d.title(lang)) (يدوي)"), systemImage: "hand.point.up.left")
                 .font(.footnote).foregroundStyle(Theme.accent)
         } else if let m = matched {
-            Label("Recognised: \(m.name)", systemImage: "checkmark.seal.fill")
+            Label(lang.t("Recognised: \(m.name)", "تم التعرف على: \(m.title(lang))"), systemImage: "checkmark.seal.fill")
                 .font(.footnote).foregroundStyle(.green)
         } else if !patient.diagnosis.trimmingCharacters(in: .whitespaces).isEmpty {
             let related = DiagnosisMatcher.related(patient.diagnosis).filter { $0.sex == nil || $0.sex == patient.sex }
             if related.isEmpty {
-                Label("Not in the 3D library yet — a healthy baseline will be shown. Pick a template below.",
+                Label(lang.t("Not in the 3D library yet — a healthy baseline will be shown. Pick a template below.", "غير موجود في المكتبة بعد — سيظهر جسم سليم. اختر نموذجًا من الأسفل."),
                       systemImage: "questionmark.circle")
                     .font(.footnote).foregroundStyle(.orange)
             } else {
                 VStack(alignment: .leading, spacing: 6) {
-                    Label("No exact match. Did you mean:", systemImage: "questionmark.circle")
+                    Label(lang.t("No exact match. Did you mean:", "لا يوجد تطابق تام. هل تقصد:"), systemImage: "questionmark.circle")
                         .font(.footnote).foregroundStyle(.orange)
                     ScrollView(.horizontal, showsIndicators: false) {
                         HStack(spacing: 6) {
                             ForEach(related) { d in
-                                Button(d.name) { templateOverride = d.id }
+                                Button(d.title(lang)) { templateOverride = d.id }
                                     .buttonStyle(.bordered)
                                     .controlSize(.mini)
                             }

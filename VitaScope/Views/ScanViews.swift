@@ -5,6 +5,7 @@ import UniformTypeIdentifiers
 
 /// Scrollable axial / coronal / sagittal viewer with CT window presets.
 struct SliceViewer: View {
+    @Environment(\.appLanguage) private var lang
     let volume: DICOMVolume
     @State private var plane: ScanPlane = .axial
     @State private var fraction: Double = 0.5
@@ -30,8 +31,8 @@ struct SliceViewer: View {
 
     var body: some View {
         VStack(spacing: 12) {
-            Picker("Plane", selection: $plane) {
-                ForEach(ScanPlane.allCases) { Text($0.title).tag($0) }
+            Picker(lang.t("Plane", "المستوى"), selection: $plane) {
+                ForEach(ScanPlane.allCases) { Text($0.title(lang)).tag($0) }
             }
             .pickerStyle(.segmented)
 
@@ -48,7 +49,7 @@ struct SliceViewer: View {
             .frame(height: 320)
             .clipShape(RoundedRectangle(cornerRadius: 14))
             .overlay(alignment: .topLeading) {
-                Text("\(plane.title) \(index + 1)/\(volume.sliceCount(plane))")
+                Text("\(plane.title(lang)) \(index + 1)/\(volume.sliceCount(plane))")
                     .font(.caption2.monospacedDigit())
                     .padding(6)
                     .background(.black.opacity(0.5), in: RoundedRectangle(cornerRadius: 6))
@@ -74,9 +75,9 @@ struct SliceViewer: View {
             } else {
                 let range = volume.valueRange
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Level").font(.caption)
+                    Text(lang.t("Level", "المستوى")).font(.caption)
                     Slider(value: $mrCenter, in: range.0...max(range.1, range.0 + 1))
-                    Text("Width").font(.caption)
+                    Text(lang.t("Width", "العرض")).font(.caption)
                     Slider(value: $mrWidth, in: 1...max(range.1 - range.0, 2))
                 }
             }
@@ -88,6 +89,7 @@ struct SliceViewer: View {
 
 /// Folder → series list → volume → slices + on-device 3D reconstruction.
 struct DICOMImportSheet: View {
+    @Environment(\.appLanguage) private var lang
     let folder: URL
     var onAttach: (PatientScan) -> Void
     @Environment(\.dismiss) private var dismiss
@@ -103,9 +105,9 @@ struct DICOMImportSheet: View {
                 VStack(alignment: .leading, spacing: 16) { content }
                     .padding()
             }
-            .navigationTitle("Patient imaging")
+            .navigationTitle(lang.t("Patient imaging", "أشعة المريض"))
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Close") { dismiss() } } }
+            .toolbar { ToolbarItem(placement: .cancellationAction) { Button(lang.t("Close", "إغلاق")) { dismiss() } } }
         }
         .task { await scan() }
     }
@@ -114,9 +116,9 @@ struct DICOMImportSheet: View {
     private var content: some View {
         switch stage {
         case .scanning:
-            ProgressView("Reading DICOM files…").frame(maxWidth: .infinity, minHeight: 200)
+            ProgressView(lang.t("Reading DICOM files…", "جارٍ قراءة ملفات DICOM…")).frame(maxWidth: .infinity, minHeight: 200)
         case .choose(let series):
-            Text("Choose a series").font(.headline)
+            Text(lang.t("Choose a series", "اختر سلسلة")).font(.headline)
             ForEach(series) { s in
                 Button {
                     Task { await load(s) }
@@ -125,7 +127,7 @@ struct DICOMImportSheet: View {
                         Image(systemName: "square.stack.3d.up").foregroundStyle(Theme.accent)
                         VStack(alignment: .leading) {
                             Text(s.description).foregroundStyle(.primary)
-                            Text("\(s.modality) • \(s.count) images\(s.bodyPart.isEmpty ? "" : " • \(s.bodyPart)")")
+                            Text("\(s.modality) • \(s.count) \(lang.t("images", "صورة"))\(s.bodyPart.isEmpty ? "" : " • \(s.bodyPart)")")
                                 .font(.caption).foregroundStyle(.secondary)
                         }
                         Spacer()
@@ -137,14 +139,14 @@ struct DICOMImportSheet: View {
                 .buttonStyle(.plain)
             }
         case .loading(let p):
-            ProgressView("Building volume…", value: p).padding(.vertical, 40)
+            ProgressView(lang.t("Building volume…", "جارٍ بناء الحجم…"), value: p).padding(.vertical, 40)
         case .ready(let volume):
             Text("\(volume.title) • \(volume.modality) • \(volume.nx)×\(volume.ny)×\(volume.nz)")
                 .font(.caption).foregroundStyle(.secondary)
             SliceViewer(volume: volume)
             reconstructionOptions(volume)
         case .building(let p):
-            ProgressView("Reconstructing the patient’s anatomy…", value: p).padding(.vertical, 40)
+            ProgressView(lang.t("Reconstructing the patient’s anatomy…", "جارٍ إعادة بناء تشريح المريض…"), value: p).padding(.vertical, 40)
         case .failed(let message):
             Label(message, systemImage: "exclamationmark.triangle").foregroundStyle(.orange)
         }
@@ -153,30 +155,30 @@ struct DICOMImportSheet: View {
     @ViewBuilder
     private func reconstructionOptions(_ volume: DICOMVolume) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Build this patient in 3D").font(.headline)
+            Text(lang.t("Build this patient in 3D", "ابنِ هذا المريض ثلاثي الأبعاد")).font(.headline)
             if volume.isCT {
                 ForEach([ScanStructure.body, .bone, .lungs]) { s in
-                    Toggle(s.title, isOn: Binding(
+                    Toggle(s.title(lang), isOn: Binding(
                         get: { structures.contains(s) },
                         set: { if $0 { structures.insert(s) } else { structures.remove(s) } }))
                 }
-                Text("CT thresholds (Hounsfield units) extract the body surface, bones and air-filled lungs. For individual organs (liver, kidneys, vessels…) use the TotalSegmentator script on a computer.")
+                Text(lang.t("CT thresholds (Hounsfield units) extract the body surface, bones and air-filled lungs. For individual organs (liver, kidneys, vessels…) use the TotalSegmentator script on a computer.", "عتبات الأشعة المقطعية (وحدات هاونسفيلد) تستخرج سطح الجسم والعظام والرئتين. للأعضاء المنفردة (الكبد والكلى والأوعية…) استخدم أداة TotalSegmentator على الكمبيوتر."))
                     .font(.caption).foregroundStyle(.secondary)
             } else {
                 let range = volume.valueRange
-                Text("Intensity threshold: \(Int(threshold))").font(.subheadline)
+                Text(lang.t("Intensity threshold: \(Int(threshold))", "عتبة الشدة: \(Int(threshold))")).font(.subheadline)
                 Slider(value: $threshold, in: range.0...max(range.1, range.0 + 1))
-                Text("MRI intensities are not standardised: pick a threshold that outlines the tissue you want while watching the slices.")
+                Text(lang.t("MRI intensities are not standardised: pick a threshold that outlines the tissue you want while watching the slices.", "شدّات الرنين غير موحّدة: اختر عتبة تحدد النسيج المطلوب وأنت تتابع المقاطع."))
                     .font(.caption).foregroundStyle(.secondary)
             }
             Button {
                 Task { await build(volume) }
             } label: {
-                Label("Build 3D & attach to patient", systemImage: "cube.transparent")
+                Label(lang.t("Build 3D & attach to patient", "ابنِ المجسم وأضفه للمريض"), systemImage: "cube.transparent")
                     .frame(maxWidth: .infinity)
             }
             .buttonStyle(.borderedProminent)
-            Button("Attach slices only") {
+            Button(lang.t("Attach slices only", "أضف المقاطع فقط")) {
                 onAttach(PatientScan(title: volume.title, regionHint: volume.bodyPart + " " + volume.title, volume: volume))
                 dismiss()
             }
@@ -236,7 +238,7 @@ struct DICOMImportSheet: View {
             }
         }.value
         if meshes.isEmpty {
-            stage = .failed("Nothing could be reconstructed with these settings.")
+            stage = .failed(lang.t("Nothing could be reconstructed with these settings.", "تعذّر بناء أي شيء بهذه الإعدادات."))
             return
         }
         onAttach(PatientScan(title: volume.title, regionHint: volume.bodyPart + " " + volume.title, meshes: meshes, volume: volume))
@@ -248,6 +250,7 @@ struct DICOMImportSheet: View {
 
 /// "Imaging" section of the patient form.
 struct ImagingSection: View {
+    @Environment(\.appLanguage) private var lang
     @Binding var scan: PatientScan?
     enum ImportKind { case folder, package }
     @State private var importKind: ImportKind?
@@ -263,29 +266,29 @@ struct ImagingSection: View {
                 Label(scan.summary, systemImage: "checkmark.seal.fill")
                     .font(.footnote).foregroundStyle(.green)
                 if scan.volume != nil {
-                    Button("View slices") { showingSlices = true }
+                    Button(lang.t("View slices", "عرض المقاطع")) { showingSlices = true }
                 }
-                Button("Remove imaging", role: .destructive) { self.scan = nil }
+                Button(lang.t("Remove imaging", "حذف الأشعة"), role: .destructive) { self.scan = nil }
             }
             Button {
                 lastKind = .folder
                 importKind = .folder
             } label: {
-                Label("Import DICOM folder (CT / MRI)", systemImage: "folder.badge.plus")
+                Label(lang.t("Import DICOM folder (CT / MRI)", "استيراد مجلد DICOM (مقطعية / رنين)"), systemImage: "folder.badge.plus")
             }
             Button {
                 lastKind = .package
                 importKind = .package
             } label: {
-                Label("Import segmented organs (.usdz)", systemImage: "square.stack.3d.up.badge.automatic")
+                Label(lang.t("Import segmented organs (.usdz)", "استيراد أعضاء مُقسّمة (.usdz)"), systemImage: "square.stack.3d.up.badge.automatic")
             }
             if let error {
                 Text(error).font(.caption).foregroundStyle(.orange)
             }
         } header: {
-            Text("Imaging (optional)")
+            Text(lang.t("Imaging (optional)", "الأشعة (اختياري)"))
         } footer: {
-            Text("DICOM is processed on this device and never uploaded. Segmented organs come from Tools/segment_scan.py (TotalSegmentator) run on a computer.")
+            Text(lang.t("DICOM is processed on this device and never uploaded. Segmented organs come from Tools/segment_scan.py (TotalSegmentator) run on a computer.", "ملفات DICOM تُعالج على الجهاز ولا تُرفع أبدًا. الأعضاء المُقسّمة تأتي من الأداة Tools/segment_scan.py (TotalSegmentator) على الكمبيوتر."))
         }
         .fileImporter(isPresented: Binding(get: { importKind != nil }, set: { if !$0 { importKind = nil } }),
                       allowedContentTypes: lastKind == .package ? [.usdz] : [.folder]) { result in

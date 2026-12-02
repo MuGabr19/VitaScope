@@ -15,16 +15,25 @@ final class AnatomyStore {
 
     private init() {}
 
+    private var prefetching = false
+
     /// Starts parsing every layer file (both sexes) in the background. Safe to call more than once.
-    func prefetch() {
-        guard let manifest else { return }
-        // Layers that are shown by default first, so the first viewer can open sooner.
-        let ordered = AnatomyLayer.allCases.sorted { a, b in
-            (a.defaultSetting.visible ? 0 : 1) < (b.defaultSetting.visible ? 0 : 1)
+    /// Layers shown by default are parsed together; the others follow one at a time, so building their
+    /// entities never stalls the interface for long. A viewer that needs a file sooner starts it at once.
+    func prefetch(after delay: Duration = .zero) {
+        guard !prefetching, let manifest else { return }
+        prefetching = true
+        func files(visible: Bool) -> [String] {
+            AnatomyLayer.allCases.filter { $0.defaultSetting.visible == visible }.flatMap { layer in
+                [manifest.layers[layer.rawValue]?.file, manifest.femaleLayers?[layer.rawValue]?.file].compactMap { $0 }
+            }
         }
-        for layer in ordered {
-            if let entry = manifest.layers[layer.rawValue] { _ = template(entry.file) }
-            if let entry = manifest.femaleLayers?[layer.rawValue] { _ = template(entry.file) }
+        Task { @MainActor in
+            if delay > .zero { try? await Task.sleep(for: delay) }
+            let first = files(visible: true)
+            let tasks = first.map { template($0) }
+            for task in tasks { _ = await task.value }
+            for file in files(visible: false) { _ = await template(file).value }
         }
     }
 

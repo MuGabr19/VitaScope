@@ -19,7 +19,6 @@ struct ViewerScreen: View {
     @Environment(\.dismiss) private var dismiss
     @State private var showMore = false
     @State private var moreTab: MoreTab = LaunchOptions.tab.flatMap(MoreTab.init(rawValue:)) ?? .about
-    @State private var showCredits = false
     @State private var topCover: CGFloat = 0
     @State private var bottomCover: CGFloat = 0
 
@@ -67,14 +66,13 @@ struct ViewerScreen: View {
             }
         }
         .background(Color.black)
-        .environment(\.layoutDirection, lang.isRTL ? .rightToLeft : .leftToRight)
+        .appLanguage(lang)
         .sheet(isPresented: $showMore) {
             MoreSheet(model: model, tab: $moreTab)
                 .presentationDetents([.medium, .large])
                 .presentationBackgroundInteraction(.enabled(upThrough: .medium))
-                .environment(\.layoutDirection, lang.isRTL ? .rightToLeft : .leftToRight)
+                .appLanguage(lang)
         }
-        .sheet(isPresented: $showCredits) { CreditsView() }
         .onDisappear { model.narrator.stop() }
     }
 
@@ -103,7 +101,7 @@ struct ViewerScreen: View {
                         Image(systemName: "chevron.down").font(.caption2.weight(.bold)).foregroundStyle(.secondary)
                     }
                     .foregroundStyle(.primary)
-                    Text(model.isHealthy ? model.patient.summaryLine : model.stageLabel)
+                    Text(model.isHealthy ? model.patient.summaryLine(lang) : model.stageLabel)
                         .font(.caption)
                         .foregroundStyle(model.isHealthy ? AnyShapeStyle(.secondary) : AnyShapeStyle(Theme.accent))
                 }
@@ -381,8 +379,15 @@ private struct AboutTab: View {
             Text(lang.t("Educational visualisation. It does not replace your doctor’s advice.",
                         "عرض تعليمي تقريبي، ولا يغني عن استشارة طبيبك."))
                 .font(.caption2).foregroundStyle(.secondary)
+            // Attribution required by the anatomy licences (CC BY-SA / CC BY).
+            Button { showCredits = true } label: {
+                Label(lang.t("Credits & licences", "المصادر والتراخيص"), systemImage: "info.circle")
+                    .font(.caption)
+            }
+            .sheet(isPresented: $showCredits) { CreditsView().appLanguage(lang) }
         }
     }
+    @State private var showCredits = false
 
     @ViewBuilder
     private func section(_ title: String, _ icon: String, _ items: LocalizedList, _ tint: Color) -> some View {
@@ -422,6 +427,7 @@ private struct LoadingOverlay: View {
 }
 
 private struct SelectionCard: View {
+    @Environment(\.appLanguage) private var lang
     let summary: StructureSummary
     @ObservedObject var model: ViewerModel
 
@@ -433,7 +439,7 @@ private struct SelectionCard: View {
                     .frame(width: 22)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(summary.name).font(.subheadline.weight(.semibold))
-                    Text("\(summary.layer.title) • \(summary.tissue)")
+                    Text("\(summary.layer.title(lang)) • \(summary.tissue.title(lang))")
                         .font(.caption).foregroundStyle(.secondary)
                 }
                 Spacer()
@@ -444,12 +450,12 @@ private struct SelectionCard: View {
                 }
             }
             if !summary.members.isEmpty {
-                Text("Includes: " + summary.members.prefix(6).joined(separator: ", ") + (summary.members.count > 6 ? "…" : ""))
+                Text(lang.t("Includes: ", "يشمل: ") + summary.members.prefix(6).joined(separator: ", ") + (summary.members.count > 6 ? "…" : ""))
                     .font(.caption2).foregroundStyle(.secondary).lineLimit(2)
             }
             HStack(spacing: 8) {
-                Button { model.focusSelection() } label: { Label("Focus", systemImage: "scope") }
-                Button { withAnimation(.snappy) { model.hideSelection() } } label: { Label("Hide", systemImage: "eye.slash") }
+                Button { model.focusSelection() } label: { Label(lang.t("Focus", "ركّز"), systemImage: "scope") }
+                Button { withAnimation(.snappy) { model.hideSelection() } } label: { Label(lang.t("Hide", "إخفاء"), systemImage: "eye.slash") }
             }
             .buttonStyle(.bordered)
             .controlSize(.small)
@@ -461,6 +467,7 @@ private struct SelectionCard: View {
 }
 
 private struct VitalBadge: View {
+    @Environment(\.appLanguage) private var lang
     let symbol: String
     let value: String
     let unit: String
@@ -476,7 +483,7 @@ private struct VitalBadge: View {
                     .symbolEffect(.pulse, isActive: true)
                 Text(value).font(.subheadline.monospacedDigit().weight(.semibold))
             }
-            Text(irregular ? "irregular" : unit)
+            Text(irregular ? lang.t("irregular", "غير منتظم") : unit)
                 .font(.system(size: 9, weight: .medium))
                 .foregroundStyle(irregular ? .orange : .secondary)
         }
@@ -487,6 +494,7 @@ private struct VitalBadge: View {
 // MARK: - Condition
 
 struct ConditionTab: View {
+    @Environment(\.appLanguage) private var lang
     @ObservedObject var model: ViewerModel
     @ObservedObject var narrator: Narrator
 
@@ -500,18 +508,18 @@ struct ConditionTab: View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(d.system.uppercased())
+                    Text((BodySystem.of(d)?.title(lang) ?? d.system).uppercased())
                         .font(.caption2.weight(.semibold))
                         .foregroundStyle(Theme.accent)
-                    Text(d.name).font(.headline)
+                    Text(d.title(lang)).font(.headline)
                 }
                 Spacer()
                 Menu {
-                    Picker("Condition", selection: $model.diseaseID) {
-                        ForEach(model.availableDiseases) { Text($0.name).tag($0.id) }
+                    Picker(lang.t("Condition", "الحالة"), selection: $model.diseaseID) {
+                        ForEach(model.availableDiseases) { Text($0.title(lang)).tag($0.id) }
                     }
                 } label: {
-                    Label("Change", systemImage: "arrow.triangle.2.circlepath")
+                    Label(lang.t("Change", "تغيير"), systemImage: "arrow.triangle.2.circlepath")
                         .font(.caption.weight(.medium))
                 }
             }
@@ -519,7 +527,7 @@ struct ConditionTab: View {
             if d.id != DiseaseLibrary.healthy.id {
                 VStack(alignment: .leading, spacing: 4) {
                     HStack {
-                        Text("Severity").font(.subheadline.weight(.medium))
+                        Text(lang.t("Severity", "الشدة")).font(.subheadline.weight(.medium))
                         Spacer()
                         Text(model.stageLabel)
                             .font(.caption.weight(.semibold))
@@ -529,12 +537,12 @@ struct ConditionTab: View {
                     }
                     Slider(value: Binding(get: { model.severity }, set: { model.userSetSeverity($0) }), in: 0...1)
                     if model.severityFromData {
-                        Text("Estimated from the patient’s labs / vitals. Drag to explore.")
+                        Text(lang.t("Estimated from the patient’s labs / vitals. Drag to explore.", "مقدّرة من تحاليل المريض وعلاماته الحيوية. اسحب للاستكشاف."))
                             .font(.caption2).foregroundStyle(.secondary)
                     }
                 }
                 Toggle(isOn: $model.focusMode) {
-                    Label("Focus on affected structures", systemImage: "scope")
+                    Label(lang.t("Focus on affected structures", "التركيز على الأجزاء المصابة"), systemImage: "scope")
                         .font(.subheadline)
                 }
             }
@@ -542,14 +550,14 @@ struct ConditionTab: View {
             let scores = model.scores
             if !scores.isEmpty {
                 VStack(alignment: .leading, spacing: 8) {
-                    SectionTitle("Clinical scores")
+                    SectionTitle(lang.t("Clinical scores", "المقاييس السريرية"))
                     ForEach(scores) { score in
                         HStack(alignment: .firstTextBaseline) {
                             VStack(alignment: .leading, spacing: 1) {
                                 Text(score.name).font(.subheadline.weight(.semibold))
                                 Text(score.detail).font(.caption2).foregroundStyle(.secondary)
                                 if !score.assumptions.isEmpty {
-                                    Text("Assumed: " + score.assumptions.joined(separator: ", "))
+                                    Text(lang.t("Assumed: ", "مفترض: ") + score.assumptions.joined(separator: ", "))
                                         .font(.caption2).foregroundStyle(.orange)
                                 }
                             }
@@ -567,7 +575,7 @@ struct ConditionTab: View {
 
             Text(d.summary).font(.callout)
 
-            SectionTitle("What’s happening")
+            SectionTitle(lang.t("What’s happening", "ماذا يحدث"))
             ForEach(Array(d.mechanism.enumerated()), id: \.offset) { index, step in
                 let active = d.story.isEmpty && model.chapterIndex == index + 1
                 HStack(alignment: .firstTextBaseline, spacing: 10) {
@@ -583,21 +591,21 @@ struct ConditionTab: View {
                 .background(active ? Theme.accent.opacity(0.15) : .clear, in: RoundedRectangle(cornerRadius: 8))
             }
 
-            SectionTitle("On screen")
+            SectionTitle(lang.t("On screen", "على الشاشة"))
             Text(d.visualization).font(.callout).foregroundStyle(.secondary)
 
             if !d.symptoms.isEmpty {
-                SectionTitle("Typical symptoms")
-                Text(d.symptoms.joined(separator: " • ")).font(.callout).foregroundStyle(.secondary)
+                SectionTitle(lang.t("Typical symptoms", "الأعراض المعتادة"))
+                Text((d.facts.map { $0.symptoms(lang) } ?? d.symptoms).joined(separator: " • ")).font(.callout).foregroundStyle(.secondary)
             }
 
             if !model.patient.complaint.isEmpty {
-                SectionTitle("Patient’s complaint")
+                SectionTitle(lang.t("Patient’s complaint", "شكوى المريض"))
                 Text(model.patient.complaint).font(.callout).foregroundStyle(.secondary)
             }
 
             if !model.patient.imagingNotes.isEmpty {
-                SectionTitle("Imaging notes")
+                SectionTitle(lang.t("Imaging notes", "ملاحظات الأشعة"))
                 Text(model.patient.imagingNotes).font(.callout).foregroundStyle(.secondary)
             }
 
@@ -617,6 +625,7 @@ struct ConditionTab: View {
 // MARK: - Layers
 
 struct LayersTab: View {
+    @Environment(\.appLanguage) private var lang
     @ObservedObject var model: ViewerModel
     @State private var showSlices = false
 
@@ -625,7 +634,7 @@ struct LayersTab: View {
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 8) {
                     ForEach(LayerPreset.allCases) { preset in
-                        Button(preset.title) { model.apply(preset) }
+                        Button(preset.title(lang)) { model.apply(preset) }
                             .buttonStyle(.bordered)
                             .controlSize(.small)
                     }
@@ -637,28 +646,28 @@ struct LayersTab: View {
                     Image(systemName: layer.symbol)
                         .frame(width: 24)
                         .foregroundStyle(isOn ? Theme.accent : .secondary)
-                    Text(layer.title)
+                    Text(layer.title(lang))
                         .font(.subheadline)
                         .frame(width: 72, alignment: .leading)
                     Slider(value: model.opacity(layer), in: 0...1)
                         .disabled(!isOn)
                         .opacity(isOn ? 1 : 0.4)
-                    Toggle(layer.title, isOn: model.visible(layer))
+                    Toggle(layer.title(lang), isOn: model.visible(layer))
                         .labelsHidden()
                 }
             }
             if model.hasScan {
                 VStack(alignment: .leading, spacing: 6) {
-                    SectionTitle("Patient scan")
+                    SectionTitle(lang.t("Patient scan", "أشعة المريض"))
                     HStack {
-                        Text("Height").font(.caption)
+                        Text(lang.t("Height", "الارتفاع")).font(.caption)
                         Slider(value: $model.scanLift, in: -0.3...0.3)
                     }
                     HStack {
-                        Button("Scan only") { model.showScanOnly() }
-                        Button("With atlas") { model.apply(.standard) }
+                        Button(lang.t("Scan only", "الأشعة فقط")) { model.showScanOnly() }
+                        Button(lang.t("With atlas", "مع الأطلس")) { model.apply(.standard) }
                         if model.scan?.volume != nil {
-                            Button("Slices") { showSlices = true }
+                            Button(lang.t("Slices", "المقاطع")) { showSlices = true }
                         }
                     }
                     .buttonStyle(.bordered)
@@ -669,12 +678,12 @@ struct LayersTab: View {
                 Button {
                     model.showAllHidden()
                 } label: {
-                    Label("Show \(model.hiddenCount) hidden structure\(model.hiddenCount == 1 ? "" : "s")", systemImage: "eye")
+                    Label(lang.t("Show \(model.hiddenCount) hidden structure\(model.hiddenCount == 1 ? "" : "s")", "إظهار \(model.hiddenCount) من الأجزاء المخفية"), systemImage: "eye")
                 }
                 .buttonStyle(.bordered)
                 .controlSize(.small)
             }
-            Text("Tip: tap any structure in 3D to identify it, focus on it or hide it.")
+            Text(lang.t("Tip: tap any structure in 3D to identify it, focus on it or hide it.", "نصيحة: اضغط على أي جزء في المجسم لتعرف اسمه أو تركّز عليه أو تخفيه."))
                 .font(.caption2).foregroundStyle(.secondary)
         }
         .sheet(isPresented: $showSlices) {
@@ -692,13 +701,14 @@ struct LayersTab: View {
 // MARK: - Explore
 
 struct ExploreTab: View {
+    @Environment(\.appLanguage) private var lang
     @ObservedObject var model: ViewerModel
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
                 Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
-                TextField("Search 1,000+ structures (e.g. aorta, femur, vagus)", text: $model.searchText)
+                TextField(lang.t("Search 1,000+ structures (e.g. aorta, femur, vagus)", "ابحث في أكثر من 1000 جزء (مثلاً aorta أو femur)"), text: $model.searchText)
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
                 if !model.searchText.isEmpty {
@@ -712,7 +722,7 @@ struct ExploreTab: View {
 
             let results = model.searchResults
             if model.searchText.count >= 2 && results.isEmpty {
-                Text("No structures match “\(model.searchText)”.").font(.callout).foregroundStyle(.secondary)
+                Text(lang.t("No structures match “\(model.searchText)”.", "لا توجد أجزاء تطابق «\(model.searchText)».")).font(.callout).foregroundStyle(.secondary)
             }
             ForEach(results) { r in
                 Button {
@@ -724,7 +734,7 @@ struct ExploreTab: View {
                             .foregroundStyle(Theme.accent)
                         VStack(alignment: .leading, spacing: 1) {
                             Text(r.name).font(.subheadline).foregroundStyle(.primary).multilineTextAlignment(.leading)
-                            Text("\(r.layer.title) • \(r.tissue)").font(.caption2).foregroundStyle(.secondary)
+                            Text("\(r.layer.title(lang)) • \(r.tissue.title(lang))").font(.caption2).foregroundStyle(.secondary)
                         }
                         Spacer()
                         Image(systemName: "scope").foregroundStyle(.secondary)
@@ -735,7 +745,7 @@ struct ExploreTab: View {
                 Divider().opacity(0.3)
             }
             if model.searchText.count < 2 {
-                Text("Type at least two letters. Results open their layer, highlight the structure and fly the camera to it.")
+                Text(lang.t("Type at least two letters. Results open their layer, highlight the structure and fly the camera to it.", "اكتب حرفين على الأقل. النتيجة تفتح طبقتها وتميّز الجزء وتنقل الكاميرا إليه. أسماء الأجزاء بالإنجليزية العلمية."))
                     .font(.caption).foregroundStyle(.secondary)
             }
         }
@@ -745,19 +755,20 @@ struct ExploreTab: View {
 // MARK: - View
 
 struct ViewTab: View {
+    @Environment(\.appLanguage) private var lang
     @ObservedObject var model: ViewerModel
     private let columns = [GridItem(.adaptive(minimum: 88), spacing: 8)]
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             Toggle(isOn: $model.mriMode) {
-                Label("MRI-style colours", systemImage: "waveform.path.ecg.rectangle")
+                Label(lang.t("MRI-style colours", "ألوان بنمط الرنين المغناطيسي"), systemImage: "waveform.path.ecg.rectangle")
             }
 
             VStack(alignment: .leading, spacing: 6) {
-                Text("Cross-section").font(.subheadline)
-                Picker("Cross-section", selection: $model.clipMode) {
-                    ForEach(ClipMode.allCases) { Text($0.title).tag($0) }
+                Text(lang.t("Cross-section", "المقطع العرضي")).font(.subheadline)
+                Picker(lang.t("Cross-section", "المقطع العرضي"), selection: $model.clipMode) {
+                    ForEach(ClipMode.allCases) { Text($0.title(lang)).tag($0) }
                 }
                 .pickerStyle(.segmented)
                 if model.clipMode != .off {
@@ -770,35 +781,35 @@ struct ViewTab: View {
             }
 
             Toggle(isOn: $model.paused) {
-                Label("Pause physiology", systemImage: "pause.circle")
+                Label(lang.t("Pause physiology", "إيقاف النبض والتنفس مؤقتًا"), systemImage: "pause.circle")
             }
             VStack(alignment: .leading, spacing: 6) {
-                Text("Playback speed").font(.subheadline)
-                Picker("Speed", selection: $model.speed) {
+                Text(lang.t("Playback speed", "سرعة الحركة")).font(.subheadline)
+                Picker(lang.t("Speed", "السرعة"), selection: $model.speed) {
                     Text("0.25×").tag(Float(0.25))
                     Text("0.5×").tag(Float(0.5))
                     Text("1×").tag(Float(1))
                 }
                 .pickerStyle(.segmented)
             }
-            SectionTitle("Focus")
+            SectionTitle(lang.t("Focus", "التركيز"))
             LazyVGrid(columns: columns, spacing: 8) {
                 ForEach(FocusRegion.allCases) { region in
-                    Button(region.title) { model.scene.focus(region) }
+                    Button(region.title(lang)) { model.scene.focus(region) }
                         .buttonStyle(.bordered)
                         .frame(maxWidth: .infinity)
                 }
             }
-            Text("Drag to rotate • two fingers to pan • pinch to zoom • double-tap to reset")
+            Text(lang.t("Drag to rotate • two fingers to pan • pinch to zoom • double-tap to reset", "اسحب للتدوير • إصبعان للتحريك • قرّب بإصبعين للتكبير • نقرتان للرجوع"))
                 .font(.caption2).foregroundStyle(.secondary)
         }
     }
 
     private var sliceHint: String {
         switch model.clipMode {
-        case .axial: return "Slides a horizontal cut from the feet to the head."
-        case .coronal: return "Removes everything in front of the plane — slide from back to front."
-        case .sagittal: return "Removes the patient’s right side up to the plane."
+        case .axial: return lang.t("Slides a horizontal cut from the feet to the head.", "يحرّك قطعًا أفقيًا من القدمين إلى الرأس.")
+        case .coronal: return lang.t("Removes everything in front of the plane — slide from back to front.", "يزيل كل ما أمام المستوى — حرّكه من الخلف إلى الأمام.")
+        case .sagittal: return lang.t("Removes the patient’s right side up to the plane.", "يزيل الجانب الأيمن للمريض حتى المستوى.")
         case .off: return ""
         }
     }
@@ -818,8 +829,9 @@ struct SectionTitle: View {
 }
 
 struct Disclaimer: View {
+    @Environment(\.appLanguage) private var lang
     var body: some View {
-        Label("Educational visualisation built from the entered data. It is approximate and is not a diagnostic tool.",
+        Label(lang.t("Educational visualisation built from the entered data. It is approximate and is not a diagnostic tool.", "عرض تعليمي تقريبي مبني على البيانات المُدخلة، وليس أداة تشخيص."),
               systemImage: "exclamationmark.shield")
             .font(.caption2)
             .foregroundStyle(.secondary)
@@ -828,23 +840,26 @@ struct Disclaimer: View {
 }
 
 struct CreditsView: View {
+    @Environment(\.appLanguage) private var lang
     @Environment(\.dismiss) private var dismiss
     var body: some View {
         NavigationStack {
             List {
-                Section("Anatomical models") {
+                Section(lang.t("Anatomical models", "النماذج التشريحية")) {
                     Text("3D anatomy derived from the Z-Anatomy project (z-anatomy.com), itself based on BodyParts3D © The Database Center for Life Science (DBCLS), licensed under CC BY-SA. Models were cleaned, decimated and split into layers for mobile use.")
                         .font(.callout)
                     Text("Female anatomy (skin, pelvis, uterus, ovaries, uterine tubes, vagina and uterine vessels) from the Human Reference Atlas 3D Reference Object Library (HuBMAP / Visible Human Female), licensed under CC BY 4.0. The female skin was reposed to match the skeleton.")
                         .font(.callout)
                 }
-                Section("Disclaimer") {
-                    Text("VitaScope is an educational visualisation tool. Disease depictions are schematic approximations driven by the data entered and must not be used for diagnosis or treatment decisions.")
+                .environment(\.layoutDirection, .leftToRight)
+                Section(lang.t("Disclaimer", "تنبيه")) {
+                    Text(lang.t("VitaScope is an educational visualisation tool. Disease depictions are schematic approximations driven by the data entered and must not be used for diagnosis or treatment decisions.",
+                                "VitaScope أداة عرض تعليمية. تمثيل الأمراض تقريبي ومبني على البيانات المُدخلة، ولا يجوز استخدامه للتشخيص أو لاتخاذ قرارات علاجية."))
                         .font(.callout)
                 }
             }
-            .navigationTitle("About")
-            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
+            .navigationTitle(lang.t("About", "حول التطبيق"))
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button(lang.t("Done", "تم")) { dismiss() } } }
         }
     }
 }

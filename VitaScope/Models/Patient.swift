@@ -84,9 +84,9 @@ struct Patient: Codable, Equatable {
         }
     }
 
-    var summaryLine: String {
-        var parts = ["\(age) y", sex.rawValue]
-        if let bmi { parts.append(String(format: "BMI %.0f", bmi)) }
+    func summaryLine(_ lang: AppLanguage) -> String {
+        var parts = [lang.t("\(age) y", "\(age) سنة"), sex.title(lang)]
+        if let bmi { parts.append(lang.t("BMI", "كتلة") + String(format: " %.0f", bmi)) }
         return parts.joined(separator: " • ")
     }
 }

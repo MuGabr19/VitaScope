@@ -16,7 +16,9 @@ enum StudioEnvironment {
         if let cached { return cached }
         if let loading { return await loading.value }
         let task = Task { @MainActor () -> EnvironmentResource? in
-            guard let image = makeImage(width: 512, height: 256) else { return nil }
+            // ~130k pixels: built off the main thread so it never delays a frame.
+            let made = await Task.detached(priority: .utility) { makeImage(width: 512, height: 256) }.value
+            guard let image = made else { return nil }
             let env = try? await EnvironmentResource(equirectangular: image)
             cached = env
             return env
