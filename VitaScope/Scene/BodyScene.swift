@@ -353,31 +353,42 @@ final class BodyScene {
         cullRadius = r
         cullDirection = direction
 
-        // The cutaway: rays from the eye to what the camera looks at, spread over about the width of the
-        // affected region (capped, since long vessels can make that region span the whole trunk). Anything
-        // unrelated that a ray meets before the target is removed.
+        // The cutaway: rays from the eye to what the camera looks at and to each affected structure, spread
+        // over about their width (capped, so a long vessel doesn't open the whole trunk). Anything unrelated
+        // that a ray meets before its target is removed.
         var rays: [(origin: Vec3, direction: Vec3, length: Float)] = []
-        // Only when looking at a region: from a whole-body view there is nothing to open up.
-        if let box = focusBox, simd_length(c - eye) < 1.3 {
-            let toTarget = c - eye
+        func aim(at target: Vec3, radius: Float, rings: [Float]) {
+            let toTarget = target - eye
             let depth = simd_length(toTarget)
-            let axis = toTarget / max(depth, 1e-4)
-            let radius = clampf(min(simd_length(box.size) * 0.5, depth * 0.3), 0.03, 0.16)
+            guard depth > 1e-3 else { return }
+            let axis = toTarget / depth
             let right = simd_normalize(simd_cross(axis, Vec3(0, 1, 0)) + Vec3(1e-5, 0, 0))
             let up = simd_cross(right, axis)
-            // Centre plus two rings of eight rays, so thin parts (sternum, cartilages) can't slip between them.
             var offsets: [Vec3] = [.zero]
-            for ring: Float in [0.45, 0.9] {
+            for ring in rings {
                 for k in 0..<8 {
                     let a = Float(k) / 8 * 2 * .pi + (ring < 0.5 ? 0 : .pi / 8)
                     offsets.append((right * cos(a) + up * sin(a)) * ring)
                 }
             }
             for o in offsets {
-                let end = c + o * radius
-                let d = end - eye
+                let d = target + o * radius - eye
                 let length = simd_length(d)
                 rays.append((eye, d / max(length, 1e-4), length))
+            }
+        }
+        if let box = focusBox {
+            let depth = simd_distance(c, eye)
+            if depth < 1.3 {
+                aim(at: c, radius: clampf(min(simd_length(box.size) * 0.5, depth * 0.3), 0.03, 0.16), rings: [0.45, 0.9])
+            }
+            // Each affected structure (largest first), so a lesion stays visible from any distance.
+            let targets = orderedNodes.filter { $0.involved && $0.layer != .skin }
+                .sorted { simd_length($0.info.bounds.size) > simd_length($1.info.bounds.size) }
+                .prefix(16)
+            for n in targets {
+                let b = n.info.bounds
+                aim(at: b.center, radius: clampf(simd_reduce_min(b.size) * 0.5, 0.008, 0.05), rings: [0.8])
             }
         }
         var cutCount = 0
