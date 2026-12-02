@@ -54,6 +54,10 @@ def check_pattern(r, where, pattern, sex):
         r.err(where, f"bad regex {pattern!r}: {e}")
         return []
     hits = [n for n in NAMES if rx.search(n)]
+    if not hits:
+        # Same fallback as the app: a group name (e.g. "Brainstem") or a merged member names its parts.
+        hits = sorted({s["name"] for s in MANIFEST.values()
+                       if any(rx.search(g) for g in (s.get("groups") or []) + (s.get("members") or []))})
     if sex:
         other = "male" if sex == "female" else "female"
         hits = [n for n in hits if SEX_OF[n] != {other}]

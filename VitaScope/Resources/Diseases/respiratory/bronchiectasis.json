@@ -111,7 +111,7 @@
       "stage": 0.45,
       "camera": { "structure": "^Right inferior lobar bronchus$", "angle": "front", "zoom": 0.7 },
       "highlight": "basal segmental bronchus of (right|left) lung",
-      "labels": [{"structure": "^Lateral basal segmental bronchus of right lung$", "text": {"en": "Widened bronchus", "ar": "شعبة متسعة"}}],
+      "labels": [{"structure": "^Lateral basal segmental bronchus of right lung( \\(BIX\\))?$", "text": {"en": "Widened bronchus", "ar": "شعبة متسعة"}}],
       "motions": [{"type": "grow", "from": 0.3, "to": 0.7, "duration": 5}]
     },
     {

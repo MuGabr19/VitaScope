@@ -164,7 +164,7 @@
           "count": 10,
           "duration": 4,
           "path": [
-            { "along": "^Inferior vena cava-ab$" },
+            { "along": "^Inferior vena cava \\(abdominal part\\)$" },
             { "along": "^Common iliac vein \\(left\\)$" },
             { "along": "^External iliac vein \\(left\\)$" },
             { "along": "^Femoral vein \\(left\\)$" },

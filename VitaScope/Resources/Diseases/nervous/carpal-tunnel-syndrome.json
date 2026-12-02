@@ -12,7 +12,7 @@
   ],
   "focus": "body",
   "sex": null,
-  "involves": "^Median nerve \\(right\\)$|^Carpal bones$|^Common palmar digital branches of median nerve \\(right\\)$|^Proper palmar digital branches of median nerve \\(right\\)$",
+  "involves": "^Median nerve \\(right\\)$|^(Scaphoid|Lunate|Triquetral|Pisiform|Trapezium|Trapezoid|Capitate|Hamate) bone \\(right\\)$|^Common palmar digital branches of median nerve \\(right\\)$|^Proper palmar digital branches of median nerve \\(right\\)$",
   "reveal": ["skeleton", "nerves"],
   "scale": {
     "kind": "severity",
@@ -26,8 +26,8 @@
   "effects": [
     {
       "type": "lesion",
-      "targets": "^Median nerve \\(right\\)$|^Carpal bones$|^Palmar branch of median nerve \\(right\\)$",
-      "at": { "structure": "^Carpal bones$", "rel": [0.5, 0.6, 0.85] },
+      "targets": "^Median nerve \\(right\\)$|^(Scaphoid|Lunate|Triquetral|Pisiform|Trapezium|Trapezoid|Capitate|Hamate) bone \\(right\\)$|^Palmar branch of median nerve \\(right\\)$",
+      "at": { "structure": "^(Scaphoid|Lunate|Triquetral|Pisiform|Trapezium|Trapezoid|Capitate|Hamate) bone \\(right\\)$", "rel": [0.5, 0.6, 0.85] },
       "kind": "inflammation",
       "radius": 0.018
     },
@@ -46,9 +46,9 @@
         "ar": "عند الرسغ يمر العصب الأوسط مع تسعة أوتار للأصابع عبر نفق ضيق تكوّنه عظام الرسغ الصغيرة ورباط قوي فوقها."
       },
       "stage": 0,
-      "camera": { "structure": "^Carpal bones$", "angle": "front", "zoom": 1.4 },
+      "camera": { "structure": "^(Scaphoid|Lunate|Triquetral|Pisiform|Trapezium|Trapezoid|Capitate|Hamate) bone \\(right\\)$", "angle": "front", "zoom": 1.4 },
       "labels": [
-        { "structure": "^Carpal bones$", "text": {"en": "Wrist bones", "ar": "عظام الرسغ"} },
+        { "structure": "^(Scaphoid|Lunate|Triquetral|Pisiform|Trapezium|Trapezoid|Capitate|Hamate) bone \\(right\\)$", "text": {"en": "Wrist bones", "ar": "عظام الرسغ"} },
         { "structure": "^Median nerve \\(right\\)$", "text": {"en": "Median nerve", "ar": "العصب الأوسط"} }
       ],
       "motions": [
@@ -68,7 +68,7 @@
         "ar": "عندما تتورم الأنسجة داخل النفق، كما في الاستخدام المتكرر لليد أو الحمل أو السكري أو خمول الغدة الدرقية، ينضغط العصب ويقل وصول الدم إليه."
       },
       "stage": 0.4,
-      "camera": { "structure": "^Carpal bones$", "angle": "front", "zoom": 1.5 },
+      "camera": { "structure": "^(Scaphoid|Lunate|Triquetral|Pisiform|Trapezium|Trapezoid|Capitate|Hamate) bone \\(right\\)$", "angle": "front", "zoom": 1.5 },
       "highlight": "^Median nerve \\(right\\)$",
       "motions": [
         {
@@ -76,9 +76,9 @@
           "kind": "impulse",
           "count": 6,
           "duration": 1.4,
-          "path": [{"along": "^Proper palmar digital branches of median nerve \\(right\\)$"}, {"structure": "^Carpal bones$", "rel": [0.6, 0.5, 0.7]}]
+          "path": [{"along": "^Proper palmar digital branches of median nerve \\(right\\)$"}, {"structure": "^(Scaphoid|Lunate|Triquetral|Pisiform|Trapezium|Trapezoid|Capitate|Hamate) bone \\(right\\)$", "rel": [0.6, 0.5, 0.7]}]
         },
-        { "type": "pulse", "at": {"structure": "^Carpal bones$", "rel": [0.6, 0.5, 0.7]}, "kind": "impulse", "radius": 0.02, "period": 1.0 }
+        { "type": "pulse", "at": {"structure": "^(Scaphoid|Lunate|Triquetral|Pisiform|Trapezium|Trapezoid|Capitate|Hamate) bone \\(right\\)$", "rel": [0.6, 0.5, 0.7]}, "kind": "impulse", "radius": 0.02, "period": 1.0 }
       ]
     },
     {
@@ -107,7 +107,7 @@
         "ar": "مع استمرار الضغط لفترة طويلة يصبح التنميل مستمرًا وتضعف قبضة اليد، وقد تضمر العضلة عند قاعدة الإبهام."
       },
       "stage": 1,
-      "camera": { "structure": "^Carpal bones$", "angle": "front", "zoom": 1.2 },
+      "camera": { "structure": "^(Scaphoid|Lunate|Triquetral|Pisiform|Trapezium|Trapezoid|Capitate|Hamate) bone \\(right\\)$", "angle": "front", "zoom": 1.2 },
       "motions": [{"type": "grow", "from": 0.5, "to": 1.0, "duration": 4}]
     },
     {
@@ -117,7 +117,7 @@
         "ar": "تفيد جبيرة الرسغ ليلًا وتعديل استخدام اليد في الحالات البسيطة، وقد تخفف حقنة الكورتيزون الأعراض. وفي الحالات الشديدة تقطع عملية صغيرة الرباط لتحرير العصب."
       },
       "stage": 0.3,
-      "camera": { "structure": "^Carpal bones$", "angle": "front", "zoom": 1.3 }
+      "camera": { "structure": "^(Scaphoid|Lunate|Triquetral|Pisiform|Trapezium|Trapezoid|Capitate|Hamate) bone \\(right\\)$", "angle": "front", "zoom": 1.3 }
     }
   ],
   "facts": {

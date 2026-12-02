@@ -12,6 +12,8 @@ struct AnatomyManifest: Decodable {
         let triangles: Int
         let members: [String]
         let sex: String?
+        /// Anatomical groups the structure belongs to (e.g. "Brainstem", "Metacarpal bones").
+        var groups: [String]? = nil
 
         var bounds: Bounds {
             Bounds(lo: Vec3(min[0], min[1], min[2]), hi: Vec3(max[0], max[1], max[2]))

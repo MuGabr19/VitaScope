@@ -49,7 +49,7 @@
       "camera": { "structure": "^Thyroid gland$", "angle": "front", "zoom": 1.3 },
       "labels": [
         { "structure": "^Thyroid gland$", "text": {"en": "Thyroid gland", "ar": "الغدة الدرقية"} },
-        { "structure": "^Hyposphysis$", "text": {"en": "Pituitary (control)", "ar": "الغدة النخامية (التحكم)"} }
+        { "structure": "^Hypophysis$", "text": {"en": "Pituitary (control)", "ar": "الغدة النخامية (التحكم)"} }
       ],
       "motions": [
         {

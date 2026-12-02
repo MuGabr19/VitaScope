@@ -136,8 +136,8 @@
           "path": [
             { "structure": "^Kidney \\(right\\)$" },
             { "along": "^Right renal vein$" },
-            { "along": "^Inferior vena cava-ab$" },
-            { "along": "^Inferior vena cava-th$" }
+            { "along": "^Inferior vena cava \\(abdominal part\\)$" },
+            { "along": "^Inferior vena cava \\(thoracic part\\)$" }
           ],
           "size": 0.0016
         },

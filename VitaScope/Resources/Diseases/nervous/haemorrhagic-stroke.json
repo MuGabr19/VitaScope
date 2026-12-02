@@ -29,7 +29,7 @@
     { "type": "mass", "in": "^Globus pallidus \\(left\\)$", "rel": [0.75, 0.5, 0.5], "radius": 0.017, "kind": "hematoma" },
     {
       "type": "lesion",
-      "targets": "^Globus pallidus \\(left\\)$|^Corpus striatum$|^Dorsal striatum$|^Insula$|^White matter of telencephalon \\(left\\)$|^Projections fibres of telencephalon$",
+      "targets": "^Globus pallidus \\(left\\)$|^Corpus striatum$|^Dorsal striatum$|^Insula$|^White matter of telencephalon \\(left\\)$|^Projection fibres of telencephalon$",
       "at": { "structure": "^Globus pallidus \\(left\\)$", "rel": [0.75, 0.5, 0.5] },
       "kind": "hemorrhage",
       "radius": 0.03

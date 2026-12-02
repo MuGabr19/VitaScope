@@ -31,7 +31,7 @@
     },
     {
       "type": "lesion",
-      "targets": "^White matter of telencephalon \\((left|right)\\)$|^Projections fibres of telencephalon$",
+      "targets": "^White matter of telencephalon \\((left|right)\\)$|^Projection fibres of telencephalon$",
       "at": { "structure": "^Walls of lateral ventricle$", "rel": [0.5, 0.5, 0.5] },
       "kind": "fluid",
       "radius": 0.04,

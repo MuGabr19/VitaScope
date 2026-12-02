@@ -83,7 +83,7 @@
             { "along": "^Femoral vein \\(left\\)$" },
             { "along": "^External iliac vein \\(left\\)$" },
             { "along": "^Common iliac vein \\(left\\)$" },
-            { "along": "^Inferior vena cava-ab$" }
+            { "along": "^Inferior vena cava \\(abdominal part\\)$" }
           ],
           "size": 0.0026
         }
@@ -141,8 +141,8 @@
             { "along": "^Femoral vein \\(left\\)$" },
             { "along": "^External iliac vein \\(left\\)$" },
             { "along": "^Common iliac vein \\(left\\)$" },
-            { "along": "^Inferior vena cava-ab$" },
-            { "along": "^Inferior vena cava-th$" },
+            { "along": "^Inferior vena cava \\(abdominal part\\)$" },
+            { "along": "^Inferior vena cava \\(thoracic part\\)$" },
             { "structure": "^Right atrium$" },
             { "structure": "^Right ventricle$" },
             { "along": "^Pulmonary trunk$" },
@@ -174,7 +174,7 @@
             { "along": "^Femoral vein \\(left\\)$" },
             { "along": "^External iliac vein \\(left\\)$" },
             { "along": "^Common iliac vein \\(left\\)$" },
-            { "along": "^Inferior vena cava-ab$" }
+            { "along": "^Inferior vena cava \\(abdominal part\\)$" }
           ],
           "size": 0.0022
         },
@@ -201,7 +201,7 @@
             { "along": "^Femoral vein \\(left\\)$" },
             { "along": "^External iliac vein \\(left\\)$" },
             { "along": "^Common iliac vein \\(left\\)$" },
-            { "along": "^Inferior vena cava-ab$" }
+            { "along": "^Inferior vena cava \\(abdominal part\\)$" }
           ],
           "size": 0.0026
         }

@@ -27,14 +27,33 @@ import numpy as np
 # Configuration
 # ----------------------------------------------------------------------------
 
-SOURCES = {
-    "BodyRegions100.fbx":         {"system": "skin",     "decimate": 0.55},
-    "MuscularSystem30.fbx":       {"system": "muscles",  "decimate": 0.30},
-    "SkeletalSystem30.fbx":       {"system": "skeleton", "decimate": 0.65},
-    "VisceralSystem25.fbx":       {"system": "visceral", "decimate": 0.90},
-    "CardiovascularSystem22.fbx": {"system": "vessels",  "decimate": 0.38},
-    "NervousSystem22-55.fbx":     {"system": "nervous",  "decimate": 0.32},
+# "classic": the original reduced Z-Anatomy exports. "hires": the full-resolution exports from
+# github.com/LluisV/Z-Anatomy (Resources/Models/FBX, CC BY-SA 4.0), decimated only where the detail is not
+# visible on a phone. Ratios can be overridden with --ratio system=value.
+PROFILES = {
+    "classic": {
+        "BodyRegions100.fbx":         {"system": "skin",     "decimate": 0.55},
+        "MuscularSystem30.fbx":       {"system": "muscles",  "decimate": 0.30},
+        "SkeletalSystem30.fbx":       {"system": "skeleton", "decimate": 0.65},
+        "VisceralSystem25.fbx":       {"system": "visceral", "decimate": 0.90},
+        "CardiovascularSystem22.fbx": {"system": "vessels",  "decimate": 0.38},
+        "NervousSystem22-55.fbx":     {"system": "nervous",  "decimate": 0.32},
+    },
+    "hires": {
+        "SkeletalSystem100.fbx":      {"system": "skeleton", "decimate": 1.0},
+        "Joints100.fbx":              {"system": "joints",   "decimate": 1.0},
+        "MuscularSystem100.fbx":      {"system": "muscles",  "decimate": 1.0},
+        "VisceralSystem100.fbx":      {"system": "visceral", "decimate": 1.0},
+        "CardioVascular41.fbx":       {"system": "vessels",  "decimate": 1.0},
+        "NervousSystem100.fbx":       {"system": "nervous",  "decimate": 1.0},
+    },
 }
+SOURCES = PROFILES["classic"]
+START_ID = 0
+KEEP_MANIFEST = None
+KEEP_LAYERS = set()
+CARRY = set()
+LOD = 1.0
 
 # Objects smaller than this (triangles, before decimation) are merged with
 # their siblings unless they match KEEP_SEPARATE.
@@ -50,6 +69,7 @@ KEEP_SEPARATE = re.compile(
     r"cerebell|frontal lobe|parietal lobe|occipital lobe|temporal lobe|brainstem|spinal cord|"
     r"sciatic|vagus|median nerve|ulnar nerve|radial nerve|femoral nerve|"
     r"skull|mandible|sternum|rib|vertebra|humerus|femur|tibia|fibula|radius|ulna|clavicle|scapula|hip bone|sacrum|"
+    r"scaphoid|lunate|triquetr|pisiform|trapezium|trapezoid|capitate|hamate|metacarpal|phalanx|"
     r"pectoralis|deltoid|rectus abdominis|biceps|triceps|quadriceps|rectus femoris|vastus|gastrocnemius|"
     r"gluteus|latissimus|trapezius|sternocleidomastoid|external oblique|soleus|sartorius)",
     re.I,
@@ -62,12 +82,51 @@ MALE_ONLY = re.compile(
     re.I,
 )
 
-DROP_NAME = re.compile(r"(-line$|-curve|\.g$|^text|^\?|^\[|reference|plane$)", re.I)
+# Annotation geometry in the full-resolution exports: landmark patches and label markers drawn on top of
+# the real surfaces (".s", ".t", ".i", ".j"), and muscle origin/insertion areas (".ol", ".or", ".el", ".er").
+DROP_NAME = re.compile(r"(-line$|-curve|\.g$|^text|^\?|^\[|reference|plane$|\.(s|t|i|j|el|er|ol|or)$|\.[oei]\d+[lr]?$)", re.I)
 DROP_MATERIAL = {"Text", "Black", "Material", "Suture", "Teeth-roots", "Articular capsule"}
 
 # ----------------------------------------------------------------------------
 # Classification
 # ----------------------------------------------------------------------------
+
+
+def referenced_names(diseases_dir):
+    """Exact structure names the condition files point at (patterns like ^Name$ or ^A$|^B$)."""
+    names = set()
+
+    def add(pattern):
+        for alt in pattern.split("|"):
+            alt = alt.strip()
+            if not (alt.startswith("^") and alt.endswith("$")):
+                continue
+            body = alt[1:-1]
+            plain = body.replace("\\(", "(").replace("\\)", ")").replace("\\.", ".")
+            # Only literal names (sides in brackets are fine); skip real regular expressions.
+            if re.search(r"[\[\]*+?{}\\]", plain) or re.search(r"\((?!left\)|right\))", plain):
+                continue
+            names.add(plain.lower())
+
+    def walk(x):
+        if isinstance(x, dict):
+            for v in x.values():
+                walk(v)
+        elif isinstance(x, list):
+            for v in x:
+                walk(v)
+        elif isinstance(x, str) and "^" in x:
+            add(x)
+
+    for root, _, files in os.walk(diseases_dir):
+        for f in files:
+            if f.endswith(".json"):
+                with open(os.path.join(root, f)) as fh:
+                    walk(json.load(fh))
+    return names
+
+
+REFERENCED = set()
 
 
 def ancestors(obj):
@@ -93,6 +152,14 @@ def classify(system, name, material, chain):
         if material == "Tendon":
             return ("muscles", "tendon")
         return ("muscles", "muscle")
+
+    if system == "joints":
+        # Articular cartilage, menisci, discs and ligaments that hold the skeleton together.
+        if material in ("Cartilage",) or re.search(r"cartilage|menisc|disc|labrum", n):
+            return ("skeleton", "cartilage")
+        if material in ("Ligament", "Tendon") or "ligament" in n or "membrane" in n:
+            return ("skeleton", "tendon")
+        return None
 
     if system == "skeleton":
         if material == "Cartilage":
@@ -290,6 +357,10 @@ def process(src_dir, out_dir, dry_run):
             if data is None:
                 continue
             pts, nn, tri, tris_raw = data
+            # Lighter version for when the structure is far away or small on screen (level of detail).
+            lo = None
+            if LOD < 1 and len(tri) // 3 * LOD >= MIN_TRIS:
+                lo = extract(obj, cfg["decimate"] * LOD, depsgraph)
             center = (pts.min(0) + pts.max(0)) / 2
             size = pts.max(0) - pts.min(0)
             # Drop annotation geometry floating outside the body.
@@ -297,7 +368,8 @@ def process(src_dir, out_dir, dry_run):
                 dropped += 1
                 continue
             motion = motion_for(layer, tissue, obj.name, chain)
-            separate = tris_raw >= MERGE_BELOW or bool(KEEP_SEPARATE.search(obj.name))
+            separate = (tris_raw >= MERGE_BELOW or bool(KEEP_SEPARATE.search(obj.name))
+                        or display_name(obj.name).lower() in REFERENCED)
             if layer == "skin":
                 key = ("skin", motion)
                 label = "Skin – chest wall" if motion else "Skin"
@@ -309,7 +381,9 @@ def process(src_dir, out_dir, dry_run):
                 key = ("group", layer, tissue, motion, parent)
                 label = display_name(parent)
             g = groups.setdefault(key, {"layer": layer, "tissue": tissue, "motion": motion, "name": label,
-                                         "parts": [], "members": []})
+                                         "parts": [], "lo": [], "members": [], "groups": set()})
+            g["lo"].append(lo[:3] if lo else (pts, nn, tri))
+            g["groups"].update(display_name(c) for c in chain if c.endswith(".g") or c in ("Brainstem",))
             g["parts"].append((pts, nn, tri))
             g["members"].append(display_name(obj.name))
             kept += 1
@@ -327,15 +401,27 @@ def process(src_dir, out_dir, dry_run):
     print(f"  TOTAL     {sum(v[0] for v in summary.values()):5d} structures {total:9d} triangles")
     if dry_run:
         return
-    write_usd(layers, out_dir)
+    write_usd(layers, out_dir, START_ID, KEEP_MANIFEST)
 
 
-def write_usd(layers, out_dir):
+def write_usd(layers, out_dir, start_id=0, keep=None):
     from pxr import Gf, Sdf, Usd, UsdGeom, UsdUtils, Vt
 
     os.makedirs(out_dir, exist_ok=True)
     manifest = {"version": 1, "units": "meters", "up": "y", "layers": {}, "structures": {}}
-    counter = 0
+    if keep:
+        # Layers kept from an earlier build (e.g. the cleaned skin) and the female model, unchanged.
+        with open(keep) as f:
+            old = json.load(f)
+        for layer in KEEP_LAYERS:
+            if layer in old["layers"]:
+                manifest["layers"][layer] = old["layers"][layer]
+        if "femaleLayers" in old:
+            manifest["femaleLayers"] = old["femaleLayers"]
+        for sid, st in old["structures"].items():
+            if st["layer"] in KEEP_LAYERS or sid.startswith("f"):
+                manifest["structures"][sid] = st
+    counter = start_id
     for layer, items in sorted(layers.items()):
         usda = os.path.join(out_dir, f"_{layer}.usdc")
         stage = Usd.Stage.CreateNew(usda)
@@ -347,20 +433,35 @@ def write_usd(layers, out_dir):
         for g in items:
             counter += 1
             sid = f"s{counter:04d}"
-            pts = np.concatenate([p for p, _, _ in g["parts"]])
-            nn = np.concatenate([n for _, n, _ in g["parts"]])
-            offs = np.cumsum([0] + [len(p) for p, _, _ in g["parts"]][:-1])
-            tri = np.concatenate([t + o for (_, _, t), o in zip(g["parts"], offs)])
-            mesh = UsdGeom.Mesh.Define(stage, f"/{layer}/{sid}")
-            mesh.CreatePointsAttr(Vt.Vec3fArray.FromNumpy(pts))
-            mesh.CreateNormalsAttr(Vt.Vec3fArray.FromNumpy(nn))
-            mesh.SetNormalsInterpolation(UsdGeom.Tokens.vertex)
-            mesh.CreateFaceVertexCountsAttr(Vt.IntArray.FromNumpy(np.full(len(tri) // 3, 3, dtype=np.int32)))
-            mesh.CreateFaceVertexIndicesAttr(Vt.IntArray.FromNumpy(tri))
-            mesh.CreateSubdivisionSchemeAttr(UsdGeom.Tokens.none)
-            mesh.CreateDoubleSidedAttr(False)
+            def merged(parts):
+                pts = np.concatenate([p for p, _, _ in parts])
+                nn = np.concatenate([n for _, n, _ in parts])
+                offs = np.cumsum([0] + [len(p) for p, _, _ in parts][:-1])
+                tri = np.concatenate([t + o for (_, _, t), o in zip(parts, offs)])
+                return pts, nn, tri
+
+            def define(path, pts, nn, tri):
+                mesh = UsdGeom.Mesh.Define(stage, path)
+                mesh.CreatePointsAttr(Vt.Vec3fArray.FromNumpy(pts))
+                mesh.CreateNormalsAttr(Vt.Vec3fArray.FromNumpy(nn))
+                mesh.SetNormalsInterpolation(UsdGeom.Tokens.vertex)
+                mesh.CreateFaceVertexCountsAttr(Vt.IntArray.FromNumpy(np.full(len(tri) // 3, 3, dtype=np.int32)))
+                mesh.CreateFaceVertexIndicesAttr(Vt.IntArray.FromNumpy(tri))
+                mesh.CreateSubdivisionSchemeAttr(UsdGeom.Tokens.none)
+                mesh.CreateDoubleSidedAttr(False)
+                a, b = pts.min(0), pts.max(0)
+                mesh.CreateExtentAttr(Vt.Vec3fArray([Gf.Vec3f(*map(float, a)), Gf.Vec3f(*map(float, b))]))
+
+            pts, nn, tri = merged(g["parts"])
+            lpts, lnn, ltri = merged(g["lo"]) if g.get("lo") else (pts, nn, tri)
+            if LOD < 1 and len(ltri) < len(tri) * 0.8:
+                # Two levels under one transform: the app shows "hi" up close and "lo" from afar.
+                UsdGeom.Xform.Define(stage, f"/{layer}/{sid}")
+                define(f"/{layer}/{sid}/hi", pts, nn, tri)
+                define(f"/{layer}/{sid}/lo", lpts, lnn, ltri)
+            else:
+                define(f"/{layer}/{sid}", pts, nn, tri)
             lo, hi = pts.min(0), pts.max(0)
-            mesh.CreateExtentAttr(Vt.Vec3fArray([Gf.Vec3f(*map(float, lo)), Gf.Vec3f(*map(float, hi))]))
             members = sorted(set(g["members"]))
             manifest["structures"][sid] = {
                 "name": g["name"],
@@ -372,8 +473,23 @@ def write_usd(layers, out_dir):
                 "triangles": int(len(tri) // 3),
                 "sex": "male" if MALE_ONLY.search(g["name"]) else "",
                 "members": members[:40] if len(members) > 1 else [],
+                "groups": sorted(gr for gr in g.get("groups", ()) if gr and gr != g["name"]),
             }
             ids.append(sid)
+        if keep and CARRY:
+            # Structures missing from these sources, copied unchanged from the earlier build.
+            old_dir = os.path.dirname(keep)
+            for sid, st in old["structures"].items():
+                if st["layer"] != layer or st["name"] not in CARRY or not sid.startswith("s"):
+                    continue
+                src = Usd.Stage.Open(os.path.join(old_dir, old["layers"][layer]["file"]))
+                prim = next((p for p in src.Traverse() if p.GetName() == sid), None)
+                if prim is None:
+                    continue
+                Sdf.CopySpec(src.Flatten(), prim.GetPath(), stage.GetRootLayer(), Sdf.Path(f"/{layer}/{sid}"))
+                manifest["structures"][sid] = st
+                ids.append(sid)
+                print(f"  carried over {st['name']} ({sid})")
         stage.GetRootLayer().Save()
         usdz = os.path.join(out_dir, f"{layer}.usdz")
         if os.path.exists(usdz):
@@ -394,5 +510,29 @@ if __name__ == "__main__":
     ap.add_argument("--src", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--profile", default="classic", choices=sorted(PROFILES))
+    ap.add_argument("--ratio", action="append", default=[], help="system=decimate ratio, e.g. muscles=0.5")
+    ap.add_argument("--start-id", type=int, default=0, help="first structure number (avoid clashes with kept ids)")
+    ap.add_argument("--merge-below", type=int, default=MERGE_BELOW, help="merge objects with fewer source triangles")
+    ap.add_argument("--lod", type=float, default=1.0, help="also write a lighter level (this fraction of the triangles)")
+    ap.add_argument("--keep", help="manifest.json of an earlier build whose skin and female layers are kept")
+    ap.add_argument("--keep-layer", action="append", default=[], help="layer kept from --keep (e.g. skin)")
+    ap.add_argument("--carry", action="append", default=[], help="structure copied from --keep (e.g. Spleen)")
+    ap.add_argument("--diseases", help="Resources/Diseases folder: structures they name are kept separate")
     args = ap.parse_args(argv)
+    SOURCES = PROFILES[args.profile]
+    for item in args.ratio:
+        system, value = item.split("=")
+        for cfg in SOURCES.values():
+            if cfg["system"] == system:
+                cfg["decimate"] = float(value)
+    START_ID = args.start_id
+    MERGE_BELOW = args.merge_below
+    LOD = args.lod
+    KEEP_MANIFEST = args.keep
+    KEEP_LAYERS = set(args.keep_layer)
+    CARRY = set(args.carry)
+    if args.diseases:
+        REFERENCED = referenced_names(args.diseases)
+        print(f"{len(REFERENCED)} structure names referenced by condition files")
     process(args.src, args.out, args.dry_run)

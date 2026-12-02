@@ -13,7 +13,7 @@
   ],
   "focus": "head",
   "sex": null,
-  "involves": "^Hyposphysis$|^Sphenoid bone$|^Cerebral arterial circle$|^Internal carotid artery",
+  "involves": "^Hypophysis$|^Sphenoid bone$|^Cerebral arterial circle$|^Internal carotid artery",
   "reveal": ["organs", "nerves"],
   "scale": {
     "kind": "severity",
@@ -25,7 +25,7 @@
   },
   "default": 0.5,
   "effects": [
-    { "type": "tumor", "in": "^Hyposphysis$", "rel": [0.5, 0.65, 0.5], "radius": 0.012, "style": "smooth" },
+    { "type": "tumor", "in": "^Hypophysis$", "rel": [0.5, 0.65, 0.5], "radius": 0.012, "style": "smooth" },
     { "type": "highlight", "structures": "^Eyeball$", "from": 0.7 },
     { "type": "highlight", "structures": "^Internal carotid artery", "from": 0.85 }
   ],
@@ -37,9 +37,9 @@
         "ar": "الغدة النخامية غدة بحجم حبة البازلاء تحت المخ، تجلس في تجويف عظمي صغير خلف العينين، وتتحكم في الغدة الدرقية والكظرية والمبايض أو الخصيتين والنمو وإدرار اللبن."
       },
       "stage": 0,
-      "camera": { "structure": "^Hyposphysis$", "angle": "left", "zoom": 1.2 },
+      "camera": { "structure": "^Hypophysis$", "angle": "left", "zoom": 1.2 },
       "labels": [
-        { "structure": "^Hyposphysis$", "text": {"en": "Pituitary gland", "ar": "الغدة النخامية"} },
+        { "structure": "^Hypophysis$", "text": {"en": "Pituitary gland", "ar": "الغدة النخامية"} },
         { "structure": "^Sphenoid bone$", "text": {"en": "Bony cup (sella)", "ar": "السرج التركي"} }
       ],
       "motions": [
@@ -49,7 +49,7 @@
           "count": 10,
           "duration": 3.2,
           "path": [
-            { "structure": "^Hyposphysis$", "rel": [0.5, 0.65, 0.5] },
+            { "structure": "^Hypophysis$", "rel": [0.5, 0.65, 0.5] },
             { "along": "^Internal jugular vein \\(left\\)$" },
             { "structure": "^Superior vena cava$" }
           ],
@@ -64,7 +64,7 @@
         "ar": "ورم الغدة النخامية كتلة حميدة بطيئة النمو، وكثير منها صغير جدًا ويُكتشف بالصدفة، وبعضها يفرز كمية زائدة من هرمون معين."
       },
       "stage": 0.1,
-      "camera": { "structure": "^Hyposphysis$", "angle": "left", "zoom": 1.4 },
+      "camera": { "structure": "^Hypophysis$", "angle": "left", "zoom": 1.4 },
       "motions": [{"type": "grow", "from": 0.02, "to": 0.3, "duration": 5}]
     },
     {
@@ -74,8 +74,8 @@
         "ar": "زيادة البرولاكتين توقف الدورة وقد تسبب إفراز اللبن، وزيادة هرمون النمو تكبّر اليدين والقدمين والوجه، وزيادة ACTH تسبب مرض كوشينج."
       },
       "stage": 0.4,
-      "camera": { "structure": "^Hyposphysis$", "angle": "front", "zoom": 1.3 },
-      "highlight": "^Hyposphysis$",
+      "camera": { "structure": "^Hypophysis$", "angle": "front", "zoom": 1.3 },
+      "highlight": "^Hypophysis$",
       "motions": [
         {
           "type": "flow",
@@ -83,7 +83,7 @@
           "count": 24,
           "duration": 2.2,
           "path": [
-            { "structure": "^Hyposphysis$", "rel": [0.5, 0.65, 0.5] },
+            { "structure": "^Hypophysis$", "rel": [0.5, 0.65, 0.5] },
             { "along": "^Internal jugular vein \\(left\\)$" },
             { "structure": "^Superior vena cava$" }
           ],
@@ -98,10 +98,10 @@
         "ar": "يكبر الورم الكبير لأعلى خارج تجويفه ويضغط على أعصاب الإبصار المتقاطعة فوقه مباشرة، فيضعف النظر الجانبي في العينين أولًا، وقد يضغط أيضًا على الغدة السليمة."
       },
       "stage": 0.9,
-      "camera": { "structure": "^Hyposphysis$", "angle": "front", "zoom": 1.1 },
+      "camera": { "structure": "^Hypophysis$", "angle": "front", "zoom": 1.1 },
       "labels": [{"structure": "^Eyeball$", "text": {"en": "Side vision affected", "ar": "تأثر النظر الجانبي"}}],
       "motions": [
-        { "type": "pulse", "at": {"structure": "^Hyposphysis$", "rel": [0.5, 1.0, 0.5]}, "kind": "fluid", "radius": 0.03, "period": 1.8 },
+        { "type": "pulse", "at": {"structure": "^Hypophysis$", "rel": [0.5, 1.0, 0.5]}, "kind": "fluid", "radius": 0.03, "period": 1.8 },
         { "type": "grow", "from": 0.5, "to": 0.9, "duration": 5 }
       ]
     },
@@ -112,7 +112,7 @@
         "ar": "يتقلص ورم البرولاكتين عادة بالأقراص (كابرجولين)، أما الأورام الأخرى التي تسبب مشاكل فتُستأصل عن طريق الأنف بالمنظار، والأورام الصغيرة غير النشطة قد تُتابع فقط."
       },
       "stage": 0.3,
-      "camera": { "structure": "^Hyposphysis$", "angle": "left", "zoom": 1.2 },
+      "camera": { "structure": "^Hypophysis$", "angle": "left", "zoom": 1.2 },
       "motions": [{"type": "grow", "from": 0.8, "to": 0.15, "duration": 5}]
     }
   ],

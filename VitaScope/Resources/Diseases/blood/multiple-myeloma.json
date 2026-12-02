@@ -70,7 +70,7 @@
           "kind": "immune",
           "count": 10,
           "duration": 4,
-          "path": [{"structure": "^Vertebra L2$", "rel": [0.5, 0.5, 0.4]}, {"along": "^Inferior vena cava-ab$"}, {"structure": "^Right atrium$"}],
+          "path": [{"structure": "^Vertebra L2$", "rel": [0.5, 0.5, 0.4]}, {"along": "^Inferior vena cava \\(abdominal part\\)$"}, {"structure": "^Right atrium$"}],
           "size": 0.0022
         }
       ]
@@ -90,7 +90,7 @@
           "kind": "protein",
           "count": 16,
           "duration": 4,
-          "path": [{"structure": "^Vertebra L2$", "rel": [0.5, 0.5, 0.4]}, {"along": "^Inferior vena cava-ab$"}, {"structure": "^Right atrium$"}],
+          "path": [{"structure": "^Vertebra L2$", "rel": [0.5, 0.5, 0.4]}, {"along": "^Inferior vena cava \\(abdominal part\\)$"}, {"structure": "^Right atrium$"}],
           "size": 0.0018
         },
         { "type": "grow", "from": 0.1, "to": 0.4, "duration": 5 }

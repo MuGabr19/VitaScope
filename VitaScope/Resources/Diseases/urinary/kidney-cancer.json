@@ -9,7 +9,7 @@
   "complaints": ["blood in urine", "flank mass", "flank pain", "weight loss", "incidental kidney mass", "دم في البول", "كتلة في الجنب", "ألم في الجنب", "نقص الوزن"],
   "focus": "abdomen",
   "sex": null,
-  "involves": "^Kidney \\(right\\)$|^Renal pelvis \\(right\\)$|^Right renal vein$|^Inferior vena cava-ab$",
+  "involves": "^Kidney \\(right\\)$|^Renal pelvis \\(right\\)$|^Right renal vein$|^Inferior vena cava \\(abdominal part\\)$",
   "reveal": ["organs", "veins"],
   "scale": {
     "kind": "stage",
@@ -51,7 +51,7 @@
             { "along": "^Right renal artery$" },
             { "structure": "^Kidney \\(right\\)$" },
             { "along": "^Right renal vein$" },
-            { "along": "^Inferior vena cava-ab$" }
+            { "along": "^Inferior vena cava \\(abdominal part\\)$" }
           ],
           "size": 0.0022
         },
@@ -101,7 +101,7 @@
           "kind": "cells",
           "count": 5,
           "duration": 4,
-          "path": [{"structure": "^Kidney \\(right\\)$", "rel": [0.4, 0.72, 0.5]}, {"along": "^Right renal vein$"}, {"along": "^Inferior vena cava-ab$"}],
+          "path": [{"structure": "^Kidney \\(right\\)$", "rel": [0.4, 0.72, 0.5]}, {"along": "^Right renal vein$"}, {"along": "^Inferior vena cava \\(abdominal part\\)$"}],
           "size": 0.0028
         },
         { "type": "grow", "from": 0.45, "to": 0.8, "duration": 5 }
@@ -124,8 +124,8 @@
           "path": [
             { "structure": "^Kidney \\(right\\)$", "rel": [0.4, 0.72, 0.5] },
             { "along": "^Right renal vein$" },
-            { "along": "^Inferior vena cava-ab$" },
-            { "along": "^Inferior vena cava-th$" },
+            { "along": "^Inferior vena cava \\(abdominal part\\)$" },
+            { "along": "^Inferior vena cava \\(thoracic part\\)$" },
             { "structure": "^Right atrium$" },
             { "structure": "^Right ventricle$" },
             { "along": "^Pulmonary trunk$" },

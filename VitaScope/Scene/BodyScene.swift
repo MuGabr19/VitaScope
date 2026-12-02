@@ -50,6 +50,12 @@ final class BodyScene {
         var thinned = false
         /// Cut by the dissection plane (unrelated anatomy and skin in focus mode).
         var dissected = false
+        /// Level of detail: full-resolution "hi" meshes and lighter "lo" ones (empty for single-level parts).
+        lazy var hiModels: [Entity] = models.filter { $0.name == "hi" }
+        lazy var loModels: [Entity] = models.filter { $0.name == "lo" }
+        /// Meshes used for geometry (vertices, centre lines): the full-resolution level.
+        lazy var shapeModels: [Entity] = models.filter { $0.name != "lo" }
+        var detailed: Bool?
         /// An unrelated organ or vessel in front of the region, sectioned by the organ plane.
         var sectioned = false
         /// Aorta, venae cavae, pulmonary vessels and the like (kept whole by the dissection).
@@ -314,7 +320,24 @@ final class BodyScene {
         if let r = union(.lungR) { lungAnchorR = Vec3(r.hi.x, r.hi.y, r.lo.z + r.size.z * 0.3) }
         if let l = union(.lungL) { lungAnchorL = Vec3(l.lo.x, l.hi.y, l.lo.z + l.size.z * 0.3) }
         if let c = union(.chest) { chestAnchor = Vec3(0, c.center.y, c.lo.z + 0.02) }
+        if let r = union(.lungR), let l = union(.lungL) {
+            lungBase = min(r.lo.y, l.lo.y)
+            lungHeight = max(r.hi.y, l.hi.y) - lungBase
+        }
+        // The organs under the diaphragm ride on it: the liver, stomach and spleen move fully with it,
+        // the kidneys and pancreas about half, the bowel a little, the pelvis not at all. Short vessels
+        // among them (hepatic, splenic, renal…) move with their organ; long trunks (aorta, IVC) stay.
+        abdominal = orderedNodes.compactMap { n in
+            guard n.motion == .still, n.layer != .skin, n.layer != .skeleton, n.layer != .muscles else { return nil }
+            let b = n.info.bounds
+            if n.layer != .organs && b.size.y > 0.12 { return nil }
+            let w = clampf((b.center.y - (lungBase - 0.30)) / 0.25, 0, 1)
+            return w > 0.02 && b.center.y < lungBase + 0.03 ? (n, w) : nil
+        }
     }
+    private var lungBase: Float = 1.15
+    private var lungHeight: Float = 0.25
+    private var abdominal: [(node: Node, weight: Float)] = []
 
     /// Hides structures of the other sex (male skin, pelvis and genitalia are replaced for female patients).
     private func applySexVisibility() {
@@ -485,6 +508,7 @@ final class BodyScene {
             }
         }
         for n in orderedNodes {
+            updateDetail(n, eye: eye)
             let hide = n.background && n.info.bounds.distance(to: c) > r
             if n.dissected && n.layer == .organs {
                 let sectioned = !coverRays.isEmpty && covers(n, rays: coverRays)
@@ -505,6 +529,21 @@ final class BodyScene {
             n.culled = hide
             n.entity.isEnabled = !hide && !hiddenBySex.contains(n.id) && !userHidden.contains(n.id)
         }
+    }
+
+    /// Shows the full-resolution mesh of a structure when it matters or is large on screen, the lighter
+    /// one otherwise (with some hysteresis so parts don't flicker between the two while the camera moves).
+    private func updateDetail(_ n: Node, eye: Vec3) {
+        guard !n.loModels.isEmpty else { return }
+        let b = n.info.bounds
+        let onScreen = simd_length(b.size) / max(simd_distance(eye, b.center), 0.02)
+        let important = n.involved || emphasised.contains(n.id) || n.id == selectedID || motionInvolved.contains(n.id)
+        let threshold: Float = n.detailed == true ? 0.11 : 0.14
+        let want = important || onScreen > threshold
+        guard want != n.detailed else { return }
+        n.detailed = want
+        for m in n.hiModels { m.isEnabled = want }
+        for m in n.loModels { m.isEnabled = !want }
     }
 
     /// Whether a structure lies between the eye and the target along any of the rays (body space).
@@ -833,18 +872,38 @@ final class BodyScene {
     private var occupancy: [Entity.ID: OccupancyGrid] = [:]
     private func warmPickCache() {
         guard pickWarmIndex < orderedNodes.count else { return }
-        let deadline = CACurrentMediaTime() + 0.004
+        // Copying a mesh out of RealityKit has to happen here; the coarse shapes for the dissection are
+        // computed on other threads, so a frame never waits for them.
+        let deadline = CACurrentMediaTime() + 0.0015
+        var batch: [(Entity.ID, PickMesh)] = []
         while pickWarmIndex < orderedNodes.count, CACurrentMediaTime() < deadline {
             let n = orderedNodes[pickWarmIndex]
             pickWarmIndex += 1
             guard n.layer != .skin, !hiddenBySex.contains(n.id) else { continue }
             for model in n.models where occupancy[model.id] == nil {
-                if let mesh = pickMesh(model), let grid = OccupancyGrid(mesh) { occupancy[model.id] = grid }
+                if let mesh = pickMesh(model) { batch.append((model.id, mesh)) }
             }
         }
-        // The cutaway can now use exact shapes instead of boxes.
-        if pickWarmIndex >= orderedNodes.count { updateCulling(force: true) }
+        if !batch.isEmpty {
+            pendingShapes += 1
+            Task { [weak self] in
+                let grids = await Task.detached(priority: .utility) {
+                    batch.compactMap { id, mesh in OccupancyGrid(mesh).map { (id, $0) } }
+                }.value
+                do {
+                    guard let self else { return }
+                    for (id, grid) in grids { self.occupancy[id] = grid }
+                    self.pendingShapes -= 1
+                    if self.pendingShapes == 0 && self.pickWarmIndex >= self.orderedNodes.count {
+                        PerfLog.mark("pick and shape cache ready")
+                        // The dissection can now use exact shapes instead of boxes.
+                        self.updateCulling(force: true)
+                    }
+                }
+            }
+        }
     }
+    private var pendingShapes = 0
 
     private func pickMesh(_ model: Entity) -> PickMesh? {
         if let hit = pickCache[model.id] { return hit }
@@ -863,6 +922,7 @@ final class BodyScene {
         if let id, let n = nodes[id] {
             n.look.highlighted = true
             refresh(n)
+            updateDetail(n, eye: camera.entity.position(relativeTo: nil) / heightScale)
         }
     }
 
@@ -1229,8 +1289,14 @@ final class BodyScene {
 
     private func matching(_ pattern: String) -> [Node] {
         if let hit = matchCache[pattern] { return hit }
-        let found = orderedNodes.filter {
-            !hiddenBySex.contains($0.id) && $0.info.name.range(of: pattern, options: [.regularExpression, .caseInsensitive]) != nil
+        func hit(_ s: String) -> Bool { s.range(of: pattern, options: [.regularExpression, .caseInsensitive]) != nil }
+        var found = orderedNodes.filter { !hiddenBySex.contains($0.id) && hit($0.info.name) }
+        if found.isEmpty {
+            // A group ("Brainstem", "Carpal bones") or a part merged into a larger structure names those
+            // structures, so condition files stay valid when the anatomy is rebuilt at another resolution.
+            found = orderedNodes.filter {
+                !hiddenBySex.contains($0.id) && (($0.info.groups ?? []).contains(where: hit) || $0.info.members.contains(where: hit))
+            }
         }
         matchCache[pattern] = found
         return found
@@ -1303,7 +1369,7 @@ final class BodyScene {
     private func vertices(of n: Node) -> [Vec3] {
         if let hit = vertexCache[n.id] { return hit }
         var out: [Vec3] = []
-        for model in n.models {
+        for model in n.shapeModels {
             guard let mesh = model.components[ModelComponent.self]?.mesh else { continue }
             for m in mesh.contents.models {
                 for part in m.parts {
@@ -1568,19 +1634,29 @@ final class BodyScene {
         let atrialK: Float = p.irregular
             ? 1 + 0.035 * sin(elapsed * 47) * sin(elapsed * 13 + 0.7)
             : 1 - 0.1 * physiology.atrialContraction
-        let lungS = Vec3(1 + 0.05 * insp, 1 + 0.08 * insp, 1 + 0.06 * insp) * p.lungScale
-        let chestS = Vec3(1 + 0.022 * insp, 1, 1 + 0.035 * insp)
-        let chestSkinS = Vec3(1 + 0.012 * insp, 1, 1 + 0.02 * insp)
+        // One coupled movement, as in a real chest: the diaphragm descends (≈1.5 cm in quiet breathing, more
+        // when the lungs are hyperinflated), the lung bases follow it exactly, the ribs swing out and
+        // forward by as much as the lung surface under them, and everything below the diaphragm is pushed
+        // down with it, so no organ passes into another.
+        let hyper = max(p.lungScale - 1, 0)
+        let drop = 0.015 * insp + lungHeight * hyper * 0.6
+        let lateral = 1 + 0.02 * insp + hyper * 0.5
+        let lungS = Vec3(lateral, 1 + drop / max(lungHeight, 0.05), 1 + 0.03 * insp + hyper * 0.5)
+        let chestS = Vec3(1 + 0.02 * insp + hyper * 0.5, 1, 1 + 0.03 * insp + hyper * 0.5)
+        let chestSkinS = Vec3(1 + 0.012 * insp + hyper * 0.4, 1, 1 + 0.02 * insp + hyper * 0.4)
         let one = Vec3(repeating: 1)
+        let down = Vec3(0, -drop, 0)
+        // The heart rests on the central tendon, which moves about half as far.
+        let heartDrop = down * 0.45
 
         for n in animated {
             switch n.motion {
             case .heart:
-                place(n, sm: heartS, cm: heartCenter, extra: .zero)
+                place(n, sm: heartS, cm: heartCenter, extra: heartDrop)
             case .atria:
                 n.deformCenter = atriaCenter
                 n.deformScale = Vec3(repeating: atrialK)
-                place(n, sm: Vec3(repeating: p.heartScale), cm: heartCenter, extra: .zero)
+                place(n, sm: Vec3(repeating: p.heartScale), cm: heartCenter, extra: heartDrop)
             case .lungR:
                 place(n, sm: lungS, cm: lungAnchorR, extra: .zero)
             case .lungL:
@@ -1590,10 +1666,14 @@ final class BodyScene {
             case .chestSkin:
                 place(n, sm: chestSkinS, cm: chestAnchor, extra: .zero)
             case .diaphragm:
-                place(n, sm: one, cm: .zero, extra: Vec3(0, -0.02 * insp, 0))
+                place(n, sm: one, cm: .zero, extra: down)
             case .still:
                 break
             }
+        }
+        for (n, w) in abdominal {
+            // Keeps any disease deformation (enlarged spleen…) and adds the push of the diaphragm.
+            place(n, sm: one, cm: .zero, extra: down * w)
         }
     }
 
