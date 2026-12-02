@@ -92,15 +92,192 @@ namespace vs {
         params.surface().set_metallic(half(0.0));
         params.surface().set_specular(half(0.5));
         params.surface().set_clearcoat(half(mc.clearcoat_scale()));
-        params.surface().set_clearcoat_roughness(half(0.25));
+        params.surface().set_clearcoat_roughness(half(0.14));
         params.surface().set_opacity(half(mc.opacity_scale()));
     }
 }
 
+namespace vs {
+    /// Tangent-space normal from a model-space height gradient (bump mapping without textures).
+    /// Skipped where the mesh has no tangent frame.
+    inline void bump(realitykit::surface_parameters params, float3 grad, float strength) {
+        float3 T = params.geometry().tangent();
+        float3 B = params.geometry().bitangent();
+        if (dot(T, T) < 0.25 || dot(B, B) < 0.25 || strength <= 0.0) { return; }
+        T = normalize(T);
+        B = normalize(B);
+        float3 n = float3(-dot(grad, T) * strength, -dot(grad, B) * strength, 1.0);
+        params.surface().set_normal(normalize(n));
+    }
+
+    /// Gradient of single-octave value noise at frequency f (finite differences, model space).
+    inline float3 noiseGrad(float3 p, float3 f) {
+        float e = 0.35;
+        float3 q = p * f;
+        float h = vnoise(q);
+        return float3(vnoise(q + float3(e, 0, 0)) - h, vnoise(q + float3(0, e, 0)) - h, vnoise(q + float3(0, 0, e)) - h) / e;
+    }
+
+    /// Thin branching lines (small surface vessels): 1 on a line, 0 elsewhere.
+    inline float veins(float3 p, float scale, float width) {
+        float a = abs(vnoise(p * scale) - 0.5);
+        float b = abs(vnoise(p * scale * 2.3 + 11.7) - 0.5);
+        return max(1.0 - smoothstep(0.0, width, a), 0.6 * (1.0 - smoothstep(0.0, width * 0.7, b)));
+    }
+
+    /// Surface detail of real tissue, by pattern id (see Tissue.pattern). Returns the new base colour,
+    /// adjusts roughness and sets a bump normal. `amt` 0…0.9 scales the effect.
+    inline half3 tissueDetail(realitykit::surface_parameters params, int pattern, float amt, float3 p,
+                              half3 b, thread float &roughness, thread float &sss) {
+        float3 grad = float3(0.0);
+        float bumpStrength = 0.0;
+        switch (pattern) {
+        case 1: { // Liver: glossy capsule over fine hexagonal lobules, slightly mottled.
+            float3 w = worley(p * 380.0);
+            float edge = 1.0 - smoothstep(0.03, 0.12, w.y - w.x);
+            b = b * half(1.0 - 0.16 * edge * amt) * half(0.93 + 0.14 * fbm(p * 55.0));
+            grad = noiseGrad(p, float3(320.0));
+            bumpStrength = 0.06 * amt;
+            sss = 0.10;
+            break;
+        }
+        case 2: { // Solid organ (kidney, spleen, glands): smooth capsule, subtle mottling.
+            b = b * half(0.9 + 0.2 * fbm(p * 90.0)) * half(0.97 + 0.06 * vnoise(p * 700.0));
+            grad = noiseGrad(p, float3(220.0));
+            bumpStrength = 0.04 * amt;
+            sss = 0.12;
+            break;
+        }
+        case 3: { // Pancreas: soft, lobulated, pale pink-tan.
+            float3 w = worley(p * 170.0);
+            float dome = smoothstep(0.0, 0.5, w.y - w.x);
+            b = b * half(0.78 + 0.3 * dome);
+            grad = noiseGrad(p, float3(170.0));
+            bumpStrength = 0.18 * amt;
+            roughness += 0.1;
+            sss = 0.12;
+            break;
+        }
+        case 4: { // Skeletal muscle: parallel fibres and fascicles under a thin shiny fascia.
+            float fib = vnoise(p * float3(900.0, 45.0, 900.0));
+            float fasc = vnoise(p * float3(160.0, 12.0, 160.0));
+            b = b * half(0.8 + 0.22 * fib * amt + 0.18 * fasc);
+            grad = noiseGrad(p, float3(700.0, 40.0, 700.0));
+            bumpStrength = 0.1 * amt;
+            sss = 0.14;
+            break;
+        }
+        case 5: { // Heart: myocardium with yellow epicardial fat along the base and the grooves.
+            float n = fbm(p * 70.0);
+            b = b * half(0.86 + 0.2 * n);
+            float base = smoothstep(kHeart.y - 0.02, kHeart.y + 0.035, p.y);
+            float groove = smoothstep(0.52, 0.72, fbm(p * 38.0 + 3.1));
+            float fat = clamp(base * 0.75 + groove * 0.55, 0.0, 1.0) * smoothstep(0.35, 0.65, vnoise(p * 120.0)) * amt * 1.3;
+            half3 fatColor = half3(0.90, 0.76, 0.44) * half(0.85 + 0.25 * vnoise(p * 400.0));
+            b = mix(b, fatColor, half(clamp(fat, 0.0, 0.85)));
+            grad = noiseGrad(p, float3(260.0)) * (0.4 + fat * 1.6);
+            bumpStrength = 0.1 * amt;
+            sss = 0.16;
+            break;
+        }
+        case 6: { // Lung: pink-grey pleura, polygonal lobules outlined in grey, black carbon specks.
+            float3 w = worley(p * 120.0);
+            float edge = 1.0 - smoothstep(0.02, 0.08, w.y - w.x);
+            half3 grey = half3(0.42, 0.36, 0.40);
+            b = b * half(0.88 + 0.2 * fbm(p * 70.0));
+            b = mix(b, grey, half(edge * 0.45 * amt));
+            float specks = smoothstep(0.8, 0.9, vnoise(p * 520.0)) * smoothstep(0.4, 0.7, fbm(p * 40.0));
+            b = mix(b, half3(0.12, 0.10, 0.11), half(specks * 0.7 * amt));
+            grad = noiseGrad(p, float3(650.0));
+            bumpStrength = 0.05 * amt;
+            sss = 0.18;
+            break;
+        }
+        case 7: { // Bone: ivory cortex with fine pores and faint yellowing.
+            b = b * half(0.9 + 0.16 * fbm(p * 50.0));
+            float pores = smoothstep(0.76, 0.86, vnoise(p * 900.0));
+            b = b * half(1.0 - 0.25 * pores * amt);
+            grad = noiseGrad(p, float3(900.0));
+            bumpStrength = 0.07 * amt;
+            roughness = max(roughness, 0.65);
+            sss = 0.04;
+            break;
+        }
+        case 8: { // Brain: glistening pia with small surface vessels.
+            b = b * half(0.9 + 0.16 * fbm(p * 80.0));
+            float v = veins(p, 32.0, 0.016);
+            b = mix(b, half3(0.52, 0.12, 0.16), half(v * 0.6 * amt));
+            grad = noiseGrad(p, float3(140.0));
+            bumpStrength = 0.06 * amt;
+            sss = 0.16;
+            break;
+        }
+        case 9: { // Stomach and bowel: shiny serosa with fine branching vessels.
+            b = b * half(0.9 + 0.16 * fbm(p * 60.0));
+            float v = veins(p, 45.0, 0.014);
+            b = mix(b, half3(0.62, 0.16, 0.16), half(v * 0.55 * amt));
+            grad = noiseGrad(p, float3(200.0));
+            bumpStrength = 0.05 * amt;
+            sss = 0.16;
+            break;
+        }
+        case 10: { // Vessel wall: smooth, faintly streaked adventitia.
+            b = b * half(0.92 + 0.12 * vnoise(p * float3(300.0, 60.0, 300.0)));
+            sss = 0.12;
+            break;
+        }
+        case 11: { // Tumour / node: firm grey-white to tan, lobulated, with haemorrhage and necrosis.
+            float n = fbm(p * 140.0);
+            b = mix(b, half3(0.80, 0.70, 0.56), half(0.35 * n));
+            float hem = smoothstep(0.72, 0.82, vnoise(p * 210.0));
+            b = mix(b, half3(0.45, 0.08, 0.10), half(hem * 0.6 * amt));
+            float nec = smoothstep(0.7, 0.8, vnoise(p * 90.0 + 5.0));
+            b = mix(b, half3(0.86, 0.80, 0.42), half(nec * 0.4 * amt));
+            grad = noiseGrad(p, float3(160.0));
+            bumpStrength = 0.2 * amt;
+            roughness += 0.12;
+            sss = 0.08;
+            break;
+        }
+        case 12: { // Cartilage, tendon, valve: pearly, finely streaked collagen.
+            b = b * half(0.93 + 0.1 * vnoise(p * float3(600.0, 50.0, 600.0)));
+            grad = noiseGrad(p, float3(600.0, 50.0, 600.0));
+            bumpStrength = 0.04 * amt;
+            sss = 0.1;
+            break;
+        }
+        case 13: { // Nerve: glossy yellow-white bundles of fascicles.
+            b = b * half(0.88 + 0.18 * vnoise(p * float3(500.0, 30.0, 500.0)));
+            sss = 0.1;
+            break;
+        }
+        case 14: { // Thrombus / clot: dark red, glossy, with pale fibrin bands.
+            float bands = smoothstep(0.7, 0.95, 0.5 + 0.5 * sin(p.y * 900.0 + vnoise(p * 200.0) * 4.0));
+            b = mix(b, half3(0.62, 0.30, 0.28), half(bands * 0.4 * amt));
+            grad = noiseGrad(p, float3(300.0));
+            bumpStrength = 0.08 * amt;
+            break;
+        }
+        case 15: { // Plaque / stone: gritty, faceted, chalky.
+            float3 w = worley(p * 300.0);
+            b = b * half(0.75 + 0.35 * smoothstep(0.0, 0.5, w.y - w.x));
+            grad = noiseGrad(p, float3(500.0));
+            bumpStrength = 0.25 * amt;
+            roughness = max(roughness, 0.7);
+            break;
+        }
+        default:
+            break;
+        }
+        bump(params, grad, bumpStrength);
+        return b;
+    }
+}
+
 // Generic tissue. custom_parameter: x = pulse waves per second (0 = still),
-// y = kind (0 plain, 1 arterial flow, 2 venous flow, 3 pulsing glow, 4 dimmed/occluded, 5 glass,
-// 6 signal: a structure lit by a passing wave, flickering like electrical activity),
-// z = 1 in MRI (unlit) mode.
+// y = kind (0 plain, 1 arterial flow, 2 venous flow, 3 inflamed/hyperaemic, 4 dimmed/occluded, 5 glass,
+// 6 signal: a structure lit by a passing wave, flickering like electrical activity, 7 highlighted),
+// z = 1 in MRI (unlit) mode. clearcoat_roughness_scale = pattern id + strength (see vs::tissueDetail).
 [[visible]]
 void vsTissue(realitykit::surface_parameters params)
 {
@@ -118,12 +295,14 @@ void vsTissue(realitykit::surface_parameters params)
 
     half3 base = half3(mc.base_color_tint());
     half3 emissive = half3(mc.emissive_color());
+    float roughness = float(mc.roughness_scale());
+    float sss = 0.0;
 
-    // Fine organic surface variation (parenchyma, fibres, cortical bone…).
-    float texAmount = float(mc.clearcoat_roughness_scale());
-    if (texAmount > 0.001 && !mri) {
-        float n = vs::vnoise(p * 260.0);
-        base = base * half(1.0 + texAmount * (n - 0.5) * 2.0);
+    float code = float(mc.clearcoat_roughness_scale());
+    if (code > 0.001 && !mri) {
+        int pattern = int(floor(code + 0.001));
+        float amt = code - float(pattern);
+        base = vs::tissueDetail(params, pattern, amt, p, base, roughness, sss);
     }
 
     if (kind == 1 || kind == 2) {
@@ -131,12 +310,17 @@ void vsTissue(realitykit::surface_parameters params)
         float direction = (kind == 1) ? -1.0 : 1.0;      // arteries: outward, veins: inward
         float phase = fract(d * 4.0 + direction * t * rate);
         float band = pow(0.5 + 0.5 * cos(phase * 6.2831853), 8.0);
-        float strength = (kind == 1) ? 0.9 : 0.5;
-        base = base * half(0.85 + 0.3 * band);
+        float strength = (kind == 1) ? 0.45 : 0.25;
+        base = base * half(0.9 + 0.2 * band);
         emissive = emissive + base * half(strength * band);
     } else if (kind == 3) {
-        float pulse = 0.5 + 0.5 * sin(t * 3.5);
-        emissive = emissive * half(0.35 + 0.9 * pulse);
+        // Inflamed / congested: reddened, swollen-looking, no artificial glow.
+        base = mix(base, half3(0.72, 0.14, 0.12), half(0.35));
+        roughness = max(roughness - 0.1, 0.12);
+    } else if (kind == 7) {
+        // Story emphasis: a soft teal breath on top of the real colour.
+        float pulse = 0.5 + 0.5 * sin(t * 3.0);
+        emissive = emissive * half(0.18 + 0.32 * pulse);
     } else if (kind == 4) {
         // Blocked vessel: still complete, but full of dark, stagnant blood and no flow.
         base = mix(base, half3(0.28, 0.06, 0.10), half(0.65)) * half(0.85);
@@ -150,13 +334,18 @@ void vsTissue(realitykit::surface_parameters params)
         emissive = sig * half((0.9 + 1.4 * crackle) * flicker);
     }
 
+    float facing = abs(dot(normalize(params.geometry().normal()), normalize(params.geometry().view_direction())));
+    if (!mri && sss > 0.0) {
+        // Light scattered under the surface of living tissue: a warm, translucent edge instead of plastic.
+        float edge = pow(1.0 - facing, 2.2);
+        emissive = emissive + base * half3(1.0, 0.42, 0.36) * half(sss * (0.35 + edge));
+    }
     if (mri) {
         base = base + emissive * half(0.6);
     }
-    vs::finish(params, base, emissive, float(mc.roughness_scale()));
+    vs::finish(params, base, emissive, roughness);
     if (kind == 5) {
         // Glass host: see-through where it faces the viewer, a coloured rim at the edges.
-        float facing = abs(dot(normalize(params.geometry().normal()), normalize(params.geometry().view_direction())));
         float rim = pow(1.0 - facing, 1.6);
         params.surface().set_opacity(half(mc.opacity_scale() * (0.1 + 0.75 * rim)));
     }
@@ -205,7 +394,7 @@ void vsLesion(realitykit::surface_parameters params)
         float mott = vs::fbm(p * 220.0);
         half3 core = mix(half3(0.80, 0.66, 0.48), half3(0.66, 0.48, 0.36), half(mott));
         lesion = mix(core, half3(0.42, 0.02, 0.06), half(rim));
-        glow = accent * half(0.12 + 0.12 * (0.5 + 0.5 * sin(t * 3.0)) + 0.25 * rim);
+        glow = accent * half(0.04 + 0.08 * rim);
     } else if (kind == 1) {
         // Consolidation: firm, mottled red-grey hepatisation with exudate.
         float n = vs::fbm(p * 160.0);
@@ -214,12 +403,12 @@ void vsLesion(realitykit::surface_parameters params)
         lesion = mix(red, grey, half(smoothstep(0.35, 0.7, n)));
         float spots = smoothstep(0.72, 0.8, vs::vnoise(p * 420.0));
         lesion = mix(lesion, half3(0.93, 0.83, 0.55), half(spots * 0.7));
-        glow = accent * half(0.12);
+        glow = accent * half(0.03);
     } else if (kind == 2) {
         // Oedema / congestion: swollen, waterlogged tissue.
         float n = vs::fbm(p * 140.0 + float3(0, t * 0.15, 0));
         lesion = mix(healthy, half3(0.42, 0.58, 0.86), half(0.55 + 0.25 * n));
-        glow = accent * half(0.10 + 0.05 * n);
+        glow = accent * half(0.03 + 0.02 * n);
         roughness = 0.15;
     } else if (kind == 3) {
         // Emphysema: alveolar walls destroyed into dark air spaces of varying size.
@@ -249,12 +438,12 @@ void vsLesion(realitykit::surface_parameters params)
         half3 penumbra = half3(0.62, 0.42, 0.78);
         lesion = mix(penumbra, half3(0.30, 0.16, 0.38), half(core));
         float breathe = 0.5 + 0.5 * sin(t * 2.2);
-        glow = accent * half(0.10 + 0.18 * (1.0 - core) * breathe);
+        glow = accent * half(0.04 * (1.0 - core) * (0.8 + 0.2 * breathe));
     } else if (kind == 6) {
         // Haemorrhage: dark clotted blood with a pale oedematous rim.
         float rim = smoothstep(0.55, 0.85, dn);
         lesion = mix(half3(0.30, 0.02, 0.04), half3(0.86, 0.72, 0.68), half(rim));
-        glow = accent * half(0.15 * (1.0 - rim));
+        glow = accent * half(0.04 * (1.0 - rim));
     } else if (kind == 7) {
         // Tumour: grey-white lobulated mass with spiculated margins and a necrotic centre.
         float lobes = vs::fbm(p * 90.0);
@@ -264,7 +453,7 @@ void vsLesion(realitykit::surface_parameters params)
         tumour = mix(tumour, half3(0.78, 0.70, 0.40), half(1.0 - smoothstep(0.0, 0.3, dn)));
         lesion = tumour;
         amount = inside;
-        glow = accent * half(0.08);
+        glow = half3(0.0);
     } else if (kind == 9) {
         // Effusion: fluid layering at the lowest point of the cavity (gravity-dependent level).
         float level = c.y + radius * 0.55;
@@ -274,13 +463,13 @@ void vsLesion(realitykit::surface_parameters params)
         amount = below * (1.0 - smoothstep(0.8, 1.0, horiz));
         float ripple = 0.5 + 0.5 * sin(p.x * 400.0 + t * 1.5) * sin(p.z * 380.0 - t * 1.1);
         lesion = mix(half3(0.30, 0.48, 0.80), half3(0.45, 0.62, 0.90), half(ripple * 0.4));
-        glow = accent * half(0.12 + 0.25 * meniscus);
+        glow = accent * half(0.03 + 0.1 * meniscus);
         roughness = 0.08;
     } else {
         // Acute inflammation: hyperaemic, swollen, slowly throbbing.
         float n = vs::fbm(p * 150.0);
         lesion = mix(half3(0.80, 0.16, 0.10), half3(0.95, 0.45, 0.30), half(n));
-        glow = accent * half(0.12 + 0.18 * (0.5 + 0.5 * sin(t * 2.6)));
+        glow = accent * half(0.04);
     }
 
     float k = clamp(amount, 0.0, 1.0);

@@ -40,9 +40,14 @@ final class BodyScene {
         /// Part of the current condition (stays solid in focus mode).
         var involved = false
         var opacity: Float = 1
-        /// Faded background context in focus mode (may be culled when far from the view).
+        /// Unrelated anatomy in focus mode: drawn subdued, cut away when it covers the pathology.
         var background = false
+        /// The rest of an affected organ in focus mode (e.g. the other lung lobes).
+        var context = false
+        /// Not drawn: far from the view, or cut away in front of the pathology.
         var culled = false
+        /// Context made see-through where it covers the pathology.
+        var thinned = false
 
         init(id: String, info: AnatomyManifest.Structure, entity: Entity, models: [Entity], layer: AnatomyLayer) {
             self.id = id
@@ -169,6 +174,11 @@ final class BodyScene {
         arView = view
         view.environment.background = .color(globals.mri ? .black : Theme.sceneBackground)
         view.scene.addAnchor(anchor)
+        Task { @MainActor [weak view] in
+            guard let env = await StudioEnvironment.resource(), let view else { return }
+            view.environment.lighting.resource = env
+            view.environment.lighting.intensityExponent = 0.4
+        }
         updateSubscription = view.scene.subscribe(to: SceneEvents.Update.self) { [weak self] event in
             MainActor.assumeIsolated {
                 self?.tick(Float(event.deltaTime))
@@ -317,60 +327,151 @@ final class BodyScene {
         applyOpacities()
     }
 
-    // MARK: Culling
+    // MARK: Culling and cutaway
 
-    /// Faded background structures far from what the camera looks at are not drawn at all:
-    /// hundreds of nearly invisible translucent parts (leg vessels while viewing the brain) were
-    /// the main cost per frame.
+    /// In focus mode the rest of the body stays solid (as in a dissection or an anatomy atlas) instead of
+    /// turning into stacked see-through layers: structures between the camera and the affected organs are
+    /// cut away, the other lobes of an affected organ thin out where they cover it, and context far from
+    /// the view is not drawn at all. Solid surfaces also cost far less to draw than layered transparency.
     private var cullCenter = Vec3(repeating: 1e6)
     private var cullRadius: Float = 0
+    private var cullDirection = Vec3.zero
+    /// Union of the affected structures (body space), the region the cutaway keeps clear.
+    private var focusBox: Bounds?
 
     private func updateCulling(force: Bool = false) {
         let c = camera.target / heightScale
         // Well beyond the screen edges (even for parts behind the target), so nothing on screen is cut.
         let r = max(camera.distance / heightScale * 1.35 + 0.08, 0.4)
-        guard force || simd_distance(c, cullCenter) > r * 0.12 || abs(r - cullRadius) > r * 0.12 else { return }
+        let m = camera.entity.transformMatrix(relativeTo: nil)
+        let eye = Vec3(m.columns.3.x, m.columns.3.y, m.columns.3.z) / heightScale
+        let direction = simd_normalize(c - eye)
+        // Cheap enough (one pass over ~1,000 boxes every 12 frames) to follow the camera closely.
+        guard force || simd_distance(c, cullCenter) > r * 0.02 || abs(r - cullRadius) > r * 0.02
+                || simd_dot(direction, cullDirection) < 0.9995 else { return }
         cullCenter = c
         cullRadius = r
+        cullDirection = direction
+
+        // The cutaway: rays from the eye to what the camera looks at, spread over about the width of the
+        // affected region (capped, since long vessels can make that region span the whole trunk). Anything
+        // unrelated that a ray meets before the target is removed.
+        var rays: [(origin: Vec3, direction: Vec3, length: Float)] = []
+        // Only when looking at a region: from a whole-body view there is nothing to open up.
+        if let box = focusBox, simd_length(c - eye) < 1.3 {
+            let toTarget = c - eye
+            let depth = simd_length(toTarget)
+            let axis = toTarget / max(depth, 1e-4)
+            let radius = clampf(min(simd_length(box.size) * 0.5, depth * 0.3), 0.03, 0.16)
+            let right = simd_normalize(simd_cross(axis, Vec3(0, 1, 0)) + Vec3(1e-5, 0, 0))
+            let up = simd_cross(right, axis)
+            // Centre plus two rings of eight rays, so thin parts (sternum, cartilages) can't slip between them.
+            var offsets: [Vec3] = [.zero]
+            for ring: Float in [0.45, 0.9] {
+                for k in 0..<8 {
+                    let a = Float(k) / 8 * 2 * .pi + (ring < 0.5 ? 0 : .pi / 8)
+                    offsets.append((right * cos(a) + up * sin(a)) * ring)
+                }
+            }
+            for o in offsets {
+                let end = c + o * radius
+                let d = end - eye
+                let length = simd_length(d)
+                rays.append((eye, d / max(length, 1e-4), length))
+            }
+        }
+        var cutCount = 0
+        defer {
+            if LaunchOptions.perf && force {
+                PerfLog.mark("cull: \(cutCount) hidden, \(rays.count) cut rays, "
+                             + "background \(orderedNodes.filter(\.background).count), context \(orderedNodes.filter(\.context).count)")
+            }
+        }
         for n in orderedNodes {
-            let cull = n.background && n.info.bounds.distance(to: c) > r
-            guard cull != n.culled else { continue }
-            n.culled = cull
-            n.entity.isEnabled = !cull && !hiddenBySex.contains(n.id) && !userHidden.contains(n.id)
+            var hide = n.background && n.info.bounds.distance(to: c) > r
+            let thin = false
+            // The rest of an affected organ stays (the lung around a tumour is part of the picture); only
+            // unrelated anatomy in front is removed.
+            if !hide, !rays.isEmpty, n.background, n.layer != .skin, covers(n, rays: rays) {
+                hide = true
+            }
+            if thin != n.thinned {
+                n.thinned = thin
+                applyOpacity(n)
+            }
+            if hide { cutCount += 1 }
+            guard hide != n.culled else { continue }
+            n.culled = hide
+            n.entity.isEnabled = !hide && !hiddenBySex.contains(n.id) && !userHidden.contains(n.id)
         }
     }
 
-    /// Layer opacity × focus-mode fading, set per structure and only where it changed.
+    /// Whether a structure lies between the eye and the target along any of the cut rays (body space).
+    /// The box test is confirmed against the real triangles when they are already cached, so a curved rib
+    /// is only removed where it actually crosses the view.
+    private func covers(_ n: Node, rays: [(origin: Vec3, direction: Vec3, length: Float)]) -> Bool {
+        let b = n.info.bounds
+        var boxHits: [Int] = []
+        for (i, ray) in rays.enumerated() {
+            let inv = 1 / ray.direction
+            let t0 = (b.lo - ray.origin) * inv, t1 = (b.hi - ray.origin) * inv
+            let tNear = max(simd_reduce_max(simd_min(t0, t1)), 0), tFar = simd_reduce_min(simd_max(t0, t1))
+            if tFar >= tNear && tNear < ray.length { boxHits.append(i) }
+        }
+        guard !boxHits.isEmpty else { return false }
+        let meshes = n.models.compactMap { m in pickCache[m.id].map { (m, $0) } }
+        guard meshes.count == n.models.count else { return true }
+        for i in boxHits {
+            let ray = rays[i]
+            let originW = ray.origin * heightScale
+            for (model, mesh) in meshes {
+                let o = model.convert(position: originW, from: nil)
+                let d = model.convert(position: originW + ray.direction, from: nil) - o
+                // t is in units of the (world) direction, so the limit scales with the body.
+                if let t = mesh.intersect(origin: o, direction: d, accept: { _ in true }), t < ray.length * heightScale {
+                    return true
+                }
+            }
+        }
+        return false
+    }
+
+    /// Layer opacity and focus-mode state, set per structure and only where it changed.
     private func applyOpacities() {
         defer { updateCulling(force: true) }
         let fading = focusMode && involvedCount > 0
         // The rest of the affected organ (e.g. the other lung lobes) stays as clear context.
         let contextTissues = Set(orderedNodes.filter(\.involved).map(\.tissue)).subtracting([.artery, .vein, .bone, .muscle])
+        var box: Bounds?
         for n in orderedNodes {
-            var o = (layerSettings[n.layer] ?? n.layer.defaultSetting).opacity
-            n.background = false
-            if fading && !n.involved && !motionInvolved.contains(n.id) && n.layer != .scan {
-                n.background = n.layer != .skin && !contextTissues.contains(n.tissue)
-                if contextTissues.contains(n.tissue) {
-                    // Brain lobes wrap the deep nuclei in several layers, so they fade further.
-                    o *= n.tissue == .brain ? 0.2 : 0.45
-                } else {
-                    switch n.layer {
-                    case .skin: o *= 0.45
-                    case .skeleton: o *= 0.14
-                    case .organs: o *= 0.18
-                    default: o *= 0.12
-                    }
-                }
+            let focused = n.involved || motionInvolved.contains(n.id)
+            if fading && focused && n.layer != .skin {
+                box = box.map { $0.union(n.info.bounds) } ?? n.info.bounds
             }
-            guard abs(o - n.opacity) > 0.001 else { continue }
-            n.opacity = o
-            if LaunchOptions.xNoTransparency, n.layer != .skin { o = 1 }
-            if o < 0.995 {
-                n.entity.components.set(OpacityComponent(opacity: o))
-            } else {
-                n.entity.components.remove(OpacityComponent.self)
+            let quiet = fading && !focused && n.layer != .scan && n.layer != .skin
+            n.background = quiet && !contextTissues.contains(n.tissue)
+            n.context = quiet && contextTissues.contains(n.tissue)
+            // Unrelated anatomy is drawn solid but subdued so the pathology stands out.
+            if n.look.dim != n.background {
+                n.look.dim = n.background
+                refresh(n)
             }
+            applyOpacity(n)
+        }
+        focusBox = box
+    }
+
+    private func applyOpacity(_ n: Node) {
+        var o = (layerSettings[n.layer] ?? n.layer.defaultSetting).opacity
+        if focusMode && involvedCount > 0 && n.layer == .skin { o *= 0.45 }
+        if n.thinned { o *= 0.3 }
+        guard abs(o - n.opacity) > 0.001 else { return }
+        n.opacity = o
+        if LaunchOptions.xNoTransparency, n.layer != .skin { o = 1 }
+        if o < 0.995 {
+            n.entity.components.set(OpacityComponent(opacity: o))
+        } else {
+            n.entity.components.remove(OpacityComponent.self)
         }
     }
 
@@ -608,6 +709,8 @@ final class BodyScene {
             guard n.layer != .skin, !hiddenBySex.contains(n.id) else { continue }
             for model in n.models { _ = pickMesh(model) }
         }
+        // The cutaway can now use exact shapes instead of boxes.
+        if pickWarmIndex >= orderedNodes.count { updateCulling(force: true) }
     }
 
     private func pickMesh(_ model: Entity) -> PickMesh? {
@@ -989,11 +1092,11 @@ final class BodyScene {
         }
         deformed.removeAll()
         for n in orderedNodes {
-            let highlighted = n.look.highlighted
-            let signal = n.look.signal
+            let kept = n.look
             n.look = Look()
-            n.look.highlighted = highlighted
-            n.look.signal = signal
+            n.look.highlighted = kept.highlighted
+            n.look.signal = kept.signal
+            n.look.dim = kept.dim
         }
     }
 
@@ -1232,8 +1335,8 @@ final class BodyScene {
                                 MaterialLibrary.cachedCount))
         }
         for (e, tissue) in overlays {
-            var look = Look()
-            look.glow = ![.cyst, .fibroid, .stone, .ascites, .varix].contains(tissue)
+            // Lesions look like the real thing (no glowing blobs); the story's teal emphasis points them out.
+            let look = Look()
             let key = MaterialKey(tissue: tissue, look: look, globals: g, appearance: nil)
             setMaterial(MaterialLibrary.material(for: key), on: [e])
         }
@@ -1339,7 +1442,7 @@ final class BodyScene {
 
     private func addLights() {
         let key = DirectionalLight()
-        key.light.intensity = 2800
+        key.light.intensity = 1900
         key.look(at: .zero, from: pt(1.2, 2.4, 2.2), relativeTo: nil)
         anchor.addChild(key)
 
@@ -1352,17 +1455,17 @@ final class BodyScene {
             return
         }
         let fill = DirectionalLight()
-        fill.light.intensity = 1100
+        fill.light.intensity = 500
         fill.look(at: .zero, from: pt(-2, 0.8, 1.4), relativeTo: nil)
         anchor.addChild(fill)
 
         let rim = DirectionalLight()
-        rim.light.intensity = 1500
+        rim.light.intensity = 1100
         rim.look(at: .zero, from: pt(0, 1.5, -2.5), relativeTo: nil)
         anchor.addChild(rim)
 
         let under = DirectionalLight()
-        under.light.intensity = 500
+        under.light.intensity = 250
         under.look(at: .zero, from: pt(0.3, -2, 1), relativeTo: nil)
         anchor.addChild(under)
     }

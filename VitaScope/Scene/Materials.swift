@@ -39,23 +39,23 @@ enum Tissue: String {
     fileprivate var color: UIColor {
         switch self {
         case .skin: return rgb(226, 182, 152)
-        case .muscle: return rgb(160, 44, 40)
+        case .muscle: return rgb(148, 42, 38)
         case .tendon: return rgb(222, 212, 190)
         case .diaphragm: return rgb(150, 52, 46)
-        case .bone: return rgb(236, 228, 206)
-        case .cartilage: return rgb(176, 208, 214)
+        case .bone: return rgb(228, 216, 190)
+        case .cartilage: return rgb(206, 210, 200)
         case .tooth: return rgb(250, 248, 236)
-        case .heartMuscle: return rgb(168, 30, 38)
-        case .atrium: return rgb(190, 62, 70)
+        case .heartMuscle: return rgb(150, 38, 40)
+        case .atrium: return rgb(160, 52, 58)
         case .valve: return rgb(236, 220, 180)
-        case .lung: return rgb(236, 148, 160)
+        case .lung: return rgb(214, 140, 140)
         case .airway: return rgb(224, 214, 190)
-        case .liver: return rgb(120, 36, 28)
-        case .kidney: return rgb(140, 42, 42)
-        case .spleen: return rgb(110, 34, 64)
-        case .pancreas: return rgb(232, 190, 120)
-        case .stomach: return rgb(214, 138, 124)
-        case .intestine: return rgb(224, 156, 134)
+        case .liver: return rgb(128, 46, 36)
+        case .kidney: return rgb(132, 50, 44)
+        case .spleen: return rgb(112, 40, 58)
+        case .pancreas: return rgb(222, 178, 128)
+        case .stomach: return rgb(210, 140, 124)
+        case .intestine: return rgb(220, 160, 138)
         case .gland: return rgb(214, 150, 102)
         case .organ: return rgb(206, 128, 112)
         case .bladder: return rgb(222, 200, 148)
@@ -66,17 +66,17 @@ enum Tissue: String {
         case .vein: return rgb(44, 78, 196)
         case .pulmonaryVein: return rgb(216, 52, 76)
         case .nerve: return rgb(248, 210, 84)
-        case .brain: return rgb(226, 180, 172)
+        case .brain: return rgb(214, 172, 160)
         case .csf: return rgb(150, 200, 255)
         case .eye: return rgb(240, 240, 236)
-        case .clot: return rgb(60, 4, 10)
+        case .clot: return rgb(78, 8, 14)
         case .plaque: return rgb(246, 218, 110)
         case .bulla: return rgb(46, 36, 52)
         case .uterus: return rgb(206, 96, 112)
         case .ovary: return rgb(236, 196, 160)
         case .stone: return rgb(236, 220, 160)
         case .cyst: return rgb(150, 205, 255)
-        case .tumor: return rgb(186, 168, 160)
+        case .tumor: return rgb(214, 204, 190)
         case .hematoma: return rgb(110, 8, 16)
         case .fibroid: return rgb(240, 214, 214)
         case .varix: return rgb(70, 50, 150)
@@ -107,7 +107,6 @@ enum Tissue: String {
 
     fileprivate var opacity: Float {
         switch self {
-        case .lung: return 0.6
         case .csf: return 0.7
         case .cyst: return 0.75
         case .ascites: return 0.3
@@ -125,23 +124,55 @@ enum Tissue: String {
         }
     }
 
-    /// Strength of the fine surface texture drawn by the shader.
+    /// Strength (0…0.9) of the fine surface texture and relief drawn by the shader.
     fileprivate var microTexture: Float {
         switch self {
-        case .liver, .spleen, .kidney, .pancreas, .gland: return 0.10
-        case .lung: return 0.14
-        case .muscle, .diaphragm, .heartMuscle, .atrium: return 0.12
-        case .bone: return 0.08
-        case .brain: return 0.10
-        case .intestine, .stomach: return 0.08
-        default: return 0
+        case .liver, .spleen, .kidney, .pancreas, .gland, .organ: return 0.5
+        case .lung: return 0.6
+        case .muscle, .diaphragm, .heartMuscle, .atrium: return 0.55
+        case .bone, .tooth: return 0.6
+        case .brain: return 0.5
+        case .intestine, .stomach: return 0.45
+        case .tumor, .nodule, .polyp, .lymphNode, .fibroid, .clot, .hematoma, .plaque, .stone: return 0.7
+        case .artery, .coronary, .pulmonaryArtery, .vein, .pulmonaryVein, .varix, .nerve: return 0.3
+        case .cartilage, .tendon, .valve: return 0.35
+        default: return 0.3
         }
     }
 
+    /// Packs the pattern id and its strength into one material constant (decoded in the shader).
+    fileprivate var detailCode: Float { Float(pattern) + min(microTexture, 0.9) }
+
+    /// Wet serous surfaces (pleura, peritoneum, pericardium, intima) carry a thin glossy film.
     fileprivate var clearcoat: Float {
         switch self {
-        case .bone, .tooth, .skin: return 0
-        default: return 0.35
+        case .bone, .tooth, .skin, .tendon, .stone: return 0
+        case .liver, .spleen, .kidney, .stomach, .intestine, .heartMuscle, .atrium, .lung, .gallbladder, .bladder,
+             .uterus, .ovary, .cyst, .clot, .brain, .eye: return 0.8
+        case .artery, .coronary, .pulmonaryArtery, .vein, .pulmonaryVein: return 0.65
+        default: return 0.45
+        }
+    }
+
+    /// Procedural surface detail drawn by vsTissue (see the shader for each pattern).
+    fileprivate var pattern: Int {
+        switch self {
+        case .liver: return 1
+        case .spleen, .kidney, .gland, .organ, .bladder, .gallbladder, .uterus, .ovary: return 2
+        case .pancreas: return 3
+        case .muscle, .diaphragm: return 4
+        case .heartMuscle, .atrium: return 5
+        case .lung: return 6
+        case .bone, .tooth: return 7
+        case .brain: return 8
+        case .stomach, .intestine: return 9
+        case .artery, .coronary, .pulmonaryArtery, .vein, .pulmonaryVein, .varix: return 10
+        case .tumor, .nodule, .polyp, .lymphNode, .fibroid: return 11
+        case .cartilage, .tendon, .valve: return 12
+        case .nerve: return 13
+        case .clot, .hematoma: return 14
+        case .plaque, .stone: return 15
+        default: return 0
         }
     }
 
@@ -253,6 +284,8 @@ struct Look: Hashable {
     var inflate: Float = 0
     var inflateY: Float = 0
     var nodular = false
+    /// Unrelated anatomy in focus mode: subdued colour, no flow animation.
+    var dim = false
 
     struct Lesion: Hashable {
         var center: SIMD3<Float>
@@ -431,6 +464,7 @@ enum MaterialLibrary {
     private static func make(_ tissue: Tissue, look: Look, globals g: MaterialGlobals) -> RealityKit.Material {
         var color = g.mri ? colormap(tissue.mriSignal) : tissue.color
         if look.jaundice > 0 && !g.mri { color = color.blended(with: rgb(232, 200, 60), amount: CGFloat(look.jaundice) * 0.8) }
+        if look.dim && !g.mri { color = color.subdued }
         var emissive = tissue.emissive
         if look.highlighted { emissive = rgb(40, 200, 190) }
         if look.signal { emissive = rgb(255, 196, 60) }
@@ -443,8 +477,8 @@ enum MaterialLibrary {
         }
         m.baseColor = .init(tint: color)
         m.roughness = .init(scale: tissue.roughness)
-        m.clearcoat = .init(scale: tissue.clearcoat)
-        m.clearcoatRoughness = .init(scale: tissue.microTexture)
+        m.clearcoat = .init(scale: look.dim ? tissue.clearcoat * 0.5 : tissue.clearcoat)
+        m.clearcoatRoughness = .init(scale: g.mri ? 0 : tissue.detailCode)
         m.emissiveColor = .init(color: emissive)
         // Clip plane packed into specular/metallic (decoded in the shader).
         m.specular = .init(scale: g.clip.code)
@@ -461,11 +495,16 @@ enum MaterialLibrary {
             if look.occluded {
                 kind = 4
                 rate = 0
+            } else if look.dim {
+                kind = 0
+                rate = 0
             } else if look.signal {
                 kind = 6
             } else if look.glass {
                 kind = 5
-            } else if look.glow || look.highlighted {
+            } else if look.highlighted {
+                kind = 7
+            } else if look.glow {
                 kind = 3
             } else {
                 switch tissue.flow {
@@ -539,6 +578,13 @@ private extension UIColor {
         getRed(&r1, green: &g1, blue: &b1, alpha: &a1)
         other.getRed(&r2, green: &g2, blue: &b2, alpha: &a2)
         return UIColor(red: r1 + (r2 - r1) * t, green: g1 + (g2 - g1) * t, blue: b1 + (b2 - b1) * t, alpha: a1)
+    }
+
+    /// Desaturated and darker: context anatomy that should recede behind the pathology.
+    var subdued: UIColor {
+        var h: CGFloat = 0, s: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
+        getHue(&h, saturation: &s, brightness: &b, alpha: &a)
+        return UIColor(hue: h, saturation: s * 0.6, brightness: b * 0.72, alpha: a)
     }
 
     var darker: UIColor {
