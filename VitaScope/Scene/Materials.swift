@@ -154,6 +154,17 @@ enum Tissue: String {
         }
     }
 
+    /// Tissues that make up one organ for the cutaway (the heart is muscle, atria, valves and coronaries).
+    var family: String {
+        switch self {
+        case .heartMuscle, .atrium, .valve, .coronary: return "heart"
+        case .lung, .airway: return "lung"
+        case .brain, .csf: return "brain"
+        case .liver, .gallbladder: return "liver"
+        default: return rawValue
+        }
+    }
+
     /// Procedural surface detail drawn by vsTissue (see the shader for each pattern).
     fileprivate var pattern: Int {
         switch self {

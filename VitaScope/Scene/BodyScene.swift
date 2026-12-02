@@ -46,6 +46,8 @@ final class BodyScene {
         var context = false
         /// Not drawn: far from the view, or cut away in front of the pathology.
         var culled = false
+        /// Affected tissue made see-through where it covers the structure being explained.
+        var thinned = false
 
         init(id: String, info: AnatomyManifest.Structure, entity: Entity, models: [Entity], layer: AnatomyLayer) {
             self.id = id
@@ -376,6 +378,34 @@ final class BodyScene {
                 rays.append((eye, d / max(length, 1e-4), length))
             }
         }
+        // Rays to the structures the current chapter is about: other affected parts covering them are
+        // made see-through there (e.g. congested lungs over an infarcted heart).
+        var primaryRays: [(origin: Vec3, direction: Vec3, length: Float)] = []
+        var subjectIDs = emphasised
+        if focusBox != nil {
+            let subjects = orderedNodes.filter { emphasised.contains($0.id) }
+                .sorted { simd_length($0.info.bounds.size) > simd_length($1.info.bounds.size) }.prefix(6)
+            for n in subjects {
+                let b = n.info.bounds
+                aim(at: b.center, radius: clampf(simd_reduce_min(b.size) * 0.5, 0.01, 0.06), rings: [0.6], count: 6)
+            }
+            // A chapter without a named subject is about the affected organ the camera looks at
+            // (the whole organ: e.g. every part of the heart and its coronary vessels).
+            if subjects.isEmpty, simd_distance(c, eye) < 1.3,
+               // Closest affected part; among those around the target the smallest (a lung's box can
+               // enclose the heart, the heart's own parts are the tighter fit).
+               let nearest = orderedNodes.filter(\.involved).min(by: {
+                   let a = $0.info.bounds, b = $1.info.bounds
+                   let da = a.distance(to: c), db = b.distance(to: c)
+                   return da != db ? da < db : simd_reduce_add(a.size) < simd_reduce_add(b.size)
+               }),
+               nearest.info.bounds.distance(to: c) < 0.03 {
+                let family = nearest.tissue.family
+                subjectIDs = Set(orderedNodes.filter { $0.involved && $0.tissue.family == family }.map(\.id))
+                aim(at: c, radius: 0.04, rings: [0.6], count: 6)
+            }
+            primaryRays = rays
+        }
         if let box = focusBox {
             let depth = simd_distance(c, eye)
             if depth < 1.3 {
@@ -403,10 +433,19 @@ final class BodyScene {
         }
         for n in orderedNodes {
             var hide = n.background && n.info.bounds.distance(to: c) > r
-            // The rest of an affected organ stays (the lung around a tumour is part of the picture); only
-            // unrelated anatomy in front is removed.
-            if !hide, !rays.isEmpty, n.background, n.layer != .skin, covers(n, rays: rays) {
-                hide = true
+            // Unrelated anatomy in front is removed. The rest of an affected organ stays (the lung around a
+            // tumour is part of the picture) but turns see-through where it hides the chapter's subject.
+            var thin = false
+            if !hide, n.layer != .skin {
+                if n.background {
+                    hide = !rays.isEmpty && covers(n, rays: rays)
+                } else if !primaryRays.isEmpty, !subjectIDs.contains(n.id), focusBox != nil {
+                    thin = covers(n, rays: primaryRays)
+                }
+            }
+            if thin != n.thinned {
+                n.thinned = thin
+                applyOpacity(n)
             }
             if hide { cutCount += 1 }
             guard hide != n.culled else { continue }
@@ -481,6 +520,7 @@ final class BodyScene {
     private func applyOpacity(_ n: Node) {
         var o = (layerSettings[n.layer] ?? n.layer.defaultSetting).opacity
         if focusMode && involvedCount > 0 && n.layer == .skin { o *= 0.45 }
+        if n.thinned { o *= 0.3 }
         guard abs(o - n.opacity) > 0.001 else { return }
         n.opacity = o
         if LaunchOptions.xNoTransparency, n.layer != .skin { o = 1 }
@@ -833,7 +873,9 @@ final class BodyScene {
             n.look.highlighted = wanted.contains(n.id) || n.id == selectedID
             refresh(n)
         }
+        let changed = wanted != emphasised
         emphasised = wanted
+        if changed { updateCulling(force: true) }
     }
     private var emphasised: Set<String> = []
 
