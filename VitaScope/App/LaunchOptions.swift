@@ -42,6 +42,15 @@ enum LaunchOptions {
         return Int(args[i + 1])
     }
 
+    /// `-vsIsolate <name>`: show only the first structure whose name contains this (screenshots).
+    static var isolate: String? {
+        guard let i = args.firstIndex(of: "-vsIsolate"), i + 1 < args.count else { return nil }
+        return args[i + 1]
+    }
+
+    /// `-vsOpenView`: open the organ in view after loading.
+    static let openAfterLoad = args.contains("-vsOpenView")
+
     /// `-vsLang ar|en`: interface language for this launch.
     static var language: AppLanguage? {
         guard let i = args.firstIndex(of: "-vsLang"), i + 1 < args.count else { return nil }
@@ -99,8 +108,10 @@ enum PerfLog {
             let avg = window / Float(samples.count)
             let p95 = sorted[min(sorted.count - 1, Int(Float(sorted.count) * 0.95))]
             let worst = sorted.last ?? 0
-            PerfLog.write(String(format: "VSPERF fps %.1f  avg %.1f ms  p95 %.1f ms  worst %.1f ms",
-                         1 / avg, avg * 1000, p95 * 1000, worst * 1000))
+            let info = ProcessInfo.processInfo
+            PerfLog.write(String(format: "VSPERF fps %.1f  avg %.1f ms  p95 %.1f ms  worst %.1f ms  lowPower=%d thermal=%d",
+                         1 / avg, avg * 1000, p95 * 1000, worst * 1000,
+                         info.isLowPowerModeEnabled ? 1 : 0, info.thermalState.rawValue))
             samples.removeAll(keepingCapacity: true)
             window = 0
         }

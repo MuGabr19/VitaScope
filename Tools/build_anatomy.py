@@ -70,6 +70,7 @@ KEEP_SEPARATE = re.compile(
     r"sciatic|vagus|median nerve|ulnar nerve|radial nerve|femoral nerve|"
     r"skull|mandible|sternum|rib|vertebra|humerus|femur|tibia|fibula|radius|ulna|clavicle|scapula|hip bone|sacrum|"
     r"scaphoid|lunate|triquetr|pisiform|trapezium|trapezoid|capitate|hamate|metacarpal|phalanx|"
+    r"internal thoracic|intercostal|pericardiacophrenic|musculophrenic|epigastric|"
     r"pectoralis|deltoid|rectus abdominis|biceps|triceps|quadriceps|rectus femoris|vastus|gastrocnemius|"
     r"gluteus|latissimus|trapezius|sternocleidomastoid|external oblique|soleus|sartorius)",
     re.I,

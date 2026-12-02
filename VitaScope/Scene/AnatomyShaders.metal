@@ -300,8 +300,8 @@ void vsTissue(realitykit::surface_parameters params)
     float sss = 0.0;
 
     float code = float(mc.clearcoat_roughness_scale());
+    int pattern = int(floor(code + 0.001));
     if (code > 0.001 && !mri) {
-        int pattern = int(floor(code + 0.001));
         float amt = code - float(pattern);
         base = vs::tissueDetail(params, pattern, amt, p, base, roughness, sss);
     }
@@ -337,13 +337,55 @@ void vsTissue(realitykit::surface_parameters params)
 
     float ndv = dot(normalize(params.geometry().normal()), normalize(params.geometry().view_direction()));
     float facing = abs(ndv);
+    // Inner lining of the heart chambers (surfaces of the myocardium facing into the heart): blood
+    // fills the chamber, so an opened heart shows it surging with each beat, bright on the left side and
+    // dark on the right. Only visible when the heart is opened (open view, cross-section).
+    bool clipOn = int(round(float(mc.specular_scale()) * 8.0)) != 0;
+    if (pattern == 5 && clipOn && !mri) {
+        float3 toCentre = vs::kHeart - p;
+        float inward = dot(normalize(params.geometry().normal()), normalize(toCentre));
+        if (inward > 0.35 && length(toCentre) < 0.055) {
+            bool venous = p.x < vs::kHeart.x - 0.004;
+            float beats = max(rate, 0.6);
+            float phase = fract(t * beats);
+            float surge = smoothstep(0.0, 0.12, phase) * (1.0 - smoothstep(0.12, 0.55, phase));
+            float swirl = vs::fbm(p * 110.0 + float3(t * 0.5, -t * beats * 0.8, t * 0.35));
+            half3 dark = venous ? half3(0.24, 0.02, 0.06) : half3(0.42, 0.02, 0.03);
+            half3 bright = venous ? half3(0.45, 0.06, 0.12) : half3(0.85, 0.07, 0.06);
+            float k = smoothstep(0.35, 0.6, inward);
+            base = mix(base, mix(dark, bright, half(clamp(0.3 + 0.5 * swirl + 0.3 * surge, 0.0, 1.0))), half(k));
+            emissive = emissive + base * half(0.1 * k * (0.5 + surge));
+            roughness = mix(roughness, 0.1, k);
+            sss = sss * (1.0 - k);
+        }
+    }
     if (ndv < 0.0 && int(round(float(mc.specular_scale()) * 8.0)) != 0) {
-        // Inside of a structure opened by a cross-section or dissection plane: the cut surface, darker
-        // and matte rather than a lit outer skin seen from behind.
-        base = base * half(0.5);
-        roughness = 0.9;
-        sss = 0.0;
-        emissive = emissive * half(0.3);
+        if ((pattern == 5 || pattern == 10) && !mri) {
+            // Opened heart chamber or vessel: the lumen full of blood, moving. Bright oxygenated blood in the
+            // left heart and arteries, dark venous blood in the right heart and veins; it surges with each
+            // beat (rate = beats per second) and streams through the lumen.
+            bool venous = pattern == 10 ? (mc.base_color_tint().b > mc.base_color_tint().r * 0.8)
+                                        : (p.x < vs::kHeart.x - 0.004);
+            float beats = max(rate, 0.6);
+            float phase = fract(t * beats);
+            float surge = smoothstep(0.0, 0.12, phase) * (1.0 - smoothstep(0.12, 0.55, phase));
+            float d = distance(p, vs::kHeart);
+            float stream = vs::vnoise(float3(p.x * 160.0, p.y * 160.0 + (venous ? 1.0 : -1.0) * t * beats * 3.0, p.z * 160.0) + d * 40.0);
+            float swirl = vs::fbm(p * 90.0 + float3(t * 0.4, -t * beats * 0.6, t * 0.3));
+            half3 dark = venous ? half3(0.22, 0.02, 0.06) : half3(0.40, 0.02, 0.03);
+            half3 bright = venous ? half3(0.42, 0.06, 0.12) : half3(0.80, 0.06, 0.06);
+            base = mix(dark, bright, half(clamp(0.25 + 0.45 * stream + 0.3 * swirl * (0.6 + 0.8 * surge), 0.0, 1.0)));
+            emissive = base * half(0.08 + 0.12 * surge);
+            roughness = 0.12;                 // a wet, glossy pool
+            sss = 0.0;
+        } else {
+            // Inside of a structure opened by a cross-section or dissection plane: the cut surface, darker
+            // and matte rather than a lit outer skin seen from behind.
+            base = base * half(0.5);
+            roughness = 0.9;
+            sss = 0.0;
+            emissive = emissive * half(0.3);
+        }
     }
     if (!mri && sss > 0.0) {
         // Light scattered under the surface of living tissue: a warm, translucent edge instead of plastic.

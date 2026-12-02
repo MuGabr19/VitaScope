@@ -198,6 +198,16 @@ final class ViewerModel: ObservableObject, Identifiable {
                 if let f = LaunchOptions.focus { self.scene.focus(f) }
             }
             if let c = LaunchOptions.chapter { self.showChapter(c, animated: false) }
+            if let name = LaunchOptions.isolate, let hit = self.scene.search(name, limit: 1).first {
+                try? await Task.sleep(nanoseconds: 1_500_000_000)
+                self.select(hit.id)
+                self.isolateSelection()
+                self.select(nil)
+            }
+            if LaunchOptions.openAfterLoad {
+                try? await Task.sleep(nanoseconds: 2_500_000_000)
+                self.openView = true
+            }
             if LaunchOptions.openView {
                 try? await Task.sleep(nanoseconds: 1_500_000_000)
                 self.openView = true
@@ -394,6 +404,28 @@ final class ViewerModel: ObservableObject, Identifiable {
         scene.setHidden(id, hidden: true)
         select(nil)
         hiddenCount = scene.hiddenCount
+    }
+
+    /// Name of the organ shown on its own (nil: whole body).
+    @Published private(set) var isolatedName: String?
+
+    /// Shows the selected organ alone, in full detail.
+    func isolateSelection() {
+        guard let s = selection else { return }
+        for layer in scene.isolate(s.id) where layers[layer]?.visible == false {
+            layers[layer, default: layer.defaultSetting].visible = true
+        }
+        let organs = ["heart": language.t("Heart", "القلب"), "lung": language.t("Lungs", "الرئتان"),
+                      "brain": language.t("Brain", "المخ"), "liver": language.t("Liver", "الكبد"),
+                      "kidney": language.t("Kidney", "الكلية"), "stomach": language.t("Stomach", "المعدة"),
+                      "intestine": language.t("Intestines", "الأمعاء")]
+        isolatedName = scene.isolatedOrgan.flatMap { organs[$0] } ?? s.name
+    }
+
+    /// Back to the whole body, to see how the organ affects the rest.
+    func showWholeBody() {
+        scene.isolate(nil)
+        isolatedName = nil
     }
 
     func showAllHidden() {

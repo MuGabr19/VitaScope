@@ -39,6 +39,23 @@ struct ViewerScreen: View {
                 VStack(spacing: 10) {
                     VStack(spacing: 10) {
                         topBar
+                        if let name = model.isolatedName {
+                            HStack(spacing: 8) {
+                                Image(systemName: "circle.dashed.inset.filled").foregroundStyle(Theme.accent)
+                                Text(lang.t("Showing only: \(name)", "معروض وحده: \(name)"))
+                                    .font(.subheadline.weight(.semibold)).lineLimit(1)
+                                Spacer()
+                                Button { withAnimation(.snappy) { model.showWholeBody() } } label: {
+                                    Label(lang.t("Whole body", "الجسم كله"), systemImage: "figure.stand")
+                                        .font(.caption.weight(.semibold))
+                                }
+                                .buttonStyle(.borderedProminent)
+                                .controlSize(.small)
+                            }
+                            .padding(10)
+                            .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                            .transition(.move(edge: .top).combined(with: .opacity))
+                        }
                         if let s = model.selection {
                             SelectionCard(summary: s, model: model)
                                 .transition(.move(edge: .top).combined(with: .opacity))
@@ -488,6 +505,10 @@ private struct SelectionCard: View {
                     .font(.caption2).foregroundStyle(.secondary).lineLimit(2)
             }
             HStack(spacing: 8) {
+                Button { withAnimation(.snappy) { model.isolateSelection() } } label: {
+                    Label(lang.t("Show only this", "اعرضه وحده"), systemImage: "circle.dashed.inset.filled")
+                }
+                .buttonStyle(.borderedProminent)
                 Button { model.focusSelection() } label: { Label(lang.t("Focus", "ركّز"), systemImage: "scope") }
                 Button { withAnimation(.snappy) { model.hideSelection() } } label: { Label(lang.t("Hide", "إخفاء"), systemImage: "eye.slash") }
             }

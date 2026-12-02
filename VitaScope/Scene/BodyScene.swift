@@ -50,12 +50,18 @@ final class BodyScene {
         var thinned = false
         /// Cut by the dissection plane (unrelated anatomy and skin in focus mode).
         var dissected = false
+        /// An unrelated vessel or nerve in front of the region, removed whole by the dissection.
+        var removedWhole = false
         /// Level of detail: full-resolution "hi" meshes and lighter "lo" ones (empty for single-level parts).
-        lazy var hiModels: [Entity] = models.filter { $0.name == "hi" }
-        lazy var loModels: [Entity] = models.filter { $0.name == "lo" }
-        /// Meshes used for geometry (vertices, centre lines): the full-resolution level.
-        lazy var shapeModels: [Entity] = models.filter { $0.name != "lo" }
+        /// Full-resolution and light meshes of a two-level structure; the one entity swaps between them.
+        var hiMesh: MeshResource?
+        var loMesh: MeshResource?
         var detailed: Bool?
+
+        /// The full-resolution mesh of a model (for picking and geometry, whatever level is shown).
+        func shapeMesh(_ model: Entity) -> MeshResource? {
+            hiMesh ?? model.components[ModelComponent.self]?.mesh
+        }
         /// An unrelated organ or vessel in front of the region, sectioned by the organ plane.
         var sectioned = false
         /// Aorta, venae cavae, pulmonary vessels and the like (kept whole by the dissection).
@@ -109,8 +115,13 @@ final class BodyScene {
     private var hiddenBySex: Set<String> = []
     private var userHidden: Set<String> = []
     private let sex: Sex
-    /// Composite meshes that duplicate finer structures (drawn together they z-fight).
-    private static let redundantNames: Set<String> = ["Liver"]
+    /// Organs drawn whole while their schematic subdivisions stay invisible: the subdivisions are still
+    /// found by condition files (a lesion in segment VIII, a metastasis in segment V), and whatever is
+    /// applied to them is shown on the whole organ. The eight Couinaud segments of the liver are flat-sided
+    /// blocks, the liver itself is the real smooth organ.
+    private static let wholeOrgans: [String: String] = ["Liver": "segment of liver"]
+    /// Subdivision node id → whole organ node.
+    private var proxyOf: [String: Node] = [:]
     private var matchCache: [String: [Node]] = [:]
     private var vertexCache: [String: [Vec3]] = [:]
 
@@ -275,9 +286,13 @@ final class BodyScene {
         pickWarmIndex = 0
         computeAnchors()
         applySexVisibility()
-        for node in orderedNodes where Self.redundantNames.contains(node.info.name) {
-            node.entity.isEnabled = false
-            hiddenBySex.insert(node.id)
+        proxyOf.removeAll()
+        for whole in orderedNodes where Self.wholeOrgans[whole.info.name] != nil {
+            let pattern = Self.wholeOrgans[whole.info.name]!
+            for part in orderedNodes where part !== whole && part.info.name.range(of: pattern, options: .caseInsensitive) != nil {
+                proxyOf[part.id] = whole
+                part.entity.isEnabled = false
+            }
         }
         matchCache.removeAll()
         animated = orderedNodes.filter { $0.motion != .still }
@@ -287,9 +302,23 @@ final class BodyScene {
         for e in descendants(of: root) {
             guard e.name.count == 5, e.name.hasPrefix("s") || e.name.hasPrefix("f"), nodes[e.name] == nil,
                   let info = manifest.structures[e.name] else { continue }
-            let models = descendants(of: e).filter { $0.components[ModelComponent.self] != nil }
+            var models = descendants(of: e).filter { $0.components[ModelComponent.self] != nil }
             guard !models.isEmpty else { continue }
+            // Two detail levels become one entity whose mesh is swapped: half the entities for RealityKit to
+            // update every frame.
+            var hiMesh: MeshResource?, loMesh: MeshResource?
+            if let hi = models.first(where: { $0.name == "hi" }), let lo = models.first(where: { $0.name == "lo" }) {
+                hiMesh = hi.components[ModelComponent.self]?.mesh
+                loMesh = lo.components[ModelComponent.self]?.mesh
+                lo.removeFromParent()
+                models = [hi]
+            }
+            // Nothing here casts shadows; without this RealityKit still prepares shadow data for every part
+            // on every frame.
+            for m in models { m.components.set(DynamicLightShadowComponent(castsShadow: false)) }
             let node = Node(id: e.name, info: info, entity: e, models: models, layer: layer)
+            node.hiMesh = hiMesh
+            node.loMesh = loMesh
             nodes[e.name] = node
         }
     }
@@ -316,6 +345,10 @@ final class BodyScene {
             if let a = union(.atria) { heartCenter = h.union(a).center }
         }
         if let a = union(.atria) { atriaCenter = a.center }
+        if let h = union(.heart) {
+            // Left, anterior and inferior: where the apex beat is felt.
+            heartApex = Vec3(h.center.x + h.size.x * 0.25, h.lo.y + h.size.y * 0.05, h.center.z + h.size.z * 0.25)
+        }
         // Lungs expand down, out and forward from the hilum/apex region.
         if let r = union(.lungR) { lungAnchorR = Vec3(r.hi.x, r.hi.y, r.lo.z + r.size.z * 0.3) }
         if let l = union(.lungL) { lungAnchorL = Vec3(l.lo.x, l.hi.y, l.lo.z + l.size.z * 0.3) }
@@ -335,6 +368,8 @@ final class BodyScene {
             return w > 0.02 && b.center.y < lungBase + 0.03 ? (n, w) : nil
         }
     }
+    /// Apex of the heart: it stays nearly still while the base (valve plane) moves toward it in systole.
+    private var heartApex = Vec3(0.06, 1.23, 0.06)
     private var lungBase: Float = 1.15
     private var lungHeight: Float = 0.25
     private var abdominal: [(node: Node, weight: Float)] = []
@@ -392,7 +427,9 @@ final class BodyScene {
     private func plane(for n: Node) -> ClipPlane? {
         guard n.dissected else { return nil }
         if Self.wallLayers.contains(n.layer) { return dissection }
-        if Self.conduitLayers.contains(n.layer) { return n.greatVessel ? organDissection : dissection }
+        // Vessels and nerves are never cut (a cut vessel looks like it ends in mid-air or runs into an organ):
+        // unrelated ones in front of the region are removed whole instead (see updateCulling).
+        if Self.conduitLayers.contains(n.layer) { return nil }
         return n.sectioned ? organDissection : nil
     }
 
@@ -437,8 +474,9 @@ final class BodyScene {
         // The body wall is opened through the middle of the affected region (the front of the ribcage comes
         // off in one clean section, as in an atlas plate); unrelated organs are only sectioned, just in front
         // of the region, where they actually cover it.
-        let wallPlane = focusBox.map { dissectionPlane(eye: eye, box: $0, depth: 0.5) }
-        let organPlane = focusBox.map { dissectionPlane(eye: eye, box: $0, depth: 0) }
+        // Nothing is cut while one organ is shown on its own.
+        let wallPlane = isolated == nil ? focusBox.map { dissectionPlane(eye: eye, box: $0, depth: 0.5) } : nil
+        let organPlane = isolated == nil ? focusBox.map { dissectionPlane(eye: eye, box: $0, depth: 0) } : nil
         if wallPlane != dissection || organPlane != organDissection {
             if LaunchOptions.perf, let wallPlane, let box = focusBox {
                 PerfLog.mark("dissection \(wallPlane.mode) reversed=\(wallPlane.reversed) at=\(wallPlane.at ?? -1) box=\(box.lo)…\(box.hi)")
@@ -449,8 +487,7 @@ final class BodyScene {
         }
         var coverRays: [(origin: Vec3, direction: Vec3, length: Float)] = []
 
-        // Other affected parts that hide the structure being explained turn see-through over it
-        // (e.g. congested lungs over an infarcted heart).
+        // Rays toward the affected region decide which unrelated organs in front of it get sectioned.
         var rays: [(origin: Vec3, direction: Vec3, length: Float)] = []
         func aim(at target: Vec3, radius: Float) {
             let toTarget = target - eye
@@ -470,36 +507,13 @@ final class BodyScene {
                 rays.append((eye, d / max(length, 1e-4), length))
             }
         }
-        var subjectIDs = emphasised
-        if focusBox != nil {
-            let subjects = orderedNodes.filter { emphasised.contains($0.id) }
-                .sorted { simd_length($0.info.bounds.size) > simd_length($1.info.bounds.size) }.prefix(6)
-            for n in subjects {
-                let b = n.info.bounds
-                aim(at: b.center, radius: clampf(simd_reduce_min(b.size) * 0.5, 0.01, 0.06))
-            }
-            // A chapter without a named subject is about the affected organ the camera looks at
-            // (the whole organ: e.g. every part of the heart and its coronary vessels).
-            if subjects.isEmpty, simd_distance(c, eye) < 1.3,
-               // Closest affected part; among those around the target the smallest (a lung's box can
-               // enclose the heart, the heart's own parts are the tighter fit).
-               let nearest = orderedNodes.filter(\.involved).min(by: {
-                   let a = $0.info.bounds, b = $1.info.bounds
-                   let da = a.distance(to: c), db = b.distance(to: c)
-                   return da != db ? da < db : simd_reduce_add(a.size) < simd_reduce_add(b.size)
-               }),
-               nearest.info.bounds.distance(to: c) < 0.03 {
-                let family = nearest.tissue.family
-                subjectIDs = Set(orderedNodes.filter { $0.involved && $0.tissue.family == family }.map(\.id))
-                aim(at: c, radius: 0.04)
-            }
-        }
         if let box = focusBox {
-            let saved = rays
-            rays = []
-            aim(at: box.center, radius: min(simd_length(box.size) * 0.35, 0.12))
+            // Dense enough that a thin vessel in front of the region can't slip between the rays.
+            let radius = min(simd_length(box.size) * 0.35, 0.12)
+            for ring: Float in [0.33, 0.66, 1.0] {
+                aim(at: box.center + Vec3(0, 0, 0), radius: radius * ring)
+            }
             coverRays = rays
-            rays = saved
         }
         let started = CACurrentMediaTime()
         defer {
@@ -509,7 +523,10 @@ final class BodyScene {
         }
         for n in orderedNodes {
             updateDetail(n, eye: eye)
-            let hide = n.background && n.info.bounds.distance(to: c) > r
+            let hide = isolated == nil && n.background && n.info.bounds.distance(to: c) > r
+            let removedWhole = n.dissected && Self.conduitLayers.contains(n.layer) && !n.greatVessel
+                && !coverRays.isEmpty && covers(n, rays: coverRays)
+            if removedWhole != n.removedWhole { n.removedWhole = removedWhole }
             if n.dissected && n.layer == .organs {
                 let sectioned = !coverRays.isEmpty && covers(n, rays: coverRays)
                 if sectioned != n.sectioned {
@@ -517,24 +534,18 @@ final class BodyScene {
                     refresh(n)
                 }
             }
-            var thin = false
-            if !hide, !rays.isEmpty, !n.background, n.layer != .skin, !subjectIDs.contains(n.id) {
-                thin = covers(n, rays: rays)
-            }
-            if thin != n.thinned {
-                n.thinned = thin
-                applyOpacity(n)
-            }
-            guard hide != n.culled else { continue }
+            // Affected organs always stay solid: making one see-through to show another (lungs over the
+            // heart) showed everything behind it as well and read as organs inside each other.
             n.culled = hide
-            n.entity.isEnabled = !hide && !hiddenBySex.contains(n.id) && !userHidden.contains(n.id)
+            let visible = shown(n)
+            if n.entity.isEnabled != visible { n.entity.isEnabled = visible }
         }
     }
 
     /// Shows the full-resolution mesh of a structure when it matters or is large on screen, the lighter
     /// one otherwise (with some hysteresis so parts don't flicker between the two while the camera moves).
     private func updateDetail(_ n: Node, eye: Vec3) {
-        guard !n.loModels.isEmpty else { return }
+        guard let hi = n.hiMesh, let lo = n.loMesh else { return }
         let b = n.info.bounds
         let onScreen = simd_length(b.size) / max(simd_distance(eye, b.center), 0.02)
         let important = n.involved || emphasised.contains(n.id) || n.id == selectedID || motionInvolved.contains(n.id)
@@ -542,8 +553,11 @@ final class BodyScene {
         let want = important || onScreen > threshold
         guard want != n.detailed else { return }
         n.detailed = want
-        for m in n.hiModels { m.isEnabled = want }
-        for m in n.loModels { m.isEnabled = !want }
+        for m in n.models {
+            guard var mc = m.components[ModelComponent.self] else { continue }
+            mc.mesh = want ? hi : lo
+            m.components.set(mc)
+        }
     }
 
     /// Whether a structure lies between the eye and the target along any of the rays (body space).
@@ -907,7 +921,9 @@ final class BodyScene {
 
     private func pickMesh(_ model: Entity) -> PickMesh? {
         if let hit = pickCache[model.id] { return hit }
-        guard let resource = model.components[ModelComponent.self]?.mesh,
+        // Always the full-resolution shape, whichever level is on screen.
+        let owner = model.parent.flatMap { nodes[$0.name] } ?? nodes[model.name]
+        guard let resource = owner?.shapeMesh(model) ?? model.components[ModelComponent.self]?.mesh,
               let mesh = PickMesh(resource) else { return nil }
         pickCache[model.id] = mesh
         return mesh
@@ -926,17 +942,72 @@ final class BodyScene {
         }
     }
 
+    /// Whether a structure is drawn: not hidden by the user, the patient's sex, the view culling, an organ
+    /// drawn whole in its place, or by showing a single organ.
+    private func shown(_ n: Node) -> Bool {
+        !n.culled && !n.removedWhole && !hiddenBySex.contains(n.id) && !userHidden.contains(n.id) && proxyOf[n.id] == nil
+            && (isolated?.contains(n.id) ?? true)
+    }
+
+    // MARK: Single organ
+
+    /// The structures shown on their own (nil: the whole body).
+    private(set) var isolated: Set<String>?
+    /// The organ (tissue family, e.g. "heart") when several parts are shown together.
+    private(set) var isolatedOrgan: String?
+
+    /// Shows one organ alone (all its parts: the heart with its chambers, valves and coronary vessels; a
+    /// lung with its lobes), with full detail, and flies the camera to it. nil shows the whole body again.
+    /// Returns the layers the organ lives in (so they can be switched on).
+    @discardableResult
+    func isolate(_ id: String?) -> Set<AnatomyLayer> {
+        defer {
+            for n in orderedNodes { n.entity.isEnabled = shown(n) }
+            updateCulling(force: true)
+        }
+        guard let id, let picked = nodes[id] else {
+            isolated = nil
+            return []
+        }
+        let organ = proxyOf[id] ?? picked
+        let family = organ.tissue.family
+        let organFamilies: Set<String> = ["heart", "lung", "brain", "liver", "kidney", "stomach", "intestine"]
+        var members: [Node] = [organ]
+        if organFamilies.contains(family) {
+            let b = organ.info.bounds
+            let box = Bounds(lo: b.lo - 0.03, hi: b.hi + 0.03)
+            members = orderedNodes.filter {
+                proxyOf[$0.id] == nil && !hiddenBySex.contains($0.id) && $0.tissue.family == family
+                    && box.distance(to: $0.info.bounds.center) == 0
+            }
+            if family == "heart" {
+                // The heart's own vessels go with it.
+                let ids = Set(members.map(\.id))
+                members += orderedNodes.filter { $0.motion == .heart && !ids.contains($0.id) }
+            }
+        }
+        isolated = Set(members.map(\.id))
+        isolatedOrgan = members.count > 1 ? organ.tissue.family : nil
+        if let first = members.first {
+            let box = members.dropFirst().reduce(first.info.bounds) { $0.union($1.info.bounds) }
+            let size = max(simd_reduce_max(box.size), 0.04)
+            camera.focus(target: box.center * heightScale, distance: clampf(size * 2.4, 0.1, 2.6) * heightScale)
+        }
+        return Set(members.map(\.layer))
+    }
+
     func setHidden(_ id: String, hidden: Bool) {
         guard let n = nodes[id] else { return }
         if hidden { userHidden.insert(id) } else { userHidden.remove(id) }
-        n.entity.isEnabled = !hidden && !hiddenBySex.contains(id) && !n.culled
+        n.entity.isEnabled = shown(n)
     }
 
     var hiddenCount: Int { userHidden.count }
 
     func showAllHidden() {
-        for id in userHidden { nodes[id]?.entity.isEnabled = !hiddenBySex.contains(id) && !(nodes[id]?.culled ?? false) }
+        let ids = userHidden
         userHidden.removeAll()
+        for id in ids { if let n = nodes[id] { n.entity.isEnabled = shown(n) } }
     }
 
     func focus(onStructure id: String) {
@@ -1001,7 +1072,7 @@ final class BodyScene {
 
     /// Emphasises the structures of the current story chapter (soft teal pulse).
     func setEmphasis(_ pattern: String?) {
-        let wanted = Set((pattern.map { matching($0) } ?? []).map(\.id))
+        let wanted = Set((pattern.map { matching($0) } ?? []).map { proxyOf[$0.id]?.id ?? $0.id })
         for n in orderedNodes where n.look.highlighted != (wanted.contains(n.id) || n.id == selectedID) {
             n.look.highlighted = wanted.contains(n.id) || n.id == selectedID
             refresh(n)
@@ -1267,6 +1338,19 @@ final class BodyScene {
         appearance = look
         for n in orderedNodes { n.involved = false }
         for n in involved { n.involved = true }
+        // Whatever happened to a subdivision shows on the whole organ.
+        for (partID, whole) in proxyOf {
+            guard let part = nodes[partID] else { continue }
+            if part.involved && !whole.involved { whole.involved = true; involved.append(whole) }
+            if whole.look.lesion == nil, let lesion = part.look.lesion { whole.look.lesion = lesion }
+            whole.look.glass = whole.look.glass || part.look.glass
+            whole.look.glow = whole.look.glow || part.look.glow
+            whole.look.occluded = whole.look.occluded || part.look.occluded
+            if part.deformScale != Vec3(repeating: 1), whole.deformScale == Vec3(repeating: 1) {
+                deform(whole, scale: part.deformScale)
+                whole.deformCenter = part.deformCenter
+            }
+        }
         involvedCount = involved.count
         for n in orderedNodes where n.tissue == .eye { n.look.jaundice = look.jaundice }
 
@@ -1369,8 +1453,8 @@ final class BodyScene {
     private func vertices(of n: Node) -> [Vec3] {
         if let hit = vertexCache[n.id] { return hit }
         var out: [Vec3] = []
-        for model in n.shapeModels {
-            guard let mesh = model.components[ModelComponent.self]?.mesh else { continue }
+        for model in n.models {
+            guard let mesh = n.shapeMesh(model) else { continue }
             for m in mesh.contents.models {
                 for part in m.parts {
                     out.append(contentsOf: part.positions.elements)
@@ -1536,7 +1620,9 @@ final class BodyScene {
         }
     }
 
-    private func addOverlay(_ tissue: Tissue, at position: Vec3, radii: Vec3, parent: Entity, mesh: MeshResource = MeshFactory.unitSphere) {
+    private func addOverlay(_ tissue: Tissue, at position: Vec3, radii: Vec3, parent requested: Entity, mesh: MeshResource = MeshFactory.unitSphere) {
+        // A lesion placed in an invisible subdivision (a liver segment) belongs to the whole organ.
+        let parent = proxyOf[requested.name]?.entity ?? requested
         let e = ModelEntity(mesh: mesh, materials: [])
         e.name = tissue.title
         e.position = position
@@ -1580,7 +1666,7 @@ final class BodyScene {
         // Pulse waves only matter on vessels; keep other keys independent of the heart rate.
         var globals = g
         if globals.clip.mode == .off, let cut = plane(for: n) { globals.clip = cut }
-        if n.tissue.flow == .none { globals.wavesPerSecond = 0 }
+        if n.tissue.flow == .none && n.tissue.family != "heart" { globals.wavesPerSecond = 0 }
         if look.lesion != nil { globals.wavesPerSecond = 0 }
         if n.tissue != .eye { look.jaundice = 0 }
         let key = MaterialKey(tissue: n.tissue, look: look, globals: globals,
@@ -1630,7 +1716,12 @@ final class BodyScene {
         let c = physiology.contraction
         let insp = p.breathingDepth * physiology.breath
 
-        let heartS = Vec3(repeating: p.heartScale * (1 - 0.07 * p.contractility * c))
+        // Systole: the ventricles shorten from base to apex (~10 %) and squeeze inward (~6 %), with the apex
+        // almost still, as seen on echocardiography; the atria ride down with the valve plane, then contract
+        // themselves at the end of diastole.
+        let squeeze = p.contractility * c
+        let heartS = Vec3(1 - 0.06 * squeeze, 1 - 0.10 * squeeze, 1 - 0.06 * squeeze) * p.heartScale
+        let valvePlaneDrop = Vec3(0, -0.10 * squeeze * max(atriaCenter.y - heartApex.y, 0.05) * 0.8, 0)
         let atrialK: Float = p.irregular
             ? 1 + 0.035 * sin(elapsed * 47) * sin(elapsed * 13 + 0.7)
             : 1 - 0.1 * physiology.atrialContraction
@@ -1652,11 +1743,11 @@ final class BodyScene {
         for n in animated {
             switch n.motion {
             case .heart:
-                place(n, sm: heartS, cm: heartCenter, extra: heartDrop)
+                place(n, sm: heartS, cm: heartApex, extra: heartDrop)
             case .atria:
                 n.deformCenter = atriaCenter
                 n.deformScale = Vec3(repeating: atrialK)
-                place(n, sm: Vec3(repeating: p.heartScale), cm: heartCenter, extra: heartDrop)
+                place(n, sm: Vec3(repeating: p.heartScale), cm: heartCenter, extra: heartDrop + valvePlaneDrop)
             case .lungR:
                 place(n, sm: lungS, cm: lungAnchorR, extra: .zero)
             case .lungL:
