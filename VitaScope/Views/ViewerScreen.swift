@@ -231,26 +231,41 @@ private struct StoryPanel: View {
                 .disabled(model.compareHealthy)
             if let scale = model.disease.scale, scale.levels.count > 1 {
                 GeometryReader { g in
-                    ForEach(scale.levels, id: \.self) { level in
+                    let levels = scale.levels
+                    ForEach(Array(levels.enumerated()), id: \.offset) { i, level in
+                        // Each label gets the room up to its neighbours (two short lines), so long names never
+                        // run into each other.
+                        let room = labelRoom(levels.map(\.at), index: i, width: g.size.width)
                         Text(lang == .ar ? level.ar : level.en)
                             .font(.system(size: 9, weight: .medium))
                             .foregroundStyle(.secondary)
-                            .lineLimit(1)
-                            .fixedSize()
-                            .position(x: levelX(level.at, width: g.size.width), y: 6)
+                            .multilineTextAlignment(.center)
+                            .lineLimit(2)
+                            .minimumScaleFactor(0.75)
+                            .frame(width: room)
+                            .position(x: levelX(level.at, width: g.size.width, room: room), y: 11)
                     }
                 }
-                .frame(height: 12)
+                .frame(height: 24)
                 .environment(\.layoutDirection, .leftToRight)
                 .opacity(0.9)
             }
         }
     }
 
-    /// Slider position of a level label (the slider runs right-to-left in Arabic).
-    private func levelX(_ at: Float, width: CGFloat) -> CGFloat {
+    /// Slider position of a level label (the slider runs right-to-left in Arabic), kept on screen.
+    private func levelX(_ at: Float, width: CGFloat, room: CGFloat) -> CGFloat {
         let f = CGFloat(lang.isRTL ? 1 - at : at)
-        return min(max(14 + f * (width - 28), 24), width - 24)
+        return min(max(14 + f * (width - 28), room / 2), width - room / 2)
+    }
+
+    /// Width available to a level label: the distance to its nearest neighbour on the track.
+    private func labelRoom(_ stops: [Float], index i: Int, width: CGFloat) -> CGFloat {
+        let track = width - 28
+        var gap = CGFloat.infinity
+        if i > 0 { gap = min(gap, CGFloat(abs(stops[i] - stops[i - 1])) * track) }
+        if i + 1 < stops.count { gap = min(gap, CGFloat(abs(stops[i + 1] - stops[i])) * track) }
+        return max(44, min(gap.isFinite ? gap - 4 : 120, 120))
     }
 
     private var controls: some View {
@@ -271,6 +286,25 @@ private struct StoryPanel: View {
                 Image(systemName: "chevron.forward").frame(width: 30, height: 30)
             }
             .disabled(model.chapterIndex >= model.chapters.count - 1)
+            Menu {
+                Section(lang.t("View from", "زاوية الرؤية")) {
+                    ForEach(ViewSide.allCases) { side in
+                        Button { model.scene.view(from: side) } label: { Label(side.title(lang), systemImage: side.symbol) }
+                    }
+                }
+                Toggle(isOn: $model.insideView) {
+                    Label(lang.t("See inside (inner walls)", "الرؤية من الداخل"), systemImage: "cube.transparent")
+                }
+                Toggle(isOn: $model.focusMode) {
+                    Label(lang.t("Dissect around the disease", "تشريح حول المرض"), systemImage: "scissors")
+                }
+                Button { model.scene.focus(.body) } label: {
+                    Label(lang.t("Whole body", "الجسم كله"), systemImage: "figure.stand")
+                }
+            } label: {
+                Image(systemName: "rotate.3d").frame(width: 30, height: 30)
+            }
+            .accessibilityLabel(lang.t("View", "العرض"))
             Button(action: onMore) {
                 Image(systemName: "square.grid.2x2").frame(width: 30, height: 30)
             }
@@ -761,6 +795,21 @@ struct ViewTab: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
+            VStack(alignment: .leading, spacing: 6) {
+                Text(lang.t("View from", "زاوية الرؤية")).font(.subheadline)
+                LazyVGrid(columns: columns, spacing: 8) {
+                    ForEach(ViewSide.allCases) { side in
+                        Button { model.scene.view(from: side) } label: {
+                            Label(side.title(lang), systemImage: side.symbol).font(.caption)
+                        }
+                        .buttonStyle(.bordered)
+                        .frame(maxWidth: .infinity)
+                    }
+                }
+            }
+            Toggle(isOn: $model.insideView) {
+                Label(lang.t("See inside (inner walls)", "الرؤية من الداخل (الجدران الداخلية)"), systemImage: "cube.transparent")
+            }
             Toggle(isOn: $model.mriMode) {
                 Label(lang.t("MRI-style colours", "ألوان بنمط الرنين المغناطيسي"), systemImage: "waveform.path.ecg.rectangle")
             }
@@ -800,7 +849,8 @@ struct ViewTab: View {
                         .frame(maxWidth: .infinity)
                 }
             }
-            Text(lang.t("Drag to rotate • two fingers to pan • pinch to zoom • double-tap to reset", "اسحب للتدوير • إصبعان للتحريك • قرّب بإصبعين للتكبير • نقرتان للرجوع"))
+            Text(lang.t("Drag to rotate • two fingers to pan • pinch to zoom (right inside organs) • double-tap a part to orbit it, empty space to reset",
+                        "اسحب للتدوير • إصبعان للتحريك • قرّب بإصبعين للتكبير حتى داخل الأعضاء • نقرتان على أي جزء للدوران حوله، وعلى الفراغ للرجوع"))
                 .font(.caption2).foregroundStyle(.secondary)
         }
     }

@@ -48,6 +48,15 @@ final class BodyScene {
         var culled = false
         /// Affected tissue made see-through where it covers the structure being explained.
         var thinned = false
+        /// Cut by the dissection plane (unrelated anatomy and skin in focus mode).
+        var dissected = false
+        /// An unrelated organ or vessel in front of the region, sectioned by the organ plane.
+        var sectioned = false
+        /// Aorta, venae cavae, pulmonary vessels and the like (kept whole by the dissection).
+        lazy var greatVessel: Bool = {
+            let name = info.name
+            return BodyScene.greatVessel?.firstMatch(in: name, range: NSRange(name.startIndex..., in: name)) != nil
+        }()
 
         init(id: String, info: AnatomyManifest.Structure, entity: Entity, models: [Entity], layer: AnatomyLayer) {
             self.id = id
@@ -327,18 +336,67 @@ final class BodyScene {
         applyOpacities()
     }
 
-    // MARK: Culling and cutaway
+    // MARK: Culling and dissection
 
-    /// In focus mode the rest of the body stays solid (as in a dissection or an anatomy atlas) instead of
-    /// turning into stacked see-through layers: unrelated structures between the camera and the affected
-    /// organs are cut away, and context far from the view is not drawn at all. Solid surfaces also cost far less to draw than layered transparency.
+    /// In focus mode the body stays solid, as in a dissection or an atlas such as Snell's: the unrelated
+    /// body wall and organs in front of the affected region are cut away along one clean plane facing the
+    /// camera (ribs, sternum and muscles are sectioned there, never left as stray pieces), everything behind
+    /// it stays complete, and context far from the view is not drawn at all.
     private var cullCenter = Vec3(repeating: 1e6)
     private var cullRadius: Float = 0
     private var cullDirection = Vec3.zero
-    /// Union of the affected structures (body space), the region the cutaway keeps clear.
+    /// Union of the affected structures (body space), the region the dissection exposes.
     private var focusBox: Bounds?
     private var focusSignature = "-"
     private var focusNodeCount = 0
+    /// The dissection planes for the body wall and for unrelated organs that cover the region (nil when
+    /// nothing is in focus).
+    private(set) var dissection: ClipPlane?
+    private var organDissection: ClipPlane?
+
+    /// The body wall, opened through the middle of the region.
+    private static let wallLayers: Set<AnatomyLayer> = [.skin, .muscles, .skeleton]
+    /// Unrelated vessels and nerves go with the body wall (intercostal vessels must not hang in the air
+    /// once their ribs are removed); the great vessels are only cut in front of the region, so the aorta
+    /// and venae cavae stay whole next to the heart.
+    private static let conduitLayers: Set<AnatomyLayer> = [.arteries, .veins, .nerves]
+    private static let greatVessel = try? NSRegularExpression(
+        pattern: "aorta|aortic arch|pulmonary trunk|vena cava|brachiocephalic|subclavian|common carotid|internal jugular|"
+            + "pulmonary (artery|vein)|azygos|common iliac|external iliac|femoral|portal vein|vagus nerve|phrenic nerve",
+        options: .caseInsensitive)
+
+    /// The plane that cuts a structure, if any.
+    private func plane(for n: Node) -> ClipPlane? {
+        guard n.dissected else { return nil }
+        if Self.wallLayers.contains(n.layer) { return dissection }
+        if Self.conduitLayers.contains(n.layer) { return n.greatVessel ? organDissection : dissection }
+        return n.sectioned ? organDissection : nil
+    }
+
+    /// The plane facing the camera through the affected region (`depth` 0 = its front, 0.5 = its middle).
+    private func dissectionPlane(eye: Vec3, box: Bounds, depth: Float) -> ClipPlane {
+        let d = box.center - eye
+        func front(_ lo: Float, _ hi: Float, towardsHigh: Bool) -> Float {
+            // From the side the camera is on, `depth` of the way into the region.
+            towardsHigh ? hi + 0.006 - (hi - lo) * depth : lo - 0.006 + (hi - lo) * depth
+        }
+        var plane = ClipPlane()
+        let a = simd_abs(d)
+        if a.y > a.x && a.y > a.z {
+            plane.mode = .axial
+            plane.reversed = d.y > 0              // looking up from below: remove what is below
+            plane.at = front(box.lo.y, box.hi.y, towardsHigh: d.y < 0)
+        } else if a.z >= a.x {
+            plane.mode = .coronal
+            plane.reversed = d.z > 0              // looking from behind: remove what is behind
+            plane.at = front(box.lo.z, box.hi.z, towardsHigh: d.z < 0)
+        } else {
+            plane.mode = .sagittal
+            plane.reversed = d.x < 0              // looking from the patient's left: remove the left side
+            plane.at = front(box.lo.x, box.hi.x, towardsHigh: d.x < 0)
+        }
+        return plane
+    }
 
     private func updateCulling(force: Bool = false) {
         let c = camera.target / heightScale
@@ -347,18 +405,31 @@ final class BodyScene {
         let m = camera.entity.transformMatrix(relativeTo: nil)
         let eye = Vec3(m.columns.3.x, m.columns.3.y, m.columns.3.z) / heightScale
         let direction = simd_normalize(c - eye)
-        // Cheap enough (one pass over ~1,000 boxes every 12 frames) to follow the camera closely.
         guard force || simd_distance(c, cullCenter) > r * 0.02 || abs(r - cullRadius) > r * 0.02
                 || simd_dot(direction, cullDirection) < 0.9995 else { return }
         cullCenter = c
         cullRadius = r
         cullDirection = direction
 
-        // The cutaway: rays from the eye to what the camera looks at and to each affected structure, spread
-        // over about their width (capped, so a long vessel doesn't open the whole trunk). Anything unrelated
-        // that a ray meets before its target is removed.
+        // The body wall is opened through the middle of the affected region (the front of the ribcage comes
+        // off in one clean section, as in an atlas plate); unrelated organs are only sectioned, just in front
+        // of the region, where they actually cover it.
+        let wallPlane = focusBox.map { dissectionPlane(eye: eye, box: $0, depth: 0.5) }
+        let organPlane = focusBox.map { dissectionPlane(eye: eye, box: $0, depth: 0) }
+        if wallPlane != dissection || organPlane != organDissection {
+            if LaunchOptions.perf, let wallPlane, let box = focusBox {
+                PerfLog.mark("dissection \(wallPlane.mode) reversed=\(wallPlane.reversed) at=\(wallPlane.at ?? -1) box=\(box.lo)…\(box.hi)")
+            }
+            dissection = wallPlane
+            organDissection = organPlane
+            for n in orderedNodes where n.dissected { refresh(n) }
+        }
+        var coverRays: [(origin: Vec3, direction: Vec3, length: Float)] = []
+
+        // Other affected parts that hide the structure being explained turn see-through over it
+        // (e.g. congested lungs over an infarcted heart).
         var rays: [(origin: Vec3, direction: Vec3, length: Float)] = []
-        func aim(at target: Vec3, radius: Float, rings: [Float], count: Int = 8) {
+        func aim(at target: Vec3, radius: Float) {
             let toTarget = target - eye
             let depth = simd_length(toTarget)
             guard depth > 1e-3 else { return }
@@ -366,11 +437,9 @@ final class BodyScene {
             let right = simd_normalize(simd_cross(axis, Vec3(0, 1, 0)) + Vec3(1e-5, 0, 0))
             let up = simd_cross(right, axis)
             var offsets: [Vec3] = [.zero]
-            for ring in rings {
-                for k in 0..<count {
-                    let a = Float(k) / Float(count) * 2 * .pi + (ring < 0.5 ? 0 : .pi / Float(count))
-                    offsets.append((right * cos(a) + up * sin(a)) * ring)
-                }
+            for k in 0..<6 {
+                let a = Float(k) / 6 * 2 * .pi
+                offsets.append((right * cos(a) + up * sin(a)) * 0.6)
             }
             for o in offsets {
                 let d = target + o * radius - eye
@@ -378,16 +447,13 @@ final class BodyScene {
                 rays.append((eye, d / max(length, 1e-4), length))
             }
         }
-        // Rays to the structures the current chapter is about: other affected parts covering them are
-        // made see-through there (e.g. congested lungs over an infarcted heart).
-        var primaryRays: [(origin: Vec3, direction: Vec3, length: Float)] = []
         var subjectIDs = emphasised
         if focusBox != nil {
             let subjects = orderedNodes.filter { emphasised.contains($0.id) }
                 .sorted { simd_length($0.info.bounds.size) > simd_length($1.info.bounds.size) }.prefix(6)
             for n in subjects {
                 let b = n.info.bounds
-                aim(at: b.center, radius: clampf(simd_reduce_min(b.size) * 0.5, 0.01, 0.06), rings: [0.6], count: 6)
+                aim(at: b.center, radius: clampf(simd_reduce_min(b.size) * 0.5, 0.01, 0.06))
             }
             // A chapter without a named subject is about the affected organ the camera looks at
             // (the whole organ: e.g. every part of the heart and its coronary vessels).
@@ -402,61 +468,47 @@ final class BodyScene {
                nearest.info.bounds.distance(to: c) < 0.03 {
                 let family = nearest.tissue.family
                 subjectIDs = Set(orderedNodes.filter { $0.involved && $0.tissue.family == family }.map(\.id))
-                aim(at: c, radius: 0.04, rings: [0.6], count: 6)
+                aim(at: c, radius: 0.04)
             }
-            primaryRays = rays
         }
         if let box = focusBox {
-            let depth = simd_distance(c, eye)
-            if depth < 1.3 {
-                aim(at: c, radius: clampf(min(simd_length(box.size) * 0.5, depth * 0.3), 0.03, 0.16), rings: [0.45, 0.9])
-            }
-            // Each affected structure (largest first), so a lesion stays visible from any distance.
-            let targets = orderedNodes.filter { $0.involved && $0.layer != .skin }
-                .sorted { simd_length($0.info.bounds.size) > simd_length($1.info.bounds.size) }
-                .prefix(8)
-            for n in targets {
-                let b = n.info.bounds
-                aim(at: b.center, radius: clampf(simd_reduce_min(b.size) * 0.5, 0.008, 0.05), rings: [0.8], count: 4)
-            }
+            let saved = rays
+            rays = []
+            aim(at: box.center, radius: min(simd_length(box.size) * 0.35, 0.12))
+            coverRays = rays
+            rays = saved
         }
-        var cutCount = 0
         let started = CACurrentMediaTime()
         defer {
-            if LaunchOptions.perf && !force, CACurrentMediaTime() - started > 0.004 {
-                PerfLog.mark(String(format: "cutaway follow camera: %.1f ms, %d rays", (CACurrentMediaTime() - started) * 1000, rays.count))
-            }
-            if LaunchOptions.perf && force {
-                PerfLog.mark("cull: \(cutCount) hidden, \(rays.count) cut rays, "
-                             + "background \(orderedNodes.filter(\.background).count), context \(orderedNodes.filter(\.context).count)")
+            if LaunchOptions.perf, CACurrentMediaTime() - started > 0.004 {
+                PerfLog.mark(String(format: "dissection update: %.1f ms, %d rays", (CACurrentMediaTime() - started) * 1000, rays.count))
             }
         }
         for n in orderedNodes {
-            var hide = n.background && n.info.bounds.distance(to: c) > r
-            // Unrelated anatomy in front is removed. The rest of an affected organ stays (the lung around a
-            // tumour is part of the picture) but turns see-through where it hides the chapter's subject.
-            var thin = false
-            if !hide, n.layer != .skin {
-                if n.background {
-                    hide = !rays.isEmpty && covers(n, rays: rays)
-                } else if !primaryRays.isEmpty, !subjectIDs.contains(n.id), focusBox != nil {
-                    thin = covers(n, rays: primaryRays)
+            let hide = n.background && n.info.bounds.distance(to: c) > r
+            if n.dissected && n.layer == .organs {
+                let sectioned = !coverRays.isEmpty && covers(n, rays: coverRays)
+                if sectioned != n.sectioned {
+                    n.sectioned = sectioned
+                    refresh(n)
                 }
+            }
+            var thin = false
+            if !hide, !rays.isEmpty, !n.background, n.layer != .skin, !subjectIDs.contains(n.id) {
+                thin = covers(n, rays: rays)
             }
             if thin != n.thinned {
                 n.thinned = thin
                 applyOpacity(n)
             }
-            if hide { cutCount += 1 }
             guard hide != n.culled else { continue }
             n.culled = hide
             n.entity.isEnabled = !hide && !hiddenBySex.contains(n.id) && !userHidden.contains(n.id)
         }
     }
 
-    /// Whether a structure lies between the eye and the target along any of the cut rays (body space).
-    /// The box test is confirmed against the real triangles when they are already cached, so a curved rib
-    /// is only removed where it actually crosses the view.
+    /// Whether a structure lies between the eye and the target along any of the rays (body space).
+    /// The box test is confirmed against the structure's coarse shape once that is built.
     private func covers(_ n: Node, rays: [(origin: Vec3, direction: Vec3, length: Float)]) -> Bool {
         let b = n.info.bounds
         var boxHits: [Int] = []
@@ -492,7 +544,7 @@ final class BodyScene {
             if signature != focusSignature || orderedNodes.count != focusNodeCount {
                 focusSignature = signature
                 focusNodeCount = orderedNodes.count
-                PerfLog.measure("cutaway") { updateCulling(force: true) }
+                PerfLog.measure("dissection") { updateCulling(force: true) }
             }
         }
         let fading = focusMode && involvedCount > 0
@@ -507,6 +559,11 @@ final class BodyScene {
             let quiet = fading && !focused && n.layer != .scan && n.layer != .skin
             n.background = quiet && !contextTissues.contains(n.tissue)
             n.context = quiet && contextTissues.contains(n.tissue)
+            let dissected = n.background || (fading && n.layer == .skin)
+            if dissected != n.dissected {
+                n.dissected = dissected
+                refresh(n)
+            }
             // Unrelated anatomy is drawn solid but subdued so the pathology stands out.
             if n.look.dim != n.background {
                 n.look.dim = n.background
@@ -529,6 +586,18 @@ final class BodyScene {
         } else {
             n.entity.components.remove(OpacityComponent.self)
         }
+    }
+
+    /// Inside view: walls are drawn from both sides, so with the camera inside an organ (a heart chamber,
+    /// the skull, a bronchus) its inner surface is seen instead of nothing.
+    func setInsideView(_ on: Bool) {
+        guard globals.twoSided != on else { return }
+        globals.twoSided = on
+        refreshMaterials()
+    }
+
+    func view(from side: ViewSide) {
+        camera.view(from: side)
     }
 
     func setMRIMode(_ on: Bool) {
@@ -725,7 +794,8 @@ final class BodyScene {
                 // Ray in the model's own space; t stays comparable across structures.
                 let o = model.convert(position: origin, from: nil)
                 let d = model.convert(position: origin + direction, from: nil) - o
-                guard let t = mesh.intersect(origin: o, direction: d, accept: { !self.isClipped($0) }) else { continue }
+                let plane = globals.clip.mode == .off ? self.plane(for: n) : nil
+                guard let t = mesh.intersect(origin: o, direction: d, accept: { !self.isClipped($0, by: plane) }) else { continue }
                 if n.opacity >= 0.5 {
                     if t < (best?.t ?? .infinity) { best = (t, n.id) }
                 } else if t < (bestFaded?.t ?? .infinity) {
@@ -743,14 +813,17 @@ final class BodyScene {
         return pick(origin: Vec3(m.columns.3.x, m.columns.3.y, m.columns.3.z), direction: forward)
     }
 
-    private func isClipped(_ p: Vec3) -> Bool {
-        let c = globals.clip
+    /// Whether a point (model space = body space) is removed by the cross-section or a dissection plane.
+    private func isClipped(_ p: Vec3, by plane: ClipPlane? = nil) -> Bool {
+        let c = plane ?? globals.clip
+        let removed: Bool
         switch c.mode {
         case .off: return false
-        case .axial: return p.y > c.position
-        case .coronal: return p.z > c.position
-        case .sagittal: return p.x < c.position
+        case .axial: removed = p.y > c.position
+        case .coronal: removed = p.z > c.position
+        case .sagittal: removed = p.x < c.position
         }
+        return c.reversed ? !removed : removed
     }
 
     /// Builds the tap-picking copies of the meshes a little each frame after loading (≈2 ms/frame),
@@ -810,7 +883,7 @@ final class BodyScene {
         guard let n = nodes[id] else { return }
         let b = n.info.bounds
         let size = max(simd_reduce_max(b.size), 0.04)
-        camera.focus(target: b.center * heightScale, distance: clampf(size * 2.6, 0.22, 2.6) * heightScale)
+        camera.focus(target: b.center * heightScale, distance: clampf(size * 2.6, 0.08, 2.6) * heightScale)
     }
 
     // MARK: Camera
@@ -887,6 +960,8 @@ final class BodyScene {
         motionPlayer.clear()
         let list = currentMotions
         guard isLoaded else { return }
+        var carriers: Set<String> = []
+        defer { setCarriers(carriers) }
         let waveIDs = Set(list.flatMap { ($0.sequence ?? []).flatMap { matching($0).map(\.id) } })
         if waveIDs != motionInvolved {
             motionInvolved = waveIDs
@@ -899,6 +974,9 @@ final class BodyScene {
                 guard points.count > 1 else { continue }
                 let kind = ParticleKind(name: m.kind)
                 if kind.streams {
+                    for step in m.path ?? [] {
+                        if let along = step.along { carriers.formUnion(matching(along).map(\.id)) }
+                    }
                     motionPlayer.addStream(path: points, radii: radii, kind: kind, pulses: m.count ?? 6, duration: m.duration ?? 3)
                 } else {
                     motionPlayer.addFlow(path: points, radii: radii, kind: kind, count: m.count ?? 6,
@@ -977,6 +1055,20 @@ final class BodyScene {
         guard let pattern = step.structure, let b = bounds(matching: pattern) else { return nil }
         let r = step.rel ?? [0.5, 0.5, 0.5]
         return b.point(rel: Vec3(r.count > 0 ? r[0] : 0.5, r.count > 1 ? r[1] : 0.5, r.count > 2 ? r[2] : 0.5))
+    }
+
+    /// Vessels and ducts whose contents are shown flowing: their wall turns see-through like glass so the
+    /// flow is seen inside the lumen, where it really is.
+    private var flowCarriers: Set<String> = []
+    private func setCarriers(_ ids: Set<String>) {
+        guard ids != flowCarriers else { return }
+        let changed = ids.symmetricDifference(flowCarriers)
+        flowCarriers = ids
+        for id in changed {
+            guard let n = nodes[id] else { continue }
+            n.look.carrier = ids.contains(id)
+            refresh(n)
+        }
     }
 
     /// Structures a wave is passing over glow in signal colour.
@@ -1159,6 +1251,7 @@ final class BodyScene {
             n.look.highlighted = kept.highlighted
             n.look.signal = kept.signal
             n.look.dim = kept.dim
+            n.look.carrier = flowCarriers.contains(n.id)
         }
     }
 
@@ -1174,14 +1267,25 @@ final class BodyScene {
             let verts = vertices(of: n)
             let line = Centerline.compute(verts)
             if line.count > 1 {
+                // Median distance from the wall to the centre line (segments, not just its points), so a few
+                // stray vertices at branch points don't inflate the calibre.
                 let stride = max(1, verts.count / 400)
-                var total: Float = 0, count: Float = 0
+                var distances: [Float] = []
                 for i in Swift.stride(from: 0, to: verts.count, by: stride) {
                     let v = verts[i]
-                    total += line.map { simd_distance($0, v) }.min() ?? 0
-                    count += 1
+                    var best = Float.infinity
+                    for j in 0..<(line.count - 1) {
+                        let a = line[j], ab = line[j + 1] - a
+                        let t = clampf(simd_dot(v - a, ab) / max(simd_length_squared(ab), 1e-12), 0, 1)
+                        best = min(best, simd_distance(v, a + ab * t))
+                    }
+                    distances.append(best)
                 }
-                result = clampf(total / max(count, 1), 0.0008, 0.03)
+                distances.sort()
+                let median = distances[distances.count / 2]
+                // Upper bounds from real calibres: coronary ≈ 2 mm, the aorta ≈ 15 mm.
+                let cap: Float = n.tissue == .coronary ? 0.0025 : (n.tissue == .nerve ? 0.006 : 0.016)
+                result = clampf(median, 0.0008, cap)
             }
         }
         if let result { tubeRadiusCache[n.id] = result } else { compactNodes.insert(n.id) }
@@ -1409,6 +1513,7 @@ final class BodyScene {
         var look = n.look
         // Pulse waves only matter on vessels; keep other keys independent of the heart rate.
         var globals = g
+        if globals.clip.mode == .off, let cut = plane(for: n) { globals.clip = cut }
         if n.tissue.flow == .none { globals.wavesPerSecond = 0 }
         if look.lesion != nil { globals.wavesPerSecond = 0 }
         if n.tissue != .eye { look.jaundice = 0 }

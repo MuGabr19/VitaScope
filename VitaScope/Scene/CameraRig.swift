@@ -32,15 +32,15 @@ final class CameraRig {
 
     init() {
         entity.camera.fieldOfViewInDegrees = 38
-        entity.camera.near = 0.01
-        entity.camera.far = 50
+        entity.camera.near = 0.003
+        entity.camera.far = 20
         apply()
     }
 
     func orbit(dx: Float, dy: Float) {
         goalYaw = nil
         yaw -= dx * 0.008
-        pitch = clampf(pitch + dy * 0.006, -1.35, 1.35)
+        pitch = clampf(pitch + dy * 0.006, -1.55, 1.55)
     }
 
     func pan(dx: Float, dy: Float) {
@@ -52,7 +52,8 @@ final class CameraRig {
 
     func zoom(by factor: Float) {
         goalDistance = nil
-        distance = clampf(distance / max(factor, 0.01), 0.18, 6)
+        // Close enough to look inside an organ.
+        distance = clampf(distance / max(factor, 0.01), 0.03, 6)
     }
 
     func focus(target t: Vec3, distance d: Float, frontal: Bool = false) {
@@ -70,6 +71,11 @@ final class CameraRig {
         goalDistance = d
         goalYaw = yaw
         goalPitch = pitch
+    }
+
+    /// Looks at the current target from one side, keeping the distance.
+    func view(from side: ViewSide) {
+        focus(target: goalTarget ?? target, distance: goalDistance ?? distance, yaw: side.yaw, pitch: side.pitch)
     }
 
     func jump(target t: Vec3, distance d: Float) {
@@ -116,5 +122,50 @@ final class CameraRig {
         let halfHeight = d * tan(entity.camera.fieldOfViewInDegrees * .pi / 360)
         let shift = up * (-bias * halfHeight)
         entity.look(at: target + shift, from: target + dir * d + shift, relativeTo: nil)
+    }
+}
+
+/// Standard anatomical views.
+enum ViewSide: String, CaseIterable, Identifiable {
+    case front, back, left, right, top, bottom
+    var id: String { rawValue }
+
+    var yaw: Float {
+        switch self {
+        case .back: return .pi
+        case .left: return .pi / 2      // the patient's left
+        case .right: return -.pi / 2
+        default: return 0
+        }
+    }
+
+    var pitch: Float {
+        switch self {
+        case .top: return 1.5
+        case .bottom: return -1.5
+        default: return 0.04
+        }
+    }
+
+    var symbol: String {
+        switch self {
+        case .front: return "person.fill"
+        case .back: return "person.fill.turn.down"
+        case .left: return "arrow.left.to.line"
+        case .right: return "arrow.right.to.line"
+        case .top: return "arrow.down.to.line"
+        case .bottom: return "arrow.up.to.line"
+        }
+    }
+
+    func title(_ lang: AppLanguage) -> String {
+        switch self {
+        case .front: return lang.t("Front (anterior)", "أمامي")
+        case .back: return lang.t("Back (posterior)", "خلفي")
+        case .left: return lang.t("Patient’s left", "الجانب الأيسر")
+        case .right: return lang.t("Patient’s right", "الجانب الأيمن")
+        case .top: return lang.t("From above (superior)", "من أعلى")
+        case .bottom: return lang.t("From below (inferior)", "من أسفل")
+        }
     }
 }

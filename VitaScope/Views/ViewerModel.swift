@@ -80,6 +80,8 @@ final class ViewerModel: ObservableObject, Identifiable {
         scene.setClip(openView ? scene.openViewPlane() : clip)
     }
     @Published var focusMode = true { didSet { scene.focusMode = focusMode } }
+    /// Both sides of surfaces drawn, for looking inside organs.
+    @Published var insideView = false { didSet { scene.setInsideView(insideView) } }
     /// Set once the user picks a condition in the viewer (hides the "not recognised" notice).
     @Published private(set) var conditionChosenInViewer = false
     @Published var paused = false { didSet { scene.paused = paused } }

@@ -170,11 +170,12 @@ namespace vs {
         case 5: { // Heart: myocardium with yellow epicardial fat along the base and the grooves.
             float n = fbm(p * 70.0);
             b = b * half(0.86 + 0.2 * n);
-            float base = smoothstep(kHeart.y - 0.02, kHeart.y + 0.035, p.y);
-            float groove = smoothstep(0.52, 0.72, fbm(p * 38.0 + 3.1));
-            float fat = clamp(base * 0.75 + groove * 0.55, 0.0, 1.0) * smoothstep(0.35, 0.65, vnoise(p * 120.0)) * amt * 1.3;
-            half3 fatColor = half3(0.90, 0.76, 0.44) * half(0.85 + 0.25 * vnoise(p * 400.0));
-            b = mix(b, fatColor, half(clamp(fat, 0.0, 0.85)));
+            // Fat lies mainly along the atrioventricular groove at the base; soft-edged, not blotches.
+            float base = smoothstep(kHeart.y + 0.005, kHeart.y + 0.04, p.y);
+            float soft = smoothstep(0.45, 0.75, fbm(p * 30.0 + 3.1));
+            float fat = base * soft * amt * 0.9;
+            half3 fatColor = half3(0.88, 0.74, 0.46) * half(0.92 + 0.12 * vnoise(p * 300.0));
+            b = mix(b, fatColor, half(clamp(fat, 0.0, 0.6)));
             grad = noiseGrad(p, float3(260.0)) * (0.4 + fat * 1.6);
             bumpStrength = 0.1 * amt;
             sss = 0.16;
@@ -334,7 +335,16 @@ void vsTissue(realitykit::surface_parameters params)
         emissive = sig * half((0.9 + 1.4 * crackle) * flicker);
     }
 
-    float facing = abs(dot(normalize(params.geometry().normal()), normalize(params.geometry().view_direction())));
+    float ndv = dot(normalize(params.geometry().normal()), normalize(params.geometry().view_direction()));
+    float facing = abs(ndv);
+    if (ndv < 0.0 && int(round(float(mc.specular_scale()) * 8.0)) != 0) {
+        // Inside of a structure opened by a cross-section or dissection plane: the cut surface, darker
+        // and matte rather than a lit outer skin seen from behind.
+        base = base * half(0.5);
+        roughness = 0.9;
+        sss = 0.0;
+        emissive = emissive * half(0.3);
+    }
     if (!mri && sss > 0.0) {
         // Light scattered under the surface of living tissue: a warm, translucent edge instead of plastic.
         float edge = pow(1.0 - facing, 2.2);
@@ -348,6 +358,10 @@ void vsTissue(realitykit::surface_parameters params)
         // Glass host: see-through where it faces the viewer, a coloured rim at the edges.
         float rim = pow(1.0 - facing, 1.6);
         params.surface().set_opacity(half(mc.opacity_scale() * (0.1 + 0.75 * rim)));
+    } else if (kind == 8) {
+        // Vessel with its flow shown: the wall stays visible (solid at the edges) with the blood seen inside.
+        float rim = pow(1.0 - facing, 1.4);
+        params.surface().set_opacity(half(mc.opacity_scale() * (0.35 + 0.6 * rim)));
     }
 }
 

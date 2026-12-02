@@ -297,6 +297,8 @@ struct Look: Hashable {
     var nodular = false
     /// Unrelated anatomy in focus mode: subdued colour, no flow animation.
     var dim = false
+    /// A vessel or duct whose contents are shown flowing: half see-through so the flow inside shows.
+    var carrier = false
 
     struct Lesion: Hashable {
         var center: SIMD3<Float>
@@ -308,6 +310,8 @@ struct Look: Hashable {
 /// Scene-wide state that every material depends on.
 struct MaterialGlobals: Hashable {
     var mri = false
+    /// Draw both sides of every surface (inside view).
+    var twoSided = false
     var clip = ClipPlane()
     var wavesPerSecond: Float = 1.2
 }
@@ -494,7 +498,7 @@ enum MaterialLibrary {
         // Clip plane packed into specular/metallic (decoded in the shader).
         m.specular = .init(scale: g.clip.code)
         m.metallic = .init(scale: (g.clip.position + 1) / 3)
-        m.faceCulling = g.clip.mode == .off ? .back : .none
+        m.faceCulling = g.clip.mode == .off && !g.twoSided ? .back : .none
 
         if let lesion = look.lesion {
             m.emissiveColor = .init(color: lesion.kind.color)
@@ -513,6 +517,8 @@ enum MaterialLibrary {
                 kind = 6
             } else if look.glass {
                 kind = 5
+            } else if look.carrier {
+                kind = 8
             } else if look.highlighted {
                 kind = 7
             } else if look.glow {
@@ -532,9 +538,9 @@ enum MaterialLibrary {
             m.custom.value = SIMD4<Float>(rate, kind, g.mri ? 1 : 0, packed)
         }
 
-        if tissue.opacity < 1 || look.glass {
-            m.blending = .transparent(opacity: .init(scale: look.glass ? 1 : tissue.opacity))
-            m.writesDepth = !look.glass
+        if tissue.opacity < 1 || look.glass || look.carrier {
+            m.blending = .transparent(opacity: .init(scale: look.glass || look.carrier ? 1 : tissue.opacity))
+            m.writesDepth = !(look.glass || look.carrier)
         } else {
             m.blending = .opaque
         }
@@ -595,7 +601,7 @@ private extension UIColor {
     var subdued: UIColor {
         var h: CGFloat = 0, s: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
         getHue(&h, saturation: &s, brightness: &b, alpha: &a)
-        return UIColor(hue: h, saturation: s * 0.6, brightness: b * 0.72, alpha: a)
+        return UIColor(hue: h, saturation: s * 0.8, brightness: b * 0.86, alpha: a)
     }
 
     var darker: UIColor {

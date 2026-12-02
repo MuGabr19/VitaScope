@@ -90,7 +90,8 @@ final class MotionPlayer {
             prevT = t
             let binormal = simd_cross(t, normal)
             // Nerves and signals: a thin sheath; vessels and ducts: just outside the wall.
-            let r = kind == .impulse ? max(profile.radius(at: u) * 0.8, 0.0012) : profile.radius(at: u) * 1.12 + 0.0004
+            // Inside the lumen (the vessel wall around it turns see-through while blood is shown flowing).
+            let r = kind == .impulse ? max(profile.radius(at: u) * 0.8, 0.0012) : max(profile.radius(at: u) * 0.7, 0.0008)
             for j in 0..<sides {
                 let a = Float(j) / Float(sides) * 2 * .pi
                 let dir = normal * cos(a) + binormal * sin(a)
@@ -460,7 +461,9 @@ enum Centerline {
         }
         let extent = simd_reduce_max(hi - lo)
         guard extent > 0.002 else { return [(lo + hi) / 2] }
-        let cell = extent / 16
+        // About 6 mm cells (never more than ~160 along the tube): coarse cells averaged the two sides of a
+        // curve together and put the line, and the flow drawn on it, outside the vessel.
+        let cell = max(extent / 160, min(0.006, extent / 16))
         var sums: [SIMD3<Int32>: (Vec3, Float)] = [:]
         for v in verts {
             let key = SIMD3<Int32>(((v - lo) / cell).rounded(.down))

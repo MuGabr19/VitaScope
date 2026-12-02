@@ -83,8 +83,15 @@ struct AnatomyView: UIViewRepresentable {
             onSelect(PerfLog.measure("pick") { scene.pick(origin: ray.origin, direction: ray.direction) })
         }
 
+        /// Double tap on a structure: fly to it and orbit around it. On empty space: whole body.
         @objc private func handleDoubleTap(_ g: UITapGestureRecognizer) {
-            scene.focus(.body)
+            guard let view, let ray = view.ray(through: g.location(in: view)),
+                  let id = scene.pick(origin: ray.origin, direction: ray.direction) else {
+                scene.focus(.body)
+                return
+            }
+            onSelect(id)
+            scene.focus(onStructure: id)
         }
 
         nonisolated func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer,
