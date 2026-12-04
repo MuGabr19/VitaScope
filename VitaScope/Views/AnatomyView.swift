@@ -21,7 +21,7 @@ struct AnatomyView: UIViewRepresentable {
         view.renderOptions.formUnion([.disableGroundingShadows, .disableAREnvironmentLighting, .disablePersonOcclusion, .disableFaceMesh])
         // Render at 2× instead of the native 3×: half the pixels to shade, no visible loss on a phone.
         if !LaunchOptions.xNativeScale {
-            view.contentScaleFactor = min(UIScreen.main.scale, 2)
+            view.contentScaleFactor = min(UIScreen.main.scale, LaunchOptions.xScale ?? 2)
         }
         if LaunchOptions.xNoHDR { view.renderOptions.insert(.disableHDR) }
         if LaunchOptions.perf {

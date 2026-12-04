@@ -1,3 +1,4 @@
+import CoreGraphics
 import Foundation
 import QuartzCore
 
@@ -28,6 +29,11 @@ enum LaunchOptions {
     /// Load the .usdz layers even when precompiled .reality files are bundled.
     static let xUSD = args.contains("-xUSD")
     static let xNoHDR = args.contains("-xNoHDR")
+    /// `-xScale <n>`: render at this many pixels per point (default 2).
+    static var xScale: CGFloat? {
+        guard let i = args.firstIndex(of: "-xScale"), i + 1 < args.count, let v = Double(args[i + 1]) else { return nil }
+        return CGFloat(v)
+    }
     /// Hides the story panel and top bar (their blurred glass samples the 3D view every frame).
     static let xNoPanels = args.contains("-xNoPanels")
 

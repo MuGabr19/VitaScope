@@ -79,8 +79,10 @@ final class BodyScene {
             tissue = Self.tissue(info)
             // The bronchial tree stays in one piece: only some segmental bronchi carry the lung's
             // breathing motion in the asset, which tore them away from the lobar bronchi and trachea.
-            let airway = info.name.lowercased().contains("bronch") || info.name == "Trachea"
-            motion = airway ? .still : (Motion(rawValue: info.motion) ?? .still)
+            // The trachea and main bronchi stay put; lobar and segmental airways breathe with their lung.
+            let name = info.name.lowercased()
+            let central = name == "trachea" || name.contains("main bronchus") || name.hasPrefix("bronchi")
+            motion = central ? .still : (Motion(rawValue: info.motion) ?? .still)
             restPosition = entity.position
         }
 

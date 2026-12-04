@@ -292,18 +292,25 @@ private struct StoryPanel: View {
             Button { model.previousChapter() } label: {
                 Image(systemName: "chevron.backward").frame(width: 30, height: 30)
             }
+            .tint(Theme.accent)
+            .opacity(model.chapterIndex == 0 ? 0.35 : 1)
             .disabled(model.chapterIndex == 0)
             Button { model.toggleStoryNarration() } label: {
                 Label(narrator.isPlaying ? lang.t("Stop", "إيقاف") : lang.t("Explain", "اشرح لي"),
                       systemImage: narrator.isPlaying ? "stop.fill" : "play.fill")
                     .font(.subheadline.weight(.semibold))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
                     .frame(maxWidth: .infinity)
             }
             .buttonStyle(.borderedProminent)
             .tint(narrator.isPlaying ? .orange : Theme.accent)
+            .layoutPriority(1)
             Button { model.nextChapter() } label: {
                 Image(systemName: "chevron.forward").frame(width: 30, height: 30)
             }
+            .tint(Theme.accent)
+            .opacity(model.chapterIndex >= model.chapters.count - 1 ? 0.35 : 1)
             .disabled(model.chapterIndex >= model.chapters.count - 1)
             Menu {
                 Section(lang.t("View from", "زاوية الرؤية")) {
@@ -323,10 +330,12 @@ private struct StoryPanel: View {
             } label: {
                 Image(systemName: "rotate.3d").frame(width: 30, height: 30)
             }
+            .tint(Theme.accent)
             .accessibilityLabel(lang.t("View", "العرض"))
             Button(action: onMore) {
                 Image(systemName: "square.grid.2x2").frame(width: 30, height: 30)
             }
+            .tint(Theme.accent)
             .accessibilityLabel(lang.t("More", "المزيد"))
         }
         .buttonStyle(.bordered)

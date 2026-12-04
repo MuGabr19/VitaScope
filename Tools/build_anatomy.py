@@ -54,6 +54,7 @@ KEEP_MANIFEST = None
 KEEP_LAYERS = set()
 CARRY = set()
 LOD = 1.0
+NO_LOD = set()
 
 # Objects smaller than this (triangles, before decimation) are merged with
 # their siblings unless they match KEEP_SEPARATE.
@@ -242,7 +243,10 @@ def motion_for(layer, tissue, name, chain):
         return "heart"
     if tissue == "atrium":
         return "atria"
-    if tissue == "lung" or (tissue in ("airway", "pulmonaryArtery", "pulmonaryVein") and "segment" in n):
+    # Everything inside a lung (lobes, lobar and segmental bronchi and vessels) breathes with it; only the
+    # trachea, main bronchi and the pulmonary trunk and hilar vessels stay put.
+    inside_lung = re.search(r"lobe|lobar|segment|lingul", n)
+    if tissue == "lung" or (tissue in ("airway", "pulmonaryArtery", "pulmonaryVein") and inside_lung):
         if "right lung" in n or "right lung" in chain_l:
             return "lungR"
         if "left lung" in n or "left lung" in chain_l:
@@ -360,7 +364,8 @@ def process(src_dir, out_dir, dry_run):
             pts, nn, tri, tris_raw = data
             # Lighter version for when the structure is far away or small on screen (level of detail).
             lo = None
-            if LOD < 1 and len(tri) // 3 * LOD >= MIN_TRIS:
+            # Thin tubes (vessels, nerves) fall apart when decimated further: they keep one level.
+            if LOD < 1 and cfg["system"] not in NO_LOD and len(tri) // 3 * LOD >= MIN_TRIS:
                 lo = extract(obj, cfg["decimate"] * LOD, depsgraph)
             center = (pts.min(0) + pts.max(0)) / 2
             size = pts.max(0) - pts.min(0)
@@ -516,6 +521,7 @@ if __name__ == "__main__":
     ap.add_argument("--start-id", type=int, default=0, help="first structure number (avoid clashes with kept ids)")
     ap.add_argument("--merge-below", type=int, default=MERGE_BELOW, help="merge objects with fewer source triangles")
     ap.add_argument("--lod", type=float, default=1.0, help="also write a lighter level (this fraction of the triangles)")
+    ap.add_argument("--no-lod", action="append", default=[], help="system written at one level only (e.g. vessels)")
     ap.add_argument("--keep", help="manifest.json of an earlier build whose skin and female layers are kept")
     ap.add_argument("--keep-layer", action="append", default=[], help="layer kept from --keep (e.g. skin)")
     ap.add_argument("--carry", action="append", default=[], help="structure copied from --keep (e.g. Spleen)")
@@ -530,6 +536,7 @@ if __name__ == "__main__":
     START_ID = args.start_id
     MERGE_BELOW = args.merge_below
     LOD = args.lod
+    NO_LOD = set(args.no_lod)
     KEEP_MANIFEST = args.keep
     KEEP_LAYERS = set(args.keep_layer)
     CARRY = set(args.carry)
